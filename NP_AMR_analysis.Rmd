@@ -3401,6 +3401,166 @@ ggplot(pAF100_tsv) +
 
 ```
 
+To compare the closed long-read `pAF100` plasmid (`PCV-C-0707-2_pAF100`) with the unloaded ICE integration `pAF100_5` (`36982_2#124`), `PCV-C-0707-2_pAF100` is rotated to start at nucleotide `68,001` (between `JEOCPL_10275` and `trnL`) so all shared ICE blocks align colinearly:
+
+```{bash, eval=FALSE}
+
+# Rotate ./plasmid_annotations/PCV-C-0707-2_pAF100.fa to start at position 68001 as ./plasmid_annotations/PCV-C-0707-2_pAF100_rot.fa
+# and copy 36982_2#124_plasmid_AF100.fasta as ./plasmid_annotations/36982_2_124_plasmid_AF100.fa, then run:
+cat ./plasmid_annotations/PCV-C-0707-2_pAF100_rot.fa ./plasmid_annotations/36982_2_124_plasmid_AF100.fa > ./AMR_loci/pAF100_vs_pAF100_5_sequences.fna
+minimap2 -X -N 50 -p 0.1 -c ./AMR_loci/pAF100_vs_pAF100_5_sequences.fna ./AMR_loci/pAF100_vs_pAF100_5_sequences.fna > ./AMR_loci/pAF100_vs_pAF100_5_comp.paf
+
+```
+
+```{r Plot long-read pAF100 vs pAF100_5 comparison}
+
+paf100_rot_origin <- 68001L
+paf100_len <- 74669L
+
+paf100_rot_seqs <- gggenomes::read_seqs(
+  "./plasmid_annotations/PCV-C-0707-2_pAF100_rot.fa",
+  .id = "bin_id"
+)
+
+paf100_rot_feats <- readr::read_tsv(
+  "./plasmid_annotations/PCV-C-0707-2_pAF100.tsv",
+  col_names = TRUE,
+  skip = 5
+) |>
+  dplyr::filter(Type %in% c("cds", "tRNA")) |>
+  dplyr::transmute(
+    bin_id = "PCV-C-0707-2_pAF100_rot",
+    seq_id = "PCV-C-0707-2_pAF100_rot",
+    start = dplyr::if_else(
+      Start >= paf100_rot_origin,
+      Start - paf100_rot_origin + 1L,
+      Start + (paf100_len - paf100_rot_origin + 1L)
+    ),
+    end = dplyr::if_else(
+      Stop >= paf100_rot_origin,
+      Stop - paf100_rot_origin + 1L,
+      Stop + (paf100_len - paf100_rot_origin + 1L)
+    ),
+    strand = Strand,
+    feat_id = `Locus Tag`,
+    type = dplyr::if_else(Type == "cds", "CDS", Type),
+    gene = Gene
+  ) |>
+  # Restore full PFL_4669 ORF (6405..7160) truncated at the unrotated contig_4 origin
+  dplyr::mutate(
+    start = dplyr::if_else(feat_id == "JEOCPL_09880", 6405L, start)
+  ) |>
+  dplyr::bind_rows(
+    tibble::tibble(
+      bin_id = "PCV-C-0707-2_pAF100_rot",
+      seq_id = "PCV-C-0707-2_pAF100_rot",
+      start = 6137L,
+      end = 6388L,
+      strand = "+",
+      feat_id = "JEOCPL_09878",
+      type = "CDS",
+      gene = NA_character_
+    )
+  )
+
+paf100_5_seqs <- gggenomes::read_seqs(
+  "./plasmid_annotations/36982_2_124_plasmid_AF100.fa",
+  .id = "bin_id"
+)
+
+paf100_5_feats <- readr::read_tsv(
+  "./plasmid_annotations/36982_2_124_plasmid_AF100.tsv",
+  col_names = TRUE,
+  skip = 5
+) |>
+  dplyr::filter(Type %in% c("cds", "tRNA")) |>
+  # Bakta missed the intact Tn3 transposase (427..3312 +) near the contig start,
+  # calling 5 opposite-strand shadow hypothetical ORFs (MIOJBM_001..005) instead
+  dplyr::filter(!(`Locus Tag` %in% paste0("MIOJBM_00", 1:5))) |>
+  dplyr::transmute(
+    bin_id = "36982_2_124_plasmid_AF100",
+    seq_id = "36982_2_124_plasmid_AF100",
+    start = Start,
+    end = Stop,
+    strand = Strand,
+    feat_id = `Locus Tag`,
+    type = dplyr::if_else(Type == "cds", "CDS", Type),
+    gene = dplyr::if_else(
+      is.na(Gene) & Product == "DNA topoisomerase",
+      "topB",
+      Gene
+    )
+  ) |>
+  dplyr::bind_rows(
+    tibble::tibble(
+      bin_id = "36982_2_124_plasmid_AF100",
+      seq_id = "36982_2_124_plasmid_AF100",
+      start = 427L,
+      end = 3312L,
+      strand = "+",
+      feat_id = "MIOJBM_tnpA",
+      type = "CDS",
+      gene = "tnpA"
+    )
+  )
+
+paf100_vs_5_feats <- dplyr::bind_rows(paf100_rot_feats, paf100_5_feats)
+
+paf100_vs_5_colours <- paf100_vs_5_feats |>
+  dplyr::filter(!is.na(gene), gene %in% names(pAF100_palette)) |>
+  dplyr::mutate(fill = unname(pAF100_palette[gene])) |>
+  dplyr::select(feat_id, fill) |>
+  tibble::deframe()
+
+paf100_vs_5_links <- gggenomes::read_paf("./AMR_loci/pAF100_vs_pAF100_5_comp.paf") |>
+  dplyr::filter(seq_id != seq_id2, map_length >= 500)
+
+paf100_vs_5_labels <- list(
+  JEOCPL_10280 = "italic(trnL)",
+  JEOCPL_10290 = "italic(dnaB)",
+  JEOCPL_09920 = "italic(topB)",
+  JEOCPL_09965 = "italic(tetB)",
+  JEOCPL_09995 = "italic(catA2)",
+  JEOCPL_10020 = "italic(traX)",
+  JEOCPL_10115 = "italic(traG)",
+  JEOCPL_10125 = "italic(tnpA)",
+  JEOCPL_10135 = "italic(aph)~\"(3')-Ia\"",
+  JEOCPL_10145 = "italic(dfrA4)",
+  JEOCPL_10170 = "italic(sul2)",
+  JEOCPL_10175 = "italic(aph)~\"(3'')-Ib\"",
+  JEOCPL_10180 = "italic(aph)~\"(6)-Id\"",
+  JEOCPL_10235 = "italic(bla)[TEM-1]",
+  JEOCPL_10265 = "italic(mobH)",
+  MIOJBM_061 = "italic(trnP)",
+  MIOJBM_049 = "italic(pgsA)",
+  MIOJBM_047 = "italic(trnL)",
+  MIOJBM_045 = "italic(dnaB)",
+  MIOJBM_032 = "italic(topB)",
+  MIOJBM_026 = "italic(traX)",
+  MIOJBM_007 = "italic(traG)",
+  MIOJBM_tnpA = "italic(tnpA)"
+)
+
+paf100_vs_5_names <- list(
+  "PCV-C-0707-2_pAF100_rot" = "atop(italic(H.~influenzae),\"PCV-C-0707-2 (pAF100)\")",
+  "36982_2_124_plasmid_AF100" = "atop(italic(H.~influenzae),\"36982_2#124 (pAF100_5)\")"
+)
+
+plot_locus_comparison(
+  dplyr::bind_rows(paf100_rot_seqs, paf100_5_seqs),
+  paf100_vs_5_feats,
+  paf100_vs_5_links,
+  min_identity = 0.90,
+  gene_annotations = paf100_vs_5_labels,
+  gene_colours = paf100_vs_5_colours,
+  sequence_names = paf100_vs_5_names,
+  fasta_files = "./plasmid_annotations/PCV-C-0707-2_pAF100_rot.fa",
+  gc_nudge_y = 0.9,
+  sync = TRUE
+)
+
+```
+
 #### Analysis of the distribution of these AMR genes
 
 Use proteins from long-read assembly to match those found in short-read assemblies, and the corresponding Panaroo clusters:
