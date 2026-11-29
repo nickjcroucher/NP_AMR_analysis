@@ -2778,7 +2778,7 @@ plasmid_reclustering_df %>%
 
 #### pAC411
 
-These InterProScan results from 46321_1_275_plasmid_AC411 plasmid indicate that this sequence is primarily a mobile DNA element rather than a metabolic or defense plasmid module. It encodes a site-specific recombinase/resolvase with a catalytic resolvase domain and DNA-binding helix-turn-helix region, together with a large Tn3-like transposase carrying the characteristic DDE transposase domain, which is typical of transposons that mediate DNA rearrangement and movement. Overall, the sequence most likely functions in transposition, recombination, and genomic/plasmid rearrangement, enabling the mobilization or stabilization of associated genetic cargo rather than directly encoding a specialized physiological trait.
+These four identical or near-identical representatives (`46321_1_275`, `46358_2_78`, `46358_2_175`, and `46358_2_360`) represent a minimal 3-feature mobile genetic element rather than an autonomous plasmid. Each contig encodes only a `Tn3`-family transposase, a site-specific recombinase/DNA-invertase (`spoIVCA`/Hin family), and an `RNA-OUT` regulatory element, with no replication, mobilization, or antimicrobial resistance genes.
 
 ```{r import group of AC411 plasmid tsv files from plasmid_annotations folder after analyized form Bakta tool by gggenes}
 
@@ -2797,7 +2797,7 @@ cowplot::plot_grid(
 
 #### pAB778
 
-This plasmid appears to be mobilizable, because FEFEPI_001 corresponds to a bacterial mobilisation domain-containing protein, supporting a role in DNA processing or transfer during plasmid mobilization. The plasmid encodes mobilization/replication functions and a bacteriocin–immunity/export module, this sequence is best described as a competition-and-defense plasmid that can likely spread between bacteria. Overall, the plasmid most likely promotes interbacterial antagonism, self-protection, and horizontal dissemination of these traits.
+This mobilizable plasmid (13 features) encodes mobilization machinery alongside a bacteriocin–immunity/competition module. Specifically, it carries a mobilization protein and bacterial mobilisation domain-containing protein together with a bacteriocin, immunity factor, peptidase-domain ABC transporter, `mcbA`, an abortive-infection bacteriophage resistance protein, `jmjC`, and a HEPN domain-containing protein, consistent with a competition-and-defense plasmid capable of horizontal dissemination.
 
 ``` {r Plot AB778 plasmids by gggenes after ran bakta}
 
@@ -2805,50 +2805,11 @@ plot_plasmid_function("SAMEA4620300_plasmid_AB778.tsv", title_str = "pAB778")
 
 ```
 
-#### pAG261_20
+#### Conjugative *M. catarrhalis* plasmids (`pAG261` family)
 
-Based on the InterPro classification of protein families which finalized the plasmid protein and found that the sequence HAEKGJ_001 is still just a small hypothetical protein with no confidently assignable conserved InterPro domain, so it does not materially improve functional annotation of the plasmid. Based on the currently available evidence, this sequence is best described as a poorly characterized plasmid carrying mostly uninformative small proteins, with no strong domain support for a specific role such as resistance, secretion, metabolism, or mobility. Overall, it is most likely a cryptic plasmid or plasmid fragment whose biological function remains uncertain pending comparative or experimental analysis.
+The six `pAG261` representatives (`pAG261_9`, `pAG261_10`, `pAG261_11`, `pAG261_14`, `pAG261_17`, and `pAG261_20`) are closely related variants of a large (~45–51-feature) F-type conjugative plasmid encoding replication, partitioning, anti-restriction, and a full Type IV secretion system (T4SS). Across variants, the conserved backbone carries a replication initiation protein, `parB`/`soj` (or `parA`/`parB` in `pAG261_11`) partitioning genes, an `H-NS` family nucleoid-associated regulator, an antirestriction protein, a `mobF` relaxase, `traD` coupling protein, and F-pilus/T4SS transfer proteins (`traC`, `traF`, `traH`, `traK`, `traL`, `traN`, `traU`, `traW`, `trbC`, `trbI`, `TrbC/VirB2`, `TraB/VirB10`, `dsbC`, and lytic transglycosylase). Variants `pAG261_9`, `pAG261_10`, `pAG261_14`, `pAG261_17`, and `pAG261_20` additionally encode `copG`, a `hin` DNA-invertase, and a plasmid stabilization protein (`pAG261_9`, `pAG261_10`, `pAG261_14`, and `pAG261_17` also annotate `traG`), whereas `pAG261_11` (51 features) replaces the `copG`/stabilization module with `parA`, a recombinase, and a PemK/MazF–AbrB/MazE toxin–antitoxin system. None of these `pAG261` assemblies carry known antimicrobial resistance genes.
 
-```{r import AG261_20 plasmid from bakta tool analysis and plot by gggenes}
-
-plot_plasmid_function("SAMEA4621056_plasmid_AG261.tsv", title_str = "pAG261_20")
-
-```
-
-#### pAG261_17
-
-After analyzing the plasmid by bakta tool, we uploaded embl file into artemis for identify the plasmid protein and then download amino acid file for input to the InterPro through the link https://www.ebi.ac.uk/interpro/. Based on InterPro classification of protein families which finalized clearly to be a replicative plasmid, because HJCCDA_001 is a large replication initiation protein consistent with a plasmid Rep factor required for origin recognition and plasmid maintenance. In the absence of additional InterPro-supported accessory functions such as toxin, resistance, secretion, or mobilization proteins, the sequence is best interpreted as a minimal maintenance plasmid whose primary biological role is autonomous replication and stable inheritance in its bacterial host. Overall, this looks most like a cryptic plasmid centered on replication rather than specialized adaptive cargo.
-
-```{r plot gggenes of selected AG261_17 plasmid}
-
-plot_plasmid_function("SAMEA4620430_plasmid_AG261.tsv", title_str = "pAG261_17")
-
-```
-
-#### pAG261_14
-
-This plasmid likely functions primarily in gene regulation and plasmid maintenance, as it encodes an H-NS family nucleoid-associated protein, a DNA-binding factor that can compact DNA and transcriptionally silence or modulate expression of plasmid-borne genes. The presence of an H-NS-like protein suggests the plasmid may help control its own transcriptional burden and improve compatibility with the host by repressing potentially deleterious or horizontally acquired sequences. Overall, this is most consistent with a small regulatory/maintenance plasmid, although additional genes would be needed to define any specialized accessory function.
-
-```{r plot the selected AG261_14 plasmid by gggenes}
-plot_plasmid_function("SAMEA4620371_plasmid_AG261.tsv", title_str = "pAG261_14")
-```
-
-#### pAG261_11
-This additional protein remains a small hypothetical protein with no clearly assignable conserved InterPro domain, so by itself it does not define a specific plasmid phenotype. However, in the context of the previously identified TraB/VirB10 family protein, the plasmid is still best interpreted as having a mobilization/conjugation-associated role, likely contributing to horizontal transfer while also carrying small accessory proteins of unknown function. Overall, this sequence most likely represents a transfer-related plasmid or plasmid fragment rather than a purely cryptic replicon.
-
-```{r plot AG261_11 plasmid by gggenes}
-plot_plasmid_function("46321_1#151_plasmid_AG261.tsv", title_str = "pAG261_11")
-```
-
-#### pAG261_10
-This plasmid likely functions mainly in regulation and maintenance, as it encodes an H-NS family nucleoid-associated protein that typically binds DNA, influences nucleoid structure, and represses transcription of plasmid or horizontally acquired genes. Such a protein could help the plasmid minimize fitness costs to the host by silencing its own cargo and modulating gene expression after acquisition. Overall, the sequence is best interpreted as a small regulatory/maintenance plasmid or plasmid fragment, with no strong evidence here for additional specialized functions.
-
-```{r plot AG261_10 plasmid by gggenes}
-plot_plasmid_function("46321_2#278_plasmid_AG261.tsv", title_str = "pAG261_10")
-```
-
-#### pAG261_9
-This plasmid likely carries a conjugation or type IV secretion-related function, because FHGPLB_001 is a TraB/VirB10 family protein, a hallmark component of mating-pair formation/type IV secretion systems involved in DNA transfer between bacteria. That strongly suggests the sequence is not merely cryptic but instead may contribute to plasmid transmissibility or assembly of a conjugative transfer apparatus. Overall, the plasmid is best described as a mobilization/conjugation-associated plasmid that may facilitate horizontal gene transfer.
+##### pAG261_9
 
 ```{r plot the selected AG261 plasmid by gggenes}
 plot_plasmid_function("46321_1#343_plasmid_AG261.tsv", title_str = "pAG261_9")
@@ -2856,110 +2817,155 @@ plot_plasmid_function("46321_1#343_plasmid_AG261.tsv", title_str = "pAG261_9")
 #plot_plasmid_function("46736_1#152_plasmid_AG261.tsv", title_str = "pAG261_9")
 #plot_plasmid_function("47195_1#132_plasmid_AG261.tsv", title_str = "pAG261_9")
 ```
-Use `plasmid_reclustering_df` to find representatives for annotation:
 
-[1] "plasmid_AG261_9"  "plasmid_AG261_10" "plasmid_AG261_11" "plasmid_AB778"    "plasmid_AG261_14" "plasmid_AC411"   
-[7] "plasmid_AG261_17" "plasmid_AG261_20"
+##### pAG261_10
 
-For each one, search the dataframe, then use the "sample_name" column to find the right annotation (note you may have to replace the # character with an underscore).
+```{r plot AG261_10 plasmid by gggenes}
+plot_plasmid_function("46321_2#278_plasmid_AG261.tsv", title_str = "pAG261_10")
+```
+
+##### pAG261_14
+
+```{r plot the selected AG261_14 plasmid by gggenes}
+plot_plasmid_function("SAMEA4620371_plasmid_AG261.tsv", title_str = "pAG261_14")
+```
+
+##### pAG261_17
+
+```{r plot gggenes of selected AG261_17 plasmid}
+
+plot_plasmid_function("SAMEA4620430_plasmid_AG261.tsv", title_str = "pAG261_17")
+
+```
+
+##### pAG261_20
+
+```{r import AG261_20 plasmid from bakta tool analysis and plot by gggenes}
+
+plot_plasmid_function("SAMEA4621056_plasmid_AG261.tsv", title_str = "pAG261_20")
+
+```
+
+##### pAG261_11
+
+```{r plot AG261_11 plasmid by gggenes}
+plot_plasmid_function("46321_1#151_plasmid_AG261.tsv", title_str = "pAG261_11")
+```
 
 ### Plasmids in *H. influenzae*
 
-#### pAF100_1
-This sequence still encodes only a small conserved hypothetical protein with no detectable InterPro domain, so it does not provide evidence for a specific plasmid-associated function. Because there are likewise no signatures here for replication, mobilization, resistance, toxin production, or secretion, the element is best described as a poorly characterized cryptic plasmid or plasmid fragment. Overall, its biological role remains unknown, beyond carrying a recurrent small hypothetical protein found on related sequences.
+#### Integrative/conjugative multidrug-resistance plasmids (`pAF100` family)
 
-```{r plot gggenes for AF100_1 plasmid}
-plot_plasmid_function("36774_2_244_plasmid_AF100.tsv", title_str = "pAF100_1")
-```
+The `pAF100` representatives correspond to variants of the ~75 kb integrative and conjugative element (ICE)/conjugative plasmid backbone (characterized in full in the long-read assembly `PCV-C-0707-2_pAF100` below), fragmented across short-read contigs and differing in their acquired antimicrobial resistance cargo.
 
-#### pAF100_5
-This plasmid still appears to be poorly characterized, but the new protein is larger than the other hypothetical ORFs and is rich in basic, likely nucleic-acid-interacting residues, which suggests a possible DNA- or RNA-binding accessory role. Because no conserved InterPro domain is identified, however, there is still no strong evidence for a defined function such as replication, mobilization, resistance, secretion, or toxin production. Overall, the sequence is best described as a cryptic plasmid or plasmid fragment encoding uncharacterized accessory proteins, one of which may participate in nucleic-acid-associated regulation or maintenance.
+##### pAF100_6
 
-```{r plot gggenes for AF100_5 plasmid}
-plot_plasmid_function("36982_2_124_plasmid_AF100.tsv", title_str = "pAF100_5")
-```
-
-#### pAF100_6
-This plasmid-associated sequence now most likely represents a mobile genetic element, because it encodes TnpA transposase, the hallmark enzyme for DNA transposition. That suggests the sequence is involved in movement, rearrangement, or insertion of DNA rather than in a dedicated metabolic or host-adaptation function. Overall, it is best described as a transposon-like plasmid fragment or mobile element whose primary biological role is genetic mobility.
+This 6-contig representative (58 features) captures both the conjugative ICE transfer backbone (`traX`, `virB7`, `traD`, `traG`, `tnpA`) and the broadest antimicrobial resistance repertoire in the `pAF100` group: `blaTEM-1` (with `tnpR`), `sul2`, `aph(3'')-Ib`, `aph(6)-Id`, and `repA` on contig 2; the `tet(B)`/`tetR(B)`/`tetC`/`tetD` tetracycline-resistance locus alongside `arsR`, `aCTx2`, and `hmoA` on contig 3; `catA2` chloramphenicol acetyltransferase on contig 4; and `RNA-OUT`/IS5 `ISKpn13` on contigs 5–6.
 
 ```{r plot AF100_6 plasmid by gggenes}
 plot_plasmid_function("36812_2_245_plasmid_AF100.tsv", title_str = "pAF100_6")
 
 ```
 
-#### pAF100_7
-This result does not support the annotation of trnH as a genuine tRNA-His, because the provided sequence is a short hydrophobic peptide rather than a structured non-coding tRNA. Instead, it most likely represents a small membrane-associated hypothetical protein, but there is still no conserved InterPro domain to assign a specific function. Overall, the plasmid remains best described as a poorly characterized cryptic plasmid or plasmid fragment with limited functional signal beyond small uncharacterized coding sequences.
+##### pAF100_1
 
-```{r use AF100_7 plasmid to plot by gggenes}
-plot_plasmid_function("36982_2_156_plasmid_AF100.tsv", title_str = "pAF100_7")
+This 4-contig representative (72 features) encodes the full ICE replication, partitioning, and conjugative transfer region (`traX`, `virB7`, `traD`, `traG`, `mobH`, `dnaB`, DNA topoisomerase, `STY4528`/`STY4534`, antirestriction protein, adenine methyltransferase, `AbiEii/AbiGii` toxin, `trnL`) together with `blaTEM-1` (`tnpA`/`tnpR`) on contig 1, the `tet(B)`/`tetR(B)`/`tetC`/`tetD`–`arsR`–`aCTx2`–`hmoA` cassette on contig 2, and `catA2` (`ISAeca1`) on contig 3, while lacking the `sul2`/`aph(3'')-Ib`/`aph(6)-Id` cluster.
+
+```{r plot gggenes for AF100_1 plasmid}
+plot_plasmid_function("36774_2_244_plasmid_AF100.tsv", title_str = "pAF100_1")
 ```
 
-#### pAF100_8
-This plasmid likely contains a replication-control module, because RepA is annotated here as a regulatory protein rather than a catalytic replication initiator, suggesting a role in controlling plasmid copy number or expression of replication genes. That points to a function in plasmid maintenance and stable inheritance, helping regulate the replicon within the host cell. Overall, this sequence is best described as a maintenance-oriented cryptic plasmid centered on replication regulation rather than specialized adaptive cargo.
+##### pAF100_16
 
-```{r use AF100_8 plasmid name to plot by gggenes}
-plot_plasmid_function("36983_1_333_plasmid_AF100.tsv", title_str = "pAF100_8")
-```
-
-#### pAF100_16
-This additional protein is again a small hypothetical protein with no detectable conserved InterPro domain, and it is identical in sequence to the previously noted short uncharacterized protein, suggesting a recurring but still unresolved small-protein family on related plasmids. Because there is still no domain evidence for replication, mobilization, resistance, toxin production, or other specialized machinery, the sequence is best interpreted as a cryptic and poorly characterized plasmid/plasmid fragment. Overall, its biological role remains unknown, beyond encoding one or more small conserved hypothetical proteins.
+This 3-contig assembly (47 features) shares the same multidrug-resistance profile as `pAF100_1`, combining the ICE conjugative transfer region and `blaTEM-1` (`tnpA`/`tnpR`) plus an adenine methyltransferase on contig 1 with the `tet(B)`/`tetR(B)`/`tetC`/`tetD`–`arsR`–`aCTx2`–`hmoA` cassette on contig 2 and `catA2` on contig 3.
 
 ```{r plot gggenes for AF100_16 new plasmid name}
 plot_plasmid_function("46358_2_81_plasmid_AF100.tsv", title_str = "pAF100_16")
 ```
 
-#### pAF100_19
-This plasmid encodes a small hydrophobic membrane protein with multiple predicted transmembrane segments, indicating that at least part of its function is likely membrane-associated rather than purely soluble. However, because there are still no conserved InterPro domains pointing to replication, mobilization, resistance, secretion, or toxin systems, the overall sequence remains best described as a poorly characterized cryptic plasmid or plasmid fragment carrying small hypothetical proteins, including a probable membrane component. Overall, its biological role is still uncertain, though it may encode a simple host-interaction or membrane-associated accessory function.
+##### pAF100_19
+
+This 4-contig representative (42 features) likewise encodes the ICE conjugative transfer region (`traX`, `virB7`, `traD`, `traG`, `RNA-OUT`, contig 1) alongside `tet(B)`/`tetR(B)`/`tetC`/`tetD`–`arsR`–`aCTx2`–`hmoA` (contig 2), `catA2` (contig 3), and `blaTEM-1` (contig 4).
 
 ```{r plot AF_100_19 new plasmid name by gggenes}
 plot_plasmid_function("46358_2_63_plasmid_AF100.tsv", title_str = "pAF100_19")
 ```
 
-#### pAF100_23
-This result still supports only a small hypothetical protein with no recognizable conserved InterPro domain, so it does not allow a confident functional assignment for the plasmid. The sequence therefore remains best described as a cryptic or poorly characterized plasmid/plasmid fragment, lacking clear evidence for replication, mobilization, resistance, toxin production, or other specialized cargo. Overall, its biological role is currently uncertain and would need comparative genomics or experimental validation to resolve.
+##### pAF100_23
+
+This 3-contig assembly (34 features) carries the ICE conjugative transfer module (`traX`, `virB7`, `traD`, `traG`, Tn3 transposase, contig 1) together with `tet(B)`/`tetR(B)`/`tetC`/`tetD`–`arsR`–`aCTx2`–`hmoA` (contig 2) and `catA2` (contig 3), lacking `blaTEM-1` and `sul2`/`aph`.
 
 ```{r plot new AF100_23 plasmid by gggenes}
 plot_plasmid_function("46472_2_222_plasmid_AF100.tsv", title_str = "pAF100_23")
 ```
 
-#### pAF100_25
-This plasmid may encode an accessory small-molecule modification function, because hmoA is annotated as an antibiotic biosynthesis monooxygenase, suggesting a role in oxidative tailoring of a bioactive compound or related metabolite. In the absence of broader pathway genes, however, it is difficult to infer a complete biosynthetic system, so the most cautious interpretation is that this plasmid carries a specialized accessory enzyme rather than a full metabolic cassette. Overall, the sequence is best described as a small accessory plasmid/plasmid fragment with potential secondary-metabolism-related function, though the precise biological role remains uncertain.
+##### pAF100_25
+
+This 3-contig assembly (42 features) links the `tet(B)`/`tetR(B)`/`tetC`/`tetD`–`arsR`–`aCTx2`–`hmoA` resistance cassette (flanked by IS10R/`RNA-OUT`) directly to the ICE replication/partitioning module (`STY4534`, `STY4528`, `dnaB`, DNA topoisomerase) and flanking chromosomal housekeeping/tRNA genes (`trnL`–`trnP`, `pgsA`, `metC`, `mpl`, `znuA`, `tcdA`, `mltA`, `rlmL`) on contig 1, accompanied by `catA2` on contig 2 and IS5 `ISKpn13` on contig 3.
 
 ```{r plot AF100_25 plasmid name by gggenes}
 plot_plasmid_function("36985_1_44_plasmid_AF100.tsv", title_str = "pAF100_25")
 ```
 
-#### pAF100_26
-This InterProScan-style result still does not identify a conserved domain, but the protein is a small, highly basic hypothetical protein enriched in lysine and arginine, which is suggestive of a possible nucleic-acid-binding or DNA-associated role. However, without recognizable replication, mobilization, resistance, secretion, or toxin-related domains, the plasmid is still best described as a poorly characterized cryptic plasmid or plasmid fragment. Overall, its biological function remains uncertain, with only tentative evidence for a small DNA-binding accessory protein.
+##### pAF100_7
+
+This 2-contig assembly (83 features) contains the ICE replication and conjugative transfer backbone fused to the chromosomal `pgsA`–`trnP` flanking locus on contig 1, while contig 2 carries a distinct resistance-and-replication segment encoding `sul2`, `aph(3'')-Ib`, `aph(6)-Id`, Replication protein C, `mobH`, antirestriction protein, adenine methyltransferase, and `RNA-OUT` (without `tet`, `catA2`, or `blaTEM-1`).
+
+```{r use AF100_7 plasmid to plot by gggenes}
+plot_plasmid_function("36982_2_156_plasmid_AF100.tsv", title_str = "pAF100_7")
+```
+
+##### pAF100_8
+
+This single-contig assembly (24 features) captures the resistance-and-mobilization sub-region of `pAF100`, encoding `blaTEM-1` (`tnpR`), `sul2`, `aph(3'')-Ib`, `aph(6)-Id`, `repA`, `mobH`, antirestriction protein, and a site-specific recombinase, without the T4SS conjugation operon, `tet`, or `catA2`.
+
+```{r use AF100_8 plasmid name to plot by gggenes}
+plot_plasmid_function("36983_1_333_plasmid_AF100.tsv", title_str = "pAF100_8")
+```
+
+##### pAF100_26 and pAF100_28
+
+These two 3-contig assemblies (`pAF100_26`, 35 features; `pAF100_28`, 34 features) have nearly identical gene content, carrying the ICE conjugative transfer region (`traX`, `virB7`, `traD`, `traG`, `tnpA`, `RNA-OUT`) on contig 1, `catA2` with IS30 `ISAeca1` on contig 2, and IS5 `ISKpn13` on contig 3, with no `tet`, `blaTEM-1`, or `sul2`/`aph` determinants.
 
 ```{r plot AF100_26 plasmid by gggenes}
 plot_plasmid_function("46358_2_312_plasmid_AF100.tsv", title_str = "pAF100_26")
 ```
 
-#### pAF100_28
-This sequence is best interpreted as a mobile genetic element, because it encodes TnpA transposase, the key enzyme that catalyzes DNA transposition. Its primary biological role is therefore likely genetic mobility and rearrangement, enabling movement of the element within or between plasmids and chromosomes. Overall, this appears to be a transposon-like plasmid fragment rather than a plasmid carrying a clearly defined metabolic or host-adaptive system.
-
 ```{r plot gggenes for AF100_28 plasmid}
 plot_plasmid_function("36812_1_226_plasmid_AF100.tsv", title_str = "pAF100_28")
 ```
 
-#### pAF098_3
+##### pAF100_5
 
-This plasmid likely contributes to tetracycline resistance regulation, because it encodes TetC, a tetracycline resistance-associated transcriptional repressor that would typically control expression of a linked tetracycline resistance determinant. Even if the effector resistance gene is not shown here, the presence of TetC strongly suggests participation in a tetracycline-responsive resistance module rather than a purely cryptic plasmid function. Overall, this sequence is best interpreted as a resistance-associated plasmid or plasmid fragment involved in the control of tetracycline resistance genes.
+This single-contig assembly (61 features) represents an unloaded/susceptible ICE integration, encoding the full `pAF100` conjugative transfer and replication machinery (`traX`, `virB7`, `traD`, `traG`, `dnaB`, DNA topoisomerase, `STY4534`) adjacent to the chromosomal `pgsA`–`trnP` tRNA/housekeeping locus, with no antimicrobial resistance genes.
+
+```{r plot gggenes for AF100_5 plasmid}
+plot_plasmid_function("36982_2_124_plasmid_AF100.tsv", title_str = "pAF100_5")
+```
+
+#### Antimicrobial resistance loci (`pAF098` cluster)
+
+##### pAF098_3
+
+This 2-contig assembly (11 features) encodes a multi-drug resistance region carrying the `tetC`–`tet(B)`–`tetR(B)`–`arsR`–`aCTx2`–`hmoA` tetracycline-resistance cassette adjacent to `gltS` and a `blaTEM-2` beta-lactamase transposon (`tnpR`, `tnpA`) on contig 1, plus an IS4-family `IS10R` transposase on contig 2. No autonomous plasmid replication or conjugation genes are present on these contigs.
 
 ```{r plot AF098_3 plasmid by gggenes}
 plot_plasmid_function("36812_1_12_plasmid_AF098.tsv", title_str = "pAF098_3")
 ```
 
-#### AF098_29
-This plasmid may encode a specialized accessory metabolic function, because hmoA is annotated as an antibiotic biosynthesis monooxygenase, consistent with an oxidative enzyme involved in modification of a small bioactive compound. However, because no additional pathway components are evident here, the sequence does not support a complete biosynthetic system and is better interpreted as carrying a single accessory enzyme rather than a full metabolite-production module. Overall, this appears to be a small accessory plasmid or plasmid fragment with a possible role in secondary-metabolite modification, although the exact biological function remains uncertain.
+##### pAF098_29
+
+This 2-contig assembly (9 features) similarly encodes the `hmoA`–`aCTx2`–`arsR`–`tetR(B)`–`tet(B)`–`tetC`–`tetD` tetracycline-resistance module on contig 1 and `catA2` (type A-2 chloramphenicol O-acetyltransferase) adjacent to an IS30-family `ISAeca1` transposase on contig 2, again without plasmid replication or transfer genes.
 
 ```{r plot new AF098_29 plasmid name by gggenes}
 plot_plasmid_function("36774_1#134_plasmid_AF098.tsv", title_str = "pAF098_29")
 ```
 
-#### pAB946
-This result still supports only a small hypothetical protein with no recognizable conserved InterPro domain, so it does not permit a confident assignment of biological function. In the absence of replication, mobilization, resistance, secretion, or toxin-associated signatures, the sequence is best interpreted as a poorly characterized cryptic plasmid or plasmid fragment encoding an uncharacterized small protein. Overall, its biological role remains uncertain and will require comparative or experimental follow-up.
+#### Small cryptic, mobilizable, and beta-lactamase plasmids (`pAB946`, `pAB621`, `pAE169`, `pAB947_24`)
+
+##### pAB946
+
+This small single-contig cryptic plasmid (5 features) encodes a `Replicase A` replication initiation protein, a `copG` family transcriptional regulator, and three hypothetical proteins, with no mobilization or resistance cargo.
 
 ```{r plot new AB946 plasmid name by gggenes}
 
@@ -2967,8 +2973,9 @@ plot_plasmid_function("36812_1_100_plasmid_novel_058a9c5c6f0355e99dfddf5ddd1752b
 
 ```
 
-#### pAB946_30
-With only a single predicted protein containing DUF7695 and no additional conserved replication, mobilization, resistance, toxin, or metabolic domains, this plasmid remains functionally uncharacterized based on current InterProScan evidence. The sequence most likely encodes a small hypothetical protein of unknown role, and there is not enough domain information to infer a confident biological function for the plasmid as a whole. Overall, this appears to be a cryptic plasmid or plasmid fragment whose biological significance will require comparative genomics or experimental validation.
+##### pAB946_30
+
+This 5-feature contig is a closely related variant/fragment of `pAB946`, encoding a 3'-truncated replication initiation protein, `copG` transcriptional regulator, and three hypothetical proteins.
 
 ```{r plot gggenes for new AB946_30 plasmid name}
 
@@ -2976,17 +2983,45 @@ plot_plasmid_function("36812_1#183_plasmid_AB946.tsv", title_str = "pAB946_30")
 
 ```
 
-#### pAB946_27
+##### pAB946_27
 
-This sequence is best interpreted as a replication-focused plasmid, because GAPPCC_01 is a Replicase A–type replication initiation protein consistent with autonomous plasmid replication. Since no additional InterPro-supported functions are evident here for mobilization, resistance, toxin production, or specialized metabolism, the plasmid most likely serves primarily as a self-maintaining cryptic replicon. Overall, its main biological role is likely plasmid replication and stable persistence in the host bacterium.
+In contrast to the cryptic `pAB946` variants above, this 6-feature plasmid links a `Replicase A` (5' truncated) and `mobV` family relaxase to a transposon carrying `blaTEM-1` (`tnpR` and a transposase), representing a small mobilizable beta-lactamase plasmid.
 
 ```{r plot gggenes of new AB946 plasmid}
 plot_plasmid_function("46321_2_221_plasmid_AB946.tsv", title_str = "pAB946_27")
 ```
 
-#### pAE025
+##### pAB621
 
-This additional sequence still supports only a hypothetical protein with no confidently assignable conserved InterPro domain, so it does not provide strong new evidence for a specific plasmid function. Based on the currently available annotations, the plasmid remains best described as a poorly characterized or cryptic replicon/plasmid fragment, with insufficient domain support to infer roles such as conjugation, resistance, toxin production, or specialized metabolism. Overall, its biological function is still uncertain and likely requires comparison to related plasmids or experimental follow-up.
+This small mobilizable resistance plasmid (6 features) encodes an origin of replication, `mobC` and `mobA` mobilization proteins, a `vbhA` antitoxin domain-containing protein, and `blaROB-1`, conferring resistance to beta-lactam antibiotics.
+
+```{r plot AB621 plasmid by gggenes}
+
+plot_plasmid_function("36812_1_239_plasmid_AB621.tsv", title_str = "pAB621")
+#plot_plasmid_function("36985_2_126_plasmid_AB621.tsv", title_str = "pAB621")
+```
+
+##### pAE169
+
+This minimal ~3.5 kb circular plasmid (4 features) encodes only a `Replicase`, a `copG` ribbon-helix-helix copy-number regulator, and putative mobilization proteins A and C. It represents a compact, mobilizable cryptic plasmid lacking antimicrobial resistance or other accessory cargo.
+
+```{r plot AE169 plasmid by gggenes}
+plot_plasmid_function("36773_2_35_plasmid_AE169.tsv", title_str = "pAE169")
+```
+
+##### pAB947_24
+
+This ~4.1 kb circular plasmid (6 features) is a small mobilizable cryptic replicon encoding a replication initiation protein, an `origin of transfer`, a `MobA/MobL` relaxase alongside a second mobilization protein, a `DUF2681` domain-containing protein, and a `vbhA` antitoxin domain-containing protein, with no detected antimicrobial resistance genes.
+
+```{r plot AB947_24 plasmid by gggenes}
+plot_plasmid_function("46321_2_70_plasmid_AB947.tsv", title_str = "pAB947_24")
+```
+
+#### Large P-type conjugative plasmids (`pAE025` and `pAC497` family)
+
+##### pAE025
+
+This large single-contig plasmid (46 features) encodes a P-type VirB/Tra conjugative transfer apparatus (`virB11`, `TraK`-like, `TrbM/KikA/MpfK`, `TraL`-like, `TraB`-like, `TraC`-like, `TraA/VirB3`-like, `TraB/VirB4`-like, `TraF`-like, `TraE/VirB8`-like, `TrbG/VirB9`, and a putative relaxosome component), maintenance and DNA-processing proteins (`ParA`/`MinD`-family ATPase, DNA topoisomerase, single-stranded DNA-binding protein, `dnaJ`, resolvase/integrase), and multiple toxin–antitoxin systems (`chpS`, `PemK`-like, `vbhA`), without any known antimicrobial resistance determinants.
 
 ```{r plot gggenes of new AE025 plasmid name}
 
@@ -3002,36 +3037,29 @@ plot_plasmid_function("48373_1_159_plasmid_AE025.tsv", title_str = "pAE025")
 
 ```
 
-#### pAB621
-This plasmid clearly carries an antibiotic resistance determinant, because it encodes blaROB-1, a broad-spectrum class A beta-lactamase that would be expected to inactivate beta-lactam antibiotics such as penicillins and related compounds. The sequence is therefore best interpreted as a resistance plasmid or resistance-associated plasmid fragment whose primary adaptive role is to confer beta-lactam resistance to its host bacterium. Overall, this plasmid likely contributes to the maintenance and potential dissemination of clinically relevant antimicrobial resistance.
+##### pAC497_18
 
-```{r plot AB621 plasmid by gggenes}
-
-plot_plasmid_function("36812_1_239_plasmid_AB621.tsv", title_str = "pAB621")
-#plot_plasmid_function("36985_2_126_plasmid_AB621.tsv", title_str = "pAB621")
-```
-
-#### pAC497_18
-This plasmid is most consistent with a small autonomous replicon, because NMLFHK_001 is a clear replication initiation protein that would support plasmid DNA replication and maintenance in the host. In the absence of additional InterPro-supported genes for conjugation, resistance, toxin production, secretion, or other adaptive cargo, the sequence is best interpreted as a minimal maintenance plasmid whose principal role is self-replication and stable inheritance. Overall, it appears to be a cryptic plasmid centered on replication rather than specialized accessory functions.
+This ~34 kb single-contig plasmid (45 features) is a self-transmissible P-type conjugative plasmid encoding an `origin of replication`, replication initiation protein, `parA` partitioning ATPase, `copG` regulator, single-stranded DNA-binding protein, type IA DNA topoisomerase, relaxase/mobilization nuclease, a complete VirB/Trb type IV secretion system (`TrbC/VirB2`, `virB4`, `trbK` entry exclusion lipoprotein, `virB9`, `TrbI/VirB10`, `virB11`, `TrbM/KikA/MpfK`, `Cag12`-family protein, lytic transglycosylase), recombinase, and a `RelB/DinJ` antitoxin–`zeta` toxin module, lacking AMR genes.
 
 ```{r plot AC497_18 plasmid by gggenes}
 plot_plasmid_function("46358_2_52_plasmid_AC497.tsv", title_str = "pAC497_18")
 ```
 
-#### pAC497_2
+##### pAC497_2
 
-Based on blast the amino acid of and the interpro of classification protein of familiies are detected this plasmid is best interpreted as a small autonomous replicon, because KHCFFA_001 is a clear replication initiation protein that would support plasmid DNA replication and persistence in the host. With no additional evidence here for mobilization, resistance, toxin systems, or specialized metabolism, the sequence most likely functions mainly in self-replication and stable inheritance rather than in host adaptation. Overall, it appears to be a cryptic maintenance plasmid centered on replication.
+This ~32 kb representative (44 features) shares the conserved `pAC497` replication, `parA` partitioning, relaxase, `RelB/DinJ`–`zeta` toxin–antitoxin, and VirB/Trb conjugative transfer architecture of `pAC497_18`, while additionally carrying `rhuM` (a virulence-associated RhuM family protein) and a phage protein.
 
 ```{r plot AC497_2 plasmid by gggenes}
 plot_plasmid_function("36774_1_56_plasmid_AC497.tsv", title_str = "pAC497_2")
 ```
 
-Use `plasmid_reclustering_df` to find representatives for annotation:
+##### pAC497_21
 
- [1] "plasmid_AF100_1"  "plasmid_AB621"    "plasmid_AF100_23" "plasmid_AF100_25" "plasmid_AF100_26" "plasmid_AB946_27"
- [7] "plasmid_AF100_28" "plasmid_AF098_29" "plasmid_AB946"    "plasmid_AC497_2"  "plasmid_AF098_3"  "plasmid_AE025"
-[13] "plasmid_AB946_30" "plasmid_AF100_5"  "plasmid_AF100_6"  "plasmid_AF100_7"  "plasmid_AF100_8"  "plasmid_AF100_16"
-[19] "plasmid_AC497_18" "plasmid_AF100_19" "plasmid_AC497_21" "plasmid_AE169"    "plasmid_AB947_24"
+This ~35.4 kb circular representative (51 features) is the largest member of the `pAC497` family, preserving the complete VirB/Trb conjugative transfer machinery (including `eexN` entry exclusion lipoprotein, `virB4`, `virB9`, `virB11`, `TrbI/VirB10`, `TrbC/VirB2`, and `TrbM/KikA/MpfK`), `parA` partitioning, type IA DNA topoisomerase, relaxase/mobilization nuclease, `RelB/DinJ` antitoxin and `Zeta` toxin module, recombinase, and `rhuM`, with no antimicrobial resistance genes.
+
+```{r plot AC497_21 plasmid by gggenes}
+plot_plasmid_function("36773_2_239_plasmid_AC497.tsv", title_str = "pAC497_21")
+```
 
 ## Specific analysis of AMR loci
 

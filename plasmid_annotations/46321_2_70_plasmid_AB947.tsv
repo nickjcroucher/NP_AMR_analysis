@@ -1,0 +1,12 @@
+# Annotated with Bakta
+# Software: v1.12.2
+# Database: v6.0, full
+# DOI: 10.1099/mgen.0.000685
+# URL: github.com/oschwengers/bakta
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+contig_1	cds	352	1788	-	PJJNIL_01		MobA/MobL protein domain-containing protein	SO:0001217, UniRef:UniRef50_A0A369ZPL2, UniRef:UniRef90_A0A369ZPL2
+contig_1	oriT	1813	1867	?			origin of transfer	
+contig_1	cds	1957	2253	+	PJJNIL_02		Mobilization protein	RefSeq:WP_111354680.1, SO:0001217, UniParc:UPI000DADF7F0, UniRef:UniRef100_A0A369ZL39, UniRef:UniRef50_A0A2M8RZP8, UniRef:UniRef90_A0A369ZL39
+contig_1	cds	2256	2513	+	PJJNIL_03		DUF2681 domain-containing protein	RefSeq:WP_047923193.1, SO:0001217, UniParc:UPI0005E452EF, UniRef:UniRef100_UPI000AB6243F, UniRef:UniRef50_A0A369ZL47, UniRef:UniRef90_A0A369ZL47
+contig_1	cds	2886	3851	+	PJJNIL_04		replication initiation protein	SO:0001217, UniRef:UniRef50_I2A693, UniRef:UniRef90_UPI001CF8CE15
+contig_1	cds	3864	4088	+	PJJNIL_05	vbhA	Antitoxin VbhA domain-containing protein	SO:0001217, UniRef:UniRef50_A0A0A3A2S1, UniRef:UniRef90_A0A369Z7N9
