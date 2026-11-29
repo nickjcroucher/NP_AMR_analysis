@@ -3110,14 +3110,17 @@ plot_amr_locus_comparison(
 
 ```{bash, eval=FALSE}
 
-# Extract contig_1 from /Users/nc3/Documents/NP_colonisation/plasmid_sequences/36812_1#12_plasmid_AF098.fasta
-# as ./plasmid_annotations/36812_1_12_plasmid_AF098_contig1.fa with header >pAF098_3_contig_1, then run:
-cat ./AMR_loci/PCV-C-0760-2_ssuD_locus.fa ./plasmid_annotations/36812_1_12_plasmid_AF098_contig1.fa > ./AMR_loci/ssuD_pAF098_3_sequences.fna
-minimap2 -X -N 50 -p 0.1 -c ./AMR_loci/ssuD_pAF098_3_sequences.fna ./AMR_loci/ssuD_pAF098_3_sequences.fna > ./AMR_loci/ssuD_pAF098_3_comp.paf
+# Trim ./plasmid_annotations/36774_1#266_plasmid_AF100.fa to 14910..35350 (20,441 bp centred on the tet/gltS cassette)
+# as ./plasmid_annotations/36774_1#266_plasmid_AF100_20kb.fa with header >36774_1_266_plasmid_AF100_20kb, then run:
+cat ./AMR_loci/PCV-C-0760-2_ssuD_locus.fa "./plasmid_annotations/36774_1#266_plasmid_AF100_20kb.fa" > ./AMR_loci/ssuD_36774_1_266_sequences.fna
+minimap2 -X -N 50 -p 0.1 -c ./AMR_loci/ssuD_36774_1_266_sequences.fna ./AMR_loci/ssuD_36774_1_266_sequences.fna > ./AMR_loci/ssuD_36774_1_266_comp.paf
 
 ```
 
-```{r Plot ssuD locus vs pAF098_3 comparison}
+```{r Plot ssuD locus vs 36774_1_266_plasmid_AF100 comparison}
+
+af100_266_start <- 14910L
+af100_266_end <- 35350L
 
 ssuD_0760_seqs <- gggenomes::read_seqs(
   "./AMR_loci/PCV-C-0760-2_ssuD_locus.fa",
@@ -3128,52 +3131,64 @@ ssuD_0760_feats <- gggenomes::read_feats(
   .id = "bin_id"
 ) |> dplyr::filter(type == "CDS")
 
-pAF098_3_seqs <- gggenomes::read_seqs(
-  "./plasmid_annotations/36812_1_12_plasmid_AF098_contig1.fa",
+af100_266_seqs <- gggenomes::read_seqs(
+  "./plasmid_annotations/36774_1#266_plasmid_AF100_20kb.fa",
   .id = "bin_id"
-) |> dplyr::mutate(bin_id = "pAF098_3", seq_id = "pAF098_3_contig_1")
+) |> dplyr::mutate(bin_id = "36774_1#266_plasmid_AF100", seq_id = "36774_1_266_plasmid_AF100_20kb")
 
-pAF098_3_tsv <- readr::read_tsv(
-  "./plasmid_annotations/36812_1_12_plasmid_AF098.tsv",
+af100_266_tsv <- readr::read_tsv(
+  "./plasmid_annotations/36774_1#266_plasmid_AF100.tsv",
   col_names = TRUE,
   skip = 5
-) |> dplyr::filter(`#Sequence Id` == "contig_1")
+) |>
+  dplyr::filter(
+    `#Sequence Id` == "contig_1",
+    Type %in% c("cds", "tRNA"),
+    Start >= af100_266_start,
+    Stop <= af100_266_end
+  )
 
-pAF098_3_feats <- pAF098_3_tsv |>
+af100_266_feats <- af100_266_tsv |>
   dplyr::transmute(
-    bin_id = "pAF098_3",
-    seq_id = "pAF098_3_contig_1",
-    start = Start,
-    end = Stop,
+    bin_id = "36774_1#266_plasmid_AF100",
+    seq_id = "36774_1_266_plasmid_AF100_20kb",
+    start = Start - af100_266_start + 1L,
+    end = Stop - af100_266_start + 1L,
     strand = Strand,
     feat_id = `Locus Tag`,
-    type = "CDS",
+    type = dplyr::if_else(Type == "cds", "CDS", Type),
     gene = Gene
   )
 
-ssuD_pAF098_links <- gggenomes::read_paf("./AMR_loci/ssuD_pAF098_3_comp.paf")
+ssuD_af100_links <- gggenomes::read_paf("./AMR_loci/ssuD_36774_1_266_comp.paf") |>
+  dplyr::filter(seq_id != seq_id2)
 
-ssuD_pAF098_labels <- c(
+ssuD_af100_labels <- c(
   ssuD_locus_labels,
   list(
-    IPFPOL_007 = "italic(bla)[TEM-2]",
-    IPFPOL_008 = "italic(tnpR)",
-    IPFPOL_009 = "italic(tnpA)"
+    JMJMOB_021 = "italic(traD)",
+    JMJMOB_029 = "italic(tnp)",
+    JMJMOB_030 = "italic(tetD)",
+    JMJMOB_031 = "italic(tetC)",
+    JMJMOB_032 = "italic(tetB)",
+    JMJMOB_038 = "italic(gltS)",
+    JMJMOB_039 = "italic(tnp)",
+    JMJMOB_045 = "italic(topB)"
   )
 )
 
-ssuD_pAF098_names <- list(
+ssuD_af100_names <- list(
   "PCV-C-0760-2_ssuD_locus" = "atop(italic(M.~catarrhalis),PCV-C-0760-2)",
-  "pAF098_3" = "pAF098_3"
+  "36774_1#266_plasmid_AF100" = "atop(italic(H.~influenzae),\"36774_1#266 (pAF100)\")"
 )
 
 plot_locus_comparison(
-  dplyr::bind_rows(ssuD_0760_seqs, pAF098_3_seqs),
-  dplyr::bind_rows(ssuD_0760_feats, pAF098_3_feats),
-  ssuD_pAF098_links,
+  dplyr::bind_rows(ssuD_0760_seqs, af100_266_seqs),
+  dplyr::bind_rows(ssuD_0760_feats, af100_266_feats),
+  ssuD_af100_links,
   min_identity = 0.90,
-  gene_annotations = ssuD_pAF098_labels,
-  sequence_names = ssuD_pAF098_names,
+  gene_annotations = ssuD_af100_labels,
+  sequence_names = ssuD_af100_names,
   fasta_files = "./AMR_loci/PCV-C-0760-2_ssuD_locus.fa",
   gc_nudge_y = 0.6,
   sync = TRUE
@@ -3505,7 +3520,59 @@ These were chosen as:
 ``` {r Representative sequence information}
 
 long_read_sample_df <-
-  read.csv("sample_data/long_read_sequence_data.csv")
+  read.csv("sample_data/long_read_sequence_data.csv") |>
+  dplyr::mutate(
+    bc_num = as.integer(sub("^barcode", "", Barcode)),
+    Run = paste0("run_", cumsum(c(TRUE, diff(bc_num) <= 0)))
+  ) |>
+  dplyr::select(-bc_num)
+
+```
+
+## Analysis of circular contigs
+
+``` {r Identify small circular contigs from long read assemblies}
+
+long_read_assemblies_df <-
+  read.csv("sample_data/resp_metagenomics_long_read_assembly_info.tsv", sep = "\t")
+
+short_read_isolate_lookup <-
+  dplyr::bind_rows(
+    Mcat_microreact_df |> dplyr::select(npg_run_id = id, Species, Isolate),
+    Hflu_microreact_df |> dplyr::select(npg_run_id = id, Species, Isolate)
+  ) |>
+  dplyr::distinct()
+
+short_read_plasmid_lookup <-
+  plasmid_reclustering_df |>
+  dplyr::select(
+    npg_run_id,
+    plasmid_name,
+    new_plasmid_name,
+    short_read_plasmid_size = size,
+    merged_cluster
+  )
+
+long_read_plasmids_df <-
+  long_read_sample_df |>
+  dplyr::filter(
+    Species %in% c("Haemophilus influenzae", "Moraxella catarrhalis"),
+    !grepl("-P", Isolate)
+  ) |>
+  dplyr::mutate(short_read_isolate = sub("^.*\\s+", "", Description)) |>
+  dplyr::inner_join(long_read_assemblies_df, by = c("Run", "Barcode")) |>
+  dplyr::filter(`circ.` == "Y", length < 200000) |>
+  dplyr::left_join(
+    short_read_isolate_lookup,
+    by = c("Species", "short_read_isolate" = "Isolate")
+  ) |>
+  dplyr::left_join(
+    short_read_plasmid_lookup,
+    by = "npg_run_id"
+  ) |>
+  dplyr::arrange(Species, Isolate, dplyr::desc(length))
+
+long_read_plasmids_df
 
 ```
 
