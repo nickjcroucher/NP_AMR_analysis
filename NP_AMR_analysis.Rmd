@@ -22,7 +22,7 @@ require(igraph)
 require(gggenes)
 require(readr)
 require(bluster) 
-require(mia) 
+require(vegan) 
 require(TreeSummarizedExperiment) 
 require(SummarizedExperiment)
 require(dendextend)
@@ -5370,11 +5370,11 @@ Mixed_bacteria_samples <- parse_bracken("./sample_data/6588_bracken_summary_repo
 #### Add sample cluster
 
 1. I first created a tse object using TreeSummarizedExperiment.  
-2. I Filtered out species with low proportion to ease the calculation.  
-3. I added clusters with addcluster and HclustParam functions.  
+2. I filtered out species with low prevalence (< 20% of samples at detection >= 0.01), lumping rare taxa into `"Other"`.  
+3. I computed Bray–Curtis dissimilarities with `vegan::vegdist()` and clustered samples using Ward.D2 hierarchical clustering (`k = 6`).  
 4. I generated a table with the number of samples contributing for each cluster.  
-5. I got the hclust data from metadata.  
-6. I used as.dendrogram and color_branches functions from dendextend package to convert hclust data and color the graph.  
+5. I extracted the hclust data from metadata and assigned each sample its dominant taxon.  
+6. I used `as.dendrogram` and `color_branches` functions from `dendextend` package to convert hclust data and color the graph.  
 
 ``` {r Samples clustering}                  
 metadata = species_sample_df%>%
@@ -5390,41 +5390,39 @@ tse <- TreeSummarizedExperiment(
   colData=metadata
 )
 
-altExp(tse, "prevalent") <- mia::agglomerateByPrevalence(
-  tse,
-  rank = NULL, prevalence = 20 / 100, detection = 1 / 100
+# Agglomerate by prevalence (taxa with counts >= 0.01 in >= 20% of samples; rest lumped into "Other")
+counts_mat <- as.matrix(assay(tse, "counts"))
+prevalent_idx <- rowMeans(counts_mat >= (1 / 100)) >= (20 / 100)
+prev_counts <- counts_mat[prevalent_idx, , drop = FALSE]
+if (any(!prevalent_idx)) {
+  other_row <- matrix(
+    colSums(counts_mat[!prevalent_idx, , drop = FALSE]),
+    nrow = 1,
+    dimnames = list("Other", colnames(counts_mat))
+  )
+  prev_counts <- rbind(prev_counts, other_row)
+}
+
+alt_prev <- TreeSummarizedExperiment(
+  assays = list(counts = prev_counts),
+  colData = colData(tse)
 )
 
-# Add sample cluster
-altExp(tse, "prevalent") <- addCluster(
-  altExp(tse, "prevalent"),
-  assay.type = "counts",
-  by = "cols",
-  HclustParam(method = "ward.D2", dist.fun = getDissimilarity, metric = "bray",
-              cut.params = list(k=6)),
-  full = TRUE,
-  clust.col = "hclust"
-)
+# Add sample cluster using vegan Bray-Curtis dissimilarity and Ward.D2 hierarchical clustering
+bray_dist <- vegan::vegdist(t(prev_counts), method = "bray")
+hclust_data <- stats::hclust(bray_dist, method = "ward.D2")
+alt_prev$hclust <- factor(stats::cutree(hclust_data, k = 6))
+metadata(alt_prev)$clusters <- list(hclust = hclust_data)
+
+# Assign each sample its dominant taxon
+alt_prev$dominant_taxa <- rownames(prev_counts)[max.col(t(prev_counts), ties.method = "first")]
+altExp(tse, "prevalent") <- alt_prev
+
 table(altExp(tse, "prevalent")$hclust)
 
 # Get hclust data from metadata
 hclust_data <- metadata(altExp(tse, "prevalent"))$clusters$hclust
 
-# ==============================================================================
-# 1. FIXED REBUILD: Generate the hclust tree matrix directly
-# ==============================================================================
-# Extract the filtered prevalent count matrix matching the altExp geometry
-prevalent_counts <- as.matrix(assay(altExp(tse, "prevalent"), "counts"))
-
-# Transpose the counts so samples are rows, then compute Bray-Curtis distance
-bray_dist <- vegan::vegdist(as.data.frame(t(prevalent_counts)), method = "bray")
-
-# Compute the matching Ward.D2 hierarchical clustering profile
-hclust_data <- hclust(bray_dist, method = "ward.D2")
-
-# ==============================================================================
-# 2. CONTINUE WITH ORIGINAL DENDROGRAM GENERATION CODE
-# ==============================================================================
 dendro <- as.dendrogram(hclust_data)
 k <- length(unique(altExp(tse, "prevalent")$hclust))
 
@@ -5435,12 +5433,8 @@ cols <- scales::hue_pal()(k)
 cols <- cols[c(2, 1, 3, 4, 5, 6)]
 dend <- color_branches(dendro, k = k, col = unlist(cols))
 
-# Label the samples by their dominant taxon
-alt <- altExp(tse, "prevalent")
-assay(alt) <- as.matrix(assay(alt))
-altExp(tse, "prevalent") <- addDominant(alt)
-
-labels(dend) <- altExp(tse, "prevalent")$dominant_taxa
+# Label the samples by their dominant taxon (aligned to dendrogram leaf order)
+labels(dend) <- altExp(tse, "prevalent")$dominant_taxa[order.dendrogram(dend)]
 dend <- color_labels(dend, k = k, col = unlist(cols))
  
 # Adjust frame for the figure
@@ -5654,7 +5648,7 @@ plot_top10_taxa
 
 ```
 
-After sample clustering, I clustered species using bluster/TreeSummarizedExperiment/mia packages.  
+After sample clustering, I clustered species using `TreeSummarizedExperiment` and base R hierarchical clustering.  
 
 #### Add species cluster 
 To add species cluster:   
