@@ -4304,7 +4304,7 @@ tse <- TreeSummarizedExperiment(
   assays = list(counts = Mixed_bacteria_samples%>%
                   select(-Country,-Description)%>%
                   t() %>%
-                  as.data.frame()),
+                  as.matrix()),
   colData=metadata
 )
 
@@ -4341,7 +4341,7 @@ bray_dist <- vegan::vegdist(as.data.frame(t(prevalent_counts)), method = "bray")
 hclust_data <- hclust(bray_dist, method = "ward.D2")
 
 # ==============================================================================
-# 2. CONTINUE WITH YOUR ORIGINAL DENDROGRAM GENERATION CODE
+# 2. CONTINUE WITH ORIGINAL DENDROGRAM GENERATION CODE
 # ==============================================================================
 dendro <- as.dendrogram(hclust_data)
 k <- length(unique(altExp(tse, "prevalent")$hclust))
@@ -4370,7 +4370,6 @@ plot(dend)
 
  
 ```
-
 
 #### Dominant species per clester.  
 
