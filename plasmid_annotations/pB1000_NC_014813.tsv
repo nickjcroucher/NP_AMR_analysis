@@ -1,0 +1,12 @@
+# Annotated from NCBI RefSeq NC_014813.1
+# Source: plasmid_annotations/pB1000_NC_014813.gbk
+# Length: 4613 bp
+# Coordinates: 1-based inclusive on unrotated RefSeq sequence
+#
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+NC_014813.1	cds	66	371	+	HS714_RS00005	mobC	MobC family plasmid mobilization relaxosome protein	RefSeq:NC_014813.1
+NC_014813.1	cds	368	739	+	HS714_RS00030	mobA	relaxase/mobilization nuclease domain-containing protein	RefSeq:NC_014813.1
+NC_014813.1	cds	1056	1538	+	HS714_RS00035	mobB	MbeB family mobilization protein	RefSeq:NC_014813.1
+NC_014813.1	cds	1791	1997	+	HS714_RS00015		hypothetical protein	RefSeq:NC_014813.1
+NC_014813.1	cds	2006	2194	+	HS714_RS00020	vbhA	antitoxin VbhA family protein	RefSeq:NC_014813.1
+NC_014813.1	cds	2666	3583	+	HS714_RS00025	blaROB-1	broad-spectrum class A beta-lactamase ROB-1	RefSeq:NC_014813.1

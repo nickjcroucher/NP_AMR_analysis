@@ -1,0 +1,76 @@
+# Annotated from NCBI RefSeq NC_011409.1
+# Source: plasmid_annotations/ICEHin1056_NC_011409.gbk
+# Length: 59393 bp
+# Coordinates: 1-based inclusive on unrotated RefSeq sequence
+#
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+NC_011409.1	cds	141	977	+	HXE52_RS00005		ParA family protein	RefSeq:NC_011409.1
+NC_011409.1	cds	979	2334	+	HXE52_RS00010	dnaB	replicative DNA helicase	RefSeq:NC_011409.1
+NC_011409.1	cds	2327	4015	+	HXE52_RS00015		ParB family protein	RefSeq:NC_011409.1
+NC_011409.1	cds	4015	4566	+	HXE52_RS00020		DUF2857 domain-containing protein	RefSeq:NC_011409.1
+NC_011409.1	cds	4716	5939	+	HXE52_RS00025		STY4528 family pathogenicity island replication protein	RefSeq:NC_011409.1
+NC_011409.1	cds	5956	6147	+	HXE52_RS00030		hypothetical protein	RefSeq:NC_011409.1
+NC_011409.1	cds	6164	6919	+	HXE52_RS00035		PFL_4669 family integrating conjugative element protein	RefSeq:NC_011409.1
+NC_011409.1	cds	6919	7407	+	HXE52_RS00040		DUF3158 family protein	RefSeq:NC_011409.1
+NC_011409.1	cds	7654	8076	+	HXE52_RS00045	ssb	single-stranded DNA-binding protein	RefSeq:NC_011409.1
+NC_011409.1	cds	8103	8621	+	HXE52_RS00050		membrane lipoprotein lipid attachment site-containing protein	RefSeq:NC_011409.1
+NC_011409.1	cds	8837	9394	-	HXE52_RS00055		plasmid fertility inhibition factor family protein	RefSeq:NC_011409.1
+NC_011409.1	cds	9485	11530	+	HXE52_RS00060	topB	DNA topoisomerase III	RefSeq:NC_011409.1
+NC_011409.1	cds	12415	12843	+	HXE52_RS00065		STY4534 family ICE replication protein	RefSeq:NC_011409.1
+NC_011409.1	cds	12958	13599	+	HXE52_RS00070		DUF3560 domain-containing protein	RefSeq:NC_011409.1
+NC_011409.1	cds	13738	14208	+	HXE52_RS00075	radC	RadC family protein	RefSeq:NC_011409.1
+NC_011409.1	cds	14301	14780	+	HXE52_RS00080		hypothetical protein	RefSeq:NC_011409.1
+NC_011409.1	cds	14720	15814	+	HXE52_RS00085	tnp	IS4-like element ISVsa5 family transposase	RefSeq:NC_011409.1
+NC_011409.1	cds	15964	16896	-	HXE52_RS00090	tnp	IS5-like element ISKpn13 family transposase	RefSeq:NC_011409.1
+NC_011409.1	cds	17570	18211	-	HXE52_RS00095	catA2	type A-2 chloramphenicol O-acetyltransferase CatII	RefSeq:NC_011409.1
+NC_011409.1	cds	18374	19321	-	HXE52_RS00100	tnp	IS30-like element ISAeca1 family transposase	RefSeq:NC_011409.1
+NC_011409.1	cds	19506	20438	+	HXE52_RS00105	tnp	IS5-like element ISKpn13 family transposase	RefSeq:NC_011409.1
+NC_011409.1	cds	20822	21142	+	HXE52_RS00110		antibiotic biosynthesis monooxygenase family protein	RefSeq:NC_011409.1
+NC_011409.1	cds	21135	21521	+	HXE52_RS00115		hypothetical protein	RefSeq:NC_011409.1
+NC_011409.1	cds	21529	22215	+	HXE52_RS00120		ArsR/SmtB family transcription factor	RefSeq:NC_011409.1
+NC_011409.1	cds	22193	22815	-	HXE52_RS00125	tetR(B)	tetracycline resistance transcriptional repressor TetR(B)	RefSeq:NC_011409.1
+NC_011409.1	cds	22897	24102	+	HXE52_RS00130	tet(B)	tetracycline efflux MFS transporter Tet(B)	RefSeq:NC_011409.1
+NC_011409.1	cds	24215	24808	-	HXE52_RS00135	tetC	tetracyline resistance-associated transcriptional repressor TetC	RefSeq:NC_011409.1
+NC_011409.1	cds	24896	25291	+	HXE52_RS00140		helix-turn-helix domain-containing protein	RefSeq:NC_011409.1
+NC_011409.1	cds	25322	26530	-	HXE52_RS00145	tnp	IS4-like element ISVsa5 family transposase	RefSeq:NC_011409.1
+NC_011409.1	cds	26728	26931	+	HXE52_RS00150		hypothetical protein	RefSeq:NC_011409.1
+NC_011409.1	cds	27022	27753	+	HXE52_RS00155	traX	TraX family protein	RefSeq:NC_011409.1
+NC_011409.1	cds	27852	28481	+	HXE52_RS00160		PFGI-1 class ICE element type IV pilus protein PilL2	RefSeq:NC_011409.1
+NC_011409.1	cds	28485	29225	+	HXE52_RS00165		TIGR03759 family integrating conjugative element protein	RefSeq:NC_011409.1
+NC_011409.1	cds	29204	29962	+	HXE52_RS00170		transglycosylase SLT domain-containing protein	RefSeq:NC_011409.1
+NC_011409.1	cds	29978	30484	+	HXE52_RS00175		integrating conjugative element protein	RefSeq:NC_011409.1
+NC_011409.1	cds	30481	32730	+	HXE52_RS00180	traD	type IV conjugative transfer system coupling protein TraD	RefSeq:NC_011409.1
+NC_011409.1	cds	32705	33049	+	HXE52_RS00185		hypothetical protein	RefSeq:NC_011409.1
+NC_011409.1	cds	33049	33735	+	HXE52_RS00190		TIGR03747 family integrating conjugative element membrane protein	RefSeq:NC_011409.1
+NC_011409.1	cds	33896	34216	+	HXE52_RS00195		integrative conjugative element protein, RAQPRD family	RefSeq:NC_011409.1
+NC_011409.1	cds	34220	34465	+	HXE52_RS00200		DUF3262 family protein	RefSeq:NC_011409.1
+NC_011409.1	cds	34485	34886	+	HXE52_RS00205		DUF2976 domain-containing protein	RefSeq:NC_011409.1
+NC_011409.1	cds	34906	35277	+	HXE52_RS00210		TIGR03750 family conjugal transfer protein	RefSeq:NC_011409.1
+NC_011409.1	cds	35289	35918	+	HXE52_RS00215		PFL_4703 family integrating conjugative element protein	RefSeq:NC_011409.1
+NC_011409.1	cds	35937	36806	+	HXE52_RS00220		TIGR03749 family integrating conjugative element protein	RefSeq:NC_011409.1
+NC_011409.1	cds	36817	38217	+	HXE52_RS00225		TIGR03752 family integrating conjugative element protein	RefSeq:NC_011409.1
+NC_011409.1	cds	38227	38634	+	HXE52_RS00230		TIGR03751 family conjugal transfer lipoprotein	RefSeq:NC_011409.1
+NC_011409.1	cds	38650	41520	+	HXE52_RS00235		conjugative transfer ATPase	RefSeq:NC_011409.1
+NC_011409.1	cds	41528	41935	+	HXE52_RS00240		hypothetical protein	RefSeq:NC_011409.1
+NC_011409.1	cds	41945	42268	+	HXE52_RS00245		hypothetical protein	RefSeq:NC_011409.1
+NC_011409.1	cds	42277	43770	+	HXE52_RS00250	traG	conjugal transfer protein TraG N-terminal domain-containing protein	RefSeq:NC_011409.1
+NC_011409.1	cds	43826	44155	-	HXE52_RS00255		hypothetical protein	RefSeq:NC_011409.1
+NC_011409.1	cds	44351	44530	+	HXE52_RS00260		hypothetical protein	RefSeq:NC_011409.1
+NC_011409.1	cds	44575	44982	-	HXE52_RS00265		hypothetical protein	RefSeq:NC_011409.1
+NC_011409.1	cds	44998	46998	-	HXE52_RS00270		integrating conjugative element protein	RefSeq:NC_011409.1
+NC_011409.1	cds	47013	47954	-	HXE52_RS00275		TIGR03756 family integrating conjugative element protein	RefSeq:NC_011409.1
+NC_011409.1	cds	47951	48388	-	HXE52_RS00280		TIGR03757 family integrating conjugative element protein	RefSeq:NC_011409.1
+NC_011409.1	cds	48769	49125	+	HXE52_RS00285		hypothetical protein	RefSeq:NC_011409.1
+NC_011409.1	cds	49210	49443	+	HXE52_RS00290		hypothetical protein	RefSeq:NC_011409.1
+NC_011409.1	cds	49446	49694	+	HXE52_RS00295		hypothetical protein	RefSeq:NC_011409.1
+NC_011409.1	cds	49698	49856	+	HXE52_RS00300		hypothetical protein	RefSeq:NC_011409.1
+NC_011409.1	cds	49985	50890	+	HXE52_RS00305		ArdC family protein	RefSeq:NC_011409.1
+NC_011409.1	cds	50985	51845	-	HXE52_RS00310	blaTEM-1	broad-spectrum class A beta-lactamase TEM-1	RefSeq:NC_011409.1
+NC_011409.1	cds	52028	52585	-	HXE52_RS00315		recombinase family protein	RefSeq:NC_011409.1
+NC_011409.1	cds	52914	53201	+	HXE52_RS00320		hypothetical protein	RefSeq:NC_011409.1
+NC_011409.1	cds	53509	54189	+	HXE52_RS00325		helix-turn-helix domain-containing protein	RefSeq:NC_011409.1
+NC_011409.1	cds	54557	54721	-	HXE52_RS00330		phosphoribosyltransferase	RefSeq:NC_011409.1
+NC_011409.1	cds	54706	55260	-	HXE52_RS00335		hypothetical protein	RefSeq:NC_011409.1
+NC_011409.1	cds	55497	57404	+	HXE52_RS00340	mobH	MobH family relaxase	RefSeq:NC_011409.1
+NC_011409.1	cds	57495	58307	+	HXE52_RS00345		tyrosine-type recombinase/integrase	RefSeq:NC_011409.1
+NC_011409.1	cds	58302	59078	-	HXE52_RS00350		hypothetical protein	RefSeq:NC_011409.1

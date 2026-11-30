@@ -1,0 +1,17 @@
+46321_2_221_plasmid_AB946_rot	5457	0	5457	+	Hparainf72322_KC292503_rot	5458	0	5458	5453	5458	0	NM:i:5	ms:i:10884	AS:i:10884	nn:i:0	tp:A:S	cm:i:1002	s1:i:5404	de:f:0.0009	rl:i:0	cg:Z:3924M1D1533M
+46321_2_221_plasmid_AB946_rot	5457	0	2659	+	pJ612_JQ783056_rot	5048	0	2656	2655	2660	0	NM:i:5	ms:i:5290	AS:i:5288	nn:i:0	tp:A:S	cm:i:490	s1:i:2643	de:f:0.0011	rl:i:0	cg:Z:1153M1D1493M3I2M1I7M
+46321_2_221_plasmid_AB946_rot	5457	3342	5457	+	pJ612_JQ783056_rot	5048	2933	5048	2113	2114	0	NM:i:2	ms:i:4221	AS:i:4221	nn:i:1	tp:A:S	cm:i:380	s1:i:2073	de:f:0.0009	rl:i:0	cg:Z:2115M
+46321_2_221_plasmid_AB946_rot	5457	22	241	+	pJ612_JQ783056_rot	5048	22	241	219	219	0	NM:i:0	ms:i:438	AS:i:392	nn:i:0	tp:A:S	cm:i:6	s1:i:46	de:f:0	rl:i:0	cg:Z:219M
+46321_2_221_plasmid_AB946_rot	5457	22	241	+	Hparainf72322_KC292503_rot	5458	22	241	219	219	0	NM:i:0	ms:i:438	AS:i:392	nn:i:0	tp:A:S	cm:i:6	s1:i:46	de:f:0	rl:i:0	cg:Z:219M
+46321_2_221_plasmid_AB946_rot	5457	22	241	+	Hparainf72322_KC292503_rot	5458	22	241	219	219	0	NM:i:0	ms:i:438	AS:i:392	nn:i:0	tp:A:S	cm:i:6	s1:i:46	de:f:0	rl:i:0	cg:Z:219M
+46321_2_221_plasmid_AB946_rot	5457	22	241	+	pJ612_JQ783056_rot	5048	22	241	219	219	0	NM:i:0	ms:i:438	AS:i:392	nn:i:0	tp:A:S	cm:i:6	s1:i:46	de:f:0	rl:i:0	cg:Z:219M
+46321_2_221_plasmid_AB946_rot	5457	22	82	+	46321_2_221_plasmid_AB946_rot	5457	0	61	59	61	0	NM:i:2	ms:i:108	AS:i:108	nn:i:0	tp:A:S	cm:i:6	s1:i:46	de:f:0.0328	rl:i:0	cg:Z:50M1D10M
+46321_2_221_plasmid_AB946_rot	5457	0	61	+	46321_2_221_plasmid_AB946_rot	5457	22	82	59	61	0	NM:i:2	ms:i:108	AS:i:108	nn:i:0	tp:A:S	cm:i:6	s1:i:46	de:f:0.0328	rl:i:0	cg:Z:50M1I10M
+Hparainf72322_KC292503_rot	5458	0	2659	+	pJ612_JQ783056_rot	5048	0	2656	2653	2660	0	NM:i:7	ms:i:5278	AS:i:5276	nn:i:0	tp:A:S	cm:i:484	s1:i:2622	de:f:0.0019	rl:i:0	cg:Z:1153M1D1493M3I2M1I7M
+Hparainf72322_KC292503_rot	5458	3342	5458	+	pJ612_JQ783056_rot	5048	2933	5048	2114	2115	0	NM:i:2	ms:i:4221	AS:i:4221	nn:i:1	tp:A:S	cm:i:382	s1:i:2081	de:f:0.0009	rl:i:0	cg:Z:582M1I1533M
+Hparainf72322_KC292503_rot	5458	22	241	+	pJ612_JQ783056_rot	5048	22	241	219	219	0	NM:i:0	ms:i:438	AS:i:392	nn:i:0	tp:A:S	cm:i:6	s1:i:46	de:f:0	rl:i:0	cg:Z:219M
+Hparainf72322_KC292503_rot	5458	22	241	+	pJ612_JQ783056_rot	5048	22	241	219	219	0	NM:i:0	ms:i:438	AS:i:392	nn:i:0	tp:A:S	cm:i:6	s1:i:46	de:f:0	rl:i:0	cg:Z:219M
+Hparainf72322_KC292503_rot	5458	22	82	+	Hparainf72322_KC292503_rot	5458	0	61	59	61	0	NM:i:2	ms:i:108	AS:i:108	nn:i:0	tp:A:S	cm:i:6	s1:i:46	de:f:0.0328	rl:i:0	cg:Z:50M1D10M
+Hparainf72322_KC292503_rot	5458	0	61	+	Hparainf72322_KC292503_rot	5458	22	82	59	61	0	NM:i:2	ms:i:108	AS:i:108	nn:i:0	tp:A:S	cm:i:6	s1:i:46	de:f:0.0328	rl:i:0	cg:Z:50M1I10M
+pJ612_JQ783056_rot	5048	0	61	+	pJ612_JQ783056_rot	5048	22	82	59	61	0	NM:i:2	ms:i:108	AS:i:108	nn:i:0	tp:A:S	cm:i:6	s1:i:46	de:f:0.0328	rl:i:0	cg:Z:50M1I10M
+pJ612_JQ783056_rot	5048	22	82	+	pJ612_JQ783056_rot	5048	0	61	59	61	0	NM:i:2	ms:i:108	AS:i:108	nn:i:0	tp:A:S	cm:i:6	s1:i:46	de:f:0.0328	rl:i:0	cg:Z:50M1D10M

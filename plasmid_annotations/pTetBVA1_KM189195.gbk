@@ -1,0 +1,226 @@
+LOCUS       KM189195                5162 bp    DNA     circular BCT 06-APR-2020
+DEFINITION  Vibrio parahaemolyticus strain 13511/A1 plasmid pTetB-VA1, complete
+            sequence.
+ACCESSION   KM189195
+VERSION     KM189195.1
+DBLINK      BioSample: SAMN14226452
+KEYWORDS    .
+SOURCE      Vibrio parahaemolyticus
+  ORGANISM  Vibrio parahaemolyticus
+            Bacteria; Pseudomonadati; Pseudomonadota; Gammaproteobacteria;
+            Vibrionales; Vibrionaceae; Vibrio.
+REFERENCE   1  (bases 1 to 5162)
+  AUTHORS   Han,J.E.
+  TITLE     Tetracycline resistance gene encoded plasmid pTetB-VA1
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 5162)
+  AUTHORS   Han,J.E.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (07-JUL-2014) Department of Veterinary Science and
+            Microbiology, University of Arizona, 1117E Lowell St., Tucson, AZ
+            85721, USA
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..5162
+                     /organism="Vibrio parahaemolyticus"
+                     /mol_type="genomic DNA"
+                     /strain="13511/A1"
+                     /host="penaeid shrimp"
+                     /db_xref="taxon:670"
+                     /plasmid="pTetB-VA1"
+                     /geo_loc_name="Mexico"
+                     /collection_date="2013"
+                     /identified_by="Jee Eun Han"
+     gene            1..1206
+                     /gene="tetB"
+     CDS             1..1206
+                     /gene="tetB"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="antibiotic resistance efflux transporter
+                     protein"
+                     /protein_id="AII73564.1"
+                     /translation="MNSSTKIALVITLLDAMGIGLIMPVLPTLLREFIASEDIANHFG
+                     VLLALYALMQVIFAPWLGKMSDRFGRRPVLLLSLIGASLDYLLLAFSSALWMLYLGRL
+                     LSGITGATGAVAASVIADTTSASQRVKWFGWLGASFGLGLIAGPIIGGFAGEISPHSP
+                     FFIAALLNIVTFLVVMFWFRETKNTRDNTDTEVGVETQSNSVYITLFKTMPILLIIYF
+                     SAQLIGQIPATVWVLFTENRFGWNSMMVGFSLAGLGLLHSVFQAFVAGRIATKWGEKT
+                     AVLLGFIADSSAFAFLAFISEGWLVFPFLILLAGGGIALPALQGVMSIQTKSHQQGAL
+                     QGLLVSLTNATGVIGPLLFAVIYNHSLPIWDGWIWIIGLAFYCIIILLSMTFMLTPQA
+                     QGSKQETSA"
+     gene            complement(1319..1573)
+                     /gene="tetC1"
+     CDS             complement(1319..1573)
+                     /gene="tetC1"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="transcriptional regulator protein 1"
+                     /protein_id="AII73565.1"
+                     /translation="MPIIGWNELEKISLEYITGKVNAIVSKLIQENQLKAYDDDVLKN
+                     LLNGWFMHIAIHAKNLKELADKKGQFIAIYRGFLLSLKDK"
+     gene            complement(1551..1988)
+                     /gene="tetC2"
+     CDS             complement(1551..1988)
+                     /gene="tetC2"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="transcriptional regulator protein 2"
+                     /protein_id="AII73566.1"
+                     /translation="MFLRLSRPHHHDTINILTVCYFKSIMENKNHQQENFKSTYQSLV
+                     NSARILFVEKGYQAVSIDEISGKALVTKGAFYHHFKNKKQLLSACYKQQLIMIDAYIT
+                     TKTDLTNGWSALESIFEHYRDYIIDNNKNLFPYPRSDAYHWLE"
+     gene            2001..2417
+                     /gene="tetD"
+     CDS             2001..2417
+                     /gene="tetD"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="regulatory helix turn helix protein"
+                     /protein_id="AII73567.1"
+                     /translation="MYIEQHSRYQNKANNIQLRYDDKQFHTTVIKDVLLWIEHNLDQS
+                     LLLDDVANKAGYTKWYFQRLFKKVTGVTLASYIRARRLTKAAVELRLTKKTILEIALK
+                     YQFDSQQSFTRRFKYIFKVTPSYYRRNKLWELEAMH"
+     CDS             complement(2362..2616)
+                     /codon_start=1
+                     /transl_table=11
+                     /product="transposase 1"
+                     /protein_id="AII73568.1"
+                     /translation="MKHYGLVCLFSELSNKARTLNSSLRHGSFAAFWLHNNKGRLTRG
+                     CNPTSSKFIHTWLRFGEIMRGSLSALPPIPIIYYADNNLV"
+     CDS             complement(2619..3539)
+                     /codon_start=1
+                     /transl_table=11
+                     /product="transposase 2"
+                     /protein_id="AII73569.1"
+                     /translation="MPKPRYKTTNWKQYNKALINRGSLTFWVDEEAIAEWKQSKQGKR
+                     GRPRQFSDLAITTALMVKRVFSMPLRALQGFLDSVFKLANIPLFCPHYTCISRRAKEV
+                     DVSFKTKTRGAIQHLAIDSTGLKVYGEGEWKVKKHGTDGKRRVWRKLHIAVDTSTHEI
+                     VAAELSFSNVTDAEVLPNLLKQTRRKIIEVSGDGAYDTRSCHEAIRIKRAVPLIPPRE
+                     GAAFWEQGHPRNLAVGCQKLYGSNKKWKKRYGYHKRSLSETAIHRVKQLLGGKLSLRN
+                     YNAQVGETYAMIKALNKLTGLGMPETQYVV"
+     gene            3793..4479
+                     /gene="yeaA"
+     CDS             3793..4479
+                     /gene="yeaA"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="transcriptional regulator"
+                     /protein_id="AII73570.1"
+                     /translation="MANLIRKEVTFESSIAAIGAAMSDISRVKILSALMDGRAWTATE
+                     LSSVANISASTASSHLSKLLDCQLITVVAQGKHRYFRLAGKDIAELMESMMGISLNHG
+                     VHAKVSTPVHLRKARTCYDHLAGEVAVKIYDSLCQQQWITENGSMITLSGIQYFHEMG
+                     IDVPSKHSRKICCACLDWSERRFHLGGYVGAALFSLYESKGWLTRHLGYREVTITEKG
+                     YAAFKTHFHI"
+     gene            complement(4457..4696)
+                     /gene="tetR1"
+     CDS             complement(4457..4696)
+                     /gene="tetR1"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="tetracycline repressor protein 1"
+                     /protein_id="AII73571.1"
+                     /translation="MHYMHSALWGIFTLGCVLEDQEHQVAKEERETPTTDSMPPLLRQ
+                     AIELXDHQGAEPAFLFGLELIICGLEKQLKCESGS"
+     gene            complement(4617..5084)
+                     /gene="tetR2"
+     CDS             complement(4617..5084)
+                     /gene="tetR2"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="tetracycline repressor protein 2"
+                     /protein_id="AII73572.1"
+                     /translation="MMSRLDKSKVINSALELLNEVGIEGLTTRKLAQKLGVEQPTLYW
+                     HVKNKRALLDALAIEMLDRHHTHFCPLEGESWQDFLRNNAKSFRCALLSHRDGAKVHL
+                     GTRPTEKQYETLENQLAFLCQQGFSLENALYALSAVGHFYFRLRIGRSRASSR"
+ORIGIN      
+        1 atgaatagtt cgacaaagat cgcattggta attacgttac tcgatgccat ggggattggc
+       61 cttatcatgc cagtcttgcc aacgttatta cgtgaattta ttgcttcgga agatatcgct
+      121 aaccactttg gcgtattgct tgcactttat gcgttaatgc aggttatctt tgctccttgg
+      181 cttggaaaaa tgtctgaccg atttggtcgg cgcccagtgc tgttgttgtc attaataggc
+      241 gcatcgctgg attacttatt gctggctttt tcaagtgcgc tttggatgct gtatttaggc
+      301 cgtttgcttt cagggatcac aggagctact ggggctgtcg cggcatcggt cattgccgat
+      361 accacctcag cttctcaacg cgtgaagtgg ttcggttggt taggggcaag ttttgggctt
+      421 ggtttaatag cggggcctat tattggtggt tttgcaggag agatttcacc gcatagtccc
+      481 ttttttatcg ctgcgttgct aaatattgtc actttccttg tggttatgtt ttggttccgt
+      541 gaaaccaaaa atacacgtga taatacagat accgaagtag gggttgagac gcaatcgaat
+      601 tcggtataca tcactttatt taaaacgatg cccattttgt tgattattta tttttcagcg
+      661 caattgatag gccaaattcc cgcaacggtg tgggtgctat ttaccgaaaa tcgttttgga
+      721 tggaatagca tgatggttgg cttttcatta gcgggtcttg gtcttttaca ctcagtattc
+      781 caagcctttg tggcaggaag aatagccact aaatggggcg aaaaaacggc agtactgctc
+      841 ggatttattg cagatagtag tgcatttgcc tttttagcgt ttatatctga aggttggtta
+      901 gttttccctt ttttaatttt attggctggt ggtgggatcg ctttacctgc attacaggga
+      961 gtgatgtcta tccaaacaaa gagtcatcag caaggtgctt tacagggatt attggtgagc
+     1021 cttaccaatg caaccggtgt tattggccca ttactgtttg ctgttattta taatcattca
+     1081 ctaccaattt gggatggctg gatttggatt attggtttag cgttttactg tattattatc
+     1141 ctgctatcga tgaccttcat gttaacccct caagctcagg ggagtaaaca ggagacaagt
+     1201 gcttagttat ttcgtcacca aatgatgtta ttccgcgaaa tataatgacc ctcttgataa
+     1261 cccaagaggg cattttttac gataaagaag atttagcttc aaataaaacc tatctatttt
+     1321 atttatcttt caagctcaat aaaaagccgc ggtaaatagc aataaattgg ccttttttat
+     1381 cggcaagctc ttttaggttt ttcgcatgta ttgcgatatg cataaaccag ccattgagta
+     1441 agtttttaag cacatcatca tcataagctt taagttggtt ctcttggatc aatttgctga
+     1501 caatggcgtt taccttacca gtaatgtatt caaggctaat tttttcaagt tcattccaac
+     1561 caatgatagg catcacttct tggataggga aaaaggtttt tattattatc aataatataa
+     1621 tcacgataat gttcaaatat actttctaag gcagaccaac catttgttaa atcagttttt
+     1681 gttgtgatgt aggcatcaat cataattaat tgctgcttat aacaggcact gagtaattgt
+     1741 tttttatttt taaagtgatg ataaaaggca cctttggtca ccaacgcttt tcccgagatc
+     1801 tcatctattg aaacagcttg atagcctttt tcaacaaaca atattcgtgc tgagttaacc
+     1861 agtgattgat aggtactctt aaaattttct tgttgatgat ttttattttc catgatagat
+     1921 ttaaaataac ataccgtcag tatgtttatg gtatcatgat gatgtggtcg tgacaatctt
+     1981 aagaacattt aggttatttt atgtatattg aacagcattc tcgctatcaa aataaagcta
+     2041 ataacatcca attaagatat gatgataagc agtttcatac aacggttatc aaagatgttc
+     2101 tattatggat tgaacataat ttagatcagt ctttactgct tgatgatgtg gcgaataaag
+     2161 cgggttatac caagtggtat tttcagcggc tgttcaaaaa agtaacaggg gtcacactgg
+     2221 ctagctatat tcgtgctcgt cgtttgacga aagcggctgt tgagttgagg ttgacgaaaa
+     2281 aaactatcct tgagatcgca ttaaaatatc aatttgattc ccaacaatct tttacacgtc
+     2341 gatttaagta catttttaag gttacaccaa gttattatcg gcgtaataaa ttatgggaat
+     2401 tggaggcaat gcactgagag atcccctcat aatttcccca aagcgtaacc atgtgtgaat
+     2461 aaattttgag ctagtagggt tgcagccacg agtaagtctt cccttgttat tgtgtagcca
+     2521 gaatgccgca aaacttccat gcctaagcga actgttgaga gtacgggctt tgttgcttaa
+     2581 ttcagagaaa aggcatacca gcccataatg cttcattttt aaacaacata ctgagtttca
+     2641 ggcataccta gccccgtaag cttgttcagc gctttgatca ttgcgtaagt ctcgccaacc
+     2701 tgagcgttgt aatttcttag gcttaatttc ccacctaaca actgtttcac tcgatgaatg
+     2761 gctgtctctg atagagagcg cttatgataa ccataccgct ttttccactt tttgtttgag
+     2821 ccgtagagct tctgacaacc taccgccaaa ttgcgaggat gcccttgctc ccagaaagca
+     2881 gccccttctc gtggcgggat gagcggaact gctcgcttga ttcgtatagc ttcatggcag
+     2941 cttcttgtgt cataagctcc atcacctgat acttcaatga ttttacgacg tgtctgctta
+     3001 agtaagttgg gaagcacttc agcatcggtt acgttagaga aactcagttc tgctgcgact
+     3061 atttcgtgag tgctggtatc tactgcaata tgcagtttac gccaaactct acgcttcccg
+     3121 tcagtaccat gcttcttaac cttccattca ccttcgccat aaaccttgag accagtggaa
+     3181 tcaatggcta gatgttgtat cgctcctctg gttttagttt taaatgaaac atcaacttcc
+     3241 ttagctcgac gacttatgca ggtgtaatgc ggacaaaata gcgggatatt agccagttta
+     3301 aatacggagt ctagaaaacc ttgcagcgct ctcaatggca tagagaatac tcgtttcacc
+     3361 attaatgcag tcgtaatggc taaatcactg aattggcgtg gtctaccacg cttgccttgt
+     3421 ttgctttgct tccactcagc tatcgcttcc tcatcaaccc aaaaggtcag tgaaccacga
+     3481 ttaattaagg ctttattgta ctgcttccag ttggttgttt tgtaacgagg tttaggcatt
+     3541 aggctacgac gattaatgga tgtagccgat cagatcgtag cttcttgatt tagttccatc
+     3601 gatttaagca acaaagccag ttaaaacagg aaaaaccggg ggaacttggc gaaatagcac
+     3661 gagtattggc ggagaataac attaatattt tagtgcaata cagtgaccat gctaaccaac
+     3721 tgatattaat aacggacaat gatagtatgg ctgcatctgt tacgctccct tgggcaataa
+     3781 agtgaacttg cgatggctaa tttaatacga aaagaggtta cctttgagtc ctcaatagcc
+     3841 gcgatagggg cggctatgtc tgacatttca cgagttaaaa tactcagtgc tttgatggat
+     3901 gggcgagctt ggacggccac tgagctaagt tctgtggcga atatatcagc ttcaacggcg
+     3961 agcagtcatt tatctaaatt attagattgc cagctaatca cagtagtagc tcaaggcaag
+     4021 catcgttatt ttcggctagc aggaaaagat attgctgaat tgatggaaag tatgatgggg
+     4081 atctccttaa accatggcgt acatgccaaa gtttccacgc cagtgcattt acgaaaagca
+     4141 cgtacttgct atgatcattt agctggcgaa gttgccgtta agatctatga ttccctttgt
+     4201 caacagcaat ggatcactga aaatggttca atgatcacat taagtggtat tcaatatttt
+     4261 catgaaatgg gaattgacgt tccttccaaa cattcacgta aaatctgttg tgcgtgttta
+     4321 gattggagtg aacgccgttt ccatttaggt gggtacgttg gagccgcatt attttcgctt
+     4381 tatgaatcta aagggtggtt aactcgacat cttggttacc gtgaagttac catcacggaa
+     4441 aaaggttatg ctgcttttaa gacccacttt cacatttaag ttgtttttct aatccgcata
+     4501 tgatcaattc aaggccgaat aagaaggctg gctctgcacc ttggtgatcn aataattcga
+     4561 tagcttgtcg taataatggc ggcatactat cagtagtagg tgtttccctt tcttctttag
+     4621 cgacttgatg ctcttgatct tccaatacgc aacctaaagt aaaaatgccc cacagcgctg
+     4681 agtgcatata atgcattctc tagtgaaaaa ccttgttggc ataaaaaggc taattgattt
+     4741 tcgagagttt catactgttt ttctgtaggc cgtgtaccta aatgtacttt tgctccatcg
+     4801 cgatgactta gtaaagcaca tctaaaactt ttagcgttat tacgtaaaaa atcttgccag
+     4861 ctttcccctt ctaaagggca aaagtgagta tggtgcctat ctaacatctc aatggctaag
+     4921 gcgtcgagca aagcccgctt attttttaca tgccaataca atgtaggctg ctctacacct
+     4981 agcttctggg cgagtttacg ggttgttaaa ccttcgattc cgacctcatt aagcagctct
+     5041 aatgcgctgt taatcacttt acttttatct aatctagaca tcattaattc ctaatttttg
+     5101 ttgacactct atcattgata gagttatttt accactccct atcagtgata gagaaaagtg
+     5161 aa
+//
+

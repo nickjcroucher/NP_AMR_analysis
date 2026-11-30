@@ -1,0 +1,9 @@
+# Annotated from NCBI GenBank pJ612_JQ783056_rot (colinearly rotated)
+# Source: plasmid_annotations/pJ612_JQ783056.gbk
+# Length: 5048 bp | rot_strand=+ | rot_off=129
+# Coordinates: 1-based inclusive on rotated sequence
+#
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+pJ612_JQ783056_rot	cds	155	1147	+	pJ612_JQ783056_rot_CDS1	repA	replicase A	GenBank:pJ612_JQ783056_rot
+pJ612_JQ783056_rot	cds	1412	2272	-	pJ612_JQ783056_rot_CDS2	tem-1	beta-lactamase TEM-1	GenBank:pJ612_JQ783056_rot
+pJ612_JQ783056_rot	cds	3120	4391	+	pJ612_JQ783056_rot_CDS3	pre	plasmid recombination enzyme	GenBank:pJ612_JQ783056_rot

@@ -51,6 +51,12 @@ require(gggenomes)
 require(Biostrings)
 require(magrittr)
 require(cowplot)
+library(viridis)
+library(ape)
+library(ggtree)
+library(glmmTMB)
+library(performance)
+library(see)
 
 # mia / IRanges / S4Vectors mask several dplyr verbs; force the dplyr versions
 # mia / IRanges mask several dplyr verbs; force the dplyr versions globally
@@ -311,27 +317,78 @@ make_pair_panel_species <- function(wide_df,
     )
 
   n_pts <- nrow(df_pair)
+  fit <- NULL
+  pred_df <- NULL
+  p_lab <- "p = NA"
 
-  if (n_pts >= 2) {
-    ct <- suppressWarnings(
-      cor.test(df_pair[[cohort_x]],
-               df_pair[[cohort_y]],
-               method = "spearman",
-               exact  = FALSE)
+  if (n_pts >= 3 &&
+      dplyr::n_distinct(df_pair[[cohort_x]]) >= 2 &&
+      dplyr::n_distinct(df_pair[[cohort_y]]) >= 2) {
+    # Symmetrical continuity squeeze based on half the coarser cohort's
+    # sampling step (min non-zero distance from 0/1) so 0 and 1 lie strictly
+    # in (0, 1) without extreme logit leverage; logit-transforming x matches
+    # the beta GLM logit link so a 1:1 relationship is linear (beta_0 = 0, beta_1 = 1).
+    x_raw <- df_pair[[cohort_x]]
+    y_raw <- df_pair[[cohort_y]]
+    step_x <- suppressWarnings(min(c(x_raw[x_raw > 0], 1 - x_raw[x_raw < 1]), na.rm = TRUE))
+    step_y <- suppressWarnings(min(c(y_raw[y_raw > 0], 1 - y_raw[y_raw < 1]), na.rm = TRUE))
+    eps <- 0.5 * max(step_x, step_y)
+    if (!is.finite(eps) || eps <= 0 || eps >= 0.25) {
+      eps <- 0.5 / n_pts
+    }
+    squeeze_prop <- function(p) p * (1 - 2 * eps) + eps
+
+    model_df <- tibble::tibble(
+      x = x_raw,
+      x_logit = stats::qlogis(squeeze_prop(x_raw)),
+      y_beta = squeeze_prop(y_raw)
     )
-    p_val <- ct$p.value
-    p_lab <- paste0("p = ", formatC(p_val, format = "e", digits = 2))
-  } else {
-    p_lab <- "p = NA"
+    fit <- tryCatch(
+      glmmTMB::glmmTMB(
+        y_beta ~ x_logit,
+        data = model_df,
+        family = glmmTMB::beta_family(link = "logit")
+      ),
+      error = function(e) NULL
+    )
+    if (!is.null(fit)) {
+      coefs <- summary(fit)$coefficients$cond
+      if ("x_logit" %in% rownames(coefs) && is.finite(coefs["x_logit", "Pr(>|z|)"])) {
+        p_val <- coefs["x_logit", "Pr(>|z|)"]
+        p_lab <- paste0("p = ", formatC(p_val, format = "e", digits = 2))
+        # Combine raw and logit-spaced grids so curves stay smooth near 0 and 1
+        x_logit_grid <- seq(min(model_df$x_logit), max(model_df$x_logit), length.out = 100L)
+        x_from_logit <- (stats::plogis(x_logit_grid) - eps) / (1 - 2 * eps)
+        x_grid <- sort(unique(c(
+          seq(min(model_df$x), max(model_df$x), length.out = 100L),
+          pmin(pmax(x_from_logit, min(model_df$x)), max(model_df$x))
+        )))
+        pred_df <- tibble::tibble(
+          x = x_grid,
+          x_logit = stats::qlogis(squeeze_prop(x_grid))
+        )
+        pred_df$y_pred <- stats::predict(fit, newdata = pred_df, type = "response")
+      } else {
+        fit <- NULL
+      }
+    }
   }
 
-  ggplot(df_pair, aes(x =.data[[cohort_x]], y =.data[[cohort_y]])) +
-    geom_point(alpha = 0.6, size = 0.7, colour = point_colour) +
-    geom_smooth(formula = y ~ x,
-                method = "lm",
-                se = FALSE,
-                colour = "#FD6467",
-                linewidth = 0.5) +
+  p_panel <- ggplot(df_pair, aes(x = .data[[cohort_x]], y = .data[[cohort_y]])) +
+    geom_point(alpha = 0.6, size = 0.7, colour = point_colour)
+
+  if (!is.null(pred_df)) {
+    p_panel <- p_panel +
+      geom_line(
+        data = pred_df,
+        aes(x = x, y = y_pred),
+        colour = "#FD6467",
+        linewidth = 0.5,
+        inherit.aes = FALSE
+      )
+  }
+
+  p_panel <- p_panel +
     # numeric labels: N and p
     annotate("text",
              x = -Inf, y = Inf,
@@ -352,6 +409,8 @@ make_pair_panel_species <- function(wide_df,
       axis.ticks.y = element_blank(),
       panel.grid   = element_line(colour = "grey90", linewidth = 0.2)
     )
+
+  list(plot = p_panel, model = fit)
 }
 
 make_diag_hist_panel <- function(wide_df,
@@ -441,6 +500,7 @@ plot_mcat_cluster_pairs_two_species <- function(mcat_strains_freq,
   n_cols      <- length(col_cohorts)
 
   panels <- list()
+  pair_models <- list()
 
   blank_panel <- ggplot() + theme_void()
 
@@ -467,22 +527,30 @@ plot_mcat_cluster_pairs_two_species <- function(mcat_strains_freq,
         )
       } else if (match(cx, all_cohorts) > match(cy, all_cohorts)) {
         # Upper-right: species1
-        p <- make_pair_panel_species(
+        res <- make_pair_panel_species(
           wide_df      = wide_df,
           species_name = species1,
           cohort_x     = cx,
           cohort_y     = cy,
           point_colour = species_palette[species1]
         )
+        p <- res$plot
+        if (!is.null(res$model)) {
+          pair_models[[paste0(species1, ": ", cy, " ~ ", cx)]] <- res$model
+        }
       } else {
         # Lower-left: species2
-        p <- make_pair_panel_species(
+        res <- make_pair_panel_species(
           wide_df      = wide_df,
           species_name = species2,
           cohort_x     = cx,
           cohort_y     = cy,
           point_colour = species_palette[species2]
         )
+        p <- res$plot
+        if (!is.null(res$model)) {
+          pair_models[[paste0(species2, ": ", cy, " ~ ", cx)]] <- res$model
+        }
       }
 
       # Column labels on top row only
@@ -538,7 +606,29 @@ plot_mcat_cluster_pairs_two_species <- function(mcat_strains_freq,
     panels[[length(panels) + 1]] <- p
   }
 
-  patchwork::wrap_plots(panels, nrow = n_rows_main + 1, ncol = n_cols)
+  out_plot <- patchwork::wrap_plots(panels, nrow = n_rows_main + 1, ncol = n_cols)
+  attr(out_plot, "models") <- pair_models
+  out_plot
+}
+
+#' Run performance::check_model() diagnostics on all fitted pairwise beta GLMs
+#'
+#' @param plot_obj Plot object returned by `plot_mcat_cluster_pairs_two_species()`.
+#' @return Invisibly returns the named list of `check_model` objects.
+check_pairwise_beta_models <- function(plot_obj) {
+  models <- attr(plot_obj, "models")
+  if (is.null(models) || length(models) == 0L) {
+    message("No fitted pairwise beta GLMs found.")
+    return(invisible(list()))
+  }
+
+  checks <- lapply(names(models), function(nm) {
+    cm <- performance::check_model(models[[nm]])
+    print(plot(cm) + patchwork::plot_annotation(title = nm))
+    cm
+  })
+  names(checks) <- names(models)
+  invisible(checks)
 }
 
 process_gene_frequencies <- function(df,m_df) {
@@ -931,41 +1021,167 @@ sample_df <-
                   )
                 )
 
-plot_plasmid_function <- function(fn, title_str = NULL, palette = NULL) {
+plasmid_gene_legend <- c(
+  "blue"    = "Resistance",
+  "pink"    = "Mobility & transfer",
+  "hotpink" = "Transposon",
+  "white"   = "Other"
+)
+
+classify_plasmid_gene <- function(gene, product) {
+  dplyr::case_when(
+    grepl("^(bla|tet|cat|sul|aph|dfr)", gene, ignore.case = TRUE) |
+      grepl("beta-lactamase|tetracycline|chloramphenicol|aminoglycoside|sulfonamide|dihydrofolate", product, ignore.case = TRUE) ~ "Resistance",
+    grepl("^(tnp|ins|ist|hin|spoIVCA|RNA-OUT)", gene, ignore.case = TRUE) |
+      grepl("transposase|resolvase|recombinase|integrase|invertase|IS[0-9]|RNA-OUT", product, ignore.case = TRUE) ~ "Transposon",
+    grepl("^(rep|mob|pre|tra|trb|virB|dnaB|topB|ssb|dsbC|trn)", gene, ignore.case = TRUE) |
+      grepl("replicase|replication initiation|mobilization|mobilisation|relaxase|conjugal|conjugative|pilus|type IV secretion|DNA topoisomerase|single-stranded DNA-binding|lytic transglycosylase|DsbC", product, ignore.case = TRUE) |
+      grepl("\\b(VirB|Tra|Trb)[A-Z0-9]+\\b", product, ignore.case = FALSE) ~ "Mobility & transfer",
+    TRUE ~ "Other"
+  )
+}
+
+plot_plasmid_function <- function(fn, title_str = NULL, palette = NULL, show_legend = TRUE) {
 
   if (is.null(title_str)) {
-    title_str <- fn
+    title_str <- tools::file_path_sans_ext(basename(fn))
   }
 
   plasmid_tsv <- readr::read_tsv(
     paste0("./plasmid_annotations/", fn),
     col_names = TRUE,
-    skip = 5
-  )
-
-  plasmid_plot <- ggplot(
-    plasmid_tsv,
-    aes(
-      xmin = Start,
-      xmax = Stop,
-      y = `#Sequence Id`,
-      fill = Gene
+    skip = 5,
+    show_col_types = FALSE
+  ) |>
+    dplyr::filter(
+      Type %in% c("cds", "tRNA", "ncRNA"),
+      !is.na(Start), !is.na(Stop),
+      as.integer(Start) <= as.integer(Stop)
     )
-  ) +
-    geom_gene_arrow() +
-    facet_wrap(~`#Sequence Id`, scales = "free", ncol = 1) +
-    ggtitle(title_str) +
-    theme_genes()
 
-  if (is.null(palette)) {
-    plasmid_plot <- plasmid_plot +
-      scale_fill_brewer(palette = "Set3")
-  } else {
-    plasmid_plot <- plasmid_plot +
-      scale_fill_manual(values = palette, na.value = "grey80")
+  # Build per-contig sequence lengths (with a small right margin past the last feature)
+  seqs <- plasmid_tsv |>
+    dplyr::group_by(`#Sequence Id`) |>
+    dplyr::summarise(
+      length = as.integer(max(Stop, na.rm = TRUE) + max(100L, round(0.03 * max(Stop, na.rm = TRUE)))),
+      .groups = "drop"
+    ) |>
+    dplyr::transmute(
+      bin_id = title_str,
+      seq_id = `#Sequence Id`,
+      length = length
+    )
+
+  # Format named genes into clean plotmath labels above the sequence
+  format_named_gene <- function(gene) {
+    vapply(as.character(gene), function(x) {
+      if (is.na(x) || !nzchar(x)) return(NA_character_)
+      if (grepl("^bla[A-Z]+-", x)) {
+        sub_part <- sub("^bla", "", x)
+        return(paste0("italic(bla)[", sub_part, "]"))
+      }
+      if (grepl("^tet\\([A-Z]\\)$", x)) {
+        return(paste0("italic(tet", sub("^tet\\(([A-Z])\\)$", "\\1", x), ")"))
+      }
+      if (grepl("^tetR\\([A-Z]\\)$", x)) {
+        return("italic(tetR)")
+      }
+      if (grepl("^aph\\(", x)) {
+        suf <- sub("^aph", "", x)
+        return(paste0('italic(aph)~"', suf, '"'))
+      }
+      if (grepl("^[A-Za-z][A-Za-z0-9_]*$", x)) {
+        return(paste0("italic(", x, ")"))
+      }
+      paste0('plain("', gsub('"', '\\"', x, fixed = TRUE), '")')
+    }, character(1))
   }
 
-  return(plasmid_plot)
+  feats <- plasmid_tsv |>
+    dplyr::transmute(
+      bin_id  = title_str,
+      seq_id  = `#Sequence Id`,
+      start   = as.integer(Start),
+      end     = as.integer(Stop),
+      strand  = dplyr::if_else(Strand %in% c("+", "-"), Strand, "+"),
+      feat_id = dplyr::if_else(
+        !is.na(`Locus Tag`) & nzchar(`Locus Tag`),
+        `Locus Tag`,
+        paste0(`#Sequence Id`, "_feat_", dplyr::row_number())
+      ),
+      type    = dplyr::if_else(Type == "cds", "CDS", Type),
+      gene    = Gene,
+      product = Product,
+      gene_label = format_named_gene(Gene),
+      gene_class = factor(
+        classify_plasmid_gene(Gene, Product),
+        levels = c("Resistance", "Mobility & transfer", "Transposon", "Other")
+      )
+    )
+
+  p <- gggenomes::gggenomes(seqs = seqs, genes = feats) +
+    gggenomes::geom_seq()
+
+  if (!is.null(palette)) {
+    feats$gene_fill <- dplyr::if_else(
+      !is.na(feats$gene) & feats$gene %in% names(palette),
+      unname(palette[as.character(feats$gene)]),
+      "white"
+    )
+    p <- gggenomes::gggenomes(seqs = seqs, genes = feats) +
+      gggenomes::geom_seq() +
+      gggenomes::geom_gene(aes(fill = gene_fill), show.legend = FALSE) +
+      ggplot2::scale_fill_identity(guide = "none")
+  } else {
+    p <- p +
+      gggenomes::geom_gene(aes(fill = gene_class), show.legend = show_legend) +
+      ggplot2::scale_fill_manual(
+        name   = "Gene function",
+        values = c(
+          "Resistance"          = "blue",
+          "Mobility & transfer" = "pink",
+          "Transposon"          = "hotpink",
+          "Other"               = "white"
+        ),
+        breaks = c("Resistance", "Mobility & transfer", "Transposon", "Other"),
+        limits = c("Resistance", "Mobility & transfer", "Transposon", "Other"),
+        drop   = FALSE,
+        guide  = if (isTRUE(show_legend)) {
+          ggplot2::guide_legend(
+            direction = "horizontal",
+            title.position = "top",
+            nrow = 1,
+            override.aes = list(colour = "black", linewidth = 0.4)
+          )
+        } else {
+          "none"
+        }
+      )
+  }
+
+  p +
+    ggplot2::geom_text(
+      data = gggenomes::genes(!is.na(gene_label)),
+      aes(x = (x + xend) / 2, y = y + 0.12, label = gene_label),
+      parse = TRUE, angle = 45, hjust = 0, vjust = 0,
+      check_overlap = TRUE, show.legend = FALSE, inherit.aes = FALSE
+    ) +
+    gggenomes::geom_bin_label() +
+    ggplot2::expand_limits(y = c(if (isTRUE(show_legend)) 0.15 else 0.45, 2.05)) +
+    gggenomes::geom_scalebar(
+      x = 0.90, y = 0.08, length = 0.10,
+      label_position = "above", guide_x = "none"
+    ) +
+    ggplot2::coord_cartesian(clip = "off") +
+    labs(x = NULL) +
+    theme(
+      axis.title.x = element_blank(),
+      legend.position = if (isTRUE(show_legend)) "inside" else "none",
+      legend.position.inside = c(0.02, 0.03),
+      legend.justification = c(0, 0),
+      legend.key.size = grid::unit(0.35, "cm"),
+      plot.margin = ggplot2::margin(5.5, 22, 5.5, 5.5)
+    )
 }
 
 species_palette <- c(
@@ -2020,6 +2236,8 @@ p <- plot_mcat_cluster_pairs_two_species(
 
 p
 
+check_pairwise_beta_models(p)
+
 ```
 
 ## Compare gene frequencies across locations
@@ -2218,6 +2436,8 @@ p <- plot_mcat_cluster_pairs_two_species(
 )
 
 p
+
+check_pairwise_beta_models(p)
 
 ```
 
@@ -2814,22 +3034,32 @@ These four identical or near-identical representatives (`46321_1_275`, `46358_2_
 
 ```{r import group of AC411 plasmid tsv files from plasmid_annotations folder after analyized form Bakta tool by gggenes}
 
-cowplot::plot_grid(
+ac411_grid <- cowplot::plot_grid(
   plotlist = list(
-    plot_plasmid_function("46321_1_275_plasmid_AC411.tsv", title_str = "pAC411"),
-    plot_plasmid_function("46358_2_78_plasmid_AC411.tsv", title_str = "pAC411"),
-    plot_plasmid_function("46358_2_175_plasmid_AC411.tsv", title_str = "pAC411"),
-    plot_plasmid_function("46358_2_360_plasmid_AC411.tsv", title_str = "pAC411")
+    plot_plasmid_function("46321_1_275_plasmid_AC411.tsv", title_str = "pAC411", show_legend = FALSE),
+    plot_plasmid_function("46358_2_78_plasmid_AC411.tsv", title_str = "pAC411", show_legend = FALSE),
+    plot_plasmid_function("46358_2_175_plasmid_AC411.tsv", title_str = "pAC411", show_legend = FALSE),
+    plot_plasmid_function("46358_2_360_plasmid_AC411.tsv", title_str = "pAC411", show_legend = FALSE)
   ),
   nrow = 2,
   ncol = 2
 )
+ac411_legend <- cowplot::get_legend(
+  plot_plasmid_function("46321_1_275_plasmid_AC411.tsv", title_str = "pAC411", show_legend = TRUE) +
+    theme(legend.position = "bottom")
+)
+cowplot::plot_grid(ac411_grid, ac411_legend, ncol = 1, rel_heights = c(1, 0.16))
 
 ```
 
-#### pAB778
+#### pAB778 (`pLQ510` family)
 
-This mobilizable plasmid (13 features) encodes mobilization machinery alongside a bacteriocin–immunity/competition module. Specifically, it carries a mobilization protein and bacterial mobilisation domain-containing protein together with a bacteriocin, immunity factor, peptidase-domain ABC transporter, `mcbA`, an abortive-infection bacteriophage resistance protein, `jmjC`, and a HEPN domain-containing protein, consistent with a competition-and-defense plasmid capable of horizontal dissemination.
+MOB-suite typing identifies `pAB778` directly as the previously characterised *M. catarrhalis* bacteriocin plasmid **`pLQ510`** (strain E22; GenBank `AF129811`, RefSeq `NC_011131.1`, 12,084 bp; Attia et al., 2009). Across the entire dataset, `pAB778` occurs in 64 *M. catarrhalis* isolates (0 *H. influenzae*) spanning all five cohorts (Drakenstein: 30, Hampshire early: 12, Siem Reap: 10, Hampshire late: 7, Maela: 5), with `AF129811` as its MOB-suite Mash nearest neighbour in all 64 cases and `rep_cluster_396` (`AF129811_00012`) plus `MOBP` relaxase (`NC_011131_00010`) detected in 63/64 assemblies (the single exception, `46321_2#299` in `Seroresistant_16`, is a truncated 10,786 bp fragment).
+
+Structurally, the 63 complete `pAB778` plasmids divide cleanly by *M. catarrhalis* phylogenetic lineage into two forms:
+
+- **Canonical `pLQ510` (~12.1 kb; 11,951–12,090 bp; Mash distance 0.0008–0.0012 to `AF129811`; n = 46):** Found exclusively in the **Seroresistant** lineage (all 46 in `Seroresistant_12`; represented by `SAMEA4620300` and `SAMEA4621613`, which share 99.92% end-to-end nucleotide identity with `pLQ510`). It encodes the WH1 replication initiator (`rep`), an abortive-infection bacteriophage resistance protein (`abi`), `jmjC`, the intact four-gene `mcbABCI` bacteriocin/immunity operon (`mcbA`, peptidase-domain ABC transporter `mcbB`, 306 bp bacteriocin `mcbC`, and 225 bp immunity factor `mcbI`), a HEPN domain-containing protein, and `mobP`/`mobC` mobilization genes.
+- **`pLQ510`-like +1.1 kb variant (~13.2 kb; 13,194–13,315 bp; Mash distance ~0.011–0.013 to `AF129811`; n = 17):** Found exclusively in the **Serosensitive** lineage across seven clusters (`Serosensitive_18`, `_34`, `_24`, `_32`, `_29`, `_16`, and `_65`; represented by `SAMEA4622826`). It retains 98.4–99.3% identity across the conserved `pLQ510` backbone while replacing the ~437 bp intergenic region between `jmjC`/cupin and `mcbA` with a ~1.5 kb segment (+1.1 kb net) encoding a **second bacteriocin** (`CFJHPM_010`, `UniRef50_A0A1E9VSW5`).
 
 ``` {r Plot AB778 plasmids by gggenes after ran bakta}
 
@@ -2837,9 +3067,153 @@ plot_plasmid_function("SAMEA4620300_plasmid_AB778.tsv", title_str = "pAB778")
 
 ```
 
-#### Conjugative *M. catarrhalis* plasmids (`pAG261` family)
+To compare the reference `pLQ510` (`NC_011131.1`) against the canonical Seroresistant (`SAMEA4620300`, `Seroresistant_12`) and +1.1 kb Serosensitive (`SAMEA4622826`, `Serosensitive_16`) `pAB778` variants colinearly, all three circular sequences were oriented and rotated to start at the conserved intergenic anchor upstream of `rep` (`pLQ510` position 9,550):
 
-The six `pAG261` representatives (`pAG261_9`, `pAG261_10`, `pAG261_11`, `pAG261_14`, `pAG261_17`, and `pAG261_20`) are closely related variants of a large (~45–51-feature) F-type conjugative plasmid encoding replication, partitioning, anti-restriction, and a full Type IV secretion system (T4SS). Across variants, the conserved backbone carries a replication initiation protein, `parB`/`soj` (or `parA`/`parB` in `pAG261_11`) partitioning genes, an `H-NS` family nucleoid-associated regulator, an antirestriction protein, a `mobF` relaxase, `traD` coupling protein, and F-pilus/T4SS transfer proteins (`traC`, `traF`, `traH`, `traK`, `traL`, `traN`, `traU`, `traW`, `trbC`, `trbI`, `TrbC/VirB2`, `TraB/VirB10`, `dsbC`, and lytic transglycosylase). Variants `pAG261_9`, `pAG261_10`, `pAG261_14`, `pAG261_17`, and `pAG261_20` additionally encode `copG`, a `hin` DNA-invertase, and a plasmid stabilization protein (`pAG261_9`, `pAG261_10`, `pAG261_14`, and `pAG261_17` also annotate `traG`), whereas `pAG261_11` (51 features) replaces the `copG`/stabilization module with `parA`, a recombinase, and a PemK/MazF–AbrB/MazE toxin–antitoxin system. None of these `pAG261` assemblies carry known antimicrobial resistance genes.
+```{bash, eval=FALSE}
+
+cat ./plasmid_annotations/pLQ510_NC_011131_rot.fa \
+    ./plasmid_annotations/SAMEA4620300_plasmid_AB778_rot.fa \
+    ./plasmid_annotations/SAMEA4622826_plasmid_AB778_rot.fa > ./AMR_loci/pLQ510_vs_pAB778_sequences.fna
+# Run inside the `comparisons` conda environment (using -o avoids truncating the PAF if minimap2 is not on PATH)
+minimap2 -X -N 50 -p 0.1 -c -o ./AMR_loci/pLQ510_vs_pAB778_comp.paf ./AMR_loci/pLQ510_vs_pAB778_sequences.fna ./AMR_loci/pLQ510_vs_pAB778_sequences.fna
+
+```
+
+```{r Plot pLQ510 vs pAB778 comparison, fig.width=11, fig.height=5.2}
+
+rotate_plasmid_feats <- function(tsv_path, bin_id, seq_len, rot_strand, rot_off) {
+  readr::read_tsv(tsv_path, col_names = TRUE, skip = 5, show_col_types = FALSE) |>
+    dplyr::filter(Type == "cds") |>
+    dplyr::mutate(
+      nstart = if (rot_strand == "-") seq_len - as.integer(Stop) + 1L else as.integer(Start),
+      nend   = if (rot_strand == "-") seq_len - as.integer(Start) + 1L else as.integer(Stop),
+      strand = if (rot_strand == "-") dplyr::if_else(Strand == "+", "-", "+") else Strand,
+      start  = ((nstart - 1L - rot_off) %% seq_len) + 1L,
+      end    = ((nend   - 1L - rot_off) %% seq_len) + 1L
+    ) |>
+    dplyr::transmute(
+      bin_id  = bin_id,
+      seq_id  = bin_id,
+      start   = start,
+      end     = end,
+      strand  = strand,
+      feat_id = `Locus Tag`,
+      type    = "CDS",
+      gene    = Gene,
+      product = Product
+    )
+}
+
+plq510_rot_seqs <- gggenomes::read_seqs(
+  "./plasmid_annotations/pLQ510_NC_011131_rot.fa",
+  .id = "bin_id"
+)
+ab778_sr_seqs <- gggenomes::read_seqs(
+  "./plasmid_annotations/SAMEA4620300_plasmid_AB778_rot.fa",
+  .id = "bin_id"
+)
+ab778_ss_seqs <- gggenomes::read_seqs(
+  "./plasmid_annotations/SAMEA4622826_plasmid_AB778_rot.fa",
+  .id = "bin_id"
+)
+
+plq510_rot_feats <- rotate_plasmid_feats(
+  "./plasmid_annotations/pLQ510_NC_011131.tsv",
+  bin_id = "pLQ510_NC_011131_rot",
+  seq_len = 12084L, rot_strand = "+", rot_off = 9549L
+)
+
+ab778_sr_feats <- rotate_plasmid_feats(
+  "./plasmid_annotations/SAMEA4620300_plasmid_AB778.tsv",
+  bin_id = "SAMEA4620300_plasmid_AB778_rot",
+  seq_len = 12090L, rot_strand = "-", rot_off = 10999L
+) |>
+  # Restore full WH1 Rep initiator ORF (297..1607 +) truncated at the unrotated contig break
+  dplyr::mutate(
+    start   = dplyr::if_else(feat_id == "FEFEPI_013", 297L, start),
+    product = dplyr::if_else(
+      feat_id == "FEFEPI_013",
+      "Initiator Rep protein WH1 domain-containing protein",
+      product
+    )
+  )
+
+ab778_ss_feats <- rotate_plasmid_feats(
+  "./plasmid_annotations/SAMEA4622826_plasmid_AB778.tsv",
+  bin_id = "SAMEA4622826_plasmid_AB778_rot",
+  seq_len = 13194L, rot_strand = "-", rot_off = 141L
+)
+
+ab778_comp_feats <- dplyr::bind_rows(plq510_rot_feats, ab778_sr_feats, ab778_ss_feats) |>
+  dplyr::mutate(
+    gene_class = classify_plasmid_gene(gene, product)
+  )
+
+ab778_comp_colours <- ab778_comp_feats |>
+  dplyr::mutate(
+    fill = dplyr::recode(
+      gene_class,
+      "Resistance"          = "blue",
+      "Mobility & transfer" = "pink",
+      "Transposon"          = "hotpink",
+      "Other"               = "white"
+    )
+  ) |>
+  dplyr::select(feat_id, fill) |>
+  tibble::deframe()
+
+ab778_comp_links <- gggenomes::read_paf("./AMR_loci/pLQ510_vs_pAB778_comp.paf") |>
+  dplyr::filter(seq_id != seq_id2, map_length >= 500) |>
+  # Drop strictly nested repeat sub-alignments within each sequence pair
+  dplyr::group_by(seq_id, seq_id2) |>
+  dplyr::filter(
+    !purrr::map_lgl(dplyr::row_number(), function(i) {
+      any(start[-i] <= start[i] & end[-i] >= end[i] & map_length[-i] > map_length[i])
+    })
+  ) |>
+  dplyr::ungroup()
+
+ab778_comp_labels <- list(
+  CFJHPM_013 = "italic(rep)",
+  CFJHPM_012 = "italic(abi)",
+  CFJHPM_011 = "italic(jmjC)",
+  CFJHPM_010 = "bacteriocin 2",
+  CFJHPM_007 = "italic(mcbA)",
+  CFJHPM_006 = "italic(mcbB)",
+  CFJHPM_005 = "italic(mcbC)*'/'*italic(I)",
+  CFJHPM_003 = "HEPN",
+  CFJHPM_002 = "italic(mobP)",
+  CFJHPM_001 = "italic(mobC)"
+)
+
+ab778_comp_names <- list(
+  "SAMEA4622826_plasmid_AB778_rot" = "atop(italic(M.~catarrhalis)~\"SS_16\",\"SAMEA4622826 (13.2 kb)\")",
+  "SAMEA4620300_plasmid_AB778_rot" = "atop(italic(M.~catarrhalis)~\"SR_12\",\"SAMEA4620300 (12.1 kb)\")",
+  "pLQ510_NC_011131_rot"           = "atop(italic(M.~catarrhalis)~\"E22\",\"pLQ510 (12.1 kb)\")"
+)
+
+plot_locus_comparison(
+  dplyr::bind_rows(ab778_ss_seqs, ab778_sr_seqs, plq510_rot_seqs),
+  ab778_comp_feats,
+  ab778_comp_links,
+  min_identity = 0.90,
+  gene_annotations = ab778_comp_labels,
+  gene_colours = ab778_comp_colours,
+  gene_legend_labels = plasmid_gene_legend,
+  sequence_names = ab778_comp_names,
+  fasta_files = "./plasmid_annotations/SAMEA4622826_plasmid_AB778_rot.fa",
+  gc_window = 250L,
+  gc_nudge_y = 1.15,
+  sync = FALSE
+)
+
+```
+
+#### Conjugative *M. catarrhalis* plasmids (`pAG261` / `CP018060` family)
+
+MOB-suite typing assigns all **214** `pAG261` assemblies (38.9–40.9 kb; secondary cluster `AQ286` in 201/214) to a *Moraxella*-specific `MOBF` conjugative plasmid family typified by **`CP018060`** (`NZ_CP018060.1`, 39,779 bp, from the otitis media *M. catarrhalis* clinical isolate **CCRI-195ME**; Mash distance 0.0001–0.0482, `MOBF` relaxase `CP018060_00013`, with no standard Enterobacterales `Inc`/`rep_cluster` or `MPF` assignment). Across the dataset, `pAG261` occurs exclusively in *M. catarrhalis* (213 matched isolates across Drakenstein 144, Siem Reap 29, Maela 19, Hampshire early 16, Hampshire late 5; 1 unmatched; 0 *H. influenzae*) and is strongly enriched in the **Seroresistant** lineage (**211/213 = 99.1%** Seroresistant vs. 2 Serosensitive).
+
+The six `pAG261` representatives (`pAG261_9`, `pAG261_10`, `pAG261_11`, `pAG261_14`, `pAG261_17`, and `pAG261_20`) are closely related variants of this ~45–51-feature F-type conjugative plasmid encoding replication, partitioning, anti-restriction, and a full Type IV secretion system (T4SS). Across variants, the conserved backbone carries a replication initiation protein, `parB`/`soj` (or `parA`/`parB` in `pAG261_11`) partitioning genes, an `H-NS` family nucleoid-associated regulator, an antirestriction protein, a `mobF` relaxase, `traD` coupling protein, and F-pilus/T4SS transfer proteins (`traC`, `traF`, `traH`, `traK`, `traL`, `traN`, `traU`, `traW`, `trbC`, `trbI`, `TrbC/VirB2`, `TraB/VirB10`, `dsbC`, and lytic transglycosylase). Variants `pAG261_9`, `pAG261_10`, `pAG261_14`, `pAG261_17`, and `pAG261_20` additionally encode `copG`, a `hin` DNA-invertase, and a plasmid stabilization protein (`pAG261_9`, `pAG261_10`, `pAG261_14`, and `pAG261_17` also annotate `traG`), whereas `pAG261_11` (51 features) replaces the `copG`/stabilization module with `parA`, a recombinase, and a PemK/MazF–AbrB/MazE toxin–antitoxin system. None of these `pAG261` assemblies carry known antimicrobial resistance genes.
 
 ##### pAG261_9
 
@@ -2884,11 +3258,135 @@ plot_plasmid_function("SAMEA4621056_plasmid_AG261.tsv", title_str = "pAG261_20")
 plot_plasmid_function("46321_1#151_plasmid_AG261.tsv", title_str = "pAG261_11")
 ```
 
+Rotating `pAG261_9` (`46321_1#343`, offset 4,295 bp), reference `CP018060.1` (`M. catarrhalis` CCRI-195ME, offset 37,016 bp), and the divergent `pAG261_11` variant (`46321_1#151`, reverse-complement, offset 5,179 bp) to the conserved intergenic anchor upstream of `parB`/`soj` confirms **99.97–99.98%** identity between `pAG261_9` and `CP018060` across the ~40 kb plasmid, while showing that `pAG261_11` shares the F-type T4SS transfer operon (95.3–98.2% identity) and `traD`/`mobF` region (~89% identity) alongside a divergent replication/partitioning module carrying a PemK/MazF–AbrB/MazE toxin–antitoxin system:
+
+```{bash, eval=FALSE}
+
+cat ./plasmid_annotations/46321_1_343_plasmid_AG261_rot.fa \
+    ./plasmid_annotations/p195ME_CP018060_rot.fa \
+    ./plasmid_annotations/46321_1_151_plasmid_AG261_rot.fa > ./AMR_loci/pAG261_vs_CP018060_sequences.fna
+# Run inside the `comparisons` conda environment
+minimap2 -X -N 50 -p 0.1 -g 500 -c -o ./AMR_loci/pAG261_vs_CP018060_comp.paf ./AMR_loci/pAG261_vs_CP018060_sequences.fna ./AMR_loci/pAG261_vs_CP018060_sequences.fna
+
+```
+
+```{r Plot pAG261 vs CP018060 comparison, fig.width=12, fig.height=5.2}
+
+ag261_9_seqs <- gggenomes::read_seqs(
+  "./plasmid_annotations/46321_1_343_plasmid_AG261_rot.fa",
+  .id = "bin_id"
+)
+cp018060_seqs <- gggenomes::read_seqs(
+  "./plasmid_annotations/p195ME_CP018060_rot.fa",
+  .id = "bin_id"
+)
+ag261_11_seqs <- gggenomes::read_seqs(
+  "./plasmid_annotations/46321_1_151_plasmid_AG261_rot.fa",
+  .id = "bin_id"
+)
+
+ag261_9_feats <- rotate_plasmid_feats(
+  "./plasmid_annotations/46321_1#343_plasmid_AG261.tsv",
+  bin_id = "46321_1_343_plasmid_AG261_rot",
+  seq_len = 40503L, rot_strand = "+", rot_off = 4295L
+)
+
+cp018060_feats <- readr::read_tsv(
+  "./plasmid_annotations/p195ME_CP018060.tsv",
+  col_names = TRUE, skip = 5, show_col_types = FALSE
+) |>
+  dplyr::filter(Type == "cds") |>
+  dplyr::transmute(
+    bin_id  = "p195ME_CP018060_rot",
+    seq_id  = "p195ME_CP018060_rot",
+    start   = as.integer(Start),
+    end     = as.integer(Stop),
+    strand  = Strand,
+    feat_id = `Locus Tag`,
+    type    = "CDS",
+    gene    = Gene,
+    product = Product
+  )
+
+ag261_11_feats <- rotate_plasmid_feats(
+  "./plasmid_annotations/46321_1#151_plasmid_AG261.tsv",
+  bin_id = "46321_1_151_plasmid_AG261_rot",
+  seq_len = 40691L, rot_strand = "-", rot_off = 5179L
+)
+
+ag261_comp_feats <- dplyr::bind_rows(ag261_9_feats, cp018060_feats, ag261_11_feats) |>
+  dplyr::mutate(
+    gene_class = classify_plasmid_gene(gene, product)
+  )
+
+ag261_comp_colours <- ag261_comp_feats |>
+  dplyr::mutate(
+    fill = dplyr::recode(
+      gene_class,
+      "Resistance"          = "blue",
+      "Mobility & transfer" = "pink",
+      "Transposon"          = "hotpink",
+      "Other"               = "white"
+    )
+  ) |>
+  dplyr::select(feat_id, fill) |>
+  tibble::deframe()
+
+ag261_comp_links <- gggenomes::read_paf("./AMR_loci/pAG261_vs_CP018060_comp.paf") |>
+  dplyr::filter(seq_id != seq_id2, map_length >= 500) |>
+  dplyr::group_by(seq_id, seq_id2) |>
+  dplyr::filter(
+    !purrr::map_lgl(dplyr::row_number(), function(i) {
+      any(start[-i] <= start[i] & end[-i] >= end[i] & map_length[-i] > map_length[i])
+    })
+  ) |>
+  dplyr::ungroup()
+
+ag261_comp_labels <- list(
+  FHGPLB_008 = "italic(parB)",
+  FHGPLB_012 = "plain(\"H-NS\")",
+  FHGPLB_013 = "italic(rep)",
+  FHGPLB_017 = "antirestriction",
+  FHGPLB_023 = "italic(traD)",
+  FHGPLB_024 = "italic(mobF)",
+  FHGPLB_026 = "italic(copG)",
+  FHGPLB_031 = "italic(traG)",
+  FHGPLB_035 = "italic(traN)",
+  FHGPLB_037 = "italic(traU)",
+  FHGPLB_041 = "italic(traC)",
+  FHGPLB_044 = "italic(dsbC)",
+  FHGPLB_001 = "italic(traB)",
+  FHGPLB_004 = "italic(traL)"
+)
+
+ag261_comp_names <- list(
+  "46321_1_343_plasmid_AG261_rot" = "atop(italic(M.~catarrhalis),\"pAG261_9 (40.5 kb)\")",
+  "p195ME_CP018060_rot"           = "atop(italic(M.~catarrhalis)~\"195ME\",\"CP018060 (39.8 kb)\")",
+  "46321_1_151_plasmid_AG261_rot" = "atop(italic(M.~catarrhalis),\"pAG261_11 (40.7 kb)\")"
+)
+
+plot_locus_comparison(
+  dplyr::bind_rows(ag261_9_seqs, cp018060_seqs, ag261_11_seqs),
+  ag261_comp_feats,
+  ag261_comp_links,
+  min_identity = 0.75,
+  gene_annotations = ag261_comp_labels,
+  gene_colours = ag261_comp_colours,
+  gene_legend_labels = plasmid_gene_legend,
+  sequence_names = ag261_comp_names,
+  fasta_files = "./plasmid_annotations/46321_1_343_plasmid_AG261_rot.fa",
+  gc_window = 500L,
+  gc_nudge_y = 1.15,
+  sync = FALSE
+)
+
+```
+
 ### Plasmids in *H. influenzae*
 
-#### Integrative/conjugative multidrug-resistance plasmids (`pAF100` family)
+#### Integrative/conjugative multidrug-resistance plasmids (`pAF100` / `ICEHin1056` family)
 
-The `pAF100` representatives correspond to variants of the ~75 kb integrative and conjugative element (ICE)/conjugative plasmid backbone (characterized in full in the long-read assembly `PCV-C-0707-2_pAF100` below), fragmented across short-read contigs and differing in their acquired antimicrobial resistance cargo.
+MOB-suite typing identifies the `pAF100` cluster as the **`ICEHin1056`** integrative and conjugative element (ICE) family (RefSeq `NC_011409` / GenBank `AJ627386`; Mohd-Zain et al., 2004; Juhas et al., 2007). Across the dataset, `pAF100` is detected in **432** assemblies (431 matched *H. influenzae* isolates: Maela 376, Siem Reap 53, Hampshire early 2; 0 *M. catarrhalis*; plus 1 QC-excluded sample `46358_2#322`), all with `NC_011409` as their MOB-suite Mash nearest neighbour (Mash distance 0.0028–0.0523; short-read assembled sizes 19.5–67.7 kb). Hallmark `ICEHin1056` features include `rep_cluster_304` (`AJ627386`, n = 96; 21 assemblies also carry `IncQ1`), `MOBH` relaxase (`NC_011409_00070`, n = 32), and `MPF_G` T4SS (`NC_011409_00056`, n = 37). The short-read `pAF100` representatives below capture fragmented variants of this ~59–75 kb ICE backbone differing in their acquired antimicrobial resistance cargo; full colinear comparisons of the closed long-read assembly `PCV-C-0707-2_pAF100` against both the unloaded integration `pAF100_5` and reference `ICEHin1056` are presented in the *H. influenzae* AMR loci section below.
 
 ##### pAF100_6
 
@@ -2975,7 +3473,12 @@ This single-contig assembly (61 features) represents an unloaded/susceptible ICE
 plot_plasmid_function("36982_2_124_plasmid_AF100.tsv", title_str = "pAF100_5")
 ```
 
-#### Antimicrobial resistance loci (`pAF098` cluster)
+#### Antimicrobial resistance loci (`pAF098` / `pTetB-VA1` `Tn10`-`tet(B)` cluster)
+
+Across the dataset, MOB-suite assigns **44** *H. influenzae* assemblies (Maela: 30, Siem Reap: 14; 0 *M. catarrhalis*; sizes 5.8–13.9 kb, 2–6 contigs, no detected `rep`, `MOB`, or `MPF` genes) to `pAF098`, with the 5,162 bp *Vibrio parahaemolyticus* `Tn10`-`tet(B)` plasmid **`pTetB-VA1`** (`KM189195.1`) as the nearest external database reference in all 44/44 cases (Mash distance 0.0168–0.0383). Rather than representing an autonomous plasmid replicon, these short-read extractions capture unattached or fragmented `Tn10`-`tet(B)` multidrug-resistance transposon cassettes splitting cleanly into two main cargo architectures:
+
+- **With `blaTEM` (`blaTEM-2`), without `catA2` (`pAF098_3`; n = 8, all Maela, 12.5–12.6 kb):** Represented by `36812_1#12`, where a 4,807 bp `Tn3` transposon (`tnpA`–`tnpR`–`blaTEM-2`) is inserted directly between `gltS` and the `hmoA`–`aCTx2`–`arsR`–`tetR(B)`–`tet(B)`–`tetC` locus (generating a 5 bp target-site duplication).
+- **With `catA2` on `pAF098` (`pAF098_29`; n = 34, Maela 20 and Siem Reap 14, 7.2–13.9 kb):** Represented by `36774_1#134` (contig 1: `hmoA`–`aCTx2`–`arsR`–`tetR(B)`–`tet(B)`–`tetC`–`tetD`; contig 2: `ISAeca1`–`catA2`). None of the 44 `pAF098` extractions carry both `blaTEM` and `catA2` on the `pAF098` contigs themselves; however, 29 of the 34 `catA2`-positive `pAF098` isolates (including `36774_1#134`) also carry `blaTEM-1` elsewhere in the genome. The remaining 2 assemblies (`38087_1#86`, `46358_2#198`) capture the `tet(B)` region without either `blaTEM` or `catA2` on the extracted `pAF098` contigs.
 
 ##### pAF098_3
 
@@ -2991,6 +3494,148 @@ This 2-contig assembly (9 features) similarly encodes the `hmoA`–`aCTx2`–`ar
 
 ```{r plot new AF098_29 plasmid name by gggenes}
 plot_plasmid_function("36774_1#134_plasmid_AF098.tsv", title_str = "pAF098_29")
+```
+
+Aligning `pAF098_3` contig 1 (`36812_1#12`, 11.3 kb, `tetC`–`tet(B)`–`hmoA`–`blaTEM-2`–`tnpR`–`tnpA`–`gltS`) colinearly with `pAF098_29` (`36774_1#134`, reverse-complemented 4.8 kb contig 1 + 2.5 kb `ISAeca1`–`catA2` contig 2) and the rotated MOB-suite external reference `pTetB-VA1` (`KM189195.1`, 5.2 kb) shows **99.96% (4,579/4,581 bp)** identity across `tetC`–`hmoA` between `pAF098_3` and `pAF098_29` (plus the 142 bp downstream flank split by the 4,807 bp `Tn3`–`blaTEM-2` insertion) and **99.83% (4,077/4,084 bp)** identity with `pTetB-VA1` across `tetD`–`tetC`–`tet(B)`–`tetR(B)`–`arsR`:
+
+```{bash, eval=FALSE}
+
+cat ./plasmid_annotations/36812_1_12_plasmid_AF098_c1.fa \
+    ./plasmid_annotations/36774_1_134_plasmid_AF098_named.fa \
+    ./plasmid_annotations/pTetBVA1_KM189195_rot.fa > ./AMR_loci/pAF098_vs_KM189195_sequences.fna
+# Run inside the `comparisons` conda environment
+minimap2 -X -N 50 -p 0.1 -c -o ./AMR_loci/pAF098_vs_KM189195_comp.paf ./AMR_loci/pAF098_vs_KM189195_sequences.fna ./AMR_loci/pAF098_vs_KM189195_sequences.fna
+
+```
+
+```{r Plot pAF098 vs KM189195 comparison, fig.width=11.5, fig.height=5}
+
+af098_3_seqs <- gggenomes::read_seqs(
+  "./plasmid_annotations/36812_1_12_plasmid_AF098_c1.fa",
+  .id = "bin_id"
+)
+af098_29_seqs <- gggenomes::read_seqs(
+  "./plasmid_annotations/36774_1_134_plasmid_AF098_named.fa",
+  .id = "bin_id"
+)
+km189195_seqs <- gggenomes::read_seqs(
+  "./plasmid_annotations/pTetBVA1_KM189195_rot.fa",
+  .id = "bin_id"
+)
+
+af098_3_feats <- readr::read_tsv(
+  "./plasmid_annotations/36812_1_12_plasmid_AF098.tsv",
+  col_names = TRUE, skip = 5, show_col_types = FALSE
+) |>
+  dplyr::filter(`#Sequence Id` == "contig_1", Type == "cds") |>
+  dplyr::transmute(
+    bin_id  = "36812_1_12_plasmid_AF098_c1",
+    seq_id  = "36812_1_12_plasmid_AF098_c1",
+    start   = as.integer(Start),
+    end     = as.integer(Stop),
+    strand  = Strand,
+    feat_id = `Locus Tag`,
+    type    = "CDS",
+    gene    = Gene,
+    product = Product
+  )
+
+af098_29_feats <- readr::read_tsv(
+  "./plasmid_annotations/36774_1#134_plasmid_AF098.tsv",
+  col_names = TRUE, skip = 5, show_col_types = FALSE
+) |>
+  dplyr::filter(Type == "cds") |>
+  dplyr::mutate(
+    is_c1  = `#Sequence Id` == "contig_1",
+    start  = dplyr::if_else(is_c1, 4849L - as.integer(Stop)  + 1L, as.integer(Start)),
+    end    = dplyr::if_else(is_c1, 4849L - as.integer(Start) + 1L, as.integer(Stop)),
+    strand = dplyr::if_else(is_c1, dplyr::if_else(Strand == "+", "-", "+"), Strand)
+  ) |>
+  dplyr::transmute(
+    bin_id  = "36774_1_134_plasmid_AF098_named",
+    seq_id  = dplyr::if_else(is_c1, "36774_1_134_AF098_c1", "36774_1_134_AF098_c2"),
+    start   = start,
+    end     = end,
+    strand  = strand,
+    feat_id = `Locus Tag`,
+    type    = "CDS",
+    gene    = Gene,
+    product = Product
+  )
+
+km189195_feats <- readr::read_tsv(
+  "./plasmid_annotations/pTetBVA1_KM189195.tsv",
+  col_names = TRUE, skip = 5, show_col_types = FALSE
+) |>
+  dplyr::filter(Type == "cds") |>
+  dplyr::transmute(
+    bin_id  = "pTetBVA1_KM189195_rot",
+    seq_id  = "pTetBVA1_KM189195_rot",
+    start   = as.integer(Start),
+    end     = as.integer(Stop),
+    strand  = Strand,
+    feat_id = `Locus Tag`,
+    type    = "CDS",
+    gene    = Gene,
+    product = Product
+  )
+
+af098_comp_feats <- dplyr::bind_rows(af098_3_feats, af098_29_feats, km189195_feats) |>
+  dplyr::mutate(
+    gene_class = classify_plasmid_gene(gene, product)
+  )
+
+af098_comp_colours <- af098_comp_feats |>
+  dplyr::mutate(
+    fill = dplyr::recode(
+      gene_class,
+      "Resistance"          = "blue",
+      "Mobility & transfer" = "pink",
+      "Transposon"          = "hotpink",
+      "Other"               = "white"
+    )
+  ) |>
+  dplyr::select(feat_id, fill) |>
+  tibble::deframe()
+
+af098_comp_links <- gggenomes::read_paf("./AMR_loci/pAF098_vs_KM189195_comp.paf") |>
+  dplyr::filter(seq_id != seq_id2, map_length >= 500)
+
+af098_comp_labels <- list(
+  IPFPOL_001 = "italic(tetC)",
+  IPFPOL_002 = "italic(tetB)",
+  IPFPOL_003 = "italic(tetR)",
+  IPFPOL_004 = "italic(arsR)",
+  IPFPOL_006 = "italic(hmoA)",
+  IPFPOL_007 = "italic(bla)[TEM-2]",
+  IPFPOL_008 = "italic(tnpR)",
+  IPFPOL_009 = "italic(tnpA)",
+  IPFPOL_010 = "italic(gltS)",
+  ANCKCK_08  = "italic(ISAeca1)",
+  ANCKCK_09  = "italic(catA2)"
+)
+
+af098_comp_names <- list(
+  "36812_1_12_plasmid_AF098_c1"     = "atop(italic(H.~influenzae)~\"(blaTEM+)\",\"pAF098_3 (11.3 kb)\")",
+  "36774_1_134_plasmid_AF098_named" = "atop(italic(H.~influenzae)~\"(catA2+)\",\"pAF098_29 (7.3 kb)\")",
+  "pTetBVA1_KM189195_rot"           = "atop(italic(V.~parahaemolyticus),\"pTetB-VA1 (5.2 kb)\")"
+)
+
+plot_locus_comparison(
+  dplyr::bind_rows(af098_3_seqs, af098_29_seqs, km189195_seqs),
+  af098_comp_feats,
+  af098_comp_links,
+  min_identity = 0.90,
+  gene_annotations = af098_comp_labels,
+  gene_colours = af098_comp_colours,
+  gene_legend_labels = plasmid_gene_legend,
+  sequence_names = af098_comp_names,
+  fasta_files = "./plasmid_annotations/36812_1_12_plasmid_AF098_c1.fa",
+  gc_window = 250L,
+  gc_nudge_y = 0.95,
+  sync = FALSE
+)
+
 ```
 
 #### Small cryptic, mobilizable, and beta-lactamase plasmids (`pAB946`, `pAB621`, `pAE169`, `pAB947_24`)
@@ -3015,30 +3660,372 @@ plot_plasmid_function("36812_1#183_plasmid_AB946.tsv", title_str = "pAB946_30")
 
 ```
 
-##### pAB946_27
+##### pAB946_27 (`pJ612` / `KC292503` *bla*<sub>TEM</sub> family)
 
-In contrast to the cryptic `pAB946` variants above, this 6-feature plasmid links a `Replicase A` (5' truncated) and `mobV` family relaxase to a transposon carrying `blaTEM-1` (`tnpR` and a transposase), representing a small mobilizable beta-lactamase plasmid.
+In contrast to the cryptic `pAB946` variants above (which hit the `rep_cluster_1046` cryptic backbones `pA1209` / `NC_019185` [n = 11, 10/11 `blaTEM`-negative] and `pPN223` / `NC_019181` [n = 4]), the `blaTEM`-bearing `pAB946` plasmids (secondary cluster `AK929`, `rep_cluster_1046` + `MOBV`) match well-characterised ~5.0–5.5 kb *Haemophilus* $\beta$-lactamase plasmids directly:
+
+- **`pJ612`** (`JQ783056.1` / `NC_019186`, 5,048 bp; n = 62, sizes 4,992–5,048 bp, Mash distance 0.0004–0.0009; Maela 57, Siem Reap 4, Hampshire late 1; 60/62 isolates `blaTEM`-positive).
+- ***H. parainfluenzae* strain 72322 `blaTEM` plasmid** (`KC292503.1`, 5,458 bp; n = 7, sizes 5,457–5,511 bp, Mash distance 0.0008–0.0010; Siem Reap 6, Maela 1; 7/7 `blaTEM`-positive), represented here by `46321_2#221` (`pAB946_27`, 5,457 bp).
+
+This 6-feature plasmid links a `Replicase A` (`repA`) and `mobV`/`pre` relaxase to a `Tn3`-derived `blaTEM-1`–`tnpR`–truncated `tnpA` cassette, sharing **99.91% (5,453/5,458 bp)** identity with `KC292503` and **99.7–99.95%** identity with `pJ612` across the flanking `repA`–`blaTEM` and `mobV`/`pre` regions (with `pJ612` carrying a ~410 bp deletion across the `tnpR`/truncated `tnpA` junction).
 
 ```{r plot gggenes of new AB946 plasmid}
 plot_plasmid_function("46321_2_221_plasmid_AB946.tsv", title_str = "pAB946_27")
 ```
 
-##### pAB621
+Rotating `46321_2#221` (`pAB946_27`, offset 5,303 bp), `KC292503.1` (reverse-complement, offset 4,311 bp), and `pJ612` (`JQ783056.1`, offset 129 bp) to start 154 bp upstream of `repA` aligns all three plasmids colinearly:
 
-This small mobilizable resistance plasmid (6 features) encodes an origin of replication, `mobC` and `mobA` mobilization proteins, a `vbhA` antitoxin domain-containing protein, and `blaROB-1`, conferring resistance to beta-lactam antibiotics.
+```{bash, eval=FALSE}
+
+cat ./plasmid_annotations/46321_2_221_plasmid_AB946_rot.fa \
+    ./plasmid_annotations/Hparainf72322_KC292503_rot.fa \
+    ./plasmid_annotations/pJ612_JQ783056_rot.fa > ./AMR_loci/pAB946_vs_pJ612_KC292503_sequences.fna
+# Run inside the `comparisons` conda environment (-g 200 splits cleanly at the 410 bp tnpR/tnpA deletion in pJ612)
+minimap2 -X -N 50 -p 0.1 -g 200 -c -o ./AMR_loci/pAB946_vs_pJ612_KC292503_comp.paf ./AMR_loci/pAB946_vs_pJ612_KC292503_sequences.fna ./AMR_loci/pAB946_vs_pJ612_KC292503_sequences.fna
+
+```
+
+```{r Plot pAB946 vs pJ612 and KC292503 comparison, fig.width=10.5, fig.height=4.8}
+
+ab946_27_seqs <- gggenomes::read_seqs(
+  "./plasmid_annotations/46321_2_221_plasmid_AB946_rot.fa",
+  .id = "bin_id"
+)
+kc292503_seqs <- gggenomes::read_seqs(
+  "./plasmid_annotations/Hparainf72322_KC292503_rot.fa",
+  .id = "bin_id"
+)
+pj612_seqs <- gggenomes::read_seqs(
+  "./plasmid_annotations/pJ612_JQ783056_rot.fa",
+  .id = "bin_id"
+)
+
+ab946_27_feats <- rotate_plasmid_feats(
+  "./plasmid_annotations/46321_2_221_plasmid_AB946.tsv",
+  bin_id = "46321_2_221_plasmid_AB946_rot",
+  seq_len = 5457L, rot_strand = "+", rot_off = 5303L
+) |>
+  dplyr::mutate(
+    gene = dplyr::case_when(
+      !is.na(gene) ~ gene,
+      grepl("Replicase", product, ignore.case = TRUE) ~ "repA",
+      grepl("Transposase", product, ignore.case = TRUE) ~ "tnpA",
+      TRUE ~ NA_character_
+    )
+  )
+
+read_rot_gbk_tsv <- function(tsv_path, bin_id) {
+  readr::read_tsv(tsv_path, col_names = TRUE, skip = 5, show_col_types = FALSE) |>
+    dplyr::filter(Type == "cds") |>
+    dplyr::transmute(
+      bin_id  = bin_id,
+      seq_id  = bin_id,
+      start   = as.integer(Start),
+      end     = as.integer(Stop),
+      strand  = Strand,
+      feat_id = `Locus Tag`,
+      type    = "CDS",
+      gene    = Gene,
+      product = Product
+    )
+}
+
+kc292503_feats <- read_rot_gbk_tsv(
+  "./plasmid_annotations/Hparainf72322_KC292503.tsv",
+  "Hparainf72322_KC292503_rot"
+)
+pj612_feats <- read_rot_gbk_tsv(
+  "./plasmid_annotations/pJ612_JQ783056.tsv",
+  "pJ612_JQ783056_rot"
+)
+
+ab946_comp_feats <- dplyr::bind_rows(ab946_27_feats, kc292503_feats, pj612_feats) |>
+  dplyr::mutate(
+    module = dplyr::case_when(
+      grepl("tem", gene, ignore.case = TRUE) | grepl("TEM|beta-lactamase", product, ignore.case = TRUE) ~ "amr",
+      grepl("tnp", gene, ignore.case = TRUE) | grepl("Transposase|resolvase|TnpR", product, ignore.case = TRUE) ~ "tnp",
+      grepl("^(rep|mob|pre)", gene, ignore.case = TRUE) | grepl("Replicase|replication|MobV|mobilization|recombination enzyme", product, ignore.case = TRUE) ~ "rep_mob",
+      TRUE ~ NA_character_
+    )
+  )
+
+ab946_palette <- c(
+  amr     = "blue",
+  tnp     = "hotpink",
+  rep_mob = "pink"
+)
+
+ab946_comp_colours <- ab946_comp_feats |>
+  dplyr::filter(!is.na(module)) |>
+  dplyr::mutate(fill = unname(ab946_palette[module])) |>
+  dplyr::select(feat_id, fill) |>
+  tibble::deframe()
+
+ab946_comp_links <- gggenomes::read_paf("./AMR_loci/pAB946_vs_pJ612_KC292503_comp.paf") |>
+  dplyr::filter(seq_id != seq_id2, map_length >= 300)
+
+ab946_comp_labels <- list(
+  GAPPCC_01 = "italic(repA)",
+  GAPPCC_03 = "italic(bla)[TEM-1]",
+  GAPPCC_04 = "italic(tnpR)",
+  GAPPCC_05 = "italic(tnpA)",
+  GAPPCC_06 = "italic(mobV)"
+)
+
+ab946_comp_names <- list(
+  "46321_2_221_plasmid_AB946_rot" = "atop(italic(H.~influenzae),\"46321_2#221 (5.5 kb)\")",
+  "Hparainf72322_KC292503_rot"    = "atop(italic(H.~parainfluenzae),\"KC292503 (5.5 kb)\")",
+  "pJ612_JQ783056_rot"            = "atop(italic(H.~influenzae),\"pJ612 (5.0 kb)\")"
+)
+
+plot_locus_comparison(
+  dplyr::bind_rows(ab946_27_seqs, kc292503_seqs, pj612_seqs),
+  ab946_comp_feats,
+  ab946_comp_links,
+  min_identity = 0.90,
+  gene_annotations = ab946_comp_labels,
+  gene_colours = ab946_comp_colours,
+  gene_legend_labels = plasmid_gene_legend,
+  sequence_names = ab946_comp_names,
+  fasta_files = "./plasmid_annotations/46321_2_221_plasmid_AB946_rot.fa",
+  gc_window = 150L,
+  gc_nudge_y = 0.90,
+  sync = FALSE
+)
+
+```
+
+##### pAB621 (`pB1000`)
+
+MOB-suite typing identifies `pAB621` directly as the small mobilizable *bla*<sub>ROB-1</sub> beta-lactamase plasmid **`pB1000`** (RefSeq `NC_014813.1`; San Millán et al., 2010). Across the dataset, `pAB621` occurs in **55** *H. influenzae* isolates (Maela: 54, Hampshire early: 1; 0 *M. catarrhalis*), with every assembly measuring **4,613 bp** (mobilizable `MOBF`/`MOBP`, secondary cluster `AK475`) and matching `NC_014813` at Mash distances of 0.0000–0.0007 (~99.93–100% identity). Each plasmid encodes an origin of replication (`oriV`), `mobC` and `mobA` mobilization proteins, a `vbhA` antitoxin domain-containing protein, a small hypothetical ORF, and `blaROB-1`.
 
 ```{r plot AB621 plasmid by gggenes}
 
-plot_plasmid_function("36812_1_239_plasmid_AB621.tsv", title_str = "pAB621")
+plot_plasmid_function("36812_1_239_plasmid_AB621_rot.tsv", title_str = "pAB621")
 #plot_plasmid_function("36985_2_126_plasmid_AB621.tsv", title_str = "pAB621")
 ```
 
-##### pAE169
+Rotating the representative `pAB621` assembly (`36812_1#239`, offset 1,405 bp) to match `pB1000` (`NC_014813.1`) coordinate 1 unwraps `blaROB-1` and confirms **100.00% (4,613/4,613 bp)** nucleotide identity across the entire plasmid:
 
-This minimal ~3.5 kb circular plasmid (4 features) encodes only a `Replicase`, a `copG` ribbon-helix-helix copy-number regulator, and putative mobilization proteins A and C. It represents a compact, mobilizable cryptic plasmid lacking antimicrobial resistance or other accessory cargo.
+```{bash, eval=FALSE}
+
+cat ./plasmid_annotations/pB1000_NC_014813_rot.fa \
+    ./plasmid_annotations/36812_1_239_plasmid_AB621_rot.fa > ./AMR_loci/pB1000_vs_pAB621_sequences.fna
+# Run inside the `comparisons` conda environment
+minimap2 -X -N 50 -p 0.1 -c -o ./AMR_loci/pB1000_vs_pAB621_comp.paf ./AMR_loci/pB1000_vs_pAB621_sequences.fna ./AMR_loci/pB1000_vs_pAB621_sequences.fna
+
+```
+
+```{r Plot pB1000 vs pAB621 comparison, fig.width=10, fig.height=4.2}
+
+pb1000_seqs <- gggenomes::read_seqs(
+  "./plasmid_annotations/pB1000_NC_014813_rot.fa",
+  .id = "bin_id"
+)
+ab621_rot_seqs <- gggenomes::read_seqs(
+  "./plasmid_annotations/36812_1_239_plasmid_AB621_rot.fa",
+  .id = "bin_id"
+)
+
+pb1000_feats <- readr::read_tsv(
+  "./plasmid_annotations/pB1000_NC_014813.tsv",
+  col_names = TRUE, skip = 5, show_col_types = FALSE
+) |>
+  dplyr::filter(Type == "cds") |>
+  dplyr::transmute(
+    bin_id  = "pB1000_NC_014813_rot",
+    seq_id  = "pB1000_NC_014813",
+    start   = as.integer(Start),
+    end     = as.integer(Stop),
+    strand  = Strand,
+    feat_id = `Locus Tag`,
+    type    = "CDS",
+    gene    = Gene
+  )
+
+ab621_rot_feats <- readr::read_tsv(
+  "./plasmid_annotations/36812_1_239_plasmid_AB621.tsv",
+  col_names = TRUE, skip = 5, show_col_types = FALSE
+) |>
+  dplyr::filter(Type == "cds") |>
+  dplyr::transmute(
+    bin_id  = "36812_1_239_plasmid_AB621_rot",
+    seq_id  = "36812_1_239_plasmid_AB621_rot",
+    start   = ((as.integer(Start) - 1L - 1405L) %% 4613L) + 1L,
+    end     = ((as.integer(Stop)  - 1L - 1405L) %% 4613L) + 1L,
+    strand  = Strand,
+    feat_id = `Locus Tag`,
+    type    = "CDS",
+    gene    = Gene
+  )
+
+pb1000_comp_feats <- dplyr::bind_rows(ab621_rot_feats, pb1000_feats)
+
+pb1000_palette <- c(
+  "blaROB-1" = "blue",
+  "mobC"     = "pink",
+  "mobA"     = "pink",
+  "mobB"     = "pink"
+)
+
+pb1000_comp_colours <- pb1000_comp_feats |>
+  dplyr::filter(!is.na(gene), gene %in% names(pb1000_palette)) |>
+  dplyr::mutate(fill = unname(pb1000_palette[gene])) |>
+  dplyr::select(feat_id, fill) |>
+  tibble::deframe()
+
+pb1000_comp_links <- gggenomes::read_paf("./AMR_loci/pB1000_vs_pAB621_comp.paf") |>
+  dplyr::filter(seq_id != seq_id2, map_length >= 500)
+
+pb1000_comp_labels <- list(
+  IJLFPI_01 = "italic(mobC)",
+  IJLFPI_02 = "italic(mobA)",
+  IJLFPI_04 = "italic(vbhA)",
+  IJLFPI_05 = "italic(bla)[ROB-1]"
+)
+
+pb1000_comp_names <- list(
+  "36812_1_239_plasmid_AB621_rot" = "atop(italic(H.~influenzae),\"36812_1#239 (4.6 kb)\")",
+  "pB1000_NC_014813_rot"          = "atop(italic(H.~influenzae),\"pB1000 (4.6 kb)\")"
+)
+
+plot_locus_comparison(
+  dplyr::bind_rows(ab621_rot_seqs, pb1000_seqs),
+  pb1000_comp_feats,
+  pb1000_comp_links,
+  min_identity = 0.90,
+  gene_annotations = pb1000_comp_labels,
+  gene_colours = pb1000_comp_colours,
+  gene_legend_labels = plasmid_gene_legend,
+  sequence_names = pb1000_comp_names,
+  fasta_files = "./plasmid_annotations/36812_1_239_plasmid_AB621_rot.fa",
+  gc_window = 150L,
+  gc_nudge_y = 0.85,
+  sync = FALSE
+)
+
+```
+
+##### pAE169 (`pEMCJH03`)
+
+This minimal ~3.5 kb circular plasmid (4 features; `36773_2#35`, Maela) encodes only a `Replicase`, a `copG` ribbon-helix-helix copy-number regulator, and putative mobilization proteins A and C, lacking antimicrobial resistance or other accessory cargo. MOB-suite matches it directly to the *M. catarrhalis* cryptic plasmid **`pEMCJH03`** (`NC_005325.1`, 3,510 bp, Mash distance 0.0021, `rep_cluster_1308`, `MOBP`; Hays et al., 2005), sharing **99.74% (3,501/3,510 bp)** end-to-end nucleotide identity. Notably, this single occurrence was recovered from a Maela *H. influenzae* assembly at low relative read depth (`0.36x` circular contig), strongly suggesting trace co-colonising *M. catarrhalis* carryover rather than stable high-copy maintenance in *H. influenzae*.
 
 ```{r plot AE169 plasmid by gggenes}
 plot_plasmid_function("36773_2_35_plasmid_AE169.tsv", title_str = "pAE169")
+```
+
+Rotating both `pEMCJH03` (`NC_005325.1`, offset 3,339 bp) and `36773_2#35` (`pAE169`, reverse-complement, offset 1,925 bp) to start in the intergenic region upstream of `copG` unwraps `copG` cleanly across both sequences:
+
+```{bash, eval=FALSE}
+
+cat ./plasmid_annotations/36773_2_35_plasmid_AE169_rot.fa \
+    ./plasmid_annotations/pEMCJH03_NC_005325_rot.fa > ./AMR_loci/pEMCJH03_vs_pAE169_sequences.fna
+# Run inside the `comparisons` conda environment
+minimap2 -X -N 50 -p 0.1 -c -o ./AMR_loci/pEMCJH03_vs_pAE169_comp.paf ./AMR_loci/pEMCJH03_vs_pAE169_sequences.fna ./AMR_loci/pEMCJH03_vs_pAE169_sequences.fna
+
+```
+
+```{r Plot pEMCJH03 vs pAE169 comparison, fig.width=10, fig.height=4.2}
+
+ae169_rot_seqs <- gggenomes::read_seqs(
+  "./plasmid_annotations/36773_2_35_plasmid_AE169_rot.fa",
+  .id = "bin_id"
+)
+pemcjh03_rot_seqs <- gggenomes::read_seqs(
+  "./plasmid_annotations/pEMCJH03_NC_005325_rot.fa",
+  .id = "bin_id"
+)
+
+ae169_rot_feats <- readr::read_tsv(
+  "./plasmid_annotations/36773_2_35_plasmid_AE169.tsv",
+  col_names = TRUE, skip = 5, show_col_types = FALSE
+) |>
+  dplyr::filter(Type == "cds") |>
+  dplyr::mutate(
+    nstart = 3510L - as.integer(Stop)  + 1L,
+    nend   = 3510L - as.integer(Start) + 1L,
+    strand = dplyr::if_else(Strand == "+", "-", "+"),
+    start  = ((nstart - 1L - 1925L) %% 3510L) + 1L,
+    end    = ((nend   - 1L - 1925L) %% 3510L) + 1L
+  ) |>
+  dplyr::transmute(
+    bin_id  = "36773_2_35_plasmid_AE169_rot",
+    seq_id  = "36773_2_35_plasmid_AE169_rot",
+    start   = start,
+    end     = end,
+    strand  = strand,
+    feat_id = `Locus Tag`,
+    type    = "CDS",
+    gene    = dplyr::case_when(
+      !is.na(Gene) ~ Gene,
+      grepl("Replicase", Product, ignore.case = TRUE) ~ "rep",
+      grepl("mobilization protein C", Product, ignore.case = TRUE) ~ "mobC",
+      grepl("mobilization protein A", Product, ignore.case = TRUE) ~ "mobA",
+      TRUE ~ NA_character_
+    )
+  )
+
+pemcjh03_rot_feats <- readr::read_tsv(
+  "./plasmid_annotations/pEMCJH03_NC_005325.tsv",
+  col_names = TRUE, skip = 5, show_col_types = FALSE
+) |>
+  dplyr::filter(Type == "cds") |>
+  dplyr::transmute(
+    bin_id  = "pEMCJH03_NC_005325_rot",
+    seq_id  = "pEMCJH03_NC_005325_rot",
+    start   = as.integer(Start),
+    end     = as.integer(Stop),
+    strand  = Strand,
+    feat_id = `Locus Tag`,
+    type    = "CDS",
+    gene    = Gene
+  )
+
+ae169_comp_feats <- dplyr::bind_rows(ae169_rot_feats, pemcjh03_rot_feats)
+
+ae169_palette <- c(
+  "rep"  = "pink",
+  "mobC" = "pink",
+  "mobA" = "pink",
+  "mobB" = "pink"
+)
+
+ae169_comp_colours <- ae169_comp_feats |>
+  dplyr::filter(!is.na(gene), gene %in% names(ae169_palette)) |>
+  dplyr::mutate(fill = unname(ae169_palette[gene])) |>
+  dplyr::select(feat_id, fill) |>
+  tibble::deframe()
+
+ae169_comp_links <- gggenomes::read_paf("./AMR_loci/pEMCJH03_vs_pAE169_comp.paf") |>
+  dplyr::filter(seq_id != seq_id2, map_length >= 500)
+
+ae169_comp_labels <- list(
+  IAGNCH_02 = "italic(copG)",
+  IAGNCH_01 = "italic(rep)",
+  IAGNCH_04 = "italic(mobC)",
+  IAGNCH_03 = "italic(mobA)"
+)
+
+ae169_comp_names <- list(
+  "36773_2_35_plasmid_AE169_rot" = "atop(italic(H.~influenzae),\"36773_2#35 (3.5 kb)\")",
+  "pEMCJH03_NC_005325_rot"       = "atop(italic(M.~catarrhalis),\"pEMCJH03 (3.5 kb)\")"
+)
+
+plot_locus_comparison(
+  dplyr::bind_rows(ae169_rot_seqs, pemcjh03_rot_seqs),
+  ae169_comp_feats,
+  ae169_comp_links,
+  min_identity = 0.90,
+  gene_annotations = ae169_comp_labels,
+  gene_colours = ae169_comp_colours,
+  gene_legend_labels = plasmid_gene_legend,
+  sequence_names = ae169_comp_names,
+  fasta_files = "./plasmid_annotations/36773_2_35_plasmid_AE169_rot.fa",
+  gc_window = 150L,
+  gc_nudge_y = 0.85,
+  sync = FALSE
+)
+
 ```
 
 ##### pAB947_24
@@ -3563,14 +4550,14 @@ paf100_vs_5_labels <- list(
   JEOCPL_10180 = "italic(aph)~\"(6)-Id\"",
   JEOCPL_10235 = "italic(bla)[TEM-1]",
   JEOCPL_10265 = "italic(mobH)",
-  MIOJBM_061 = "italic(trnP)",
-  MIOJBM_049 = "italic(pgsA)",
-  MIOJBM_047 = "italic(trnL)",
-  MIOJBM_045 = "italic(dnaB)",
-  MIOJBM_032 = "italic(topB)",
-  MIOJBM_026 = "italic(traX)",
-  MIOJBM_007 = "italic(traG)",
-  MIOJBM_tnpA = "italic(tnpA)"
+  MIOJBM_061 = "italic(trnP)"#,
+  # MIOJBM_049 = "italic(pgsA)",
+  # MIOJBM_047 = "italic(trnL)",
+  # MIOJBM_045 = "italic(dnaB)",
+  # MIOJBM_032 = "italic(topB)",
+  # MIOJBM_026 = "italic(traX)",
+  # MIOJBM_007 = "italic(traG)",
+  # MIOJBM_tnpA = "italic(tnpA)"
 )
 
 paf100_vs_5_names <- list(
@@ -3585,10 +4572,105 @@ plot_locus_comparison(
   min_identity = 0.90,
   gene_annotations = paf100_vs_5_labels,
   gene_colours = paf100_vs_5_colours,
+  gene_legend_labels = plasmid_gene_legend,
   sequence_names = paf100_vs_5_names,
   fasta_files = "./plasmid_annotations/PCV-C-0707-2_pAF100_rot.fa",
   gc_nudge_y = 0.9,
   sync = TRUE
+)
+
+```
+
+Comparing the closed long-read `pAF100` (`PCV-C-0707-2_pAF100`, 74.7 kb) directly against the canonical **`ICEHin1056`** reference (`NC_011409.1` / `AJ627386`, 59.4 kb; rotated 189 bp to start at the shared `trnL` origin) confirms that `pAF100` is an expanded `ICEHin1056`-family element. Across the conserved replication (`trnL`–`dnaB`–`ssb`–`topB`), conjugative T4SS (`traX`–`traD`–`traG`), and right-hand (`blaTEM-1`–`mobH`–integrase) modules, the two elements share 97.3–99.5% nucleotide identity. Two major structural rearrangements distinguish `PCV-C-0707-2_pAF100` from canonical `ICEHin1056`: (i) the entire 12.0 kb `ISVsa5`-flanked `tet(B)`–`catA2` composite transposon is cleanly **inverted** (99.83% identity on the opposite strand), reversing the relative order of `tet(B)` and `catA2`; and (ii) `PCV-C-0707-2_pAF100` carries an additional **~14.8 kb multidrug-resistance insertion** downstream of `traG` encoding `aph(3')-Ia`, `dfrA4`, `sul2`, `aph(3'')-Ib`, and `aph(6)-Id` that is absent from `ICEHin1056`:
+
+```{bash, eval=FALSE}
+
+cat ./plasmid_annotations/PCV-C-0707-2_pAF100_rot.fa \
+    ./plasmid_annotations/ICEHin1056_NC_011409_rot.fa > ./AMR_loci/ICEHin1056_vs_pAF100_sequences.fna
+# Run inside the `comparisons` conda environment (-g 500 splits cleanly at the 14.8 kb MDR insertion)
+minimap2 -X -N 50 -p 0.1 -g 500 -c -o ./AMR_loci/ICEHin1056_vs_pAF100_comp.paf ./AMR_loci/ICEHin1056_vs_pAF100_sequences.fna ./AMR_loci/ICEHin1056_vs_pAF100_sequences.fna
+
+```
+
+```{r Plot ICEHin1056 vs long-read pAF100 comparison, fig.width=12, fig.height=4.8}
+
+icehin1056_seqs <- gggenomes::read_seqs(
+  "./plasmid_annotations/ICEHin1056_NC_011409_rot.fa",
+  .id = "bin_id"
+)
+
+icehin1056_len <- 59393L
+icehin1056_off <- 59204L
+
+icehin1056_feats <- readr::read_tsv(
+  "./plasmid_annotations/ICEHin1056_NC_011409.tsv",
+  col_names = TRUE, skip = 5, show_col_types = FALSE
+) |>
+  dplyr::filter(Type %in% c("cds", "tRNA")) |>
+  dplyr::transmute(
+    bin_id  = "ICEHin1056_NC_011409_rot",
+    seq_id  = "ICEHin1056_NC_011409_rot",
+    start   = ((as.integer(Start) - 1L - icehin1056_off) %% icehin1056_len) + 1L,
+    end     = ((as.integer(Stop)  - 1L - icehin1056_off) %% icehin1056_len) + 1L,
+    strand  = Strand,
+    feat_id = `Locus Tag`,
+    type    = dplyr::if_else(Type == "cds", "CDS", Type),
+    gene    = Gene
+  )
+
+paf100_vs_ice_feats <- dplyr::bind_rows(paf100_rot_feats, icehin1056_feats)
+
+paf100_vs_ice_colours <- paf100_vs_ice_feats |>
+  dplyr::filter(!is.na(gene), gene %in% names(pAF100_palette)) |>
+  dplyr::mutate(fill = unname(pAF100_palette[gene])) |>
+  dplyr::select(feat_id, fill) |>
+  tibble::deframe()
+
+paf100_vs_ice_links <- gggenomes::read_paf("./AMR_loci/ICEHin1056_vs_pAF100_comp.paf") |>
+  dplyr::filter(seq_id != seq_id2, map_length >= 500) |>
+  # Drop strictly nested IS-element repeat sub-alignments inside the 12 kb inversion
+  dplyr::group_by(seq_id, seq_id2) |>
+  dplyr::filter(
+    !purrr::map_lgl(dplyr::row_number(), function(i) {
+      any(start[-i] <= start[i] & end[-i] >= end[i] & map_length[-i] > map_length[i])
+    })
+  ) |>
+  dplyr::ungroup()
+
+paf100_vs_ice_labels <- list(
+  JEOCPL_10280 = "italic(trnL)",
+  JEOCPL_10290 = "italic(dnaB)",
+  JEOCPL_09920 = "italic(topB)",
+  JEOCPL_09965 = "italic(tetB)",
+  JEOCPL_09995 = "italic(catA2)",
+  JEOCPL_10020 = "italic(traX)",
+  JEOCPL_10115 = "italic(traG)",
+  JEOCPL_10135 = "italic(aph)~\"(3')-Ia\"",
+  JEOCPL_10145 = "italic(dfrA4)",
+  JEOCPL_10170 = "italic(sul2)",
+  JEOCPL_10175 = "italic(aph)~\"(3'')-Ib\"",
+  JEOCPL_10180 = "italic(aph)~\"(6)-Id\"",
+  JEOCPL_10235 = "italic(bla)[TEM-1]",
+  JEOCPL_10265 = "italic(mobH)"
+)
+
+paf100_vs_ice_names <- list(
+  "PCV-C-0707-2_pAF100_rot"  = "atop(italic(H.~influenzae),\"pAF100 (74.7 kb)\")",
+  "ICEHin1056_NC_011409_rot" = "atop(italic(H.~influenzae),\"ICEHin1056 (59.4 kb)\")"
+)
+
+plot_locus_comparison(
+  dplyr::bind_rows(paf100_rot_seqs, icehin1056_seqs),
+  paf100_vs_ice_feats,
+  paf100_vs_ice_links,
+  min_identity = 0.90,
+  gene_annotations = paf100_vs_ice_labels,
+  gene_colours = paf100_vs_ice_colours,
+  gene_legend_labels = plasmid_gene_legend,
+  sequence_names = paf100_vs_ice_names,
+  fasta_files = "./plasmid_annotations/PCV-C-0707-2_pAF100_rot.fa",
+  gc_nudge_y = 0.95,
+  sync = FALSE
 )
 
 ```

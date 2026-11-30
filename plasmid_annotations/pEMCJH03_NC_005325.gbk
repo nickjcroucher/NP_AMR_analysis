@@ -1,0 +1,205 @@
+LOCUS       NC_005325               3510 bp    DNA     circular CON 01-FEB-2025
+DEFINITION  Moraxella catarrhalis plasmid pEMCJH03, complete sequence.
+ACCESSION   NC_005325
+VERSION     NC_005325.1
+DBLINK      BioProject: PRJNA224116
+            BioSample: SAMN14224818
+KEYWORDS    RefSeq.
+SOURCE      Moraxella catarrhalis
+  ORGANISM  Moraxella catarrhalis
+            Bacteria; Pseudomonadati; Pseudomonadota; Gammaproteobacteria;
+            Moraxellales; Moraxellaceae; Moraxella.
+REFERENCE   1  (bases 1 to 3510)
+  AUTHORS   Hays,J.P., Eadie,K., Verduin,C.M., Verbrugh,H. and van Belkum,A.
+  TITLE     A novel plasmid (pEMCJH03) isolated from moraxella catarrhalis
+            possibly useful as a cloning and expression vector within this
+            species
+  JOURNAL   Plasmid 53 (3), 263-268 (2005)
+   PUBMED   15848230
+REFERENCE   2  (bases 1 to 3510)
+  AUTHORS   Hays,J.P., Eadie,K., Verduin,C., Verbrugh,H. and van Belkum,A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (23-OCT-2002) Medical Microbiology and Infectious
+            Diseases, Erasmus Medical Center, Dr. Molewaterplein 40, Rotterdam
+            3000 CA, Netherlands
+COMMENT     REFSEQ INFORMATION: The reference sequence is identical to
+            AY167745.1.
+            The annotation was added by the NCBI Prokaryotic Genome Annotation
+            Pipeline (PGAP). Information about PGAP can be found here:
+            https://www.ncbi.nlm.nih.gov/genome/annotation_prok/
+            
+            ##Genome-Annotation-Data-START##
+            Annotation Provider               :: NCBI RefSeq
+            Annotation Name                   :: GCF_009946345.1-RS_2025_02_01
+            Annotation Date                   :: 02/01/2025 01:59:56
+            Annotation Pipeline               :: NCBI Prokaryotic Genome
+                                                 Annotation Pipeline (PGAP)
+            Annotation Method                 :: Best-placed reference protein
+                                                 set; GeneMarkS-2+
+            Annotation Software revision      :: 6.9
+            Features Annotated                :: Gene; CDS; rRNA; tRNA; ncRNA
+            Genes (total)                     :: 5
+            CDSs (total)                      :: 5
+            Genes (coding)                    :: 4
+            CDSs (with protein)               :: 4
+            Genes (RNA)                       :: 0
+            tRNAs                             :: 0
+            ncRNAs                            :: 0
+            Pseudo Genes (total)              :: 1
+            CDSs (without protein)            :: 1
+            Pseudo Genes (ambiguous residues) :: 0 of 1
+            Pseudo Genes (frameshifted)       :: 0 of 1
+            Pseudo Genes (incomplete)         :: 1 of 1
+            Pseudo Genes (internal stop)      :: 0 of 1
+            ##Genome-Annotation-Data-END##
+            COMPLETENESS: full length.
+FEATURES             Location/Qualifiers
+     source          1..3510
+                     /organism="Moraxella catarrhalis"
+                     /mol_type="genomic DNA"
+                     /db_xref="taxon:480"
+                     /plasmid="pEMCJH03"
+     gene            join(3383..3510,1..40)
+                     /locus_tag="HS170_RS00005"
+     CDS             join(3383..3510,1..40)
+                     /locus_tag="HS170_RS00005"
+                     /inference="COORDINATES: similar to AA
+                     sequence:RefSeq:WP_020444563.1"
+                     /GO_process="GO:0006355 - regulation of DNA-templated
+                     transcription [Evidence IEA]"
+                     /note="Derived by automated computational analysis using
+                     gene prediction method: Protein Homology."
+                     /codon_start=1
+                     /transl_table=11
+                     /product="ribbon-helix-helix protein, CopG family"
+                     /protein_id="WP_081258318.1"
+                     /translation="MSEKAPKTAITFRIDESLAKQFKEIAEANNRTQSLLLRDFIIEY
+                     VKKHRQAELKF"
+     gene            215..1147
+                     /locus_tag="HS170_RS00010"
+                     /old_locus_tag="pEMCJH03_p1"
+     CDS             215..1147
+                     /locus_tag="HS170_RS00010"
+                     /old_locus_tag="pEMCJH03_p1"
+                     /inference="COORDINATES: similar to AA
+                     sequence:RefSeq:WP_004917957.1"
+                     /note="Derived by automated computational analysis using
+                     gene prediction method: Protein Homology."
+                     /codon_start=1
+                     /transl_table=11
+                     /product="replication initiation protein"
+                     /protein_id="WP_227710994.1"
+                     /translation="MDFLQMQNINFSYDLALIQAQILEKLPQKPYCTDDLGYLVVRPK
+                     EIAIQKRYIQHNPPCFTSFLVFDLDTELGAVAWHDADLPLPTWTTQNPDNGHAHIAYA
+                     LKTPVVTTEQGSNRAIDYLAKIQAGMARKLGADTGYSGLITKNPLHNHWRTTVWNTKP
+                     YELGELADRVELAPLTPKERELGLGRNCTLFDTVRKWAYIAIREHRGGRYDDWYARVL
+                     ATVQAENMAFLEPLPYSEIKATAKSIAVYCWKNDGHCYNEFIYRQRLKGAIGGKKSKR
+                     PPMVDSERTLQPWIELGISRRTYYRDLNDNHSQK"
+     gene            1488..1829
+                     /locus_tag="HS170_RS00015"
+                     /old_locus_tag="pEMCJH03_p2"
+     CDS             1488..1829
+                     /locus_tag="HS170_RS00015"
+                     /old_locus_tag="pEMCJH03_p2"
+                     /inference="COORDINATES: similar to AA
+                     sequence:RefSeq:WP_004977193.1"
+                     /note="Derived by automated computational analysis using
+                     gene prediction method: Protein Homology."
+                     /codon_start=1
+                     /transl_table=11
+                     /product="MobC family plasmid mobilization relaxosome
+                     protein"
+                     /protein_id="WP_011161234.1"
+                     /translation="MSRELRTKSIKVRLTPSELEQLKQRQVGDNLAKWVRDVCLANPI
+                     QEPKKLKRQSKVVRVAGPDLLRELAKIGGNLNQIARHANTYDDRIEKLRAFRALASIE
+                     SQLDELLERYK"
+     gene            1922..>2158
+                     /locus_tag="HS170_RS00025"
+                     /pseudo
+     CDS             1922..>2158
+                     /locus_tag="HS170_RS00025"
+                     /inference="COORDINATES: protein motif:HMM:NF015397.5"
+                     /note="incomplete; partial in the middle of a contig;
+                     missing C-terminus; Derived by automated computational
+                     analysis using gene prediction method: Protein Homology."
+                     /pseudo
+                     /codon_start=1
+                     /transl_table=11
+                     /product="relaxase/mobilization nuclease domain-containing
+                     protein"
+     gene            2520..2996
+                     /locus_tag="HS170_RS00030"
+     CDS             2520..2996
+                     /locus_tag="HS170_RS00030"
+                     /inference="COORDINATES: protein motif:HMM:NF016710.5"
+                     /note="Derived by automated computational analysis using
+                     gene prediction method: Protein Homology."
+                     /codon_start=1
+                     /transl_table=11
+                     /product="MbeB family mobilization protein"
+                     /protein_id="WP_011161236.1"
+                     /translation="MSRLSQLTKQLNEKANEQAKATEMSLNSVFQEFETNLQAELKQS
+                     QHSMLHAIKQSQAESKAQMNKLMAYKTLAGVAMGILLSILIALGAFSLYLGKKIATQQ
+                     GQLDDIQQAIDNSPLQAKALTKVQVTEQDGKIYIVSKTSKAKTWQNKDKQQIMELP"
+ORIGIN      
+        1 atacgtcaaa aagcaccgcc aagcggaact gaagttttga cggattgggc gagccatgat
+       61 aaattcaagg cgtaaaaaaa gcaggttggc agacctgcga tttttacacg tttatttttg
+      121 tggcttggta actatagcaa acagtcaaaa cacaccaaaa ataaacccta actaagtata
+      181 ttttacctgt gttttgactg tttgcaacca ttttttggac tttttgcaaa tgcaaaacat
+      241 aaatttttca tacgacttgg cgttaatcca agctcaaatc ttagaaaaac tgccccaaaa
+      301 gccttattgt acggacgatt tgggctatct agtcgttcgc cctaaagaaa ttgcaattca
+      361 aaaacgctac atacagcata atccgccctg ttttacttct ttccttgtct ttgacctaga
+      421 tacagagcta ggggcggtag cgtggcatga tgctgattta ccgctaccaa cttggacgac
+      481 ccaaaaccct gataacggac acgcacacat agcgtacgca ctcaaaacgc ctgtagtaac
+      541 cacagaacaa ggcagtaacc gagctattga ctacttagcc aagatacaag caggaatggc
+      601 gagaaaacta ggggcggata caggctatag cggtttaatt accaaaaatc cactacataa
+      661 ccattggcgt acaacggttt ggaataccaa gccgtacgaa ttaggcgagc ttgccgaccg
+      721 tgtagagctt gcaccgctca caccaaaaga gcgagagtta gggctagggc gtaactgcac
+      781 cctatttgat acggtgcgaa aatgggcgta tatcgctatc agagagcata ggggcggtag
+      841 gtatgatgat tggtacgcta gagtgctagc gactgtccaa gctgaaaata tggcgttttt
+      901 agagccatta ccatacagcg aaattaaagc caccgccaaa tctattgccg tgtactgttg
+      961 gaaaaatgac ggacattgct acaatgagtt tatctaccgc caacgcctta agggtgcaat
+     1021 aggcggtaag aagtccaaac gcccaccaat ggtggacagc gaacgcacac tacaaccttg
+     1081 gatagagtta ggaattagta gacggacata ctacagggat ttaaatgata atcattctca
+     1141 aaaatgacac cagataagcc taaatcagat aacagcccca aaagcgagct tttggggtgc
+     1201 cttttagacg gtgctaggtt tttgacagca gataagccta aatcagataa cagccgaatc
+     1261 gataagcctt agttggttaa gggggcagga aattcatatt gaacaaatgt ttagttaagt
+     1321 gtagaataat catacatcct tattaagggc aagcatactc aagccccaca aagtgtgctt
+     1381 gaaatccttg taaggggaaa tcccccttaa ccccctgcac aatcttcgtt gcactgcgat
+     1441 tgtgttgggg caagccccaa accccagtta gaaagacaaa gaaaaaaatg agcagagaac
+     1501 ttagaacaaa gtcaatcaag gttaggctga caccgtccga gttggagcaa ctcaagcaac
+     1561 ggcaggtagg cgataatcta gctaaatggg tgcgtgatgt ttgcttggct aatccaattc
+     1621 aagagcctaa gaaattaaaa cgacagtcaa aggttgtaag ggttgctggc cctgatttat
+     1681 tgagagagct tgcaaagatt gggggaaacc ttaatcagat tgcacgccat gctaacacct
+     1741 atgatgaccg catagagaaa ttaagagcgt ttagagcatt ggcgagcatt gaaagtcagc
+     1801 ttgatgaact tttggagcgt tacaagtgat tgtgaagttt ttcaagaaca agggtgcagg
+     1861 cagtgctaca gcgagcgtaa attacttgtt aggcaaggat agggataggc aaggggctag
+     1921 ggtgctacat ggcaatgcag agcttacagc acagcttgca gagagcctag agtttaaaca
+     1981 caaatatacc gttggttgtc tatcatttgc tgagcaggac aagctagacg agaacgctaa
+     2041 gcgtgaaatc atggcaagtt ttgagcgtac gctcatggca gggttaaacc aagaccgcta
+     2101 caacattttg tgggttgaac acaccgataa agaccgccta gagcttaatt ttttaatccc
+     2161 aaaggttgat ttgggcacag gcaaggcgat gaacccttac tttgacaaga ccgatagggg
+     2221 gcttgtagat gtgtggaaac aggtaattaa ctatgactat gggctacacg acccagacga
+     2281 ccccaagaac cgccaaacgc ttgtaaccgt caaagacctg ccaaagagta agcaagaatt
+     2341 taagcaagcc ctaacagcag ttttagagca gaaaatttta gccgatgaaa tcaaagacca
+     2401 tgcagacatc atcaaagagc tagaaaacat ggggctagaa atcgcacgga cgacaccaac
+     2461 cgcaatcagt atcaaagacc ctgatggggg gcgaaacata cgactaaagg gcgaaatcta
+     2521 tgagcagact ttcacagcta accaagcaac tgaacgagaa agccaacgag caagcgaaag
+     2581 ctacagaaat gagcttgaac agcgtatttc aagagttcga gacgaactta caagccgaat
+     2641 tgaagcaaag tcagcattca atgctacacg ctataaaaca atcccaagcc gagagcaaag
+     2701 cccaaatgaa caagctcatg gcatacaaga ccctagcagg ggtagcaatg gggattttgt
+     2761 tatcaatcct gatagcatta ggggcgttca gtctgtactt gggcaagaaa atagccacac
+     2821 agcaagggca attagacgat atacaacagg cgatagacaa cagcccccta caagccaaag
+     2881 cactaacgaa agtacaggta acggaacagg acggcaagat ttacatcgtc agcaagacga
+     2941 gcaaagccaa aacatggcaa aacaaagaca aacaacaaat catggagcta ccctaaatgt
+     3001 taaagccatt cctgaacgag tacgagcaat cgctacaaga gctagaacgc tacttgtcat
+     3061 cgctagagac ggaaaatcgg acgctcaagc gacagataga gccattacag cgacaaatag
+     3121 cggacttaga gaccgaaaac agcaagctaa cgaccgaaaa caacgaacag ttgaaattat
+     3181 tggagttgct aaaaatgcag gtgcaggaat tgaccaacat catgcagaac aggtaaggct
+     3241 acaacagcaa caggcacgcc aagcacgaca acagaccaaa gatgagccga aaaaattagg
+     3301 cttagaccgt taaaaagttc ttgttttgtc tttttaattg caatacaatg tattgcgaaa
+     3361 attatacatt aaggtgtaat cgatgagcga aaaagcccca aaaacagcta taacatttcg
+     3421 cattgacgaa agcctagcta agcaatttaa ggaaattgca gaagccaaca accgcactca
+     3481 gtcgctacta ctgcgtgatt ttattattga
+//
+
