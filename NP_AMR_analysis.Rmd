@@ -267,7 +267,9 @@ make_pair_panel_species <- function(wide_df,
                                     species_name,
                                     cohort_x,   # x-axis cohort
                                     cohort_y,   # y-axis cohort
-                                    point_colour) {
+                                    point_colour,
+                                    freq_range = NULL,
+                                    dispformula = ~ 1) {
   df_pair <- wide_df %>%
     dplyr::filter(Species == species_name) %>%
     dplyr::select(Species, Cluster, dplyr::all_of(c(cohort_x, cohort_y))) %>%
@@ -279,6 +281,14 @@ make_pair_panel_species <- function(wide_df,
       !!cohort_x := tidyr::replace_na(.data[[cohort_x]], 0),
       !!cohort_y := tidyr::replace_na(.data[[cohort_y]], 0)
     )
+
+  if (!is.null(freq_range)) {
+    df_pair <- df_pair %>%
+      dplyr::filter(
+        (.data[[cohort_x]] >= freq_range[1] & .data[[cohort_x]] <= freq_range[2]) |
+          (.data[[cohort_y]] >= freq_range[1] & .data[[cohort_y]] <= freq_range[2])
+      )
+  }
 
   n_pts <- nrow(df_pair)
   fit <- NULL
@@ -310,11 +320,23 @@ make_pair_panel_species <- function(wide_df,
     fit <- tryCatch(
       glmmTMB::glmmTMB(
         y_beta ~ x_logit,
+        dispformula = dispformula,
         data = model_df,
         family = glmmTMB::beta_family(link = "logit")
       ),
       error = function(e) NULL
     )
+    if ((is.null(fit) || !isTRUE(fit$sdr$pdHess)) && !identical(dispformula, ~ 1)) {
+      fit <- tryCatch(
+        glmmTMB::glmmTMB(
+          y_beta ~ x_logit,
+          dispformula = ~ 1,
+          data = model_df,
+          family = glmmTMB::beta_family(link = "logit")
+        ),
+        error = function(e) NULL
+      )
+    }
     if (!is.null(fit)) {
       coefs <- summary(fit)$coefficients$cond
       if ("x_logit" %in% rownames(coefs) && is.finite(coefs["x_logit", "Pr(>|z|)"])) {
@@ -448,7 +470,9 @@ plot_mcat_cluster_pairs_two_species <- function(mcat_strains_freq,
                                                 species_palette = c(species1 = "steelblue",
                                                                     species2 = "darkorange"),
                                                 drakenstein_name = "Drakenstein",
-                                                hist_on_diagonal = FALSE) {
+                                                hist_on_diagonal = FALSE,
+                                                freq_range = NULL,
+                                                dispformula = ~ 1) {
 
   wide_df <- make_cluster_freq_wide_species(mcat_strains_freq)
 
@@ -496,7 +520,9 @@ plot_mcat_cluster_pairs_two_species <- function(mcat_strains_freq,
           species_name = species1,
           cohort_x     = cx,
           cohort_y     = cy,
-          point_colour = species_palette[species1]
+          point_colour = species_palette[species1],
+          freq_range   = freq_range,
+          dispformula  = dispformula
         )
         p <- res$plot
         if (!is.null(res$model)) {
@@ -509,7 +535,9 @@ plot_mcat_cluster_pairs_two_species <- function(mcat_strains_freq,
           species_name = species2,
           cohort_x     = cx,
           cohort_y     = cy,
-          point_colour = species_palette[species2]
+          point_colour = species_palette[species2],
+          freq_range   = freq_range,
+          dispformula  = dispformula
         )
         p <- res$plot
         if (!is.null(res$model)) {
@@ -576,23 +604,217 @@ plot_mcat_cluster_pairs_two_species <- function(mcat_strains_freq,
 }
 
 #' Run performance::check_model() diagnostics on all fitted pairwise beta GLMs
+#' and combine all diagnostic panels from the same analysis onto a single A4 page.
 #'
 #' @param plot_obj Plot object returned by `plot_mcat_cluster_pairs_two_species()`.
-#' @return Invisibly returns the named list of `check_model` objects.
-check_pairwise_beta_models <- function(plot_obj) {
+#' @param title Overall title for the combined A4 diagnostic figure.
+#' @param x_label Optional x-axis label for the response variable (e.g. `"Strain frequency"`
+#'   or `"Gene frequency"`), replacing the internal `y_beta` label.
+#' @param ncol_models Number of model pairs to place per row (default 2 on A4 portrait).
+#' @param base_size Base font size (pt) for compact subpanels.
+#' @return Combined A4 ggplot/cowplot object with the named list of raw
+#'   `check_model` objects attached as `attr(x, "checks")`.
+check_pairwise_beta_models <- function(plot_obj,
+                                       title = "Pairwise Beta GLM Diagnostics",
+                                       x_label = NULL,
+                                       ncol_models = 2L,
+                                       base_size = 6.5) {
   models <- attr(plot_obj, "models")
   if (is.null(models) || length(models) == 0L) {
     message("No fitted pairwise beta GLMs found.")
-    return(invisible(list()))
+    return(invisible(NULL))
   }
 
-  checks <- lapply(names(models), function(nm) {
-    cm <- performance::check_model(models[[nm]])
-    print(plot(cm) + patchwork::plot_annotation(title = nm))
-    cm
-  })
-  names(checks) <- names(models)
-  invisible(checks)
+  # Group models by species prefix (preserving relative order within each species)
+  species_prefix <- sub(":.*$", "", names(models))
+  ordered_names <- names(models)[order(factor(species_prefix, levels = unique(species_prefix)))]
+
+  format_model_header <- function(nm) {
+    if (grepl(":", nm, fixed = TRUE)) {
+      sp <- trimws(sub(":.*$", "", nm))
+      sp <- sub("^Moraxella catarrhalis$", "M. catarrhalis", sp)
+      sp <- sub("^Haemophilus influenzae$", "H. influenzae", sp)
+      comp <- sub("^[^:]+:", "", nm)
+      bquote(bolditalic(.(sp)) * bold(.(paste0(":", comp))))
+    } else {
+      bquote(bold(.(nm)))
+    }
+  }
+
+  checks <- list()
+  model_grobs <- list()
+  guide_notes <- character(0)
+  shared_legend <- NULL
+
+  for (nm in ordered_names) {
+    m <- models[[nm]]
+    cm <- suppressMessages(performance::check_model(m))
+    # Use Silverman's rule ("nrd0") so zero-IQR responses (e.g. >75% absent strains)
+    # fall back to SD instead of bw.nrd() returning 0 and producing a blank PP-check
+    if (!is.null(cm$PP_CHECK)) {
+      attr(cm$PP_CHECK, "bandwidth") <- "nrd0"
+    }
+    # For glmmTMB Beta GLMs, performance::check_model() divides raw response residuals
+    # by scalar sigma (phi) without dividing out sqrt(mu * (1 - mu)); replace with
+    # true Pearson residuals so Beta mean-variance scaling and dispformula are respected
+    if (!is.null(cm$HOMOGENEITY) && inherits(m, "glmmTMB")) {
+      pear_res <- tryCatch(stats::residuals(m, type = "pearson"), error = function(e) NULL)
+      if (!is.null(pear_res) && length(pear_res) == nrow(cm$HOMOGENEITY) && all(is.finite(pear_res))) {
+        cm$HOMOGENEITY$y <- sqrt(abs(pear_res))
+      }
+    }
+    checks[[nm]] <- cm
+    sub_plots <- suppressMessages(plot(cm, panel = FALSE))
+    if (inherits(sub_plots, "ggplot") && !inherits(sub_plots, "patchwork")) {
+      sub_plots <- list(sub_plots)
+    } else {
+      sub_plots <- as.list(sub_plots)
+    }
+
+    cleaned_panels <- lapply(seq_along(sub_plots), function(k) {
+      sp <- sub_plots[[k]]
+      ttl <- sp$labels$title
+      sub <- sp$labels$subtitle
+      if (!is.null(ttl) && nzchar(ttl) && !is.null(sub) && nzchar(sub)) {
+        note <- paste0(ttl, ": ", sub)
+        if (!(note %in% guide_notes)) {
+          guide_notes <<- c(guide_notes, note)
+        }
+      }
+
+      # Extract the Posterior Predictive Check legend once for the bottom of the page
+      if (is.null(shared_legend) && identical(ttl, "Posterior Predictive Check")) {
+        leg_plot <- suppressMessages(
+          sp +
+            theme(
+              legend.position = "bottom",
+              legend.direction = "horizontal",
+              legend.title = element_blank(),
+              legend.text = element_text(size = base_size + 1),
+              legend.key.size = grid::unit(0.35, "cm"),
+              legend.margin = margin(0, 0, 0, 0),
+              legend.box.margin = margin(0, 0, 0, 0)
+            )
+        )
+        leg_comp <- cowplot::get_plot_component(leg_plot, "guide-box-bottom", return_all = TRUE)
+        if (inherits(leg_comp, "list") && length(leg_comp) > 0L) {
+          shared_legend <<- leg_comp[[1]]
+        } else if (!is.null(leg_comp)) {
+          shared_legend <<- leg_comp
+        }
+      }
+
+      x_lab <- sp$labels$x
+      if (!is.null(x_label) && nzchar(x_label) &&
+          (identical(ttl, "Posterior Predictive Check") || identical(x_lab, "y_beta"))) {
+        x_lab <- x_label
+      }
+
+      # Remove verbose per-panel subtitles (shown once in the figure header) to prevent
+      # wrapping across neighbouring panels or cropping, and limit x-ticks to avoid overlap
+      suppressMessages(
+        sp +
+          labs(
+            title = ttl,
+            subtitle = NULL,
+            x = x_lab
+          ) +
+          scale_x_continuous(
+            breaks = scales::breaks_pretty(n = 4),
+            guide = ggplot2::guide_axis(check.overlap = TRUE)
+          ) +
+          scale_y_continuous(breaks = scales::breaks_pretty(n = 4)) +
+          theme(
+            plot.title = element_text(
+              size = base_size, face = "plain", hjust = 0.5,
+              margin = margin(b = 1.5), colour = "grey20"
+            ),
+            plot.subtitle = element_blank(),
+            axis.title.x = element_text(size = base_size - 0.5, margin = margin(t = 1)),
+            axis.title.y = element_text(size = base_size - 0.5, margin = margin(r = 2)),
+            axis.text = element_text(size = base_size - 1.2),
+            legend.position = "none",
+            plot.margin = margin(t = 1.5, r = 5, b = 1.5, l = 4, unit = "pt")
+          )
+      )
+    })
+
+    pair_row <- cowplot::plot_grid(
+      plotlist = cleaned_panels,
+      nrow = 1,
+      align = "h",
+      axis = "tb"
+    )
+
+    header_strip <- cowplot::ggdraw() +
+      cowplot::draw_label(
+        format_model_header(nm),
+        size = base_size + 0.8,
+        x = 0.5, hjust = 0.5,
+        colour = "grey10"
+      )
+
+    model_block <- cowplot::plot_grid(
+      header_strip,
+      pair_row,
+      ncol = 1,
+      rel_heights = c(0.16, 1)
+    ) +
+      theme(
+        plot.background = element_rect(colour = "grey82", fill = "white", linewidth = 0.35),
+        plot.margin = margin(t = 2, r = 2.5, b = 2, l = 2.5, unit = "pt")
+      )
+
+    model_grobs[[nm]] <- model_block
+  }
+
+  n_models <- length(model_grobs)
+  ncol_use <- min(as.integer(ncol_models), n_models)
+  grid_body <- cowplot::plot_grid(
+    plotlist = model_grobs,
+    ncol = ncol_use
+  )
+
+  # Place each unique diagnostic guide subtitle on its own line in the page header
+  subtitle_wrapped <- paste(
+    vapply(guide_notes, function(x) stringr::str_wrap(x, width = 115), character(1)),
+    collapse = "\n"
+  )
+
+  title_grob <- cowplot::ggdraw() +
+    cowplot::draw_label(
+      title,
+      fontface = "bold",
+      size = base_size + 4.5,
+      x = 0.5, y = 0.74, hjust = 0.5, vjust = 0.5
+    ) +
+    cowplot::draw_label(
+      subtitle_wrapped,
+      size = base_size + 0.4,
+      colour = "grey30",
+      x = 0.5, y = 0.25, hjust = 0.5, vjust = 0.5,
+      lineheight = 1.1
+    )
+
+  parts <- list(title_grob, grid_body)
+  rel_h <- c(0.052, 1)
+  if (!is.null(shared_legend)) {
+    parts <- c(parts, list(shared_legend))
+    rel_h <- c(rel_h, 0.028)
+  }
+
+  combined <- cowplot::plot_grid(
+    plotlist = parts,
+    ncol = 1,
+    rel_heights = rel_h
+  ) +
+    theme(
+      plot.background = element_rect(fill = "white", colour = NA),
+      plot.margin = margin(t = 6, r = 6, b = 6, l = 6, unit = "pt")
+    )
+
+  attr(combined, "checks") <- checks
+  combined
 }
 
 process_gene_frequencies <- function(df,m_df) {
@@ -1311,7 +1533,7 @@ We used total length and N50 of each genomes to find quality of genomes with bas
 
 ```{r, plot-genome assembly, include=TRUE}
 
-ggplot(data = sample_assemblies_df) + 
+(assembly_qc_plot <- ggplot(data = sample_assemblies_df) + 
   geom_point(aes
              (x = `Total length`, 
                y = N50, 
@@ -1323,7 +1545,7 @@ ggplot(data = sample_assemblies_df) +
   scale_x_log10() + 
   ylab(expression(N[50]~"(bp)")) +
   xlab("Total length (bp)") +
-  theme(legend.position = "bottom")
+  theme(legend.position = "bottom"))
                                             
 ```
 
@@ -1337,7 +1559,7 @@ high_quality_assemblies_df <-
            (`Total length` > minimum_length & 
               `Total length` < maximum_length))
 
-ggplot(data = sample_assemblies_df) + 
+(assembly_qc_zoomed_plot <- ggplot(data = sample_assemblies_df) + 
   geom_point(aes
              (x = `Total length`, 
                y = N50, colour = Species)) + 
@@ -1345,7 +1567,7 @@ ggplot(data = sample_assemblies_df) +
                             maximum_length), linetype = 2) +
   geom_hline(yintercept = n50_threshold, linetype = 2) + 
   scale_colour_manual(values = species_palette) +
-  xlim(0.9*minimum_length,1.1*maximum_length)
+  xlim(0.9*minimum_length,1.1*maximum_length))
 
 ```
 
@@ -1426,14 +1648,14 @@ species_sample_df <-
     dplyr::ungroup()
 
 # Plot species matches
-ggplot(species_sample_df,
+(bracken_species_heatmap_plot <- ggplot(species_sample_df,
        aes(x = Detected_species,
            y = npg_run_id,
            fill = matches+0.5)) +
   geom_tile() +
   facet_grid(Expected_species ~., scales = "free_y") +
   scale_fill_continuous(trans = "log10") +
-  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1))
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1)))
 
 ```
 
@@ -1445,7 +1667,7 @@ The single isolate sequences of *M. catarrhalis* and *H. influenzae* should cont
 
 species_proportion_threshold <- 0.66
 
-ggplot(species_sample_df %>% 
+(bracken_species_prop_plot <- ggplot(species_sample_df %>% 
         dplyr::select(npg_run_id,
                       Description,
                       Expected_species,
@@ -1457,7 +1679,7 @@ ggplot(species_sample_df %>%
   ) +
   geom_violin()+
   geom_hline(yintercept = species_proportion_threshold, linetype = "dashed", color = "red") +
-  labs(x = "Species", y = "Proportion of matches to the same species")
+  labs(x = "Species", y = "Proportion of matches to the same species"))
 
 ```
 
@@ -1467,7 +1689,7 @@ Bracken only matched 60-75% of the reads from many *M. catarrhalis* datasets to 
 
 genus_proportion_threshold <- 0.95
 
-ggplot(species_sample_df %>% 
+(bracken_genus_prop_plot <- ggplot(species_sample_df %>% 
         dplyr::select(npg_run_id,
                       Description,
                       Expected_species,
@@ -1479,7 +1701,7 @@ ggplot(species_sample_df %>%
   ) +
   geom_violin()+
   geom_hline(yintercept = genus_proportion_threshold, linetype = "dashed", color = "red") +
-  labs(x = "Species", y = "Proportion of matches to the same genus")
+  labs(x = "Species", y = "Proportion of matches to the same genus"))
 
 ```
 
@@ -1582,7 +1804,7 @@ write.table(Hflu_filter,
 
 ```{r Moraxella in each country and each year}
 
-ggplot(filtering_criteria_df %>% 
+(qc_pass_counts_by_country_plot <- ggplot(filtering_criteria_df %>% 
          dplyr::filter(all_ok) %>% 
          dplyr::group_by(Expected_species,Country) %>% 
          dplyr::summarise(n = n_distinct(npg_run_id)) %>% 
@@ -1595,7 +1817,7 @@ ggplot(filtering_criteria_df %>%
     position = position_dodge(width = 0.9),
     vjust = -0.3, size = 3
     ) +
-  facet_wrap(~Expected_species)
+  facet_wrap(~Expected_species))
 
 ```
 
@@ -1672,9 +1894,9 @@ write.table(mcat_non_seroSensitive_list,
             col.names = FALSE,
             row.names = FALSE)
 
-ggplot(mcat_categorisation,
+(mcat_sero_categorisation_plot <- ggplot(mcat_categorisation,
        aes(x = Label)) +
-  geom_bar()
+  geom_bar())
 
 ```
 
@@ -2029,7 +2251,7 @@ Hflu_genes_amr <-
               percent_present = (Present /Total) * 100, 
               .groups = "drop")
 
-ggplot(Hflu_genes_amr, aes(x = Resistant_gene, y = Cohort, fill = percent_present)) +
+(hflu_amr_prevalence_plot <- ggplot(Hflu_genes_amr, aes(x = Resistant_gene, y = Cohort, fill = percent_present)) +
   geom_tile(color = "black") +
   prevalence_fill_scale(sigma = 0.1) +
   labs(
@@ -2040,7 +2262,7 @@ ggplot(Hflu_genes_amr, aes(x = Resistant_gene, y = Cohort, fill = percent_presen
   theme(
     axis.text.x = element_text(angle = 40, hjust = 1),
     panel.grid = element_blank()
-  )
+  ))
 
 ```
 
@@ -2062,7 +2284,7 @@ Mcat_genes_amr <-
             .groups = "drop")
 
 
-ggplot(Mcat_genes_amr, aes(x = Resistant_gene, y = Cohort, fill = percent_present)) +
+(mcat_amr_prevalence_plot <- ggplot(Mcat_genes_amr, aes(x = Resistant_gene, y = Cohort, fill = percent_present)) +
   geom_tile(color = "black") +
   prevalence_fill_scale(sigma = 0.1) +
   labs(
@@ -2073,7 +2295,7 @@ ggplot(Mcat_genes_amr, aes(x = Resistant_gene, y = Cohort, fill = percent_presen
   theme(
     axis.text.x = element_text(angle = 40, hjust = 1),
     panel.grid = element_blank()
-  )
+  ))
 
 ```
 
@@ -2095,7 +2317,7 @@ amr_comparison_df <-
     dplyr::mutate(dplyr::across(c(Mcat_percent,Hflu_percent),~dplyr::if_else(is.na(.x),0,.x))) %>% 
     dplyr::filter(Mcat_percent > 0.0 | Hflu_percent > 0.0)
 
-ggplot(amr_comparison_df,
+(amr_species_comparison_plot <- ggplot(amr_comparison_df,
        aes(x = Mcat_percent,
            y = Hflu_percent)
 ) +
@@ -2106,7 +2328,7 @@ ggplot(amr_comparison_df,
   #                           force_pull = 0.1,
   #                           size = 3,
   #                           max.overlaps = 20) +
-  facet_wrap(~Cohort)
+  facet_wrap(~Cohort))
 
 ```
 
@@ -2132,7 +2354,7 @@ Hflu_serotype_percent <-
     ) |> 
     dplyr::mutate(serotype = gsub("_"," ",serotype))
   
-ggplot(
+(hflu_serotype_prevalence_plot <- ggplot(
   Hflu_serotype_percent,
   aes(x = serotype, y = Cohort, fill = percent_serotype)
 ) +
@@ -2145,7 +2367,7 @@ ggplot(
   labs(
     x = "Serotypes",
     y = "Locations"
-  )
+  ))
 
 ```
 
@@ -2168,7 +2390,7 @@ Hflu_strains_freq <- Hflu_strains %>%
   group_by(Cohort) %>% 
   mutate(Frequency = (strains_count / sum(strains_count) *100))
 
-ggplot(Hflu_strains_freq, 
+(hflu_strain_freq_bar_plot <- ggplot(Hflu_strains_freq, 
        aes(x = Cluster, 
            y = Frequency, 
            fill = Cohort)) + 
@@ -2178,14 +2400,14 @@ ggplot(Hflu_strains_freq,
   labs(title = "H. influenzae strain frequencies\nby cohort", 
        x = "Cluster", 
        y = "Frequency", 
-       fill = "Cohort")
+       fill = "Cohort"))
 ```
 
 ### Compare strain frequencies between locations
 
 ``` {r Compare strain frequencies across locations}
 
-p <- plot_mcat_cluster_pairs_two_species(
+(strain_freq_pairs_plot <- plot_mcat_cluster_pairs_two_species(
   dplyr::bind_rows(
     process_strain_frequencies(Mcat_microreact_df) %>% 
       dplyr::mutate(Species = "Moraxella catarrhalis"),
@@ -2196,11 +2418,17 @@ p <- plot_mcat_cluster_pairs_two_species(
   species2 = "Haemophilus influenzae",
   species_palette = species_palette,
   drakenstein_name = "Drakenstein"
-)
+))
 
-p
+```
 
-check_pairwise_beta_models(p)
+``` {r Check pairwise beta models for strain frequencies, fig.width=8.27, fig.height=11.69}
+
+(strain_beta_check_plot <- check_pairwise_beta_models(
+  strain_freq_pairs_plot,
+  title = "Pairwise Beta GLM Diagnostics: Strain Frequencies",
+  x_label = "Strain frequency"
+))
 
 ```
 
@@ -2290,10 +2518,10 @@ if (identical(Sys.getenv("CI"), "true")) {
 
 ```{r Hflu pangenome curve}
 
-plot_pangenome_curve(
+(hflu_pangenome_curve_plot <- plot_pangenome_curve(
   Hinflu_gene_preabsence,
   n_samples = 100
-)
+))
 
 ```
 
@@ -2372,10 +2600,10 @@ if (identical(Sys.getenv("CI"), "true")) {
 
 ```{r Mcat pangenome curve}
 
-plot_pangenome_curve(
+(mcat_pangenome_curve_plot <- plot_pangenome_curve(
   Mcat_gene_preabsence,
   n_samples = 100
-)
+))
 
 ```
 
@@ -2383,7 +2611,7 @@ plot_pangenome_curve(
 
 ``` {r Compare gene frequencies across locations}
 
-p <- plot_mcat_cluster_pairs_two_species(
+(gene_freq_pairs_plot <- plot_mcat_cluster_pairs_two_species(
   dplyr::bind_rows(
     Mcat_gene_preabsence %>% 
       process_gene_frequencies(Mcat_microreact_df)  %>% 
@@ -2396,12 +2624,20 @@ p <- plot_mcat_cluster_pairs_two_species(
   species2 = "Haemophilus influenzae",
   species_palette = species_palette,
   drakenstein_name = "Drakenstein",
-  hist_on_diagonal = TRUE
-)
+  hist_on_diagonal = TRUE,
+  freq_range = c(0.05, 0.95),
+  dispformula = ~ x_logit + I(x_logit^2)
+))
 
-p
+```
 
-check_pairwise_beta_models(p)
+``` {r Check pairwise beta models for gene frequencies, fig.width=8.27, fig.height=11.69}
+
+(gene_beta_check_plot <- check_pairwise_beta_models(
+  gene_freq_pairs_plot,
+  title = "Pairwise Beta GLM Diagnostics: Gene Frequencies (5%-95%)",
+  x_label = "Gene frequency"
+))
 
 ```
 
@@ -2582,9 +2818,9 @@ if (length(setdiff(unique(plasmid_clustering_df$npg_run_id),c(expected_hflu,expe
 }
 
 # Plot size range
-ggplot(plasmid_clustering_df,
+(plasmid_size_density_plot <- ggplot(plasmid_clustering_df,
        aes(x = size)) +
-  geom_density()
+  geom_density())
 
 ```
 
@@ -2592,7 +2828,7 @@ We plot the plasmids by size and sequence similarity:
 
 ``` {r Colour by size}
 
-ggplot(
+(plasmid_tsne_size_plot <- ggplot(
   plasmid_clustering_df |>
     dplyr::filter(
       !is.na(tsne1D), !is.na(tsne2D),
@@ -2603,7 +2839,7 @@ ggplot(
     y      = tsne2D,
     colour = size
   )
-) + geom_point()
+) + geom_point())
 
 ```
 
@@ -2618,11 +2854,11 @@ dist_df <- compute_pairwise_distances(plasmid_clustering_df)
 plasmid_dist_threshold <- 4
 
 # Look at pairwise distances
-ggplot(dist_df,
+(plasmid_pairwise_dist_plot <- ggplot(dist_df,
        aes(x = euclidean_dist,
            colour = same_cluster)) +
   geom_density() +
-  geom_vline(colour = "red", linetype = 2, xintercept = plasmid_dist_threshold)
+  geom_vline(colour = "red", linetype = 2, xintercept = plasmid_dist_threshold))
 
 ```
 
@@ -2632,12 +2868,12 @@ ggplot(dist_df,
 # Compare by size differences
 plasmid_size_threshold <- 2500
 
-ggplot(dist_df,
+(plasmid_size_diff_plot <- ggplot(dist_df,
        aes(x = size_diff,
            colour = same_cluster)) +
   geom_density() +
   scale_x_log10() +
-  geom_vline(colour = "red", linetype = 2, xintercept = plasmid_size_threshold)
+  geom_vline(colour = "red", linetype = 2, xintercept = plasmid_size_threshold))
 
 ```
 
@@ -2798,7 +3034,7 @@ plot_df <- plasmid_reclustering_df |>
 
 
 
-ggplot(
+(plasmid_reclustering_tsne_plot <- ggplot(
   plot_df |>
    dplyr::filter(
      !is.na(tsne1D), !is.na(tsne2D),
@@ -2857,7 +3093,7 @@ ggrepel::geom_label_repel(
   nudge_x            = cluster_centroids$nudge_x * 1,
   nudge_y            = cluster_centroids$nudge_y * 1
 ) +
-  scale_colour_manual(values = species_palette)
+  scale_colour_manual(values = species_palette))
 
 ```
 
@@ -2897,7 +3133,7 @@ plasmid_counts <- plasmid_reclustering_df %>%
          percent_plasmids = 100 * n / total_plasmid) %>%
   ungroup()
 
-ggplot(plasmid_counts, 
+(plasmid_cohort_distribution_plot <- ggplot(plasmid_counts, 
        aes(x = Cohort, y = plasmid_name, fill = percent_plasmids)) + 
   geom_tile(color = "grey85", linewidth = 0.3) + 
   scale_fill_viridis(option = "magma", direction = 1) + 
@@ -2908,7 +3144,7 @@ ggplot(plasmid_counts,
     strip.text = element_text(size = 11, face = "bold"),
     panel.grid = element_blank(),
     panel.border = element_rect(color = "black", fill = NA))+ 
-  labs(title = "Plasmids Distribution Across Cohorts", x = "Cohort", y = "Plasmid", fill = "percent of plasmids")
+  labs(title = "Plasmids Distribution Across Cohorts", x = "Cohort", y = "Plasmid", fill = "percent of plasmids"))
                           
 ```
 
@@ -2921,7 +3157,7 @@ Hflu_plasmid_resistance_prop_df <-
                                 amr_cols = amr_col_names,
                                 plasmid_cols = plasmid_cluster_col_names)
 
-ggplot(Hflu_plasmid_resistance_prop_df,
+(hflu_plasmid_resistance_plot <- ggplot(Hflu_plasmid_resistance_prop_df,
        aes(x = Plasmid, 
            y = `Resistance gene`, 
            fill = proportion)) +
@@ -2935,7 +3171,7 @@ ggplot(Hflu_plasmid_resistance_prop_df,
   theme(
     axis.text.x = element_text(angle = 45, hjust = 1),
     panel.grid = element_blank()
-  )
+  ))
 
 ```
 
@@ -2948,7 +3184,7 @@ Mcat_plasmid_resistance_prop_df <-
                                 amr_cols = amr_col_names,
                                 plasmid_cols = plasmid_cluster_col_names)
 
-ggplot(Mcat_plasmid_resistance_prop_df,
+(mcat_plasmid_resistance_plot <- ggplot(Mcat_plasmid_resistance_prop_df,
        aes(x = Plasmid, 
            y = `Resistance gene`, 
            fill = proportion)) +
@@ -2962,7 +3198,7 @@ ggplot(Mcat_plasmid_resistance_prop_df,
   theme(
     axis.text.x = element_text(angle = 45, hjust = 1),
     panel.grid = element_blank()
-  )
+  ))
 
 ```
 
@@ -3012,7 +3248,7 @@ ac411_legend <- cowplot::get_legend(
   plot_plasmid_function("46321_1_275_plasmid_AC411.tsv", title_str = "pAC411", show_legend = TRUE) +
     theme(legend.position = "bottom")
 )
-cowplot::plot_grid(ac411_grid, ac411_legend, ncol = 1, rel_heights = c(1, 0.16))
+(pAC411_plot <- cowplot::plot_grid(ac411_grid, ac411_legend, ncol = 1, rel_heights = c(1, 0.16)))
 
 ```
 
@@ -3027,7 +3263,7 @@ Structurally, the 63 complete `pAB778` plasmids divide cleanly by *M. catarrhali
 
 ``` {r Plot AB778 plasmids by gggenes after ran bakta}
 
-plot_plasmid_function("SAMEA4620300_plasmid_AB778.tsv", title_str = "pAB778")
+(pAB778_plot <- plot_plasmid_function("SAMEA4620300_plasmid_AB778.tsv", title_str = "pAB778"))
 
 ```
 
@@ -3156,7 +3392,7 @@ ab778_comp_names <- list(
   "pLQ510_NC_011131_rot"           = "atop(italic(M.~catarrhalis)~\"E22\",\"pLQ510 (12.1 kb)\")"
 )
 
-plot_locus_comparison(
+(pLQ510_vs_pAB778_plot <- plot_locus_comparison(
   dplyr::bind_rows(ab778_ss_seqs, ab778_sr_seqs, plq510_rot_seqs),
   ab778_comp_feats,
   ab778_comp_links,
@@ -3169,7 +3405,7 @@ plot_locus_comparison(
   gc_window = 250L,
   gc_nudge_y = 1.15,
   sync = FALSE
-)
+))
 
 ```
 
@@ -3182,7 +3418,7 @@ The six `pAG261` representatives (`pAG261_9`, `pAG261_10`, `pAG261_11`, `pAG261_
 ##### pAG261_9
 
 ```{r plot the selected AG261 plasmid by gggenes}
-plot_plasmid_function("46321_1#343_plasmid_AG261.tsv", title_str = "pAG261_9")
+(pAG261_9_plot <- plot_plasmid_function("46321_1#343_plasmid_AG261.tsv", title_str = "pAG261_9"))
 #plot_plasmid_function("46321_1#115_plasmid_AG261.tsv", title_str = "pAG261_9")
 #plot_plasmid_function("46736_1#152_plasmid_AG261.tsv", title_str = "pAG261_9")
 #plot_plasmid_function("47195_1#132_plasmid_AG261.tsv", title_str = "pAG261_9")
@@ -3191,20 +3427,20 @@ plot_plasmid_function("46321_1#343_plasmid_AG261.tsv", title_str = "pAG261_9")
 ##### pAG261_10
 
 ```{r plot AG261_10 plasmid by gggenes}
-plot_plasmid_function("46321_2#278_plasmid_AG261.tsv", title_str = "pAG261_10")
+(pAG261_10_plot <- plot_plasmid_function("46321_2#278_plasmid_AG261.tsv", title_str = "pAG261_10"))
 ```
 
 ##### pAG261_14
 
 ```{r plot the selected AG261_14 plasmid by gggenes}
-plot_plasmid_function("SAMEA4620371_plasmid_AG261.tsv", title_str = "pAG261_14")
+(pAG261_14_plot <- plot_plasmid_function("SAMEA4620371_plasmid_AG261.tsv", title_str = "pAG261_14"))
 ```
 
 ##### pAG261_17
 
 ```{r plot gggenes of selected AG261_17 plasmid}
 
-plot_plasmid_function("SAMEA4620430_plasmid_AG261.tsv", title_str = "pAG261_17")
+(pAG261_17_plot <- plot_plasmid_function("SAMEA4620430_plasmid_AG261.tsv", title_str = "pAG261_17"))
 
 ```
 
@@ -3212,14 +3448,14 @@ plot_plasmid_function("SAMEA4620430_plasmid_AG261.tsv", title_str = "pAG261_17")
 
 ```{r import AG261_20 plasmid from bakta tool analysis and plot by gggenes}
 
-plot_plasmid_function("SAMEA4621056_plasmid_AG261.tsv", title_str = "pAG261_20")
+(pAG261_20_plot <- plot_plasmid_function("SAMEA4621056_plasmid_AG261.tsv", title_str = "pAG261_20"))
 
 ```
 
 ##### pAG261_11
 
 ```{r plot AG261_11 plasmid by gggenes}
-plot_plasmid_function("46321_1#151_plasmid_AG261.tsv", title_str = "pAG261_11")
+(pAG261_11_plot <- plot_plasmid_function("46321_1#151_plasmid_AG261.tsv", title_str = "pAG261_11"))
 ```
 
 Rotating `pAG261_9` (`46321_1#343`, offset 4,295 bp), reference `CP018060.1` (`M. catarrhalis` CCRI-195ME, offset 37,016 bp), and the divergent `pAG261_11` variant (`46321_1#151`, reverse-complement, offset 5,179 bp) to the conserved intergenic anchor upstream of `parB`/`soj` confirms **99.97–99.98%** identity between `pAG261_9` and `CP018060` across the ~40 kb plasmid, while showing that `pAG261_11` shares the F-type T4SS transfer operon (95.3–98.2% identity) and `traD`/`mobF` region (~89% identity) alongside a divergent replication/partitioning module carrying a PemK/MazF–AbrB/MazE toxin–antitoxin system:
@@ -3329,7 +3565,7 @@ ag261_comp_names <- list(
   "46321_1_151_plasmid_AG261_rot" = "atop(italic(M.~catarrhalis),\"pAG261_11 (40.7 kb)\")"
 )
 
-plot_locus_comparison(
+(pAG261_vs_CP018060_plot <- plot_locus_comparison(
   dplyr::bind_rows(ag261_9_seqs, cp018060_seqs, ag261_11_seqs),
   ag261_comp_feats,
   ag261_comp_links,
@@ -3342,7 +3578,7 @@ plot_locus_comparison(
   gc_window = 500L,
   gc_nudge_y = 1.15,
   sync = FALSE
-)
+))
 
 ```
 
@@ -3357,7 +3593,7 @@ MOB-suite typing identifies the `pAF100` cluster as the **`ICEHin1056`** integra
 This 6-contig representative (58 features) captures both the conjugative ICE transfer backbone (`traX`, `virB7`, `traD`, `traG`, `tnpA`) and the broadest antimicrobial resistance repertoire in the `pAF100` group: `blaTEM-1` (with `tnpR`), `sul2`, `aph(3'')-Ib`, `aph(6)-Id`, and `repA` on contig 2; the `tet(B)`/`tetR(B)`/`tetC`/`tetD` tetracycline-resistance locus alongside `arsR`, `aCTx2`, and `hmoA` on contig 3; `catA2` chloramphenicol acetyltransferase on contig 4; and `RNA-OUT`/IS5 `ISKpn13` on contigs 5–6.
 
 ```{r plot AF100_6 plasmid by gggenes}
-plot_plasmid_function("36812_2_245_plasmid_AF100.tsv", title_str = "pAF100_6")
+(pAF100_6_plot <- plot_plasmid_function("36812_2_245_plasmid_AF100.tsv", title_str = "pAF100_6"))
 
 ```
 
@@ -3366,7 +3602,7 @@ plot_plasmid_function("36812_2_245_plasmid_AF100.tsv", title_str = "pAF100_6")
 This 4-contig representative (72 features) encodes the full ICE replication, partitioning, and conjugative transfer region (`traX`, `virB7`, `traD`, `traG`, `mobH`, `dnaB`, DNA topoisomerase, `STY4528`/`STY4534`, antirestriction protein, adenine methyltransferase, `AbiEii/AbiGii` toxin, `trnL`) together with `blaTEM-1` (`tnpA`/`tnpR`) on contig 1, the `tet(B)`/`tetR(B)`/`tetC`/`tetD`–`arsR`–`aCTx2`–`hmoA` cassette on contig 2, and `catA2` (`ISAeca1`) on contig 3, while lacking the `sul2`/`aph(3'')-Ib`/`aph(6)-Id` cluster.
 
 ```{r plot gggenes for AF100_1 plasmid}
-plot_plasmid_function("36774_2_244_plasmid_AF100.tsv", title_str = "pAF100_1")
+(pAF100_1_plot <- plot_plasmid_function("36774_2_244_plasmid_AF100.tsv", title_str = "pAF100_1"))
 ```
 
 ##### pAF100_16
@@ -3374,7 +3610,7 @@ plot_plasmid_function("36774_2_244_plasmid_AF100.tsv", title_str = "pAF100_1")
 This 3-contig assembly (47 features) shares the same multidrug-resistance profile as `pAF100_1`, combining the ICE conjugative transfer region and `blaTEM-1` (`tnpA`/`tnpR`) plus an adenine methyltransferase on contig 1 with the `tet(B)`/`tetR(B)`/`tetC`/`tetD`–`arsR`–`aCTx2`–`hmoA` cassette on contig 2 and `catA2` on contig 3.
 
 ```{r plot gggenes for AF100_16 new plasmid name}
-plot_plasmid_function("46358_2_81_plasmid_AF100.tsv", title_str = "pAF100_16")
+(pAF100_16_plot <- plot_plasmid_function("46358_2_81_plasmid_AF100.tsv", title_str = "pAF100_16"))
 ```
 
 ##### pAF100_19
@@ -3382,7 +3618,7 @@ plot_plasmid_function("46358_2_81_plasmid_AF100.tsv", title_str = "pAF100_16")
 This 4-contig representative (42 features) likewise encodes the ICE conjugative transfer region (`traX`, `virB7`, `traD`, `traG`, `RNA-OUT`, contig 1) alongside `tet(B)`/`tetR(B)`/`tetC`/`tetD`–`arsR`–`aCTx2`–`hmoA` (contig 2), `catA2` (contig 3), and `blaTEM-1` (contig 4).
 
 ```{r plot AF_100_19 new plasmid name by gggenes}
-plot_plasmid_function("46358_2_63_plasmid_AF100.tsv", title_str = "pAF100_19")
+(pAF100_19_plot <- plot_plasmid_function("46358_2_63_plasmid_AF100.tsv", title_str = "pAF100_19"))
 ```
 
 ##### pAF100_23
@@ -3390,7 +3626,7 @@ plot_plasmid_function("46358_2_63_plasmid_AF100.tsv", title_str = "pAF100_19")
 This 3-contig assembly (34 features) carries the ICE conjugative transfer module (`traX`, `virB7`, `traD`, `traG`, Tn3 transposase, contig 1) together with `tet(B)`/`tetR(B)`/`tetC`/`tetD`–`arsR`–`aCTx2`–`hmoA` (contig 2) and `catA2` (contig 3), lacking `blaTEM-1` and `sul2`/`aph`.
 
 ```{r plot new AF100_23 plasmid by gggenes}
-plot_plasmid_function("46472_2_222_plasmid_AF100.tsv", title_str = "pAF100_23")
+(pAF100_23_plot <- plot_plasmid_function("46472_2_222_plasmid_AF100.tsv", title_str = "pAF100_23"))
 ```
 
 ##### pAF100_25
@@ -3398,7 +3634,7 @@ plot_plasmid_function("46472_2_222_plasmid_AF100.tsv", title_str = "pAF100_23")
 This 3-contig assembly (42 features) links the `tet(B)`/`tetR(B)`/`tetC`/`tetD`–`arsR`–`aCTx2`–`hmoA` resistance cassette (flanked by IS10R/`RNA-OUT`) directly to the ICE replication/partitioning module (`STY4534`, `STY4528`, `dnaB`, DNA topoisomerase) and flanking chromosomal housekeeping/tRNA genes (`trnL`–`trnP`, `pgsA`, `metC`, `mpl`, `znuA`, `tcdA`, `mltA`, `rlmL`) on contig 1, accompanied by `catA2` on contig 2 and IS5 `ISKpn13` on contig 3.
 
 ```{r plot AF100_25 plasmid name by gggenes}
-plot_plasmid_function("36985_1_44_plasmid_AF100.tsv", title_str = "pAF100_25")
+(pAF100_25_plot <- plot_plasmid_function("36985_1_44_plasmid_AF100.tsv", title_str = "pAF100_25"))
 ```
 
 ##### pAF100_7
@@ -3406,7 +3642,7 @@ plot_plasmid_function("36985_1_44_plasmid_AF100.tsv", title_str = "pAF100_25")
 This 2-contig assembly (83 features) contains the ICE replication and conjugative transfer backbone fused to the chromosomal `pgsA`–`trnP` flanking locus on contig 1, while contig 2 carries a distinct resistance-and-replication segment encoding `sul2`, `aph(3'')-Ib`, `aph(6)-Id`, Replication protein C, `mobH`, antirestriction protein, adenine methyltransferase, and `RNA-OUT` (without `tet`, `catA2`, or `blaTEM-1`).
 
 ```{r use AF100_7 plasmid to plot by gggenes}
-plot_plasmid_function("36982_2_156_plasmid_AF100.tsv", title_str = "pAF100_7")
+(pAF100_7_plot <- plot_plasmid_function("36982_2_156_plasmid_AF100.tsv", title_str = "pAF100_7"))
 ```
 
 ##### pAF100_8
@@ -3414,7 +3650,7 @@ plot_plasmid_function("36982_2_156_plasmid_AF100.tsv", title_str = "pAF100_7")
 This single-contig assembly (24 features) captures the resistance-and-mobilization sub-region of `pAF100`, encoding `blaTEM-1` (`tnpR`), `sul2`, `aph(3'')-Ib`, `aph(6)-Id`, `repA`, `mobH`, antirestriction protein, and a site-specific recombinase, without the T4SS conjugation operon, `tet`, or `catA2`.
 
 ```{r use AF100_8 plasmid name to plot by gggenes}
-plot_plasmid_function("36983_1_333_plasmid_AF100.tsv", title_str = "pAF100_8")
+(pAF100_8_plot <- plot_plasmid_function("36983_1_333_plasmid_AF100.tsv", title_str = "pAF100_8"))
 ```
 
 ##### pAF100_26 and pAF100_28
@@ -3422,11 +3658,11 @@ plot_plasmid_function("36983_1_333_plasmid_AF100.tsv", title_str = "pAF100_8")
 These two 3-contig assemblies (`pAF100_26`, 35 features; `pAF100_28`, 34 features) have nearly identical gene content, carrying the ICE conjugative transfer region (`traX`, `virB7`, `traD`, `traG`, `tnpA`, `RNA-OUT`) on contig 1, `catA2` with IS30 `ISAeca1` on contig 2, and IS5 `ISKpn13` on contig 3, with no `tet`, `blaTEM-1`, or `sul2`/`aph` determinants.
 
 ```{r plot AF100_26 plasmid by gggenes}
-plot_plasmid_function("46358_2_312_plasmid_AF100.tsv", title_str = "pAF100_26")
+(pAF100_26_plot <- plot_plasmid_function("46358_2_312_plasmid_AF100.tsv", title_str = "pAF100_26"))
 ```
 
 ```{r plot gggenes for AF100_28 plasmid}
-plot_plasmid_function("36812_1_226_plasmid_AF100.tsv", title_str = "pAF100_28")
+(pAF100_28_plot <- plot_plasmid_function("36812_1_226_plasmid_AF100.tsv", title_str = "pAF100_28"))
 ```
 
 ##### pAF100_5
@@ -3434,7 +3670,7 @@ plot_plasmid_function("36812_1_226_plasmid_AF100.tsv", title_str = "pAF100_28")
 This single-contig assembly (61 features) represents an unloaded/susceptible ICE integration, encoding the full `pAF100` conjugative transfer and replication machinery (`traX`, `virB7`, `traD`, `traG`, `dnaB`, DNA topoisomerase, `STY4534`) adjacent to the chromosomal `pgsA`–`trnP` tRNA/housekeeping locus, with no antimicrobial resistance genes.
 
 ```{r plot gggenes for AF100_5 plasmid}
-plot_plasmid_function("36982_2_124_plasmid_AF100.tsv", title_str = "pAF100_5")
+(pAF100_5_plot <- plot_plasmid_function("36982_2_124_plasmid_AF100.tsv", title_str = "pAF100_5"))
 ```
 
 #### Antimicrobial resistance loci (`pAF098` / `pTetB-VA1` `Tn10`-`tet(B)` cluster)
@@ -3449,7 +3685,7 @@ Across the dataset, MOB-suite assigns **44** *H. influenzae* assemblies (Maela: 
 This 2-contig assembly (11 features) encodes a multi-drug resistance region carrying the `tetC`–`tet(B)`–`tetR(B)`–`arsR`–`aCTx2`–`hmoA` tetracycline-resistance cassette adjacent to `gltS` and a `blaTEM-2` beta-lactamase transposon (`tnpR`, `tnpA`) on contig 1, plus an IS4-family `IS10R` transposase on contig 2. No autonomous plasmid replication or conjugation genes are present on these contigs.
 
 ```{r plot AF098_3 plasmid by gggenes}
-plot_plasmid_function("36812_1_12_plasmid_AF098.tsv", title_str = "pAF098_3")
+(pAF098_3_plot <- plot_plasmid_function("36812_1_12_plasmid_AF098.tsv", title_str = "pAF098_3"))
 ```
 
 ##### pAF098_29
@@ -3457,7 +3693,7 @@ plot_plasmid_function("36812_1_12_plasmid_AF098.tsv", title_str = "pAF098_3")
 This 2-contig assembly (9 features) similarly encodes the `hmoA`–`aCTx2`–`arsR`–`tetR(B)`–`tet(B)`–`tetC`–`tetD` tetracycline-resistance module on contig 1 and `catA2` (type A-2 chloramphenicol O-acetyltransferase) adjacent to an IS30-family `ISAeca1` transposase on contig 2, again without plasmid replication or transfer genes.
 
 ```{r plot new AF098_29 plasmid name by gggenes}
-plot_plasmid_function("36774_1#134_plasmid_AF098.tsv", title_str = "pAF098_29")
+(pAF098_29_plot <- plot_plasmid_function("36774_1#134_plasmid_AF098.tsv", title_str = "pAF098_29"))
 ```
 
 Aligning `pAF098_3` contig 1 (`36812_1#12`, 11.3 kb, `tetC`–`tet(B)`–`hmoA`–`blaTEM-2`–`tnpR`–`tnpA`–`gltS`) colinearly with `pAF098_29` (`36774_1#134`, reverse-complemented 4.8 kb contig 1 + 2.5 kb `ISAeca1`–`catA2` contig 2) and the rotated MOB-suite external reference `pTetB-VA1` (`KM189195.1`, 5.2 kb) shows **99.96% (4,579/4,581 bp)** identity across `tetC`–`hmoA` between `pAF098_3` and `pAF098_29` (plus the 142 bp downstream flank split by the 4,807 bp `Tn3`–`blaTEM-2` insertion) and **99.83% (4,077/4,084 bp)** identity with `pTetB-VA1` across `tetD`–`tetC`–`tet(B)`–`tetR(B)`–`arsR`:
@@ -3585,7 +3821,7 @@ af098_comp_names <- list(
   "pTetBVA1_KM189195_rot"           = "atop(italic(V.~parahaemolyticus),\"pTetB-VA1 (5.2 kb)\")"
 )
 
-plot_locus_comparison(
+(pAF098_vs_KM189195_plot <- plot_locus_comparison(
   dplyr::bind_rows(af098_3_seqs, af098_29_seqs, km189195_seqs),
   af098_comp_feats,
   af098_comp_links,
@@ -3598,7 +3834,7 @@ plot_locus_comparison(
   gc_window = 250L,
   gc_nudge_y = 0.95,
   sync = FALSE
-)
+))
 
 ```
 
@@ -3610,7 +3846,7 @@ This small single-contig cryptic plasmid (5 features) encodes a `Replicase A` re
 
 ```{r plot new AB946 plasmid name by gggenes}
 
-plot_plasmid_function("36812_1_100_plasmid_novel_058a9c5c6f0355e99dfddf5ddd1752b6.tsv", title_str = "pAB946")
+(pAB946_plot <- plot_plasmid_function("36812_1_100_plasmid_novel_058a9c5c6f0355e99dfddf5ddd1752b6.tsv", title_str = "pAB946"))
 
 ```
 
@@ -3620,7 +3856,7 @@ This 5-feature contig is a closely related variant/fragment of `pAB946`, encodin
 
 ```{r plot gggenes for new AB946_30 plasmid name}
 
-plot_plasmid_function("36812_1#183_plasmid_AB946.tsv", title_str = "pAB946_30")
+(pAB946_30_plot <- plot_plasmid_function("36812_1#183_plasmid_AB946.tsv", title_str = "pAB946_30"))
 
 ```
 
@@ -3634,7 +3870,7 @@ In contrast to the cryptic `pAB946` variants above (which hit the `rep_cluster_1
 This 6-feature plasmid links a `Replicase A` (`repA`) and `mobV`/`pre` relaxase to a `Tn3`-derived `blaTEM-1`–`tnpR`–truncated `tnpA` cassette, sharing **99.91% (5,453/5,458 bp)** identity with `KC292503` and **99.7–99.95%** identity with `pJ612` across the flanking `repA`–`blaTEM` and `mobV`/`pre` regions (with `pJ612` carrying a ~410 bp deletion across the `tnpR`/truncated `tnpA` junction).
 
 ```{r plot gggenes of new AB946 plasmid}
-plot_plasmid_function("46321_2_221_plasmid_AB946.tsv", title_str = "pAB946_27")
+(pAB946_27_plot <- plot_plasmid_function("46321_2_221_plasmid_AB946.tsv", title_str = "pAB946_27"))
 ```
 
 Rotating `46321_2#221` (`pAB946_27`, offset 5,303 bp), `KC292503.1` (reverse-complement, offset 4,311 bp), and `pJ612` (`JQ783056.1`, offset 129 bp) to start 154 bp upstream of `repA` aligns all three plasmids colinearly:
@@ -3742,7 +3978,7 @@ ab946_comp_names <- list(
   "pJ612_JQ783056_rot"            = "atop(italic(H.~influenzae),\"pJ612 (5.0 kb)\")"
 )
 
-plot_locus_comparison(
+(pAB946_vs_pJ612_KC292503_plot <- plot_locus_comparison(
   dplyr::bind_rows(ab946_27_seqs, kc292503_seqs, pj612_seqs),
   ab946_comp_feats,
   ab946_comp_links,
@@ -3755,7 +3991,7 @@ plot_locus_comparison(
   gc_window = 150L,
   gc_nudge_y = 0.90,
   sync = FALSE
-)
+))
 
 ```
 
@@ -3765,7 +4001,7 @@ MOB-suite typing identifies `pAB621` directly as the small mobilizable *bla*<sub
 
 ```{r plot AB621 plasmid by gggenes}
 
-plot_plasmid_function("36812_1_239_plasmid_AB621_rot.tsv", title_str = "pAB621")
+(pAB621_plot <- plot_plasmid_function("36812_1_239_plasmid_AB621_rot.tsv", title_str = "pAB621"))
 #plot_plasmid_function("36985_2_126_plasmid_AB621.tsv", title_str = "pAB621")
 ```
 
@@ -3853,7 +4089,7 @@ pb1000_comp_names <- list(
   "pB1000_NC_014813_rot"          = "atop(italic(H.~influenzae),\"pB1000 (4.6 kb)\")"
 )
 
-plot_locus_comparison(
+(pB1000_vs_pAB621_plot <- plot_locus_comparison(
   dplyr::bind_rows(ab621_rot_seqs, pb1000_seqs),
   pb1000_comp_feats,
   pb1000_comp_links,
@@ -3866,7 +4102,7 @@ plot_locus_comparison(
   gc_window = 150L,
   gc_nudge_y = 0.85,
   sync = FALSE
-)
+))
 
 ```
 
@@ -3875,7 +4111,7 @@ plot_locus_comparison(
 This minimal ~3.5 kb circular plasmid (4 features; `36773_2#35`, Maela) encodes only a `Replicase`, a `copG` ribbon-helix-helix copy-number regulator, and putative mobilization proteins A and C, lacking antimicrobial resistance or other accessory cargo. MOB-suite matches it directly to the *M. catarrhalis* cryptic plasmid **`pEMCJH03`** (`NC_005325.1`, 3,510 bp, Mash distance 0.0021, `rep_cluster_1308`, `MOBP`; Hays et al., 2005), sharing **99.74% (3,501/3,510 bp)** end-to-end nucleotide identity. Notably, this single occurrence was recovered from a Maela *H. influenzae* assembly at low relative read depth (`0.36x` circular contig), strongly suggesting trace co-colonising *M. catarrhalis* carryover rather than stable high-copy maintenance in *H. influenzae*.
 
 ```{r plot AE169 plasmid by gggenes}
-plot_plasmid_function("36773_2_35_plasmid_AE169.tsv", title_str = "pAE169")
+(pAE169_plot <- plot_plasmid_function("36773_2_35_plasmid_AE169.tsv", title_str = "pAE169"))
 ```
 
 Rotating both `pEMCJH03` (`NC_005325.1`, offset 3,339 bp) and `36773_2#35` (`pAE169`, reverse-complement, offset 1,925 bp) to start in the intergenic region upstream of `copG` unwraps `copG` cleanly across both sequences:
@@ -3975,7 +4211,7 @@ ae169_comp_names <- list(
   "pEMCJH03_NC_005325_rot"       = "atop(italic(M.~catarrhalis),\"pEMCJH03 (3.5 kb)\")"
 )
 
-plot_locus_comparison(
+(pEMCJH03_vs_pAE169_plot <- plot_locus_comparison(
   dplyr::bind_rows(ae169_rot_seqs, pemcjh03_rot_seqs),
   ae169_comp_feats,
   ae169_comp_links,
@@ -3988,7 +4224,7 @@ plot_locus_comparison(
   gc_window = 150L,
   gc_nudge_y = 0.85,
   sync = FALSE
-)
+))
 
 ```
 
@@ -3997,7 +4233,7 @@ plot_locus_comparison(
 This ~4.1 kb circular plasmid (6 features) is a small mobilizable cryptic replicon encoding a replication initiation protein, an `origin of transfer`, a `MobA/MobL` relaxase alongside a second mobilization protein, a `DUF2681` domain-containing protein, and a `vbhA` antitoxin domain-containing protein, with no detected antimicrobial resistance genes.
 
 ```{r plot AB947_24 plasmid by gggenes}
-plot_plasmid_function("46321_2_70_plasmid_AB947.tsv", title_str = "pAB947_24")
+(pAB947_24_plot <- plot_plasmid_function("46321_2_70_plasmid_AB947.tsv", title_str = "pAB947_24"))
 ```
 
 #### Large P-type conjugative plasmids (`pAE025` and `pAC497` family)
@@ -4008,7 +4244,7 @@ This large single-contig plasmid (46 features) encodes a P-type VirB/Tra conjuga
 
 ```{r plot gggenes of new AE025 plasmid name}
 
-plot_plasmid_function("48373_1_159_plasmid_AE025.tsv", title_str = "pAE025")
+(pAE025_plot <- plot_plasmid_function("48373_1_159_plasmid_AE025.tsv", title_str = "pAE025"))
 #plot_plasmid_function("48373_1_177_plasmid_AE025.tsv", title_str = "pAE025")
 #plot_plasmid_function("46358_2_150_plasmid_AE025.tsv", title_str = "pAE025")
 #plot_plasmid_function("46358_2_92_plasmid_AE025.tsv", title_str = "pAE025")
@@ -4025,7 +4261,7 @@ plot_plasmid_function("48373_1_159_plasmid_AE025.tsv", title_str = "pAE025")
 This ~34 kb single-contig plasmid (45 features) is a self-transmissible P-type conjugative plasmid encoding an `origin of replication`, replication initiation protein, `parA` partitioning ATPase, `copG` regulator, single-stranded DNA-binding protein, type IA DNA topoisomerase, relaxase/mobilization nuclease, a complete VirB/Trb type IV secretion system (`TrbC/VirB2`, `virB4`, `trbK` entry exclusion lipoprotein, `virB9`, `TrbI/VirB10`, `virB11`, `TrbM/KikA/MpfK`, `Cag12`-family protein, lytic transglycosylase), recombinase, and a `RelB/DinJ` antitoxin–`zeta` toxin module, lacking AMR genes.
 
 ```{r plot AC497_18 plasmid by gggenes}
-plot_plasmid_function("46358_2_52_plasmid_AC497.tsv", title_str = "pAC497_18")
+(pAC497_18_plot <- plot_plasmid_function("46358_2_52_plasmid_AC497.tsv", title_str = "pAC497_18"))
 ```
 
 ##### pAC497_2
@@ -4033,7 +4269,7 @@ plot_plasmid_function("46358_2_52_plasmid_AC497.tsv", title_str = "pAC497_18")
 This ~32 kb representative (44 features) shares the conserved `pAC497` replication, `parA` partitioning, relaxase, `RelB/DinJ`–`zeta` toxin–antitoxin, and VirB/Trb conjugative transfer architecture of `pAC497_18`, while additionally carrying `rhuM` (a virulence-associated RhuM family protein) and a phage protein.
 
 ```{r plot AC497_2 plasmid by gggenes}
-plot_plasmid_function("36774_1_56_plasmid_AC497.tsv", title_str = "pAC497_2")
+(pAC497_2_plot <- plot_plasmid_function("36774_1_56_plasmid_AC497.tsv", title_str = "pAC497_2"))
 ```
 
 ##### pAC497_21
@@ -4041,7 +4277,7 @@ plot_plasmid_function("36774_1_56_plasmid_AC497.tsv", title_str = "pAC497_2")
 This ~35.4 kb circular representative (51 features) is the largest member of the `pAC497` family, preserving the complete VirB/Trb conjugative transfer machinery (including `eexN` entry exclusion lipoprotein, `virB4`, `virB9`, `virB11`, `TrbI/VirB10`, `TrbC/VirB2`, and `TrbM/KikA/MpfK`), `parA` partitioning, type IA DNA topoisomerase, relaxase/mobilization nuclease, `RelB/DinJ` antitoxin and `Zeta` toxin module, recombinase, and `rhuM`, with no antimicrobial resistance genes.
 
 ```{r plot AC497_21 plasmid by gggenes}
-plot_plasmid_function("36773_2_239_plasmid_AC497.tsv", title_str = "pAC497_21")
+(pAC497_21_plot <- plot_plasmid_function("36773_2_239_plasmid_AC497.tsv", title_str = "pAC497_21"))
 ```
 
 ## Specific analysis of AMR loci
@@ -4078,7 +4314,7 @@ ssuD_locus_names = list()
 ssuD_locus_names[["PCV-C-0245-2_ssuD_locus"]] = "atop(italic(M.~catarrhalis),PCV-C-0245-2)"
 ssuD_locus_names[["PCV-C-0760-2_ssuD_locus"]] = "atop(italic(M.~catarrhalis),PCV-C-0760-2)"
 
-plot_amr_locus_comparison(
+(ssuD_locus_comparison_plot <- plot_amr_locus_comparison(
   locus = "ssuD",
   gene_annotations = ssuD_locus_labels,
   sequence_names = ssuD_locus_names,
@@ -4087,7 +4323,7 @@ plot_amr_locus_comparison(
   fasta_files = "./AMR_loci/PCV-C-0760-2_ssuD_locus.fa",
   gc_nudge_y = 0.6,
   sync = TRUE
-)
+))
 
 ```
 
@@ -4165,7 +4401,7 @@ ssuD_af100_names <- list(
   "36774_1#266_plasmid_AF100" = "atop(italic(H.~influenzae),\"36774_1#266 (pAF100)\")"
 )
 
-plot_locus_comparison(
+(ssuD_vs_pAF100_plot <- plot_locus_comparison(
   dplyr::bind_rows(ssuD_0760_seqs, af100_266_seqs),
   dplyr::bind_rows(ssuD_0760_feats, af100_266_feats),
   ssuD_af100_links,
@@ -4175,7 +4411,7 @@ plot_locus_comparison(
   fasta_files = "./AMR_loci/PCV-C-0760-2_ssuD_locus.fa",
   gc_nudge_y = 0.6,
   sync = TRUE
-)
+))
 
 ```
 
@@ -4211,7 +4447,7 @@ recB_locus_names = list()
 recB_locus_names[["PCV-C-0245-2_recB_locus"]] = "atop(italic(M.~catarrhalis),PCV-C-0245-2)"
 recB_locus_names[["PCV-C-0760-2_recB_locus"]] = "atop(italic(M.~catarrhalis),PCV-C-0760-2)"
 
-plot_amr_locus_comparison(
+(recB_locus_comparison_plot <- plot_amr_locus_comparison(
   locus = "recB",
   gene_annotations = recB_locus_labels,
   sequence_names = recB_locus_names,
@@ -4219,7 +4455,7 @@ plot_amr_locus_comparison(
   fasta_files = "./AMR_loci/PCV-C-0245-2_recB_locus.fa",
   gc_nudge_y = 0.6,
   sync = TRUE
-)
+))
 
 ```
 
@@ -4256,13 +4492,13 @@ mcat_amr_distribution_df <-
                     )
                  )
 
-plot_amr_gene_distribution(
+(mcat_amr_distribution_plot <- plot_amr_gene_distribution(
   amr_distribution_df = mcat_amr_distribution_df,
   gene_preabsence_df = Mcat_gene_preabsence,
   tree_path = "./PopPUNK_analysis/Mcat_seroClassification_viz_core_NJ.nwk",
   heatmap_width = 1,
   font_size = 2.5
-)
+))
 
 ```
 
@@ -4337,7 +4573,7 @@ pAF100_labels <- pAF100_tsv |>
   dplyr::filter(!is.na(Gene), Gene != "", Gene != "tnp") |>
   dplyr::mutate(mid = (Start + Stop) / 2)
 
-ggplot(pAF100_tsv) +
+(pAF100_circular_plot <- ggplot(pAF100_tsv) +
   geom_hline(yintercept = gc_mid_y, colour = "grey60", linetype = "dashed", linewidth = 0.3) +
   geom_ribbon(
     data = pAF100_gc,
@@ -4380,7 +4616,7 @@ ggplot(pAF100_tsv) +
   scale_y_continuous(limits = c(0, 4.3)) +
   coord_polar(theta = "x") +
   theme_void() +
-  theme(legend.position = "none")
+  theme(legend.position = "none"))
 
 ```
 
@@ -4529,7 +4765,7 @@ paf100_vs_5_names <- list(
   "36982_2_124_plasmid_AF100" = "atop(italic(H.~influenzae),\"36982_2#124 (pAF100_5)\")"
 )
 
-plot_locus_comparison(
+(pAF100_vs_pAF100_5_plot <- plot_locus_comparison(
   dplyr::bind_rows(paf100_rot_seqs, paf100_5_seqs),
   paf100_vs_5_feats,
   paf100_vs_5_links,
@@ -4541,7 +4777,7 @@ plot_locus_comparison(
   fasta_files = "./plasmid_annotations/PCV-C-0707-2_pAF100_rot.fa",
   gc_nudge_y = 0.9,
   sync = TRUE
-)
+))
 
 ```
 
@@ -4623,7 +4859,7 @@ paf100_vs_ice_names <- list(
   "ICEHin1056_NC_011409_rot" = "atop(italic(H.~influenzae),\"ICEHin1056 (59.4 kb)\")"
 )
 
-plot_locus_comparison(
+(icehin1056_vs_pAF100_plot <- plot_locus_comparison(
   dplyr::bind_rows(paf100_rot_seqs, icehin1056_seqs),
   paf100_vs_ice_feats,
   paf100_vs_ice_links,
@@ -4635,7 +4871,7 @@ plot_locus_comparison(
   fasta_files = "./plasmid_annotations/PCV-C-0707-2_pAF100_rot.fa",
   gc_nudge_y = 0.95,
   sync = FALSE
-)
+))
 
 ```
 
@@ -4670,13 +4906,13 @@ hflu_amr_distribution_df <-
                     )
                  )
 
-plot_amr_gene_distribution(
+(hflu_amr_distribution_plot <- plot_amr_gene_distribution(
   amr_distribution_df = hflu_amr_distribution_df,
   gene_preabsence_df = Hinflu_gene_preabsence,
   tree_path = "./PopPUNK_analysis/Hflu_viz_core_NJ.nwk",
   heatmap_width = 2,
   font_size = 2
-)
+))
 
 ```
 
