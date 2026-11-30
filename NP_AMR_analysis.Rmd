@@ -52,7 +52,18 @@ require(Biostrings)
 require(magrittr)
 require(cowplot)
 
-
+# mia / IRanges / S4Vectors mask several dplyr verbs; force the dplyr versions
+inner_join <- dplyr::inner_join
+left_join  <- dplyr::left_join
+right_join <- dplyr::right_join
+full_join  <- dplyr::full_join
+slice      <- dplyr::slice
+select     <- dplyr::select
+filter     <- dplyr::filter
+rename     <- dplyr::rename
+mutate     <- dplyr::mutate
+arrange    <- dplyr::arrange
+count      <- dplyr::count
 source("./R/comparison_plotting.R")
 
 # Plotting aesthetics
