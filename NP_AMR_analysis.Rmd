@@ -58,6 +58,8 @@ for (fn in c("inner_join", "left_join", "right_join", "full_join", "slice",
              "select", "filter", "rename", "mutate", "arrange", "count")) {
   assign(fn, getExportedValue("dplyr", fn), envir = globalenv())
 }
+# Output folders are not tracked by git; create them so ggsave() works in CI
+dir.create("Papers/Mcat_Hflu_paper/Figures", recursive = TRUE, showWarnings = FALSE)
 source("./R/comparison_plotting.R")
 
 # Plotting aesthetics
