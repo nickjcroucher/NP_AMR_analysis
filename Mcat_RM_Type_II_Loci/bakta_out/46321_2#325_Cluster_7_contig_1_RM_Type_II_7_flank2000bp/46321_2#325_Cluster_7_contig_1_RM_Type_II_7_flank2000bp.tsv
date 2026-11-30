@@ -1,0 +1,11 @@
+# Annotated with Bakta
+# Software: v1.9.4
+# Database: v5.1, full
+# DOI: 10.1099/mgen.0.000685
+# URL: github.com/oschwengers/bakta
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+46321_2#325_Cluster_7_contig_1_1519185_1525246_strand_-	cds	463	1698	+	DGDOKL_00005	anmK	anhydro-N-acetylmuramic acid kinase	COG:COG2377, COG:M, EC:2.7.1.170, GO:0005524, GO:0006040, GO:0009254, GO:0016773, SO:0001217, UniRef:UniRef50_Q4FQ90, UniRef:UniRef90_A0A198X0Z3
+46321_2#325_Cluster_7_contig_1_1519185_1525246_strand_-	cds	2001	2957	+	DGDOKL_00010		Cytosine-specific methyltransferase	EC:2.1.1.37, KEGG:K00558, RefSeq:WP_062498850.1, SO:0001217, UniParc:UPI0007815852, UniRef:UniRef100_A0A1V4GKQ1, UniRef:UniRef50_A0A7L8AFF0, UniRef:UniRef90_A0A1V4GKQ1
+46321_2#325_Cluster_7_contig_1_1519185_1525246_strand_-	cds	2950	4062	+	DGDOKL_00015		NgoFVII restriction endonuclease	SO:0001217, UniRef:UniRef50_A0A1T0B0E7, UniRef:UniRef90_A0A378QHD6
+46321_2#325_Cluster_7_contig_1_1519185_1525246_strand_-	cds	4233	5033	+	DGDOKL_00020	czcD	Co/Zn/Cd efflux system component	COG:COG1230, COG:P, RefSeq:WP_064602420.1, SO:0001217, UniParc:UPI0007E34DFC, UniRef:UniRef100_A0A198X0Y8, UniRef:UniRef50_L1NW31, UniRef:UniRef90_A0A380MZV6
+46321_2#325_Cluster_7_contig_1_1519185_1525246_strand_-	cds	5304	5780	+	DGDOKL_00025		Hemerythrin-like domain-containing protein	RefSeq:WP_003670832.1, SO:0001217, UniParc:UPI000202A41F, UniRef:UniRef100_A0A3A9PYP4, UniRef:UniRef50_A0A198XBE8, UniRef:UniRef90_A0A198XBE8

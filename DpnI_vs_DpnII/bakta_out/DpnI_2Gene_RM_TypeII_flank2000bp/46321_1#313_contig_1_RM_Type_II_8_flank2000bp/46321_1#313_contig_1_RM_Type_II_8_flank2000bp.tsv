@@ -1,0 +1,16 @@
+# Annotated with Bakta
+# Software: v1.9.4
+# Database: v5.1, full
+# DOI: 10.1099/mgen.0.000685
+# URL: github.com/oschwengers/bakta
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+46321_1#313|DpnI|contig_1_RM_Type_II_8|genes=2|contig_1:1426256-1433141|strand=+,-|len=6886bp	cds	414	818	-	AGACCH_00005	arsR	ArsR family transcriptional regulator	RefSeq:WP_003667145.1, SO:0001217, UniParc:UPI000202A08C, UniRef:UniRef100_UPI000202A08C, UniRef:UniRef50_A0A198XSD0, UniRef:UniRef90_A0A0R6PI86
+46321_1#313|DpnI|contig_1_RM_Type_II_8|genes=2|contig_1:1426256-1433141|strand=+,-|len=6886bp	cds	858	1088	-	AGACCH_00010		Cro/Cl family transcriptional regulator	RefSeq:WP_003667143.1, SO:0001217, UniParc:UPI000202A08B, UniRef:UniRef100_UPI000202A08B, UniRef:UniRef50_A0A6F8TIW2, UniRef:UniRef90_A0A8B3F1E6
+46321_1#313|DpnI|contig_1_RM_Type_II_8|genes=2|contig_1:1426256-1433141|strand=+,-|len=6886bp	cds	1216	1920	+	AGACCH_00015		HTH cro/C1-type domain-containing protein	SO:0001217, UniRef:UniRef50_A0A0R6PIM7, UniRef:UniRef90_A0A0R6PHA8
+46321_1#313|DpnI|contig_1_RM_Type_II_8|genes=2|contig_1:1426256-1433141|strand=+,-|len=6886bp	cds	2001	3137	+	AGACCH_00020		DUF262 domain-containing protein	SO:0001217, UniRef:UniRef50_A0A1U6GLR6, UniRef:UniRef90_A0A0R6PJX3
+46321_1#313|DpnI|contig_1_RM_Type_II_8|genes=2|contig_1:1426256-1433141|strand=+,-|len=6886bp	cds	3130	3870	+	AGACCH_00025		MAE-28990/MAE-18760-like HEPN domain-containing protein	RefSeq:WP_003660102.1, SO:0001217, UniParc:UPI0002029FC9, UniRef:UniRef100_A0A0R6PER3, UniRef:UniRef50_A0A0R6PER3, UniRef:UniRef90_A0A0R6PER3
+46321_1#313|DpnI|contig_1_RM_Type_II_8|genes=2|contig_1:1426256-1433141|strand=+,-|len=6886bp	cds	3867	4886	-	AGACCH_00030	dcm	DNA (cytosine-5-)-methyltransferase	EC:2.1.1.37, KEGG:K00558, RefSeq:WP_003660105.1, SO:0001217, UniParc:UPI0002029FCA, UniRef:UniRef100_A0A0R6PK26, UniRef:UniRef50_A0A8T8C920, UniRef:UniRef90_A0A0R6PK26
+46321_1#313|DpnI|contig_1_RM_Type_II_8|genes=2|contig_1:1426256-1433141|strand=+,-|len=6886bp	cds	5275	5436	+	AGACCH_00035		Lipoprotein	RefSeq:WP_003660107.1, SO:0001217, UniParc:UPI0002029FCB, UniRef:UniRef100_A0A3Q9G9Q6, UniRef:UniRef50_A0A3Q9G9Q6, UniRef:UniRef90_A0A3Q9G9Q6
+46321_1#313|DpnI|contig_1_RM_Type_II_8|genes=2|contig_1:1426256-1433141|strand=+,-|len=6886bp	cds	5433	5699	+	AGACCH_00040		Tail protein	RefSeq:WP_003660110.1, SO:0001217, UniParc:UPI0002029FCC, UniRef:UniRef100_UPI0002029FCC, UniRef:UniRef50_A0A0R6PD25, UniRef:UniRef90_A0A0R6PD25
+46321_1#313|DpnI|contig_1_RM_Type_II_8|genes=2|contig_1:1426256-1433141|strand=+,-|len=6886bp	cds	5696	6505	+	AGACCH_00045		PD-(D/E)XK nuclease-like domain-containing protein	EC:3.1.11.-, KEGG:K10906, RefSeq:WP_003660113.1, SO:0001217, UniParc:UPI000202A089, UniRef:UniRef100_UPI000202A089, UniRef:UniRef50_A0A3D2A6G1, UniRef:UniRef90_UPI000202AFD1
+46321_1#313|DpnI|contig_1_RM_Type_II_8|genes=2|contig_1:1426256-1433141|strand=+,-|len=6886bp	cds	6580	6777	+	AGACCH_00050		hypothetical protein	RefSeq:WP_003660115.1, SO:0001217, UniParc:UPI000202A088, UniRef:UniRef100_UPI000202A088, UniRef:UniRef50_A0A1T0CQN4, UniRef:UniRef90_UPI00128BD831

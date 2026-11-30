@@ -1,0 +1,68 @@
+Sample	System	Gene_Label	Start	End	Strand
+46321_1#20_DpnI	DpnI	Hypothetical	60	452	+
+46321_1#20_DpnI	DpnI	acuC	488	1393	+
+46321_1#20_DpnI	DpnI	MTase	1401	1739	-
+46321_1#20_DpnI	DpnI	DpnD	1844	2014	-
+46321_1#20_DpnI	DpnI	DpnI (REase)	2001	2780	-
+46321_1#20_DpnI	DpnI	dam (remnant)	2942	3160	-
+46321_1#20_DpnI	DpnI	valS	3232	4776	-
+46321_1#247_DpnI	DpnI	Hypothetical	60	452	+
+46321_1#247_DpnI	DpnI	acuC	488	1393	+
+46321_1#247_DpnI	DpnI	MTase	1401	1739	-
+46321_1#247_DpnI	DpnI	DpnD	1844	2014	-
+46321_1#247_DpnI	DpnI	DpnI (REase)	2001	2780	-
+46321_1#247_DpnI	DpnI	dam (remnant)	2942	3160	-
+46321_1#247_DpnI	DpnI	valS	3232	4776	-
+46321_1#313_DpnI	DpnI	valS	5	1549	+
+46321_1#313_DpnI	DpnI	dam (remnant)	1621	1839	+
+46321_1#313_DpnI	DpnI	DpnI (REase)	2001	2780	+
+46321_1#313_DpnI	DpnI	DpnD	2767	2937	+
+46321_1#313_DpnI	DpnI	MTase	3042	3380	+
+46321_1#313_DpnI	DpnI	acuC	3388	4293	-
+46321_1#313_DpnI	DpnI	Hypothetical	4329	4721	-
+46321_2#69_DpnI	DpnI	Hypothetical	60	452	+
+46321_2#69_DpnI	DpnI	acuC	488	1393	+
+46321_2#69_DpnI	DpnI	MTase	1401	1739	-
+46321_2#69_DpnI	DpnI	DpnD	1844	2014	-
+46321_2#69_DpnI	DpnI	DpnI (REase)	2001	2780	-
+46321_2#69_DpnI	DpnI	dam (remnant)	2942	3160	-
+46321_2#69_DpnI	DpnI	Hypothetical	3526	3867	-
+46321_2#69_DpnI	DpnI	Hypothetical	4046	4273	+
+46321_2#69_DpnI	DpnI	Hypothetical	4360	4530	+
+46321_2#9_DpnI	DpnI	valS	4	1548	+
+46321_2#9_DpnI	DpnI	dam (remnant)	1621	1839	+
+46321_2#9_DpnI	DpnI	DpnI (REase)	2001	2780	+
+46321_2#9_DpnI	DpnI	DpnD	2767	2937	+
+46321_2#9_DpnI	DpnI	MTase	3042	3380	+
+46321_2#9_DpnI	DpnI	acuC	3388	4293	-
+46321_2#9_DpnI	DpnI	Hypothetical	4329	4721	-
+46321_1#317_DpnII	DpnII	Hypothetical	175	1929	+
+46321_1#317_DpnII	DpnII	DpnM (6mA MTase)	2001	2885	+
+46321_1#317_DpnII	DpnII	DpnII (REase)	2857	3729	+
+46321_1#317_DpnII	DpnII	MTase	3710	4552	+
+46321_1#317_DpnII	DpnII	acuC	4560	5465	-
+46321_1#317_DpnII	DpnII	Regulator	5501	6226	-
+46321_2#352_DpnII	DpnII	Hypothetical	175	1929	+
+46321_2#352_DpnII	DpnII	DpnM (6mA MTase)	2001	2885	+
+46321_2#352_DpnII	DpnII	DpnII (REase)	2857	3729	+
+46321_2#352_DpnII	DpnII	MTase	3710	4552	+
+46321_2#352_DpnII	DpnII	acuC	4560	5465	-
+46321_2#352_DpnII	DpnII	Regulator	5501	6136	-
+46321_2#81_DpnII	DpnII	Regulator	327	1052	+
+46321_2#81_DpnII	DpnII	acuC	1088	1993	+
+46321_2#81_DpnII	DpnII	MTase	2001	2822	-
+46321_2#81_DpnII	DpnII	DpnII (REase)	2824	3666	-
+46321_2#81_DpnII	DpnII	DpnM (6mA MTase)	3668	4552	-
+46321_2#81_DpnII	DpnII	Hypothetical	4625	6379	-
+46321_2#99_DpnII	DpnII	Hypothetical	175	1929	+
+46321_2#99_DpnII	DpnII	DpnM (6mA MTase)	2001	2885	+
+46321_2#99_DpnII	DpnII	DpnII (REase)	2857	3729	+
+46321_2#99_DpnII	DpnII	MTase	3710	4552	+
+46321_2#99_DpnII	DpnII	acuC	4560	5465	-
+46321_2#99_DpnII	DpnII	Regulator	5501	6226	-
+46472_2#312_day1_colony1_DpnII	DpnII	Regulator	327	1052	+
+46472_2#312_day1_colony1_DpnII	DpnII	acuC	1088	1993	+
+46472_2#312_day1_colony1_DpnII	DpnII	MTase	2001	2822	-
+46472_2#312_day1_colony1_DpnII	DpnII	DpnII (REase)	2824	3666	-
+46472_2#312_day1_colony1_DpnII	DpnII	DpnM (6mA MTase)	3668	4573	-
+46472_2#312_day1_colony1_DpnII	DpnII	Hypothetical	4624	6378	-

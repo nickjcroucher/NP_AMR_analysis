@@ -1,0 +1,13 @@
+# Annotated with Bakta
+# Software: v1.9.4
+# Database: v5.1, full
+# DOI: 10.1099/mgen.0.000685
+# URL: github.com/oschwengers/bakta
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+46472_2#60|Mcat_Seroresistant_16|MEGIMD_01180|dpnC|contig_1:244640-249419|strand=-|len=4780bp	cds	60	452	+	NIAJHD_00005		hypothetical protein	
+46472_2#60|Mcat_Seroresistant_16|MEGIMD_01180|dpnC|contig_1:244640-249419|strand=-|len=4780bp	cds	488	1393	+	NIAJHD_00010	acuC	Acetoin utilization deacetylase AcuC or a related deacetylase	COG:COG0123, COG:Q, SO:0001217, UniRef:UniRef50_A0A1U6GQ73, UniRef:UniRef90_A0A198UJ30
+46472_2#60|Mcat_Seroresistant_16|MEGIMD_01180|dpnC|contig_1:244640-249419|strand=-|len=4780bp	cds	1401	1739	-	NIAJHD_00015		Methyltransferase	SO:0001217, UniParc:UPI0001D26517, UniRef:UniRef100_A0A3S9QI24, UniRef:UniRef50_P34721, UniRef:UniRef90_A0A1V4GSG4
+46472_2#60|Mcat_Seroresistant_16|MEGIMD_01180|dpnC|contig_1:244640-249419|strand=-|len=4780bp	cds	1844	2014	-	NIAJHD_00020		DpnD/PcfM-like protein	RefSeq:WP_003660722.1, SO:0001217, UniParc:UPI0001D26516, UniRef:UniRef100_A0A198UR22, UniRef:UniRef50_A0A378PJL4, UniRef:UniRef90_A0A378PJL4
+46472_2#60|Mcat_Seroresistant_16|MEGIMD_01180|dpnC|contig_1:244640-249419|strand=-|len=4780bp	cds	2001	2780	-	NIAJHD_00025	dpnC	Type II restriction enzyme DpnI dpnC	RefSeq:WP_003660724.1, SO:0001217, UniParc:UPI0001D26515, UniRef:UniRef100_A0A198UR43, UniRef:UniRef50_P0A459, UniRef:UniRef90_A0A198UR43
+46472_2#60|Mcat_Seroresistant_16|MEGIMD_01180|dpnC|contig_1:244640-249419|strand=-|len=4780bp	cds	2942	3160	-	NIAJHD_00030	dam	DNA-adenine methylase	COG:COG0338, COG:L, RefSeq:WP_118763942.1, SO:0001217, UniParc:UPI000E558385, UniRef:UniRef100_UPI000E558385, UniRef:UniRef50_A0A378PIK2, UniRef:UniRef90_A0A378PIK2
+46472_2#60|Mcat_Seroresistant_16|MEGIMD_01180|dpnC|contig_1:244640-249419|strand=-|len=4780bp	cds	3232	4776	-	NIAJHD_00035		class I tRNA ligase family protein	SO:0001217, UniRef:UniRef50_A0A962SQT6, UniRef:UniRef90_UPI000B036A0B

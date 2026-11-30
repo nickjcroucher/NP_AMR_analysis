@@ -1,0 +1,68 @@
+seq_id	cluster	gene	product	start	end	strand
+46321_1#241_Cluster_5	Cluster_5	yegQ	tRNA 5-hydroxyuridine modification protein YegQ	577	1986	+
+46321_1#241_Cluster_5	Cluster_5	dcm	DNA (cytosine-5-)-methyltransferase	2016	2984	+
+46321_1#241_Cluster_5	Cluster_5	-	Type II restriction endonuclease	2959	3699	+
+46321_1#241_Cluster_5	Cluster_5	nuoI	YfhL family 4Fe-4S dicluster ferredoxin	3704	3964	+
+46321_1#241_Cluster_5	Cluster_5	yqeY	Uncharacterized conserved protein YqeY%2C may have tRNA amino acid amidase activity	4058	4504	-
+46321_1#241_Cluster_5	Cluster_5	rsmI	16S rRNA (cytidine(1402)-2'-O)-methyltransferase	4530	5366	-
+46321_1#241_Cluster_5	Cluster_5	yihA	YihA family ribosome biogenesis GTP-binding protein	5369	5686	-
+46321_1#243_Cluster_2	Cluster_2	hslO	Redox-regulated molecular chaperone%2C HSP33 family	106	1038	+
+46321_1#243_Cluster_2	Cluster_2	-	hypothetical protein	1209	1694	-
+46321_1#243_Cluster_2	Cluster_2	-	helix-turn-helix transcriptional regulator	1793	1999	+
+46321_1#243_Cluster_2	Cluster_2	dcm	DNA (cytosine-5-)-methyltransferase	2001	3065	+
+46321_1#243_Cluster_2	Cluster_2	-	hypothetical protein	3051	3917	-
+46321_1#243_Cluster_2	Cluster_2	-	Type III restriction system methylase	4184	4753	-
+46321_1#243_Cluster_2	Cluster_2	-	hypothetical protein	4750	5136	-
+46321_1#243_Cluster_2	Cluster_2	pgpA	Phosphatidylglycerophosphatase A	5219	5800	-
+46321_1#317_Cluster_8	Cluster_8	-	hypothetical protein	175	1929	+
+46321_1#317_Cluster_8	Cluster_8	mboIAM	Type II methyltransferase M1-MboI	2001	2885	+
+46321_1#317_Cluster_8	Cluster_8	mboI	Type II restriction enzyme MboI	2857	3729	+
+46321_1#317_Cluster_8	Cluster_8	-	Methyltransferase	3710	4552	+
+46321_1#317_Cluster_8	Cluster_8	acuC	Acetoin utilization deacetylase AcuC or a related deacetylase	4560	5465	-
+46321_1#317_Cluster_8	Cluster_8	-	Bacterial sensory transduction regulator family protein	5501	6226	-
+46321_1#345_d1_c1_Cluster_4	Cluster_4	-	hypothetical protein	110	307	-
+46321_1#345_d1_c1_Cluster_4	Cluster_4	-	PD-(D/E)XK nuclease-like domain-containing protein	382	1191	-
+46321_1#345_d1_c1_Cluster_4	Cluster_4	-	Tail protein	1188	1454	-
+46321_1#345_d1_c1_Cluster_4	Cluster_4	-	Lipoprotein	1451	1612	-
+46321_1#345_d1_c1_Cluster_4	Cluster_4	dcm	DNA (cytosine-5-)-methyltransferase	2001	3020	+
+46321_1#345_d1_c1_Cluster_4	Cluster_4	-	MAE-28990/MAE-18760-like HEPN domain-containing protein	3017	3757	-
+46321_1#345_d1_c1_Cluster_4	Cluster_4	-	DUF262 domain-containing protein	3750	4886	-
+46321_1#345_d1_c1_Cluster_4	Cluster_4	-	HTH cro/C1-type domain-containing protein	4967	5671	-
+46321_1#345_d1_c1_Cluster_4	Cluster_4	-	Cro/Cl family transcriptional regulator	5799	6029	+
+46321_1#345_d1_c1_Cluster_4	Cluster_4	arsR	ArsR family transcriptional regulator	6069	6473	+
+46321_2#205_Cluster_6	Cluster_6	anmK	anhydro-N-acetylmuramic acid kinase	463	1698	+
+46321_2#205_Cluster_6	Cluster_6	dcm	DNA-cytosine methylase	2001	2957	+
+46321_2#205_Cluster_6	Cluster_6	-	NgoFVII family restriction endonuclease	2950	4059	+
+46321_2#205_Cluster_6	Cluster_6	czcD	Co/Zn/Cd efflux system component	4230	5030	+
+46321_2#205_Cluster_6	Cluster_6	-	Hemerythrin-like domain-containing protein	5301	5762	+
+46321_2#325_Cluster_7	Cluster_7	anmK	anhydro-N-acetylmuramic acid kinase	463	1698	+
+46321_2#325_Cluster_7	Cluster_7	-	Cytosine-specific methyltransferase	2001	2957	+
+46321_2#325_Cluster_7	Cluster_7	-	NgoFVII restriction endonuclease	2950	4062	+
+46321_2#325_Cluster_7	Cluster_7	czcD	Co/Zn/Cd efflux system component	4233	5033	+
+46321_2#325_Cluster_7	Cluster_7	-	Hemerythrin-like domain-containing protein	5304	5780	+
+46321_2#352_Cluster_0	Cluster_0	-	anhydro-N-acetylmuramic acid kinase	15	752	+
+46321_2#352_Cluster_0	Cluster_0	-	transposase	1109	1936	+
+46321_2#352_Cluster_0	Cluster_0	dcm	Cytosine-specific methyltransferase	2001	3377	+
+46321_2#352_Cluster_0	Cluster_0	-	ATPase dynein-related AAA domain-containing protein	3406	5058	+
+46321_2#352_Cluster_0	Cluster_0	-	LlaJI family restriction endonuclease	5048	6295	+
+46321_2#352_Cluster_0	Cluster_0	-	hypothetical protein	6313	6525	+
+46321_2#352_Cluster_0	Cluster_0	-	hypothetical protein	6579	7463	+
+46321_2#69_Cluster_1	Cluster_1	-	Restriction endonuclease	164	1891	-
+46321_2#69_Cluster_1	Cluster_1	dcm	DNA-cytosine methylase	2001	3233	+
+46321_2#69_Cluster_1	Cluster_1	-	putative restriction endonuclease	3223	4344	+
+46321_2#69_Cluster_1	Cluster_1	-	hypothetical protein	4344	4478	+
+46321_2#69_Cluster_1	Cluster_1	-	Putative site-specific DNA-methyltransferase	4425	4811	-
+46321_2#69_Cluster_1	Cluster_1	-	Type III restriction system methylase	4813	5412	-
+46321_2#69_Cluster_1	Cluster_1	-	hypothetical protein	5757	6098	-
+46321_2#81_Cluster_9	Cluster_9	-	hypothetical protein	174	1928	+
+46321_2#81_Cluster_9	Cluster_9	mboIAM	Type II methyltransferase M1-MboI	2001	2885	+
+46321_2#81_Cluster_9	Cluster_9	mboI	Type II restriction enzyme MboI	2887	3729	+
+46321_2#81_Cluster_9	Cluster_9	-	Methyltransferase	3731	4552	+
+46321_2#81_Cluster_9	Cluster_9	acuC	Acetoin utilization deacetylase AcuC or a related deacetylase	4560	5465	-
+46321_2#81_Cluster_9	Cluster_9	-	Bacterial sensory transduction regulator family protein	5501	6226	-
+46472_2#146_Cluster_3	Cluster_3	-	hypothetical protein	23	175	+
+46472_2#146_Cluster_3	Cluster_3	ilvA	threonine ammonia-lyase%2C biosynthetic	365	1906	+
+46472_2#146_Cluster_3	Cluster_3	-	Type II site-specific deoxyribonuclease	2001	2759	+
+46472_2#146_Cluster_3	Cluster_3	dcm	Cytosine-specific methyltransferase	2756	3778	+
+46472_2#146_Cluster_3	Cluster_3	hslR	Ribosomal 50S subunit-recycling heat shock protein%2C contains S4 domain	3793	4194	+
+46472_2#146_Cluster_3	Cluster_3	murB	UDP-N-acetylmuramate dehydrogenase	4279	5355	+

@@ -1,0 +1,13 @@
+# Annotated with Bakta
+# Software: v1.9.4
+# Database: v5.1, full
+# DOI: 10.1099/mgen.0.000685
+# URL: github.com/oschwengers/bakta
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+46321_2#69_Cluster_1_contig_1_1769000_1775343_strand_+	cds	164	1891	-	HDHGIH_00005		Restriction endonuclease	RefSeq:WP_259454974.1, SO:0001217, UniParc:UPI00217E4DF3, UniRef:UniRef100_UPI00217E4DF3, UniRef:UniRef50_A0A3S9QH36, UniRef:UniRef90_A0A3S9QH36
+46321_2#69_Cluster_1_contig_1_1769000_1775343_strand_+	cds	2001	3233	+	HDHGIH_00010	dcm	DNA-cytosine methylase	COG:COG0270, COG:L, EC:2.1.1.37, KEGG:K00558, SO:0001217, UniParc:UPI0001D26485, UniRef:UniRef100_UPI0001D26485, UniRef:UniRef50_B0UT32, UniRef:UniRef90_UPI0007F45115
+46321_2#69_Cluster_1_contig_1_1769000_1775343_strand_+	cds	3223	4344	+	HDHGIH_00015		putative restriction endonuclease	COG:COG3440, COG:V, KEGG:K07454, SO:0001217, UniRef:UniRef50_I4E6N1, UniRef:UniRef90_UPI000EAA65BB
+46321_2#69_Cluster_1_contig_1_1769000_1775343_strand_+	cds	4344	4478	+	HDHGIH_00020		hypothetical protein	
+46321_2#69_Cluster_1_contig_1_1769000_1775343_strand_+	cds	4425	4811	-	HDHGIH_00025		Putative site-specific DNA-methyltransferase	RefSeq:WP_259454973.1, SO:0001217, UniParc:UPI000EB61D09, UniRef:UniRef100_UPI000EB61D09, UniRef:UniRef50_A0A3S9QHX0, UniRef:UniRef90_A0A3S9QHX0
+46321_2#69_Cluster_1_contig_1_1769000_1775343_strand_+	cds	4813	5412	-	HDHGIH_00030		Type III restriction system methylase	RefSeq:WP_227711451.1, SO:0001217, UniParc:UPI001D0F746C, UniRef:UniRef100_UPI001D0F746C, UniRef:UniRef50_A0A378QJ60, UniRef:UniRef90_A0A198XP57
+46321_2#69_Cluster_1_contig_1_1769000_1775343_strand_+	cds	5757	6098	-	HDHGIH_00035		hypothetical protein	

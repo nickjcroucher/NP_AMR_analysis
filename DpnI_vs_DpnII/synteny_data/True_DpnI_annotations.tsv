@@ -1,0 +1,38 @@
+seq_id	gene	product	start	end	strand
+46321_1#20_DpnI	-	hypothetical protein	60	452	+
+46321_1#20_DpnI	acuC	Acetoin utilization deacetylase AcuC or a related deacetylase	488	1393	+
+46321_1#20_DpnI	-	Methyltransferase	1401	1739	-
+46321_1#20_DpnI	-	DpnD/PcfM-like protein	1844	2014	-
+46321_1#20_DpnI	dpnC	Type II restriction enzyme DpnI dpnC	2001	2780	-
+46321_1#20_DpnI	dam	DNA-adenine methylase	2942	3160	-
+46321_1#20_DpnI	-	class I tRNA ligase family protein	3232	4776	-
+46321_1#247_DpnI	-	hypothetical protein	60	452	+
+46321_1#247_DpnI	acuC	Acetoin utilization deacetylase AcuC or a related deacetylase	488	1393	+
+46321_1#247_DpnI	-	Methyltransferase	1401	1739	-
+46321_1#247_DpnI	-	DpnD/PcfM-like protein	1844	2014	-
+46321_1#247_DpnI	dpnC	Type II restriction enzyme DpnI dpnC	2001	2780	-
+46321_1#247_DpnI	dam	DNA-adenine methylase	2942	3160	-
+46321_1#247_DpnI	-	class I tRNA ligase family protein	3232	4776	-
+46321_1#313_DpnI	-	class I tRNA ligase family protein	5	1549	+
+46321_1#313_DpnI	dam	DNA-adenine methylase	1621	1839	+
+46321_1#313_DpnI	dpnC	Type II restriction enzyme DpnI dpnC	2001	2780	+
+46321_1#313_DpnI	-	DpnD/PcfM-like protein	2767	2937	+
+46321_1#313_DpnI	-	DNA modification methyltransferase	3042	3380	+
+46321_1#313_DpnI	acuC	Acetoin utilization deacetylase AcuC or a related deacetylase	3388	4293	-
+46321_1#313_DpnI	-	hypothetical protein	4329	4721	-
+46321_2#69_DpnI	-	hypothetical protein	60	452	+
+46321_2#69_DpnI	acuC	Acetoin utilization deacetylase AcuC or a related deacetylase	488	1393	+
+46321_2#69_DpnI	-	Methyltransferase	1401	1739	-
+46321_2#69_DpnI	-	DpnD/PcfM-like protein	1844	2014	-
+46321_2#69_DpnI	dpnC	Type II restriction enzyme DpnI dpnC	2001	2780	-
+46321_2#69_DpnI	dam	DNA-adenine methylase	2942	3160	-
+46321_2#69_DpnI	-	hypothetical protein	3526	3867	-
+46321_2#69_DpnI	-	DUF2188 domain-containing protein	4046	4273	+
+46321_2#69_DpnI	-	hypothetical protein	4360	4530	+
+46321_2#9_DpnI	-	class I tRNA ligase family protein	4	1548	+
+46321_2#9_DpnI	dam	DNA-adenine methylase	1621	1839	+
+46321_2#9_DpnI	dpnC	Type II restriction enzyme DpnI dpnC	2001	2780	+
+46321_2#9_DpnI	-	DpnD/PcfM-like protein	2767	2937	+
+46321_2#9_DpnI	-	Methyltransferase	3042	3380	+
+46321_2#9_DpnI	acuC	Acetoin utilization deacetylase AcuC or a related deacetylase	3388	4293	-
+46321_2#9_DpnI	-	hypothetical protein	4329	4721	-

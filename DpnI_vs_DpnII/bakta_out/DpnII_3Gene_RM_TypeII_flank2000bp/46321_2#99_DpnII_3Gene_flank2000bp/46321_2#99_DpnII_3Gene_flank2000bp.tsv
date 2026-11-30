@@ -1,0 +1,12 @@
+# Annotated with Bakta
+# Software: v1.9.4
+# Database: v5.1, full
+# DOI: 10.1099/mgen.0.000685
+# URL: github.com/oschwengers/bakta
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+46321_2#99|DpnII|contig_1_RM_Type_II_7|genes=3|contig_1:1637150-1643701|strand=+,+,+|len=6552bp	cds	175	1929	+	PFBLJP_00005		hypothetical protein	PFAM:PF00133.26, PFAM:PF08264.17, PFAM:PF10458.13
+46321_2#99|DpnII|contig_1_RM_Type_II_7|genes=3|contig_1:1637150-1643701|strand=+,+,+|len=6552bp	cds	2001	2885	+	PFBLJP_00010	mboIAM	Type II methyltransferase M1-MboI	EC:2.1.1.72, GO:0003677, GO:0009007, GO:0009307, KEGG:K06223, RefSeq:WP_003659191.1, SO:0001217, UniParc:UPI0002029F9E, UniRef:UniRef100_UPI0002029F9E, UniRef:UniRef50_P34720, UniRef:UniRef90_P34720
+46321_2#99|DpnII|contig_1_RM_Type_II_7|genes=3|contig_1:1637150-1643701|strand=+,+,+|len=6552bp	cds	2857	3729	+	PFBLJP_00015	mboI	Type II restriction enzyme MboI	EC:3.1.21.4, GO:0003677, GO:0009036, GO:0009307, KEGG:K01155, SO:0001217, UniRef:UniRef50_P34719, UniRef:UniRef90_P34719
+46321_2#99|DpnII|contig_1_RM_Type_II_7|genes=3|contig_1:1637150-1643701|strand=+,+,+|len=6552bp	cds	3710	4552	+	PFBLJP_00020		Methyltransferase	SO:0001217, UniRef:UniRef50_P34721, UniRef:UniRef90_A0A1V4GSG4
+46321_2#99|DpnII|contig_1_RM_Type_II_7|genes=3|contig_1:1637150-1643701|strand=+,+,+|len=6552bp	cds	4560	5465	-	PFBLJP_00025	acuC	Acetoin utilization deacetylase AcuC or a related deacetylase	COG:COG0123, COG:Q, RefSeq:WP_003659195.1, SO:0001217, UniParc:UPI0002029B62, UniRef:UniRef100_A0A3S9QGV3, UniRef:UniRef50_A0A1U6GQ73, UniRef:UniRef90_A0A198UJ30
+46321_2#99|DpnII|contig_1_RM_Type_II_7|genes=3|contig_1:1637150-1643701|strand=+,+,+|len=6552bp	cds	5501	6226	-	PFBLJP_00030		Bacterial sensory transduction regulator family protein	SO:0001217, UniParc:UPI0001D26519, UniRef:UniRef100_A0A3A9KDE2, UniRef:UniRef50_A0A198XVM3, UniRef:UniRef90_A0A198XBE6

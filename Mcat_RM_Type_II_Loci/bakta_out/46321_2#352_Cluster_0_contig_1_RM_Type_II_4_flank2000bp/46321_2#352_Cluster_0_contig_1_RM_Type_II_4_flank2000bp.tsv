@@ -1,0 +1,13 @@
+# Annotated with Bakta
+# Software: v1.9.4
+# Database: v5.1, full
+# DOI: 10.1099/mgen.0.000685
+# URL: github.com/oschwengers/bakta
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+46321_2#352_Cluster_0_contig_1_435072_443366_strand_+	cds	15	752	+	PDKEAG_00005		anhydro-N-acetylmuramic acid kinase	SO:0001217, UniRef:UniRef50_UPI00257E6BDA
+46321_2#352_Cluster_0_contig_1_435072_443366_strand_+	cds	1109	1936	+	PDKEAG_00010		transposase	SO:0001217, UniRef:UniRef50_N8XGR8, UniRef:UniRef90_UPI000202AB74
+46321_2#352_Cluster_0_contig_1_435072_443366_strand_+	cds	2001	3377	+	PDKEAG_00015	dcm	Cytosine-specific methyltransferase	RefSeq:WP_003669072.1, SO:0001217, UniParc:UPI000202A0BE, UniRef:UniRef100_UPI000202A0BE, UniRef:UniRef50_K6YHI5, UniRef:UniRef90_A0A1T0CDI0
+46321_2#352_Cluster_0_contig_1_435072_443366_strand_+	cds	3406	5058	+	PDKEAG_00020		ATPase dynein-related AAA domain-containing protein	RefSeq:WP_003669069.1, SO:0001217, UniParc:UPI000202A0BD, UniRef:UniRef100_UPI000202A0BD, UniRef:UniRef50_A0A1T0CDE8, UniRef:UniRef90_A0A1T0CDE8
+46321_2#352_Cluster_0_contig_1_435072_443366_strand_+	cds	5048	6295	+	PDKEAG_00025		LlaJI family restriction endonuclease	RefSeq:WP_161554626.1, SO:0001217, UniParc:UPI000EB6B4F6, UniRef:UniRef100_UPI000EB6B4F6, UniRef:UniRef50_UPI000202A0BC, UniRef:UniRef90_UPI000202A0BC
+46321_2#352_Cluster_0_contig_1_435072_443366_strand_+	cds	6313	6525	+	PDKEAG_00030		hypothetical protein	
+46321_2#352_Cluster_0_contig_1_435072_443366_strand_+	cds	6579	7463	+	PDKEAG_00035		(pseudo) hypothetical protein	SO:0001217, UniRef:UniRef50_UPI000202A0BB, UniRef:UniRef90_UPI000202A0BB

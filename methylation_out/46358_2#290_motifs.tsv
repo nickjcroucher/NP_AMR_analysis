@@ -1,0 +1,8 @@
+	index	Motif	Motif_raw	Methylation_type	Genome_sites	Methylated_sites	Methylation_coverage	Average_Percent_Methylation_per_site	Methylated_position_1	Methylated_position_1_percent	Methylated_position_2	Methylated_position_2_percent
+0	0	GATC	1-WWNRHGATCAWHHNN	6mA	10596	10484	0.989	0.85	2	50.0	3	50.0
+1	1	CTGCAG	4-WDHWNCTGCAGNWDHW	6mA	944	888	0.941	0.82	2	50.0	5	50.0
+2	2	AAGCTT	3-NNHNHAAGCTTDNDNN	6mA	774	770	0.995	0.82	6	49.117	1	49.117
+3	3	CAAYNNNNNNTGT	2-NCAAYDNNHNWTGTD	6mA	697	695	0.997	0.86	3	47.336	11	46.851
+4	4	No Motif Assigned	NA	6mA	NA	1805	NA	0.79	NA	NA	NA	NA
+5	0	CCAGA	1-HDCCAGAWNNWNHDN	5mC	2438	2409	0.988	0.81	4	52.56	2	47.44
+6	1	No Motif Assigned	NA	5mC	NA	2372	NA	0.86	NA	NA	NA	NA

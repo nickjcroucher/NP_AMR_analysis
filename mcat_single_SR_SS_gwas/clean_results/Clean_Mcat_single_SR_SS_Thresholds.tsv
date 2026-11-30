@@ -1,0 +1,5 @@
+Cohort	Tested_Unitigs	PanGenome_Patterns	Pattern_GW_P	Pattern_GW_Log10	Bonf_Tested_Log10
+Clean_Mcat_single_SR_SS_Balanced1to1	667865	504859	9.903755e-08	7.0042	7.1257
+Clean_Mcat_single_SR_SS_Cambodia	539897	468257	1.067790e-07	6.9715	7.0333
+Clean_Mcat_single_SR_SS_Pooled	579647	501671	9.966691e-08	7.0014	7.0642
+Clean_Mcat_single_SR_SS_Thailand	600356	488472	1.023600e-07	6.9899	7.0794

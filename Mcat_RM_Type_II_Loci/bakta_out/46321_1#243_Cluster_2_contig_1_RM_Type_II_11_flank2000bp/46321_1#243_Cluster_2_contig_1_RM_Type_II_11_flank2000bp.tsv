@@ -1,0 +1,14 @@
+# Annotated with Bakta
+# Software: v1.9.4
+# Database: v5.1, full
+# DOI: 10.1099/mgen.0.000685
+# URL: github.com/oschwengers/bakta
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+46321_1#243_Cluster_2_contig_1_1634377_1640293_strand_mixed_+_-	cds	106	1038	+	DMAHAD_00005	hslO	Redox-regulated molecular chaperone, HSP33 family	COG:COG1281, COG:O, SO:0001217, UniRef:UniRef50_A0A1E7R9U7, UniRef:UniRef90_A0A3A9S055
+46321_1#243_Cluster_2_contig_1_1634377_1640293_strand_mixed_+_-	cds	1209	1694	-	DMAHAD_00010		hypothetical protein	SO:0001217, UniRef:UniRef50_K2APN7
+46321_1#243_Cluster_2_contig_1_1634377_1640293_strand_mixed_+_-	cds	1793	1999	+	DMAHAD_00015		helix-turn-helix transcriptional regulator	RefSeq:WP_003660435.1, SO:0001217, UniParc:UPI000202A267, UniRef:UniRef100_UPI000202A267, UniRef:UniRef50_D9SRC6, UniRef:UniRef90_UPI000202A267
+46321_1#243_Cluster_2_contig_1_1634377_1640293_strand_mixed_+_-	cds	2001	3065	+	DMAHAD_00020	dcm	DNA (cytosine-5-)-methyltransferase	EC:2.1.1.37, KEGG:K00558, SO:0001217, UniRef:UniRef50_A0A7Z2J5J7, UniRef:UniRef90_UPI000202AE99
+46321_1#243_Cluster_2_contig_1_1634377_1640293_strand_mixed_+_-	cds	3051	3917	-	DMAHAD_00025		hypothetical protein	SO:0001217, UniRef:UniRef50_UPI000202A265, UniRef:UniRef90_UPI000202A265
+46321_1#243_Cluster_2_contig_1_1634377_1640293_strand_mixed_+_-	cds	4184	4753	-	DMAHAD_00030		Type III restriction system methylase	SO:0001217, UniRef:UniRef50_A0A378QJ60, UniRef:UniRef90_A0A198XP57
+46321_1#243_Cluster_2_contig_1_1634377_1640293_strand_mixed_+_-	cds	4750	5136	-	DMAHAD_00035		hypothetical protein	
+46321_1#243_Cluster_2_contig_1_1634377_1640293_strand_mixed_+_-	cds	5219	5800	-	DMAHAD_00040	pgpA	Phosphatidylglycerophosphatase A	COG:COG1267, COG:I, SO:0001217, UniRef:UniRef50_A0A0X8K760, UniRef:UniRef90_A0A1B8QM39

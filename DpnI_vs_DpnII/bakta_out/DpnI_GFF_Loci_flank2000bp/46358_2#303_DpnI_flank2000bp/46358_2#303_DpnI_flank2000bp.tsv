@@ -1,0 +1,13 @@
+# Annotated with Bakta
+# Software: v1.9.4
+# Database: v5.1, full
+# DOI: 10.1099/mgen.0.000685
+# URL: github.com/oschwengers/bakta
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+46358_2#303|Mcat_Seroresistant_8|IHCGLK_03350|dpnC|contig_1:724576-729355|strand=+|len=4780bp	cds	5	1549	+	JMKMHF_00005		class I tRNA ligase family protein	SO:0001217, UniRef:UniRef50_A0A962SQT6, UniRef:UniRef90_UPI000B036A0B
+46358_2#303|Mcat_Seroresistant_8|IHCGLK_03350|dpnC|contig_1:724576-729355|strand=+|len=4780bp	cds	1621	1839	+	JMKMHF_00010	dam	DNA-adenine methylase	COG:COG0338, COG:L, RefSeq:WP_003660726.1, SO:0001217, UniParc:UPI0001D26514, UniRef:UniRef100_A0A3S9QCY5, UniRef:UniRef50_A0A378PIK2, UniRef:UniRef90_A0A378PIK2
+46358_2#303|Mcat_Seroresistant_8|IHCGLK_03350|dpnC|contig_1:724576-729355|strand=+|len=4780bp	cds	2001	2780	+	JMKMHF_00015	dpnC	Type II restriction enzyme DpnI dpnC	RefSeq:WP_003660724.1, SO:0001217, UniParc:UPI0001D26515, UniRef:UniRef100_A0A198UR43, UniRef:UniRef50_P0A459, UniRef:UniRef90_A0A198UR43
+46358_2#303|Mcat_Seroresistant_8|IHCGLK_03350|dpnC|contig_1:724576-729355|strand=+|len=4780bp	cds	2767	2937	+	JMKMHF_00020		DpnD/PcfM-like protein	RefSeq:WP_003660722.1, SO:0001217, UniParc:UPI0001D26516, UniRef:UniRef100_A0A198UR22, UniRef:UniRef50_A0A378PJL4, UniRef:UniRef90_A0A378PJL4
+46358_2#303|Mcat_Seroresistant_8|IHCGLK_03350|dpnC|contig_1:724576-729355|strand=+|len=4780bp	cds	3042	3380	+	JMKMHF_00025		Methyltransferase	SO:0001217, UniParc:UPI0001D26517, UniRef:UniRef100_A0A3S9QI24, UniRef:UniRef50_P34721, UniRef:UniRef90_A0A1V4GSG4
+46358_2#303|Mcat_Seroresistant_8|IHCGLK_03350|dpnC|contig_1:724576-729355|strand=+|len=4780bp	cds	3388	4293	-	JMKMHF_00030	acuC	Acetoin utilization deacetylase AcuC or a related deacetylase	COG:COG0123, COG:Q, SO:0001217, UniRef:UniRef50_A0A1U6GQ73, UniRef:UniRef90_A0A198UJ30
+46358_2#303|Mcat_Seroresistant_8|IHCGLK_03350|dpnC|contig_1:724576-729355|strand=+|len=4780bp	cds	4329	4721	-	JMKMHF_00035		hypothetical protein	
