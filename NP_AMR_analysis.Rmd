@@ -985,41 +985,167 @@ sample_df <-
                   )
                 )
 
-plot_plasmid_function <- function(fn, title_str = NULL, palette = NULL) {
+plasmid_gene_legend <- c(
+  "blue"    = "Resistance",
+  "pink"    = "Mobility & transfer",
+  "hotpink" = "Transposon",
+  "white"   = "Other"
+)
+
+classify_plasmid_gene <- function(gene, product) {
+  dplyr::case_when(
+    grepl("^(bla|tet|cat|sul|aph|dfr)", gene, ignore.case = TRUE) |
+      grepl("beta-lactamase|tetracycline|chloramphenicol|aminoglycoside|sulfonamide|dihydrofolate", product, ignore.case = TRUE) ~ "Resistance",
+    grepl("^(tnp|ins|ist|hin|spoIVCA|RNA-OUT)", gene, ignore.case = TRUE) |
+      grepl("transposase|resolvase|recombinase|integrase|invertase|IS[0-9]|RNA-OUT", product, ignore.case = TRUE) ~ "Transposon",
+    grepl("^(rep|mob|pre|tra|trb|virB|dnaB|topB|ssb|dsbC|trn)", gene, ignore.case = TRUE) |
+      grepl("replicase|replication initiation|mobilization|mobilisation|relaxase|conjugal|conjugative|pilus|type IV secretion|DNA topoisomerase|single-stranded DNA-binding|lytic transglycosylase|DsbC", product, ignore.case = TRUE) |
+      grepl("\\b(VirB|Tra|Trb)[A-Z0-9]+\\b", product, ignore.case = FALSE) ~ "Mobility & transfer",
+    TRUE ~ "Other"
+  )
+}
+
+plot_plasmid_function <- function(fn, title_str = NULL, palette = NULL, show_legend = TRUE) {
 
   if (is.null(title_str)) {
-    title_str <- fn
+    title_str <- tools::file_path_sans_ext(basename(fn))
   }
 
   plasmid_tsv <- readr::read_tsv(
     paste0("./plasmid_annotations/", fn),
     col_names = TRUE,
-    skip = 5
-  )
-
-  plasmid_plot <- ggplot(
-    plasmid_tsv,
-    aes(
-      xmin = Start,
-      xmax = Stop,
-      y = `#Sequence Id`,
-      fill = Gene
+    skip = 5,
+    show_col_types = FALSE
+  ) |>
+    dplyr::filter(
+      Type %in% c("cds", "tRNA", "ncRNA"),
+      !is.na(Start), !is.na(Stop),
+      as.integer(Start) <= as.integer(Stop)
     )
-  ) +
-    geom_gene_arrow() +
-    facet_wrap(~`#Sequence Id`, scales = "free", ncol = 1) +
-    ggtitle(title_str) +
-    theme_genes()
 
-  if (is.null(palette)) {
-    plasmid_plot <- plasmid_plot +
-      scale_fill_brewer(palette = "Set3")
-  } else {
-    plasmid_plot <- plasmid_plot +
-      scale_fill_manual(values = palette, na.value = "grey80")
+  # Build per-contig sequence lengths (with a small right margin past the last feature)
+  seqs <- plasmid_tsv |>
+    dplyr::group_by(`#Sequence Id`) |>
+    dplyr::summarise(
+      length = as.integer(max(Stop, na.rm = TRUE) + max(100L, round(0.03 * max(Stop, na.rm = TRUE)))),
+      .groups = "drop"
+    ) |>
+    dplyr::transmute(
+      bin_id = title_str,
+      seq_id = `#Sequence Id`,
+      length = length
+    )
+
+  # Format named genes into clean plotmath labels above the sequence
+  format_named_gene <- function(gene) {
+    vapply(as.character(gene), function(x) {
+      if (is.na(x) || !nzchar(x)) return(NA_character_)
+      if (grepl("^bla[A-Z]+-", x)) {
+        sub_part <- sub("^bla", "", x)
+        return(paste0("italic(bla)[", sub_part, "]"))
+      }
+      if (grepl("^tet\\([A-Z]\\)$", x)) {
+        return(paste0("italic(tet", sub("^tet\\(([A-Z])\\)$", "\\1", x), ")"))
+      }
+      if (grepl("^tetR\\([A-Z]\\)$", x)) {
+        return("italic(tetR)")
+      }
+      if (grepl("^aph\\(", x)) {
+        suf <- sub("^aph", "", x)
+        return(paste0('italic(aph)~"', suf, '"'))
+      }
+      if (grepl("^[A-Za-z][A-Za-z0-9_]*$", x)) {
+        return(paste0("italic(", x, ")"))
+      }
+      paste0('plain("', gsub('"', '\\"', x, fixed = TRUE), '")')
+    }, character(1))
   }
 
-  return(plasmid_plot)
+  feats <- plasmid_tsv |>
+    dplyr::transmute(
+      bin_id  = title_str,
+      seq_id  = `#Sequence Id`,
+      start   = as.integer(Start),
+      end     = as.integer(Stop),
+      strand  = dplyr::if_else(Strand %in% c("+", "-"), Strand, "+"),
+      feat_id = dplyr::if_else(
+        !is.na(`Locus Tag`) & nzchar(`Locus Tag`),
+        `Locus Tag`,
+        paste0(`#Sequence Id`, "_feat_", dplyr::row_number())
+      ),
+      type    = dplyr::if_else(Type == "cds", "CDS", Type),
+      gene    = Gene,
+      product = Product,
+      gene_label = format_named_gene(Gene),
+      gene_class = factor(
+        classify_plasmid_gene(Gene, Product),
+        levels = c("Resistance", "Mobility & transfer", "Transposon", "Other")
+      )
+    )
+
+  p <- gggenomes::gggenomes(seqs = seqs, genes = feats) +
+    gggenomes::geom_seq()
+
+  if (!is.null(palette)) {
+    feats$gene_fill <- dplyr::if_else(
+      !is.na(feats$gene) & feats$gene %in% names(palette),
+      unname(palette[as.character(feats$gene)]),
+      "white"
+    )
+    p <- gggenomes::gggenomes(seqs = seqs, genes = feats) +
+      gggenomes::geom_seq() +
+      gggenomes::geom_gene(aes(fill = gene_fill), show.legend = FALSE) +
+      ggplot2::scale_fill_identity(guide = "none")
+  } else {
+    p <- p +
+      gggenomes::geom_gene(aes(fill = gene_class), show.legend = show_legend) +
+      ggplot2::scale_fill_manual(
+        name   = "Gene function",
+        values = c(
+          "Resistance"          = "blue",
+          "Mobility & transfer" = "pink",
+          "Transposon"          = "hotpink",
+          "Other"               = "white"
+        ),
+        breaks = c("Resistance", "Mobility & transfer", "Transposon", "Other"),
+        limits = c("Resistance", "Mobility & transfer", "Transposon", "Other"),
+        drop   = FALSE,
+        guide  = if (isTRUE(show_legend)) {
+          ggplot2::guide_legend(
+            direction = "horizontal",
+            title.position = "top",
+            nrow = 1,
+            override.aes = list(colour = "black", linewidth = 0.4)
+          )
+        } else {
+          "none"
+        }
+      )
+  }
+
+  p +
+    ggplot2::geom_text(
+      data = gggenomes::genes(!is.na(gene_label)),
+      aes(x = (x + xend) / 2, y = y + 0.12, label = gene_label),
+      parse = TRUE, angle = 45, hjust = 0, vjust = 0,
+      check_overlap = TRUE, show.legend = FALSE, inherit.aes = FALSE
+    ) +
+    gggenomes::geom_bin_label() +
+    ggplot2::expand_limits(y = c(if (isTRUE(show_legend)) 0.15 else 0.45, 2.05)) +
+    gggenomes::geom_scalebar(
+      x = 0.90, y = 0.08, length = 0.10,
+      label_position = "above", guide_x = "none"
+    ) +
+    ggplot2::coord_cartesian(clip = "off") +
+    labs(x = NULL) +
+    theme(
+      axis.title.x = element_blank(),
+      legend.position = if (isTRUE(show_legend)) "inside" else "none",
+      legend.position.inside = c(0.02, 0.03),
+      legend.justification = c(0, 0),
+      legend.key.size = grid::unit(0.35, "cm"),
+      plot.margin = ggplot2::margin(5.5, 22, 5.5, 5.5)
+    )
 }
 
 species_palette <- c(
@@ -2872,16 +2998,21 @@ These four identical or near-identical representatives (`46321_1_275`, `46358_2_
 
 ```{r import group of AC411 plasmid tsv files from plasmid_annotations folder after analyized form Bakta tool by gggenes}
 
-cowplot::plot_grid(
+ac411_grid <- cowplot::plot_grid(
   plotlist = list(
-    plot_plasmid_function("46321_1_275_plasmid_AC411.tsv", title_str = "pAC411"),
-    plot_plasmid_function("46358_2_78_plasmid_AC411.tsv", title_str = "pAC411"),
-    plot_plasmid_function("46358_2_175_plasmid_AC411.tsv", title_str = "pAC411"),
-    plot_plasmid_function("46358_2_360_plasmid_AC411.tsv", title_str = "pAC411")
+    plot_plasmid_function("46321_1_275_plasmid_AC411.tsv", title_str = "pAC411", show_legend = FALSE),
+    plot_plasmid_function("46358_2_78_plasmid_AC411.tsv", title_str = "pAC411", show_legend = FALSE),
+    plot_plasmid_function("46358_2_175_plasmid_AC411.tsv", title_str = "pAC411", show_legend = FALSE),
+    plot_plasmid_function("46358_2_360_plasmid_AC411.tsv", title_str = "pAC411", show_legend = FALSE)
   ),
   nrow = 2,
   ncol = 2
 )
+ac411_legend <- cowplot::get_legend(
+  plot_plasmid_function("46321_1_275_plasmid_AC411.tsv", title_str = "pAC411", show_legend = TRUE) +
+    theme(legend.position = "bottom")
+)
+cowplot::plot_grid(ac411_grid, ac411_legend, ncol = 1, rel_heights = c(1, 0.16))
 
 ```
 
@@ -2979,31 +3110,19 @@ ab778_ss_feats <- rotate_plasmid_feats(
 
 ab778_comp_feats <- dplyr::bind_rows(plq510_rot_feats, ab778_sr_feats, ab778_ss_feats) |>
   dplyr::mutate(
-    module = dplyr::case_when(
-      feat_id == "CFJHPM_010" ~ "extra_bacteriocin",
-      gene %in% c("mcbA", "mcbB", "mcbC", "mcbI") |
-        grepl("McbA|ABC transporter|Bacteriocin|Immunity factor", product, ignore.case = TRUE) ~ "mcb_operon",
-      gene %in% c("rep", "mobP", "mobC") |
-        grepl("Initiator Rep|replication initiation|Mobilization|mobilisation|relaxase|MobC", product, ignore.case = TRUE) ~ "rep_mob",
-      gene == "abi" |
-        grepl("Abortive infection|Abi family|HEPN", product, ignore.case = TRUE) ~ "defence",
-      gene == "jmjC" |
-        grepl("JmjC|Cupin", product, ignore.case = TRUE) ~ "jmjc_cupin",
-      TRUE ~ NA_character_
-    )
+    gene_class = classify_plasmid_gene(gene, product)
   )
 
-ab778_module_palette <- c(
-  mcb_operon        = "blue",
-  extra_bacteriocin = "#E69F00",
-  rep_mob           = "pink",
-  defence           = "#00A08A",
-  jmjc_cupin        = "#D5C768"
-)
-
 ab778_comp_colours <- ab778_comp_feats |>
-  dplyr::filter(!is.na(module)) |>
-  dplyr::mutate(fill = unname(ab778_module_palette[module])) |>
+  dplyr::mutate(
+    fill = dplyr::recode(
+      gene_class,
+      "Resistance"          = "blue",
+      "Mobility & transfer" = "pink",
+      "Transposon"          = "hotpink",
+      "Other"               = "white"
+    )
+  ) |>
   dplyr::select(feat_id, fill) |>
   tibble::deframe()
 
@@ -3044,6 +3163,7 @@ plot_locus_comparison(
   min_identity = 0.90,
   gene_annotations = ab778_comp_labels,
   gene_colours = ab778_comp_colours,
+  gene_legend_labels = plasmid_gene_legend,
   sequence_names = ab778_comp_names,
   fasta_files = "./plasmid_annotations/SAMEA4622826_plasmid_AB778_rot.fa",
   gc_window = 250L,
@@ -3160,25 +3280,19 @@ ag261_11_feats <- rotate_plasmid_feats(
 
 ag261_comp_feats <- dplyr::bind_rows(ag261_9_feats, cp018060_feats, ag261_11_feats) |>
   dplyr::mutate(
-    module = dplyr::case_when(
-      grepl("antirestriction|PemK|MazF|AbrB|MazE|toxin", product, ignore.case = TRUE) ~ "defence_ta",
-      gene %in% c("copG", "parA") |
-        grepl("ParB|soj|H-NS|replication initiation|stabilization|invertase|recombinase", product, ignore.case = TRUE) ~ "rep_part",
-      !is.na(gene) & grepl("^(tra|trb|mob|dsbC)", gene, ignore.case = TRUE) |
-        grepl("conjugal|conjugative|pilus|secretion|MobF|TraB|TraD|TraE|TraG|TrbC|VirB|transglycosylase|DsbC", product, ignore.case = TRUE) ~ "transfer",
-      TRUE ~ NA_character_
-    )
+    gene_class = classify_plasmid_gene(gene, product)
   )
 
-ag261_palette <- c(
-  transfer   = "pink",
-  rep_part   = "#D5C768",
-  defence_ta = "#00A08A"
-)
-
 ag261_comp_colours <- ag261_comp_feats |>
-  dplyr::filter(!is.na(module)) |>
-  dplyr::mutate(fill = unname(ag261_palette[module])) |>
+  dplyr::mutate(
+    fill = dplyr::recode(
+      gene_class,
+      "Resistance"          = "blue",
+      "Mobility & transfer" = "pink",
+      "Transposon"          = "hotpink",
+      "Other"               = "white"
+    )
+  ) |>
   dplyr::select(feat_id, fill) |>
   tibble::deframe()
 
@@ -3222,6 +3336,7 @@ plot_locus_comparison(
   min_identity = 0.75,
   gene_annotations = ag261_comp_labels,
   gene_colours = ag261_comp_colours,
+  gene_legend_labels = plasmid_gene_legend,
   sequence_names = ag261_comp_names,
   fasta_files = "./plasmid_annotations/46321_1_343_plasmid_AG261_rot.fa",
   gc_window = 500L,
@@ -3431,25 +3546,19 @@ km189195_feats <- readr::read_tsv(
 
 af098_comp_feats <- dplyr::bind_rows(af098_3_feats, af098_29_feats, km189195_feats) |>
   dplyr::mutate(
-    module = dplyr::case_when(
-      grepl("^(tet|bla|cat)", gene, ignore.case = TRUE) ~ "amr",
-      grepl("^tnp", gene, ignore.case = TRUE) | grepl("transposase|resolvase", product, ignore.case = TRUE) ~ "tnp",
-      gene %in% c("arsR", "yeaA", "aCTx2", "hmoA") ~ "accessory",
-      gene == "gltS" ~ "flank",
-      TRUE ~ NA_character_
-    )
+    gene_class = classify_plasmid_gene(gene, product)
   )
 
-af098_palette <- c(
-  amr       = "blue",
-  tnp       = "hotpink",
-  accessory = "#D5C768",
-  flank     = "#00A08A"
-)
-
 af098_comp_colours <- af098_comp_feats |>
-  dplyr::filter(!is.na(module)) |>
-  dplyr::mutate(fill = unname(af098_palette[module])) |>
+  dplyr::mutate(
+    fill = dplyr::recode(
+      gene_class,
+      "Resistance"          = "blue",
+      "Mobility & transfer" = "pink",
+      "Transposon"          = "hotpink",
+      "Other"               = "white"
+    )
+  ) |>
   dplyr::select(feat_id, fill) |>
   tibble::deframe()
 
@@ -3483,6 +3592,7 @@ plot_locus_comparison(
   min_identity = 0.90,
   gene_annotations = af098_comp_labels,
   gene_colours = af098_comp_colours,
+  gene_legend_labels = plasmid_gene_legend,
   sequence_names = af098_comp_names,
   fasta_files = "./plasmid_annotations/36812_1_12_plasmid_AF098_c1.fa",
   gc_window = 250L,
@@ -3639,6 +3749,7 @@ plot_locus_comparison(
   min_identity = 0.90,
   gene_annotations = ab946_comp_labels,
   gene_colours = ab946_comp_colours,
+  gene_legend_labels = plasmid_gene_legend,
   sequence_names = ab946_comp_names,
   fasta_files = "./plasmid_annotations/46321_2_221_plasmid_AB946_rot.fa",
   gc_window = 150L,
@@ -3654,7 +3765,7 @@ MOB-suite typing identifies `pAB621` directly as the small mobilizable *bla*<sub
 
 ```{r plot AB621 plasmid by gggenes}
 
-plot_plasmid_function("36812_1_239_plasmid_AB621.tsv", title_str = "pAB621")
+plot_plasmid_function("36812_1_239_plasmid_AB621_rot.tsv", title_str = "pAB621")
 #plot_plasmid_function("36985_2_126_plasmid_AB621.tsv", title_str = "pAB621")
 ```
 
@@ -3718,8 +3829,7 @@ pb1000_palette <- c(
   "blaROB-1" = "blue",
   "mobC"     = "pink",
   "mobA"     = "pink",
-  "mobB"     = "pink",
-  "vbhA"     = "#00A08A"
+  "mobB"     = "pink"
 )
 
 pb1000_comp_colours <- pb1000_comp_feats |>
@@ -3750,6 +3860,7 @@ plot_locus_comparison(
   min_identity = 0.90,
   gene_annotations = pb1000_comp_labels,
   gene_colours = pb1000_comp_colours,
+  gene_legend_labels = plasmid_gene_legend,
   sequence_names = pb1000_comp_names,
   fasta_files = "./plasmid_annotations/36812_1_239_plasmid_AB621_rot.fa",
   gc_window = 150L,
@@ -3837,7 +3948,6 @@ pemcjh03_rot_feats <- readr::read_tsv(
 ae169_comp_feats <- dplyr::bind_rows(ae169_rot_feats, pemcjh03_rot_feats)
 
 ae169_palette <- c(
-  "copG" = "#D5C768",
   "rep"  = "pink",
   "mobC" = "pink",
   "mobA" = "pink",
@@ -3872,6 +3982,7 @@ plot_locus_comparison(
   min_identity = 0.90,
   gene_annotations = ae169_comp_labels,
   gene_colours = ae169_comp_colours,
+  gene_legend_labels = plasmid_gene_legend,
   sequence_names = ae169_comp_names,
   fasta_files = "./plasmid_annotations/36773_2_35_plasmid_AE169_rot.fa",
   gc_window = 150L,
@@ -4425,6 +4536,7 @@ plot_locus_comparison(
   min_identity = 0.90,
   gene_annotations = paf100_vs_5_labels,
   gene_colours = paf100_vs_5_colours,
+  gene_legend_labels = plasmid_gene_legend,
   sequence_names = paf100_vs_5_names,
   fasta_files = "./plasmid_annotations/PCV-C-0707-2_pAF100_rot.fa",
   gc_nudge_y = 0.9,
@@ -4518,6 +4630,7 @@ plot_locus_comparison(
   min_identity = 0.90,
   gene_annotations = paf100_vs_ice_labels,
   gene_colours = paf100_vs_ice_colours,
+  gene_legend_labels = plasmid_gene_legend,
   sequence_names = paf100_vs_ice_names,
   fasta_files = "./plasmid_annotations/PCV-C-0707-2_pAF100_rot.fa",
   gc_nudge_y = 0.95,

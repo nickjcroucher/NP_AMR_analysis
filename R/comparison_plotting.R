@@ -83,6 +83,10 @@ compute_gc_content <- function(fasta_files, window = 500L, step = NULL) {
 #' @param gene_colours named list/vector: feat_id -> fill colour. When clusters
 #'                     are supplied, only these colours propagate within their
 #'                     cluster; otherwise uncoloured genes stay white.
+#' @param gene_legend_labels optional named character vector mapping fill colours
+#'                           (e.g. `c(blue = "Resistance", pink = "Mobility & transfer")`)
+#'                           to display labels for a gene colour key in the bottom legend.
+#' @param gene_legend_title  title for the gene colour key (default `"Gene function"`).
 #' @param gene_label_nudge_y vertical offset of gene labels in bin-row units
 #'                           (default 0.12); increase to raise them further.
 #' @param fasta_files  optional FASTA file path(s) used to compute sliding-window
@@ -104,6 +108,8 @@ plot_locus_comparison <- function(seqs, feats, links,
                                   sequence_names = NULL,
                                   gene_annotations = NULL,
                                   gene_colours = NULL,
+                                  gene_legend_labels = NULL,
+                                  gene_legend_title = "Gene function",
                                   gene_label_nudge_y = 0.12,
                                   sync = TRUE,
                                   clusters = NULL,
@@ -267,9 +273,30 @@ plot_locus_comparison <- function(seqs, feats, links,
       ggplot2::scale_fill_discrete(na.value = "white", guide = "none") +
       ggnewscale::new_scale_fill()
   } else {
-    p <- p + gggenomes::geom_gene(aes(fill = gene_fill), show.legend = FALSE) +
-      ggplot2::scale_fill_identity(guide = "none") +
-      ggnewscale::new_scale_fill()
+    if (!is.null(gene_legend_labels)) {
+      legend_cols <- names(gene_legend_labels)
+      extra_cols <- setdiff(unique(stats::na.omit(feats$gene_fill)), legend_cols)
+      all_vals <- stats::setNames(c(legend_cols, extra_cols), c(legend_cols, extra_cols))
+      p <- p + gggenomes::geom_gene(aes(fill = gene_fill), show.legend = TRUE) +
+        ggplot2::scale_fill_manual(
+          name   = gene_legend_title,
+          values = all_vals,
+          breaks = legend_cols,
+          labels = unname(gene_legend_labels),
+          limits = legend_cols,
+          drop   = FALSE,
+          guide  = ggplot2::guide_legend(
+            order = 3, direction = "horizontal", title.position = "top",
+            nrow = 1,
+            override.aes = list(colour = "black", linewidth = 0.4)
+          )
+        ) +
+        ggnewscale::new_scale_fill()
+    } else {
+      p <- p + gggenomes::geom_gene(aes(fill = gene_fill), show.legend = FALSE) +
+        ggplot2::scale_fill_identity(guide = "none") +
+        ggnewscale::new_scale_fill()
+    }
   }
   if (!is.null(annotation_map)) {
     p <- p + ggplot2::geom_text(
