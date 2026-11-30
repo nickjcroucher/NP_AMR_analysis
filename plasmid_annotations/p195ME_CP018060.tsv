@@ -1,0 +1,51 @@
+# Annotated from NCBI GenBank p195ME_CP018060_rot (colinearly rotated)
+# Source: plasmid_annotations/p195ME_CP018060.gbk
+# Length: 39779 bp | rot_strand=+ | rot_off=37016
+# Coordinates: 1-based inclusive on rotated sequence
+#
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+p195ME_CP018060_rot	cds	2764	3605	+	p195ME_CP018060_rot_CDS1		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	2914	3258	+	MC195_09325		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	3851	5248	+	MC195_09330		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	5886	6260	+	MC195_09335		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	6608	6814	+	MC195_09340		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	7055	7597	+	MC195_09345		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	7594	7776	-	MC195_09350		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	7923	8120	+	MC195_09355		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	8892	9176	-	MC195_09360		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	9410	10126	+	MC195_09365		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	10243	10545	-	MC195_09370		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	10935	11339	+	MC195_09375		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	11342	13132	+	MC195_09380		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	13148	16003	+	MC195_09385		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	16018	16605	-	MC195_09390		DNA invertase	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	16895	17203	+	MC195_09395		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	17203	17520	+	MC195_09400		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	17758	18279	-	MC195_09405		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	18388	18639	+	MC195_09410		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	18674	19093	-	MC195_09415		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	19183	22020	-	MC195_09420		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	22032	23435	-	MC195_09425		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	23435	23764	-	MC195_09430		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	23775	24629	-	MC195_09435		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	24646	25611	-	MC195_09440		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	26799	27503	-	MC195_09445	trbC	type-F conjugative transfer system pilin assembly protein TrbC	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	27515	28522	-	MC195_09450		conjugal transfer protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	28519	29157	-	MC195_09455	traW	type-F conjugative transfer system protein TraW	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	29147	29692	-	MC195_09460		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	29693	30175	-	MC195_09465		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	30175	32784	-	MC195_09470	traC	type-IV secretion system protein TraC	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	32759	33871	-	MC195_09475		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	33871	34443	-	MC195_09480	traV	type IV conjugative transfer system protein TraV	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	34440	35177	-	MC195_09485		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	35165	35644	-	MC195_09490		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	35654	36901	-	MC195_09495		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	36898	37626	-	MC195_09500		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	37565	38155	-	MC195_09505		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	38160	38450	-	MC195_09510	traL	type IV conjugative transfer system protein TraL	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	38491	38769	-	MC195_09515		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	39104	39727	-	MC195_09520		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	167	1090	-	MC195_09525		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	1103	1843	-	MC195_09530		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	1840	2169	-	MC195_09535		hypothetical protein	GenBank:p195ME_CP018060_rot
+p195ME_CP018060_rot	cds	2325	2759	-	MC195_09540		hypothetical protein	GenBank:p195ME_CP018060_rot

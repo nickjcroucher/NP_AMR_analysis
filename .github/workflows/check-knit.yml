@@ -54,6 +54,9 @@ jobs:
             gggenomes
             readr
             cowplot
+            glmmTMB
+            performance
+            see
 
       - name: Render NP_AMR_analysis.Rmd
         run: |

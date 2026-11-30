@@ -1,0 +1,11 @@
+# Annotated from NCBI GenBank Hparainf72322_KC292503_rot (colinearly rotated)
+# Source: plasmid_annotations/Hparainf72322_KC292503.gbk
+# Length: 5458 bp | rot_strand=- | rot_off=4311
+# Coordinates: 1-based inclusive on rotated sequence
+#
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+Hparainf72322_KC292503_rot	cds	155	1147	+	Hparainf72322_KC292503_rot_CDS1	rep	replication protein	GenBank:Hparainf72322_KC292503_rot
+Hparainf72322_KC292503_rot	cds	3529	3966	+	Hparainf72322_KC292503_rot_CDS2	mob	mobilization protein	GenBank:Hparainf72322_KC292503_rot
+Hparainf72322_KC292503_rot	cds	3229	3360	+	Hparainf72322_KC292503_rot_CDS3	tnpA	truncated TnpA	GenBank:Hparainf72322_KC292503_rot
+Hparainf72322_KC292503_rot	cds	2508	3101	-	Hparainf72322_KC292503_rot_CDS4	tnpR	TnpR	GenBank:Hparainf72322_KC292503_rot
+Hparainf72322_KC292503_rot	cds	1411	2271	-	Hparainf72322_KC292503_rot_CDS5	blaTEM-34	TEM-34	GenBank:Hparainf72322_KC292503_rot

@@ -1,0 +1,17 @@
+# Annotated from NCBI RefSeq NC_011131.1 (AF129811, Moraxella catarrhalis plasmid pLQ510)
+# Gene symbols for mcbABCI follow Attia et al. (2009), BMC Microbiology 9:207
+# Source: plasmid_annotations/pLQ510_NC_011131.gbk
+# Length: 12084 bp
+# Coordinates: 1-based inclusive on unrotated NC_011131.1
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+NC_011131.1	cds	39	797	+	HKJ46_RS00005	jmjC	JmjC domain-containing protein	RefSeq:NC_011131.1
+NC_011131.1	cds	812	1120	+	HKJ46_RS00055		hypothetical protein	RefSeq:NC_011131.1
+NC_011131.1	cds	1430	2692	+	HKJ46_RS00010	mcbA	HlyD family secretion protein (McbA)	RefSeq:NC_011131.1
+NC_011131.1	cds	2763	4847	+	HKJ46_RS00015	mcbB	Peptidase domain-containing ABC transporter (McbB)	RefSeq:NC_011131.1
+NC_011131.1	cds	4952	5257	+	HKJ46_RS00020	mcbC	Bacteriocin (McbC)	RefSeq:NC_011131.1
+NC_011131.1	cds	5251	5475	+	HKJ46_RS00025	mcbI	Immunity factor (McbI)	RefSeq:NC_011131.1
+NC_011131.1	cds	5911	6543	-	HKJ46_RS00030		HEPN domain-containing protein	RefSeq:NC_011131.1
+NC_011131.1	cds	6819	8930	-	HKJ46_RS00035	mobP	Relaxase family protein	RefSeq:NC_011131.1
+NC_011131.1	cds	8927	9289	-	HKJ46_RS00040	mobC	MobC family plasmid mobilization relaxosome protein	RefSeq:NC_011131.1
+NC_011131.1	cds	9846	11135	+	HKJ46_RS00045	rep	Replication initiation protein	RefSeq:NC_011131.1
+NC_011131.1	cds	11322	11774	-	HKJ46_RS00050	abi	Abi family protein	RefSeq:NC_011131.1

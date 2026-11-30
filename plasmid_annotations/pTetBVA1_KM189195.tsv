@@ -1,0 +1,15 @@
+# Annotated from NCBI GenBank KM189195.1 (Vibrio parahaemolyticus plasmid pTetB-VA1)
+# Reverse-complemented and rotated (off=2545) so tetD..tetC..tetB..tetR..yeaA aligns colinearly on the left
+# Source: plasmid_annotations/pTetBVA1_KM189195.gbk
+# Length: 5162 bp
+#
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+pTetBVA1_KM189195_rot	cds	1412	2617	-	KM189195_CDS01	tetB	antibiotic resistance efflux transporter protein	GenBank:KM189195.1
+pTetBVA1_KM189195_rot	cds	1045	1299	+	KM189195_CDS02	tetC1	transcriptional regulator protein 1	GenBank:KM189195.1
+pTetBVA1_KM189195_rot	cds	630	1067	+	KM189195_CDS03	tetC2	transcriptional regulator protein 2	GenBank:KM189195.1
+pTetBVA1_KM189195_rot	cds	201	617	-	KM189195_CDS04	tetD	regulatory helix turn helix protein	GenBank:KM189195.1
+pTetBVA1_KM189195_rot	cds	2	256	+	KM189195_CDS05	tnp	transposase 1	GenBank:KM189195.1
+pTetBVA1_KM189195_rot	cds	4241	5161	+	KM189195_CDS06	tnp	transposase 2	GenBank:KM189195.1
+pTetBVA1_KM189195_rot	cds	3301	3987	-	KM189195_CDS07	yeaA	transcriptional regulator	GenBank:KM189195.1
+pTetBVA1_KM189195_rot	cds	3084	3323	+	KM189195_CDS08	tetR1	tetracycline repressor protein 1	GenBank:KM189195.1
+pTetBVA1_KM189195_rot	cds	2696	3163	+	KM189195_CDS09	tetR2	tetracycline repressor protein 2	GenBank:KM189195.1

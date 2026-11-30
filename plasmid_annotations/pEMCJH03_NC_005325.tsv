@@ -1,0 +1,11 @@
+# Annotated from NCBI RefSeq NC_005325.1 (Moraxella catarrhalis plasmid pEMCJH03)
+# Rotated to start at position 3340 (intergenic between mobA and copG) so copG is unbroken
+# Source: plasmid_annotations/pEMCJH03_NC_005325.gbk
+# Length: 3510 bp
+#
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+pEMCJH03_NC_005325_rot	cds	44	211	+	HS170_RS00005	copG	ribbon-helix-helix protein, CopG family	RefSeq:NC_005325.1
+pEMCJH03_NC_005325_rot	cds	386	1318	+	HS170_RS00010	rep	replication initiation protein	RefSeq:NC_005325.1
+pEMCJH03_NC_005325_rot	cds	1659	2000	+	HS170_RS00015	mobC	MobC family plasmid mobilization relaxosome protein	RefSeq:NC_005325.1
+pEMCJH03_NC_005325_rot	cds	2093	2329	+	HS170_RS00025	mobA	relaxase/mobilization nuclease domain-containing protein	RefSeq:NC_005325.1
+pEMCJH03_NC_005325_rot	cds	2691	3167	+	HS170_RS00030	mobB	MbeB family mobilization protein	RefSeq:NC_005325.1
