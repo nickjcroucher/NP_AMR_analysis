@@ -1,0 +1,361 @@
+ID   46321_1#313|DpnI|contig_1_RM_Type_II_8|genes=2|contig_1:1426256-1433141|strand=+,-|len=6886bp; ; linear; DNA; ; UNC; 6886 BP.
+XX
+AC   46321_1#313|DpnI|contig_1_RM_Type_II_8|genes=2|contig_1:1426256-1433141|strand=+,-|len=6886bp;
+XX
+DE   Moraxella catarrhalis 46321_1#313_contig_1_RM_Type_II_8_flank2000bp
+DE   46321_1#313|DpnI|contig_1_RM_Type_II_8|genes=2|contig_1:1426256-1433141|strand=+,-|len=6886bp,
+DE   whole genome shotgun sequence
+XX
+OS   Moraxella catarrhalis 46321_1#313_contig_1_RM_Type_II_8_flank2000bp
+OC   .
+XX
+CC   Annotated with Bakta
+CC   Software: v1.9.4
+CC   Database: v5.1, full
+CC   DOI: 10.1099/mgen.0.000685
+CC   URL: github.com/oschwengers/bakta
+CC   
+CC   ##Genome Annotation Summary:##
+CC   Annotation Date                :: 11/25/2026, 00:41:31
+CC   CDSs                           ::    10
+CC   tRNAs                          ::     0
+CC   tmRNAs                         ::     0
+CC   rRNAs                          ::     0
+CC   ncRNAs                         ::     0
+CC   regulatory ncRNAs              ::     0
+CC   CRISPR Arrays                  ::     0
+CC   oriCs/oriVs                    ::     0
+CC   oriTs                          ::     0
+CC   gaps                           ::     0
+CC   pseudogenes                    ::     0
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..6886
+FT                   /mol_type="genomic DNA"
+FT                   /organism="Moraxella catarrhalis
+FT                   46321_1#313_contig_1_RM_Type_II_8_flank2000bp"
+FT                   /strain="46321_1#313_contig_1_RM_Type_II_8_flank2000bp"
+FT   gene            complement(414..818)
+FT                   /locus_tag="AGACCH_00005"
+FT                   /gene="arsR"
+FT   CDS             complement(414..818)
+FT                   /db_xref="RefSeq:WP_003667145.1"
+FT                   /db_xref="SO:0001217"
+FT                   /db_xref="UniParc:UPI000202A08C"
+FT                   /db_xref="UniRef:UniRef100_UPI000202A08C"
+FT                   /db_xref="UniRef:UniRef50_A0A198XSD0"
+FT                   /db_xref="UniRef:UniRef90_A0A0R6PI86"
+FT                   /product="ArsR family transcriptional regulator"
+FT                   /locus_tag="AGACCH_00005"
+FT                   /protein_id="gnl|Bakta|AGACCH_00005"
+FT                   /translation="MNEFIIPNFNFVSNAFSKCRTDLDAQEREIAEFIKKGGKVINLNK
+FT                   EQTKKMVCKAHACRQYKNPNAKIRLLLSHLQKTGEHMTSAQIKKQFGIKAAGSAVSRFN
+FT                   QREGKTLIKNKKLRDSTNHIYCVYYAAEVN"
+FT                   /codon_start=1
+FT                   /transl_table=11
+FT                   /inference="ab initio prediction:Prodigal:2.6"
+FT                   /inference="similar to AA sequence:RefSeq:WP_003667145.1"
+FT                   /gene="arsR"
+FT   gene            complement(858..1088)
+FT                   /locus_tag="AGACCH_00010"
+FT   CDS             complement(858..1088)
+FT                   /db_xref="RefSeq:WP_003667143.1"
+FT                   /db_xref="SO:0001217"
+FT                   /db_xref="UniParc:UPI000202A08B"
+FT                   /db_xref="UniRef:UniRef100_UPI000202A08B"
+FT                   /db_xref="UniRef:UniRef50_A0A6F8TIW2"
+FT                   /db_xref="UniRef:UniRef90_A0A8B3F1E6"
+FT                   /product="Cro/Cl family transcriptional regulator"
+FT                   /locus_tag="AGACCH_00010"
+FT                   /protein_id="gnl|Bakta|AGACCH_00010"
+FT                   /translation="MTALDKAIAILGNRSALARSLGITPWALSKWDKNNPPRDRCLAIE
+FT                   QATGGKVKAEDLRPDINWEYVREQQKTPSYR"
+FT                   /codon_start=1
+FT                   /transl_table=11
+FT                   /inference="ab initio prediction:Prodigal:2.6"
+FT                   /inference="similar to AA sequence:RefSeq:WP_003667143.1"
+FT   gene            1216..1920
+FT                   /locus_tag="AGACCH_00015"
+FT   CDS             1216..1920
+FT                   /db_xref="SO:0001217"
+FT                   /db_xref="UniRef:UniRef50_A0A0R6PIM7"
+FT                   /db_xref="UniRef:UniRef90_A0A0R6PHA8"
+FT                   /product="HTH cro/C1-type domain-containing protein"
+FT                   /locus_tag="AGACCH_00015"
+FT                   /protein_id="gnl|Bakta|AGACCH_00015"
+FT                   /translation="MQDFSIRLNQAMSAKNLSLRDLSEKTGINYEMIRRYSKGQAKPRN
+FT                   DKMKLLAQCLGVPITWLDYGEGEMTKNNDKLTPITEWDDSTPLDDDEAEIPFYKDIAFA
+FT                   CGHGAVNDEVTHETRKLRMGKRTLSNLGVMSENAFAVTARDDSMTPYVQDGDTIYIDKG
+FT                   RKEVKDGRIFAIRFGELCLCKRLYRLPDGGVRIVSDNAAEFPEQVATKQQISDGEFEVL
+FT                   GWVWSVSRLERW"
+FT                   /codon_start=1
+FT                   /transl_table=11
+FT                   /inference="ab initio prediction:Prodigal:2.6"
+FT                   /inference="similar to AA
+FT                   sequence:UniRef:UniRef90_A0A0R6PHA8"
+FT   gene            2001..3137
+FT                   /locus_tag="AGACCH_00020"
+FT   CDS             2001..3137
+FT                   /db_xref="SO:0001217"
+FT                   /db_xref="UniRef:UniRef50_A0A1U6GLR6"
+FT                   /db_xref="UniRef:UniRef90_A0A0R6PJX3"
+FT                   /product="DUF262 domain-containing protein"
+FT                   /locus_tag="AGACCH_00020"
+FT                   /protein_id="gnl|Bakta|AGACCH_00020"
+FT                   /translation="MQQYVISTFDEEAIKREISENQKQFDFDIREYPIEVLVQKFNPSK
+FT                   QTEPEIFIPDYQREFVWDLQRQSLFIESLLIGLPIPYIFVADIVDDEQDYVDGRVEIVD
+FT                   GTQRMQTIYAYVNNHLRLQGMQRLHSLEGSIFNDLPLAQQRRFNRTTIRLIELKNIDED
+FT                   GRRMMFGRLNTGGSKLTDMEVRIGSGDSPFVNFLKTLAENKEVQKLICVAKNKENRRER
+FT                   EEYILRFFAYRERYTNFGTRNDGSTDNSVSGFLNDYIESMNEDTNFQTVKKPEMENQFF
+FT                   EMLKFVQAHFAHDFRKSKNAKSISRIRFEAISVGSSLALEENQNLIPSDTNWAYIDKEF
+FT                   LTMMRSDASNSKPKIIKRIEFVKNKLLGREINLDRQDD"
+FT                   /codon_start=1
+FT                   /transl_table=11
+FT                   /inference="ab initio prediction:Prodigal:2.6"
+FT                   /inference="similar to AA
+FT                   sequence:UniRef:UniRef90_A0A0R6PJX3"
+FT   gene            3130..3870
+FT                   /locus_tag="AGACCH_00025"
+FT   CDS             3130..3870
+FT                   /db_xref="RefSeq:WP_003660102.1"
+FT                   /db_xref="SO:0001217"
+FT                   /db_xref="UniParc:UPI0002029FC9"
+FT                   /db_xref="UniRef:UniRef100_A0A0R6PER3"
+FT                   /db_xref="UniRef:UniRef50_A0A0R6PER3"
+FT                   /db_xref="UniRef:UniRef90_A0A0R6PER3"
+FT                   /product="MAE-28990/MAE-18760-like HEPN domain-containing
+FT                   protein"
+FT                   /locus_tag="AGACCH_00025"
+FT                   /protein_id="gnl|Bakta|AGACCH_00025"
+FT                   /translation="MIKIQNRYLKVAYEEFEIRLHEVESYIDFVEKISTIDDPCLTSSK
+FT                   SDFSEASYEINRELTKTLRASSYLMLYNLLESTMSNAIDSIYETIKSEQCDIMNLSKKL
+FT                   HKIILKNLQKGLTQEKITELSNNHLDHRERLFDLGYNKKKLFSGNIDCKIISEYCQKYD
+FT                   FELCPIPQEDKKSACWDKNAILKIKTERNNLAHGSVSFETCGGQMAVESLRSNLNNVRA
+FT                   VLLGVFNGLDIYMNEKKYLKNPNT"
+FT                   /codon_start=1
+FT                   /transl_table=11
+FT                   /inference="ab initio prediction:Prodigal:2.6"
+FT                   /inference="similar to AA sequence:RefSeq:WP_003660102.1"
+FT   gene            complement(3867..4886)
+FT                   /locus_tag="AGACCH_00030"
+FT                   /gene="dcm"
+FT   CDS             complement(3867..4886)
+FT                   /db_xref="EC:2.1.1.37"
+FT                   /db_xref="KEGG:K00558"
+FT                   /db_xref="RefSeq:WP_003660105.1"
+FT                   /db_xref="SO:0001217"
+FT                   /db_xref="UniParc:UPI0002029FCA"
+FT                   /db_xref="UniRef:UniRef100_A0A0R6PK26"
+FT                   /db_xref="UniRef:UniRef50_A0A8T8C920"
+FT                   /db_xref="UniRef:UniRef90_A0A0R6PK26"
+FT                   /product="DNA (cytosine-5-)-methyltransferase"
+FT                   /locus_tag="AGACCH_00030"
+FT                   /protein_id="gnl|Bakta|AGACCH_00030"
+FT                   /translation="MTKIEAVDLFCGVGGLTAGLIRAGIKVKAGYDIDAACRYGYEYNN
+FT                   DATFVQKSVADVTADEIESWYSDGVVRLLAGCAPCQPFSTYNNGKDTSMDKKYPLLYHF
+FT                   ARLIDEVYPELVTMENVPDVTKHQVYHDFVAKLESLGYQVSAQKVECVKYGIPQDRKRH
+FT                   VLLASRIGKIGLIPITHESPVTVQEAIGHLTPIVAGQRCSEDSLHLSSGLSELNMMRIK
+FT                   ASKQGGSWRDWPEELVAECHKKSSGKTYGSVYGRMSWDKPAPTMTTLCTGYGNGRFGHP
+FT                   EQDRAISLREAAIFQTFPEDYQFAERINMTAISRMIGNAVPVRLGEVVGMSFLTAVVY"
+FT                   /codon_start=1
+FT                   /transl_table=11
+FT                   /inference="ab initio prediction:Prodigal:2.6"
+FT                   /inference="similar to AA sequence:RefSeq:WP_003660105.1"
+FT                   /gene="dcm"
+FT   gene            5275..5436
+FT                   /locus_tag="AGACCH_00035"
+FT   CDS             5275..5436
+FT                   /db_xref="RefSeq:WP_003660107.1"
+FT                   /db_xref="SO:0001217"
+FT                   /db_xref="UniParc:UPI0002029FCB"
+FT                   /db_xref="UniRef:UniRef100_A0A3Q9G9Q6"
+FT                   /db_xref="UniRef:UniRef50_A0A3Q9G9Q6"
+FT                   /db_xref="UniRef:UniRef90_A0A3Q9G9Q6"
+FT                   /product="Lipoprotein"
+FT                   /locus_tag="AGACCH_00035"
+FT                   /protein_id="gnl|Bakta|AGACCH_00035"
+FT                   /translation="MRSTIQTVIFIVIMMFMLKGCLYAFDHECKIQEELGRQYYEESIH
+FT                   LQRENPNP"
+FT                   /codon_start=1
+FT                   /transl_table=11
+FT                   /inference="ab initio prediction:Prodigal:2.6"
+FT                   /inference="similar to AA sequence:RefSeq:WP_003660107.1"
+FT   gene            5433..5699
+FT                   /locus_tag="AGACCH_00040"
+FT   CDS             5433..5699
+FT                   /db_xref="RefSeq:WP_003660110.1"
+FT                   /db_xref="SO:0001217"
+FT                   /db_xref="UniParc:UPI0002029FCC"
+FT                   /db_xref="UniRef:UniRef100_UPI0002029FCC"
+FT                   /db_xref="UniRef:UniRef50_A0A0R6PD25"
+FT                   /db_xref="UniRef:UniRef90_A0A0R6PD25"
+FT                   /product="Tail protein"
+FT                   /locus_tag="AGACCH_00040"
+FT                   /protein_id="gnl|Bakta|AGACCH_00040"
+FT                   /translation="MSKLRKRYINRGIVNFTVVYSIGRDATKIIHAIFMYLECGNPPRE
+FT                   VCCNRKEIREYCTKLLNLQDFVFFQDFCPHLFKEFEQDKGAIA"
+FT                   /codon_start=1
+FT                   /transl_table=11
+FT                   /inference="ab initio prediction:Prodigal:2.6"
+FT                   /inference="similar to AA sequence:RefSeq:WP_003660110.1"
+FT   gene            5696..6505
+FT                   /locus_tag="AGACCH_00045"
+FT   CDS             5696..6505
+FT                   /db_xref="EC:3.1.11.-"
+FT                   /db_xref="KEGG:K10906"
+FT                   /db_xref="RefSeq:WP_003660113.1"
+FT                   /db_xref="SO:0001217"
+FT                   /db_xref="UniParc:UPI000202A089"
+FT                   /db_xref="UniRef:UniRef100_UPI000202A089"
+FT                   /db_xref="UniRef:UniRef50_A0A3D2A6G1"
+FT                   /db_xref="UniRef:UniRef90_UPI000202AFD1"
+FT                   /product="PD-(D/E)XK nuclease-like domain-containing
+FT                   protein"
+FT                   /locus_tag="AGACCH_00045"
+FT                   /protein_id="gnl|Bakta|AGACCH_00045"
+FT                   /translation="MSNLIHNLSNADYHAHPAVSSSQLKHMLRTPAHFKASLETSKEPS
+FT                   DAMKLGSLVHTLLLEPHLVDYEYTVMPKFDRRTKQGKADYEAWLERNAHKSIITADQMD
+FT                   TATAMTDSLKQSSVAKLLKVNRTLIEASIFYTDQDTGIDCRVRPDFLITPCDSFPNGLI
+FT                   VDLKTTDNASPSAFKRTITNFGYHLSAAMYLDGYEAHFGTCPAYIWLVAERDAPYAVAS
+FT                   YTPSDEMLERGKADLDTALARLKACRDADSYPAYSSEIVAIDLPKWA"
+FT                   /codon_start=1
+FT                   /transl_table=11
+FT                   /inference="ab initio prediction:Prodigal:2.6"
+FT                   /inference="similar to AA sequence:RefSeq:WP_003660113.1"
+FT   gene            6580..6777
+FT                   /locus_tag="AGACCH_00050"
+FT   CDS             6580..6777
+FT                   /db_xref="RefSeq:WP_003660115.1"
+FT                   /db_xref="SO:0001217"
+FT                   /db_xref="UniParc:UPI000202A088"
+FT                   /db_xref="UniRef:UniRef100_UPI000202A088"
+FT                   /db_xref="UniRef:UniRef50_A0A1T0CQN4"
+FT                   /db_xref="UniRef:UniRef90_UPI00128BD831"
+FT                   /product="hypothetical protein"
+FT                   /locus_tag="AGACCH_00050"
+FT                   /protein_id="gnl|Bakta|AGACCH_00050"
+FT                   /translation="MLKKSKTKVLIPKKERLLTAQAYLLDIEQRQDIIKEVEFVPPKLG
+FT                   EAGFGSFRVRYDTPICFPHN"
+FT                   /codon_start=1
+FT                   /transl_table=11
+FT                   /inference="ab initio prediction:Prodigal:2.6"
+FT                   /inference="similar to AA sequence:RefSeq:WP_003660115.1"
+XX
+SQ   Sequence 6886 BP; 2064 A; 1364 C; 1394 G; 2064 T; 0 other;
+     gttaatttcc tgttgaacgg ctgttgaacg gtcgttaatg tgatgttcat catttgcttg        60
+     ctgattgttt tcgtcttgtt cagctttctt tttacgagcg ttagccgaag ctttgccagc       120
+     atttgatgca acttcttgct ttttcttgta ttctgcaatt tcttcatcgc atcgtgcttg       180
+     gtgatagcca tcatcttcca aaataaaaaa atcttccagc accatatcca ctgctttttg       240
+     cagttttttg gttgttgctc gaaggtagcg ataaatttta tttttatctg atggtaaggg       300
+     taattcgttt gaataatacc aagcgagtgc acgatgatac atgcactctt cttcgacact       360
+     caaatgaatg gttgcattgt taaaatcatt aatgttgtga ctatagtaat gcatcagttc       420
+     acctccgccg catagtaaac gcaataaata tgattggtgc tatcacgaag cttcttgttt       480
+     ttgatcagcg ttttgccttc acgctgatta aacctgctca ctgccgagcc tgccgctttg       540
+     atcccaaatt gttttttgat ttgagctgat gtcatgtgct cacctgtttt ttgtagatgc       600
+     gatagcagca atctaatctt ggcatttgga tttttatact ggcggcaggc gtgagctttg       660
+     cacaccattt tctttgtctg ctctttatta agattgatga ctttgccacc ttttttgata       720
+     aattcagcga tttctcgctc ttgggcgtct aaatctgtgc gacacttact aaaagcattg       780
+     ctcacaaaat taaagtttgg tataataaat tcgttcattt aactttcctt aagttaatcc       840
+     gaaaatggac accgccccta gcgataacta ggggtttttt gttgttctct gacatattcc       900
+     caattaatat caggacgcaa gtcttccgct tttaccttac cgcctgtcgc ttgctcaata       960
+     gctaagcatc tatcccttgg cggattgttt ttatcccatt tactcaatgc ccaaggcgtg      1020
+     atgccaagtg agcgagccaa ggctgatcga tttcctaata tggcgatcgc tttatctaat      1080
+     gcagtcataa ataatcctac ttaaatacta cttttcgttg cattatacta tcaataatag      1140
+     tgatgacgca agttataaat tggtgtaata taatactaat tactacctta agtagaaaaa      1200
+     ttgaggagaa tggcagtgca ggatttttcc atacgactga atcaagctat gtcagctaaa      1260
+     aatttatcac tgcgtgattt aagtgaaaaa acgggtatta attacgaaat gatacgccgt      1320
+     tattccaaag gtcaagccaa gccaagaaac gacaaaatga aactgcttgc gcaatgtctt      1380
+     ggtgtaccta taacttggct tgactacggc gaaggtgaga tgacaaaaaa taatgataaa      1440
+     ctcaccccta tcaccgaatg ggacgatagc accccactgg atgatgatga agctgagatc      1500
+     cctttttata aagacattgc cttcgcctgt gggcatggtg cggtcaatga tgaggtgacg      1560
+     catgaaactc gcaaattacg catgggtaag cgtacactga gcaatcttgg ggtaatgtct      1620
+     gaaaatgcct ttgcagtcac tgcccgtgat gacagtatga cgccctatgt acaagatggt      1680
+     gatacgattt atatcgataa aggacgaaaa gaagtcaaag atggtcgcat ttttgcaatt      1740
+     cgctttgggg agctgtgctt atgtaagcgt ctgtatcgac tgcctgatgg tggcgtgcgt      1800
+     atcgtcagcg ataatgctgc tgaatttcct gagcaagtcg ccaccaagca gcagatcagc      1860
+     gatggtgagt ttgaagtgct tggatgggtt tggagtgtca gccgtcttga gcggtggtga      1920
+     atgactgata ggacttttgt ggcgtgaatg acaaattcac agtttatacg attgtaattt      1980
+     agttttaaat taggaaaaat atgcagcaat atgtaatatc gactttcgat gaagaagcga      2040
+     tcaaaaggga aatctctgaa aatcaaaagc agtttgattt tgatattaga gagtacccaa      2100
+     tagaagtttt ggtacaaaaa tttaatccct ctaaacaaac agagccagag atatttattc      2160
+     ccgactatca aagagagttt gtttgggatt tacagcgaca atctttattt attgaatcgc      2220
+     tattgattgg cttacctatc ccctacatat ttgtggcaga tattgtcgac gatgagcaag      2280
+     attatgttga tggtagagtt gagattgttg atggcactca gcgaatgcaa accatctatg      2340
+     cttatgttaa caatcatctt agactacaag gcatgcaaag attgcattca ttagaaggta      2400
+     gtatttttaa cgacttacca ttggctcaac agcgtcgttt taaccgcacc actatccgac      2460
+     tcattgagtt aaaaaatatt gatgaagatg gtagacgcat gatgtttgga agactgaaca      2520
+     caggtggaag caagctaacc gatatggaag tgcgtatagg gtctggagat agcccatttg      2580
+     ttaatttctt aaaaacttta gctgaaaaca aagaagtgca aaaactgatt tgtgtagcaa      2640
+     aaaataagga gaatcgcaga gagcgcgaag aatatatttt aagatttttt gcttaccgtg      2700
+     agagatatac aaattttgga acaagaaacg atggtagcac cgataatagc gtttctggat      2760
+     ttttgaatga ctatattgaa agcatgaacg aagatactaa ttttcagact gttaagaaac      2820
+     cggaaatgga aaatcagttt tttgagatgc taaaatttgt tcaagctcac tttgcgcatg      2880
+     attttagaaa atccaaaaat gctaaatcta tttccagaat tcgttttgaa gcaatctctg      2940
+     ttggttcaag cttggcatta gaagaaaacc aaaatcttat ccctagtgac actaattggg      3000
+     catatataga caaagaattt ctaactatga tgcgttcaga tgcaagcaat tcaaaaccta      3060
+     aaattattaa aagaattgag tttgttaaaa ataaactttt aggcagagaa atcaatttgg      3120
+     ataggcaaga tgattaaaat tcaaaataga tatctgaaag tagcttacga agaatttgaa      3180
+     atacgactac atgaagtgga gtcatatata gattttgttg aaaagatatc aacgatagat      3240
+     gatccgtgcc tgacctcaag caaatctgat ttttctgaag catcttatga aatcaatagg      3300
+     gagcttacaa aaacattgcg ggctagctct tatttgatgt tatacaatct gcttgagtcc      3360
+     accatgagta atgctattga ctccatttat gaaacaatca aatccgagca gtgcgatatc      3420
+     atgaatctat ccaaaaaatt gcataaaatt attttaaaaa atcttcaaaa aggattaacc      3480
+     caagaaaaga tcacagagct atcaaacaat cacttagatc acagggagcg gctatttgat      3540
+     ttagggtata ataagaaaaa gttattcagt ggcaatattg actgcaaaat tatttcagag      3600
+     tattgccaaa aatatgattt cgaactctgc cccattcccc aagaggataa aaaatcagct      3660
+     tgttgggata agaatgccat tttaaaaatt aagacagaaa gaaataattt agcgcacggt      3720
+     tctgtatcct ttgaaacttg cggtggtcaa atggctgttg agtctctgcg tagtaatcta      3780
+     aacaatgtac gagcggtgct actgggtgtt tttaatggac ttgatatata tatgaatgag      3840
+     aaaaaatatc taaaaaatcc aaatacttaa tatacaacag ctgtcaaaaa gctcattcca      3900
+     accacttcac ccaatctaac aggcacagca ttgccaatca ttctagagat ggctgtcata      3960
+     ttgatgcgtt ctgcaaactg ataatcttca ggaaaggttt ggaatatggc agcttctctc      4020
+     agtgagatgg ctctatcctg ttcaggatgt ccaaagcgac cattaccata gcctgtgcat      4080
+     aatgtggtca ttgttggtgc aggtttatcc catgacatgc gcccataaac gctaccataa      4140
+     gttttgccag agcttttttt gtgacactcg gcaaccaatt cttcaggcca atcacgccaa      4200
+     ctaccgccct gcttagatgc cttaatccgc atcatgttta gctcactcaa gccagagctt      4260
+     agatgcaacg aatcttcaga gcatctttgc cctgctacaa tgggcgttaa gtgtccaatc      4320
+     gcttcttgta ccgtcactgg tgattcatgt gttatgggta tcagccctat cttaccaatg      4380
+     cggcttgcaa ggagtacatg acgcttgcga tcttggggaa taccgtattt aacacactct      4440
+     accttttgag cagatacttg gtaacctaga ctttcaagtt tagccacaaa gtcatgatac      4500
+     acttgatgct tggtgacatc agggacattt tccattgtca caagctcagg gtacacctca      4560
+     tctatcagtc gggcaaaatg atagagcaat ggatatttct tatccatact tgtatctttg      4620
+     ccattgttgt atgtagagaa tggttggcat ggggcacatc ctgccaatag gcgcacaaca      4680
+     ccgtcactgt accagctttc aatttcatca gcagtgacat ccgctacgct tttttggacg      4740
+     aatgtggcat cattattata ctcgtagcca tagcgacagg cggcatcaat atcataacct      4800
+     gccttaactt tgataccagc tctaatcagt ccagcggtta gaccgccaac accgcagaat      4860
+     agatcaactg cttctatttt tgtcatttca ttactcaaaa taacctatta atggatatta      4920
+     taatccattt gactaaaaaa ctcgagttat ttttaccacc ccacaggtgg tttttttatt      4980
+     accctgaatt taccacccta atggcggttt tttgttgtct aataatacta cttttaatag      5040
+     tttaaaatca ataacttata tatttttttt ctattttagt agtttttagt tgtttattac      5100
+     tacttaaagt agtatgataa acctatcagc caatgaaact gagccaatta tttaacaaca      5160
+     tagaccccaa gccagcatct gaccgcttgg tgcaaaaagt gtcagattaa ggagttattc      5220
+     agctactgac aatcgctttg gttgtcagtg tcagattaac ttaggagata cactatgcga      5280
+     tcaaccatcc aaacggtgat ttttatcgtc atcatgatgt ttatgttaaa aggctgtctg      5340
+     tatgcctttg accacgaatg caagatccaa gaagagcttg gacgacagta ttatgaagaa      5400
+     tctattcacc tacaacggga gaacccaaac ccatgagcaa acttcgtaaa cgctatatta      5460
+     accgtggtat cgttaatttt accgtggtat acagtatcgg acgagatgca acaaaaataa      5520
+     ttcatgcaat ttttatgtat ttggagtgtg gcaatccgcc acgcgaagta tgttgtaatc      5580
+     gcaaagagat tcgtgagtac tgcactaagc tacttaatct gcaagatttt gtgttttttc      5640
+     aagacttttg tccgcacctt ttcaaagagt ttgaacagga caagggagca atcgcatgag      5700
+     caatcttatc cacaacctat ccaacgccga ctatcatgct caccctgccg tatcatcaag      5760
+     ccagcttaag cacatgctac gcacaccagc acattttaag gcaagccttg agacatcaaa      5820
+     agagccgagc gatgcaatga aactgggctc attggtacat accctactgc ttgagccgca      5880
+     tctggtcgat tatgagtaca cggtcatgcc caagtttgac cgcagaacca agcaaggcaa      5940
+     ggcagactac gaagcttggc ttgagcgtaa cgcccataaa agcatcatca cagcagatca      6000
+     gatggataca gcgaccgcta tgacagacag cctaaagcag tcgtcagttg ccaagctgtt      6060
+     aaaggtgaat cgcacactga tagaagcgtc gatattttac accgatcaag atactggcat      6120
+     tgattgccgt gtgcgtcctg actttttgat tacgccctgc gactcattcc ctaatggctt      6180
+     gattgtggat cttaagacca cggataacgc cagtccatca gcgtttaagc ggacaatcac      6240
+     caactttggc tatcatctgt cagcggcaat gtacctagat ggttatgagg cacactttgg      6300
+     cacttgccct gcctatattt ggctagtggc tgagcgtgac gccccttatg cggtggcgag      6360
+     ctatacgcca tctgatgaga tgctagagcg tggcaaagcc gacctagaca ccgcattggc      6420
+     acgactcaaa gcttgccgtg atgcagacag ctaccctgct tatagcagtg agattgtggc      6480
+     gattgatttg ccgaagtggg cttgattgac aattttataa tttgggttat aattaattaa      6540
+     ccgctgtatg cggtcaatta attattttgg acgaccgtta tgcttaaaaa atcaaaaacc      6600
+     aaggtattga taccaaaaaa agagcgtctt ttgactgctc aagcgtactt gttggacatt      6660
+     gagcagcgtc aggatatcat caaggaagtg gaatttgtac caccaaagct aggagaagca      6720
+     ggttttggct cattccgagt gcgttatgat acccccattt gttttccgca taattaagca      6780
+     aggtgcatca tgagtaaact ctccccattt ttagaaggta tgttatcggc atttgtgtta      6840
+     ttgccaagtg cagaaccacg ctacatttat cctaccgata tcaagc                     6886
+//

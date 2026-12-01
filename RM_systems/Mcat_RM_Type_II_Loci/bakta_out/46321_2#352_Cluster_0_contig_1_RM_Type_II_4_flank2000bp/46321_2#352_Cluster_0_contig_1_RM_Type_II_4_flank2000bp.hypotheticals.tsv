@@ -1,0 +1,5 @@
+#Annotated with Bakta v1.9.4, https://github.com/oschwengers/bakta
+#Database v5.1, https://doi.org/10.5281/zenodo.4247252
+#Sequence Id	Start	Stop	Strand	Locus Tag	Mol Weight [kDa]	Iso El. Point	Pfam hits	Dbxrefs
+46321_2#352_Cluster_0_contig_1_435072_443366_strand_+	6313	6525	+	PDKEAG_00030	8.2	9.4		
+46321_2#352_Cluster_0_contig_1_435072_443366_strand_+	6579	7463	+	PDKEAG_00035	34.1	6.3		SO:0001217, UniRef:UniRef50_UPI000202A0BB, UniRef:UniRef90_UPI000202A0BB

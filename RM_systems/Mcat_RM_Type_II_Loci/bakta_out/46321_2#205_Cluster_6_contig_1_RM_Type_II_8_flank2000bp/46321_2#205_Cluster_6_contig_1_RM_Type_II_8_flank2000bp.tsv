@@ -1,0 +1,11 @@
+# Annotated with Bakta
+# Software: v1.9.4
+# Database: v5.1, full
+# DOI: 10.1099/mgen.0.000685
+# URL: github.com/oschwengers/bakta
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+46321_2#205_Cluster_6_contig_1_1043367_1049425_strand_+	cds	463	1698	+	AJLPEB_00005	anmK	anhydro-N-acetylmuramic acid kinase	COG:COG2377, COG:M, EC:2.7.1.170, GO:0005524, GO:0006040, GO:0009254, GO:0016773, RefSeq:WP_003664068.1, SO:0001217, UniParc:UPI0001D26568, UniRef:UniRef100_UPI0001D26568, UniRef:UniRef50_Q4FQ90, UniRef:UniRef90_A0A198X0Z3
+46321_2#205_Cluster_6_contig_1_1043367_1049425_strand_+	cds	2001	2957	+	AJLPEB_00010	dcm	DNA-cytosine methylase	COG:COG0270, COG:L, RefSeq:WP_003664070.1, SO:0001217, UniParc:UPI0001D2656A, UniRef:UniRef100_A0A1E9VSG1, UniRef:UniRef50_A0A7L8AFF0, UniRef:UniRef90_A0A8B3EXT9
+46321_2#205_Cluster_6_contig_1_1043367_1049425_strand_+	cds	2950	4059	+	AJLPEB_00015		NgoFVII family restriction endonuclease	RefSeq:WP_003664071.1, SO:0001217, UniParc:UPI0001D2656B, UniRef:UniRef100_A0A8B3ENJ1, UniRef:UniRef50_A0A1T0B0E7, UniRef:UniRef90_A0A8B3ENJ1
+46321_2#205_Cluster_6_contig_1_1043367_1049425_strand_+	cds	4230	5030	+	AJLPEB_00020	czcD	Co/Zn/Cd efflux system component	COG:COG1230, COG:P, RefSeq:WP_003673444.1, SO:0001217, UniParc:UPI0001D2656C, UniRef:UniRef100_UPI0001D2656C, UniRef:UniRef50_L1NW31, UniRef:UniRef90_A0A380MZV6
+46321_2#205_Cluster_6_contig_1_1043367_1049425_strand_+	cds	5301	5762	+	AJLPEB_00025		Hemerythrin-like domain-containing protein	RefSeq:WP_003662283.1, SO:0001217, UniParc:UPI0001D2656E, UniRef:UniRef100_A0A3A9PYP4, UniRef:UniRef50_A0A198XBE8, UniRef:UniRef90_A0A198XBE8

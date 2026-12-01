@@ -1,0 +1,13 @@
+# Annotated with Bakta
+# Software: v1.9.4
+# Database: v5.1, full
+# DOI: 10.1099/mgen.0.000685
+# URL: github.com/oschwengers/bakta
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+46321_2#9|DpnI|contig_1_RM_Type_II_10|genes=2|contig_1:944979-950677|strand=+,+|len=5699bp	cds	577	1986	+	MKIFKO_00005	yegQ	tRNA 5-hydroxyuridine modification protein YegQ	COG:COG0826, COG:J, RefSeq:WP_003667742.1, SO:0001217, UniParc:UPI00000498D4, UniRef:UniRef100_A0A1E9VW11, UniRef:UniRef50_P76403, UniRef:UniRef90_A0A378PRW2
+46321_2#9|DpnI|contig_1_RM_Type_II_10|genes=2|contig_1:944979-950677|strand=+,+|len=5699bp	cds	2016	2984	+	MKIFKO_00010	dcm	DNA (cytosine-5-)-methyltransferase	EC:2.1.1.37, KEGG:K00558, SO:0001217, UniRef:UniRef50_A0A924YJQ9, UniRef:UniRef90_A0A3A9RDU1
+46321_2#9|DpnI|contig_1_RM_Type_II_10|genes=2|contig_1:944979-950677|strand=+,+|len=5699bp	cds	2959	3699	+	MKIFKO_00015		Type II restriction endonuclease	SO:0001217, UniParc:UPI00020298E9, UniRef:UniRef100_A0A3A9M4U4, UniRef:UniRef50_Q5I6E6, UniRef:UniRef90_A0A198XD38
+46321_2#9|DpnI|contig_1_RM_Type_II_10|genes=2|contig_1:944979-950677|strand=+,+|len=5699bp	cds	3704	3964	+	MKIFKO_00020	nuoI	YfhL family 4Fe-4S dicluster ferredoxin	COG:C, COG:COG1143, RefSeq:WP_003660762.1, SO:0001217, UniParc:UPI0001D264A0, UniRef:UniRef100_A0A3S9QGS5, UniRef:UniRef50_P00208, UniRef:UniRef90_A0A378PMN4
+46321_2#9|DpnI|contig_1_RM_Type_II_10|genes=2|contig_1:944979-950677|strand=+,+|len=5699bp	cds	4042	4488	-	MKIFKO_00025	yqeY	Uncharacterized conserved protein YqeY, may have tRNA amino acid amidase activity	COG:COG1610, COG:R, RefSeq:WP_003660760.1, SO:0001217, UniParc:UPI00020298EA, UniRef:UniRef100_A0A3A9PUL5, UniRef:UniRef50_Q4FV75, UniRef:UniRef90_A0A1S9ZPC4
+46321_2#9|DpnI|contig_1_RM_Type_II_10|genes=2|contig_1:944979-950677|strand=+,+|len=5699bp	cds	4514	5350	-	MKIFKO_00030	rsmI	16S rRNA (cytidine(1402)-2'-O)-methyltransferase	COG:COG0313, COG:J, EC:2.1.1.198, GO:0000451, GO:0008649, GO:0008757, RefSeq:WP_003672930.1, SO:0001217, UniParc:UPI000202A7B3, UniRef:UniRef100_A0A1E9VW62, UniRef:UniRef50_A0A0M4U4D2, UniRef:UniRef90_A0A3A9L8N8
+46321_2#9|DpnI|contig_1_RM_Type_II_10|genes=2|contig_1:944979-950677|strand=+,+|len=5699bp	cds	5353	5670	-	MKIFKO_00035	yihA	YihA family ribosome biogenesis GTP-binding protein	SO:0001217, UniRef:UniRef50_A0A9D6VS72

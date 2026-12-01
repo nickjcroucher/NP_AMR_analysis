@@ -1,0 +1,469 @@
+{
+    "genome": {
+        "genus": "Moraxella",
+        "species": "catarrhalis",
+        "strain": "46321_2#69_DpnI_flank2000bp",
+        "complete": false,
+        "gram": "?",
+        "translation_table": 11
+    },
+    "stats": {
+        "no_sequences": 1,
+        "size": 4780,
+        "gc": 0.3836820083682008,
+        "n_ratio": 0.0,
+        "n50": 4780,
+        "coding_ratio": 0.7424686192468619
+    },
+    "features": [
+        {
+            "type": "cds",
+            "contig": "contig_1",
+            "start": 60,
+            "stop": 452,
+            "strand": "+",
+            "frame": 3,
+            "gene": null,
+            "product": "hypothetical protein",
+            "db_xrefs": [],
+            "nt": "GTGTTTCGTATCAATGAAACAAGCCAGCTGGTTTCTATCTTTGGTATTTTGCCTGAAGTGGTGCCTGATAGTCATTTTGCGATGATGCTAATGGCGATCGCTAAGGCAAATCTATCAATCCCTTTTGGGAGTATTGAGCTTGACCCAACCGATGGCGAGGTACACGCCAAAGTTAGCTTGGATGCTGAATTTACTCCATTAAGCGATAACGCTTTGGGCGTGCATTTGCAAGGTGTGGCAAGCCTAACTGAACTTGCCCAAAGGCTGTATGATGATGTACTTTATGAAGCCGACCCCAGCCCCATCATTACTGATTACCTGCAGCACCCTACCGATGCTCATACCAAAGACCTTTTAGATCAATACTTTGAGCCAACCGATCAATATCAGTGA",
+            "aa": "MFRINETSQLVSIFGILPEVVPDSHFAMMLMAIAKANLSIPFGSIELDPTDGEVHAKVSLDAEFTPLSDNALGVHLQGVASLTELAQRLYDDVLYEADPSPIITDYLQHPTDAHTKDLLDQYFEPTDQYQ",
+            "aa_hexdigest": "9675b7a491256b8d73588591b40fc45f",
+            "start_type": "GTG",
+            "rbs_motif": "TAAA",
+            "hypothetical": true,
+            "genes": [],
+            "seq_stats": {
+                "molecular_weight": 14435.060799999976,
+                "isoelectric_point": 4.167514610290527
+            },
+            "id": "BFHBAAEHFG_1",
+            "locus": "BFHBAA_00005"
+        },
+        {
+            "type": "cds",
+            "contig": "contig_1",
+            "start": 488,
+            "stop": 1393,
+            "strand": "+",
+            "frame": 2,
+            "gene": "acuC",
+            "product": "Acetoin utilization deacetylase AcuC or a related deacetylase",
+            "db_xrefs": [
+                "COG:COG0123",
+                "COG:Q",
+                "RefSeq:WP_120652007.1",
+                "SO:0001217",
+                "UniParc:UPI000EA925DC",
+                "UniRef:UniRef100_UPI000EA925DC",
+                "UniRef:UniRef50_A0A1U6GQ73",
+                "UniRef:UniRef90_A0A198UJ30"
+            ],
+            "nt": "ATGCTAAAAATTGCTTATTCACCCCTATTTTGTCATCACCTGCCAGTCTCTCACCGCTTTCCCATGGCAAAATATGACCTCATCCCCAAAAAACTGCTTACCGATGGCATCATCACGCAAGATAATTTATTTCATCCCGAGCTGTTATCAGAACAAGAGATTCTAAGCACGCACACCGCTGATTATTGGCACAAATTAAAAACAGGCACGCTCACGGACAAAGAGATTCGCAAAATCGGTCTGCCCATGTCCGCCAGTCTCATCAAGCGAGAACGCTACATTACGCACGCCACTTACGAATGTGCCTTGTACGCCAAAAAATATGGCATCTCTTTGTCAGTATCAGGTGGCACGCATCACGGATTTGCTGACCACGGTGAGGGTTTTTGTGTGTTTAATGACGTGTGCGTGGCGAGCAATTTGCTCTTAGCACGAGGGCAAGCCAAACGCATTTTAAGCGTGGATTTGGATGTGCATCAAGGTAACGGCAATGCCTCCATCATGGCAAATAACCCTGCTGTCTTTGTGTTTAGCATACACGGCAAAAAGAACTATCCCTTTTATAAACCCCCATCTGACCTAGACATAGAGCTTGATGATGGTACGGATGATAATGCGTATTTGACGATGCTGGGTGAGACTTTGCCCAAGATTATCCGTGAGTTTGACCCTGACATGCTATTTTATCAAGCAGGCGTGGATGTGCTGGCGACGGATAAACTGGGTAAATTATCGCTTAGCATGGCAGGTTGCTATGAGCGAGATAAGCTAGTACTCACCACCGCACACAAGGCGGGCATCCCTGTCGCTGTTGTCATGGGTGGGGGCTATTCACCTGACATTGAGACGGTGGTGGCGGCTCATTGTGGGGTGTTTGGGGTGGCCGTGGGGTTGATGACATCTTAA",
+            "aa": "MLKIAYSPLFCHHLPVSHRFPMAKYDLIPKKLLTDGIITQDNLFHPELLSEQEILSTHTADYWHKLKTGTLTDKEIRKIGLPMSASLIKRERYITHATYECALYAKKYGISLSVSGGTHHGFADHGEGFCVFNDVCVASNLLLARGQAKRILSVDLDVHQGNGNASIMANNPAVFVFSIHGKKNYPFYKPPSDLDIELDDGTDDNAYLTMLGETLPKIIREFDPDMLFYQAGVDVLATDKLGKLSLSMAGCYERDKLVLTTAHKAGIPVAVVMGGGYSPDIETVVAAHCGVFGVAVGLMTS",
+            "aa_hexdigest": "d633c4e2c3ddf18d1a4d1ea284aa2b05",
+            "start_type": "ATG",
+            "rbs_motif": "TAA",
+            "ups": {
+                "uniparc_id": "UPI000EA925DC",
+                "ncbi_nrp_id": "WP_120652007.1",
+                "uniref100_id": "UniRef100_UPI000EA925DC",
+                "db_xrefs": [
+                    "SO:0001217",
+                    "UniParc:UPI000EA925DC",
+                    "RefSeq:WP_120652007.1",
+                    "UniRef:UniRef100_UPI000EA925DC"
+                ]
+            },
+            "ips": {
+                "uniref100_id": "UniRef100_UPI000EA925DC",
+                "uniref90_id": "UniRef90_A0A198UJ30"
+            },
+            "psc": {
+                "uniref90_id": "UniRef90_A0A198UJ30",
+                "gene": "AcuC",
+                "product": "Acetoin utilization deacetylase AcuC or a related deacetylase",
+                "uniref50_id": "UniRef50_A0A1U6GQ73",
+                "cog_id": "COG0123",
+                "cog_category": "Q"
+            },
+            "pscc": {
+                "uniref50_id": "UniRef50_A0A1U6GQ73",
+                "db_xrefs": [
+                    "SO:0001217",
+                    "UniRef:UniRef50_A0A1U6GQ73"
+                ],
+                "product": "Histone deacetylase"
+            },
+            "genes": [
+                "acuC"
+            ],
+            "id": "BFHBAAEHFG_2",
+            "locus": "BFHBAA_00010"
+        },
+        {
+            "type": "cds",
+            "contig": "contig_1",
+            "start": 1401,
+            "stop": 1739,
+            "strand": "-",
+            "frame": 3,
+            "gene": null,
+            "product": "Methyltransferase",
+            "db_xrefs": [
+                "SO:0001217",
+                "UniParc:UPI0001D26517",
+                "UniRef:UniRef100_A0A3S9QI24",
+                "UniRef:UniRef50_P34721",
+                "UniRef:UniRef90_A0A1V4GSG4"
+            ],
+            "nt": "ATGAAAAAATTAAATGGTGATAAACAAGCCAAAGATGTTTGGCGATTGCCTGCGGTGGGTAGCTGGGAAAAGACACAGGGCAAACACCCTACTCAAAAACCACTTGGGCTTTTATCTCGTATTATATTATCATCTACCCAAAAAGGCGATTTGATTTTAGATCCATTCTCAGGTTCTGGTACAACAGGCATTGCAGCAACCATTTTGGGTAGGCAATTTATCGGCATTGATAAAGAATTGGAATTTTTAGAATTATCAAAAAGGCGTTATCAAGCAATTACACCCAAATCAAAATATGAATTTAAACAAAAAATTCGTGAGCAGATTAGTTTGGTGTAA",
+            "aa": "MKKLNGDKQAKDVWRLPAVGSWEKTQGKHPTQKPLGLLSRIILSSTQKGDLILDPFSGSGTTGIAATILGRQFIGIDKELEFLELSKRRYQAITPKSKYEFKQKIREQISLV",
+            "aa_hexdigest": "5a5350550f5b7a610072d0df1005239d",
+            "start_type": "ATG",
+            "rbs_motif": "TAA",
+            "ups": {
+                "uniparc_id": "UPI0001D26517",
+                "uniref100_id": "UniRef100_A0A3S9QI24",
+                "db_xrefs": [
+                    "SO:0001217",
+                    "UniParc:UPI0001D26517",
+                    "UniRef:UniRef100_A0A3S9QI24"
+                ]
+            },
+            "ips": {
+                "uniref100_id": "UniRef100_A0A3S9QI24",
+                "uniref90_id": "UniRef90_A0A1V4GSG4"
+            },
+            "psc": {
+                "uniref90_id": "UniRef90_A0A1V4GSG4",
+                "product": "Methyltransferase",
+                "uniref50_id": "UniRef50_P34721"
+            },
+            "pscc": {
+                "uniref50_id": "UniRef50_P34721",
+                "db_xrefs": [
+                    "SO:0001217",
+                    "UniRef:UniRef50_P34721"
+                ],
+                "product": "Type II methyltransferase M2.MboI"
+            },
+            "genes": [],
+            "id": "BFHBAAEHFG_3",
+            "locus": "BFHBAA_00015"
+        },
+        {
+            "type": "cds",
+            "contig": "contig_1",
+            "start": 1844,
+            "stop": 2014,
+            "strand": "-",
+            "frame": 1,
+            "gene": null,
+            "product": "DpnD/PcfM-like protein",
+            "db_xrefs": [
+                "RefSeq:WP_003660722.1",
+                "SO:0001217",
+                "UniParc:UPI0001D26516",
+                "UniRef:UniRef100_A0A198UR22",
+                "UniRef:UniRef50_A0A378PJL4",
+                "UniRef:UniRef90_A0A378PJL4"
+            ],
+            "nt": "ATGCAAACCTATAAAATACAACTTCAAGAGACTTTATCAAAAATTATTGAGATTCAAGCAAGTAACATTGATGAAGCCATTCGTATCGTACAAGAATCCTATCAAAATGAAGATATTGTACTGGATTGGGGTGATTTTGTTTTGGTGGAATTTGATGATGTTTCTGATTAA",
+            "aa": "MQTYKIQLQETLSKIIEIQASNIDEAIRIVQESYQNEDIVLDWGDFVLVEFDDVSD",
+            "aa_hexdigest": "3fa989a66ceef822b501942456f6b02c",
+            "start_type": "ATG",
+            "rbs_motif": "TATAA",
+            "ups": {
+                "uniparc_id": "UPI0001D26516",
+                "ncbi_nrp_id": "WP_003660722.1",
+                "uniref100_id": "UniRef100_A0A198UR22",
+                "db_xrefs": [
+                    "SO:0001217",
+                    "UniParc:UPI0001D26516",
+                    "RefSeq:WP_003660722.1",
+                    "UniRef:UniRef100_A0A198UR22"
+                ]
+            },
+            "ips": {
+                "uniref100_id": "UniRef100_A0A198UR22",
+                "uniref90_id": "UniRef90_A0A378PJL4"
+            },
+            "psc": {
+                "uniref90_id": "UniRef90_A0A378PJL4",
+                "product": "DpnD/PcfM-like protein",
+                "uniref50_id": "UniRef50_A0A378PJL4"
+            },
+            "pscc": {
+                "uniref50_id": "UniRef50_A0A378PJL4",
+                "db_xrefs": [
+                    "SO:0001217",
+                    "UniRef:UniRef50_A0A378PJL4"
+                ],
+                "product": "DpnD/PcfM-like protein"
+            },
+            "genes": [],
+            "id": "BFHBAAEHFG_4",
+            "locus": "BFHBAA_00020"
+        },
+        {
+            "type": "cds",
+            "contig": "contig_1",
+            "start": 2001,
+            "stop": 2780,
+            "strand": "-",
+            "frame": 3,
+            "gene": "dpnC",
+            "product": "Type II restriction enzyme DpnI dpnC",
+            "db_xrefs": [
+                "RefSeq:WP_003660724.1",
+                "SO:0001217",
+                "UniParc:UPI0001D26515",
+                "UniRef:UniRef100_A0A198UR43",
+                "UniRef:UniRef50_P0A459",
+                "UniRef:UniRef90_A0A198UR43"
+            ],
+            "nt": "ATGAATTTATATTTTGATAAAAACTTAGCAAATGAATACAGTAGTAAGGCTCAAATTGCAAGAGTTTTAACTGAAAATTGGGTGTTGAATAACTCATATTGTCCCAAATGCGGAAATCTGCCATTATCTGAATTTGAAAACAATCGACCTGTTGCTGATTTTTACTGTCAAAATTGCCTCGAAGAATTTGAGTTAAAAAGTAAAAATGGTCGTTTGCCCAATGTAATAACAGACGGTGCTTATGCAACGATGATAGAGCGTATCAACGCTAATAACAGCCCAAACTTTTTCTTCTTAACTTATGATAAACAGTGGCGAGTTAATGATTTTTTGATTATACCAAAACAATTTTTTACTCCAAGTATTATTATCAAAAGAAAGCCTTTGTCGCCCAATGCAAGGCGTGCAGGCTGGGTTGGATGCAATATTGATATATCCAATGTTGTTGATTTTGGTAAAATTTTTTTGGTCAAAAATTCTCAAATAATTAATCAAAATTTGGTGCAAGAACATTTTAATAATACCTTATTTATTCGCACTAAGAATATAGAGTCAAGAGGTTGGATATTGGACATAATGATGTGTATAGATAGTATTTCAAAAGATACTTTTAACCTAAAAGATATTTATGATTTTGAAGAGATATTAAAAATAAAATACCCAAACAATAACTTTATTAAAGATAAAATTAGACAGCAGTTGCAAATTTTAAGAGATAAAGGATTGATTGAATTCGTTGCCCGTGGTCGATATAAAAAGGTAAAATATGCAAACCTATAA",
+            "aa": "MNLYFDKNLANEYSSKAQIARVLTENWVLNNSYCPKCGNLPLSEFENNRPVADFYCQNCLEEFELKSKNGRLPNVITDGAYATMIERINANNSPNFFFLTYDKQWRVNDFLIIPKQFFTPSIIIKRKPLSPNARRAGWVGCNIDISNVVDFGKIFLVKNSQIINQNLVQEHFNNTLFIRTKNIESRGWILDIMMCIDSISKDTFNLKDIYDFEEILKIKYPNNNFIKDKIRQQLQILRDKGLIEFVARGRYKKVKYANL",
+            "aa_hexdigest": "3f717e3c6a688534121e59aee642cd9a",
+            "start_type": "ATG",
+            "rbs_motif": "TAAAA",
+            "ups": {
+                "uniparc_id": "UPI0001D26515",
+                "ncbi_nrp_id": "WP_003660724.1",
+                "uniref100_id": "UniRef100_A0A198UR43",
+                "db_xrefs": [
+                    "SO:0001217",
+                    "UniParc:UPI0001D26515",
+                    "RefSeq:WP_003660724.1",
+                    "UniRef:UniRef100_A0A198UR43"
+                ]
+            },
+            "ips": {
+                "uniref100_id": "UniRef100_A0A198UR43",
+                "uniref90_id": "UniRef90_A0A198UR43"
+            },
+            "psc": {
+                "uniref90_id": "UniRef90_A0A198UR43",
+                "product": "Type II restriction enzyme DpnI dpnC",
+                "uniref50_id": "UniRef50_P0A459"
+            },
+            "pscc": {
+                "uniref50_id": "UniRef50_P0A459",
+                "db_xrefs": [
+                    "SO:0001217",
+                    "UniRef:UniRef50_P0A459"
+                ],
+                "product": "Type II methyl-directed restriction enzyme DpnI"
+            },
+            "genes": [
+                "dpnC"
+            ],
+            "id": "BFHBAAEHFG_5",
+            "locus": "BFHBAA_00025"
+        },
+        {
+            "type": "cds",
+            "contig": "contig_1",
+            "start": 2942,
+            "stop": 3160,
+            "strand": "-",
+            "frame": 1,
+            "gene": "dam",
+            "product": "DNA-adenine methylase",
+            "db_xrefs": [
+                "COG:COG0338",
+                "COG:L",
+                "RefSeq:WP_003660726.1",
+                "SO:0001217",
+                "UniParc:UPI0001D26514",
+                "UniRef:UniRef100_A0A3S9QCY5",
+                "UniRef:UniRef50_A0A378PIK2",
+                "UniRef:UniRef90_A0A378PIK2"
+            ],
+            "nt": "ATGAAACCTTTTATAAAATGGGCGGGCGGTAAGAATTCTTTGCTTGATAAAATTCAAAAACGCTTGCCTGATTTTGTTTACTCACAAGATTTTTGTTTGGTAGAACCTTTCGTTGGTGGTGGGGCGGTGTCCTTATGGGCATTGTCCGATTTGCCACATCTAAAACAGCTTATCATCAATGATTACAATGCCGATTTAATCAATGTTTACCCACATTAG",
+            "aa": "MKPFIKWAGGKNSLLDKIQKRLPDFVYSQDFCLVEPFVGGGAVSLWALSDLPHLKQLIINDYNADLINVYPH",
+            "aa_hexdigest": "d11a298c85368b8b4aebed19f0f1ca68",
+            "start_type": "ATG",
+            "rbs_motif": "AAAA",
+            "ups": {
+                "uniparc_id": "UPI0001D26514",
+                "ncbi_nrp_id": "WP_003660726.1",
+                "uniref100_id": "UniRef100_A0A3S9QCY5",
+                "db_xrefs": [
+                    "SO:0001217",
+                    "UniParc:UPI0001D26514",
+                    "RefSeq:WP_003660726.1",
+                    "UniRef:UniRef100_A0A3S9QCY5"
+                ]
+            },
+            "ips": {
+                "uniref100_id": "UniRef100_A0A3S9QCY5",
+                "uniref90_id": "UniRef90_A0A378PIK2"
+            },
+            "psc": {
+                "uniref90_id": "UniRef90_A0A378PIK2",
+                "gene": "Dam",
+                "product": "DNA-adenine methylase",
+                "uniref50_id": "UniRef50_A0A378PIK2",
+                "cog_id": "COG0338",
+                "cog_category": "L"
+            },
+            "pscc": {
+                "uniref50_id": "UniRef50_A0A378PIK2",
+                "db_xrefs": [
+                    "SO:0001217",
+                    "UniRef:UniRef50_A0A378PIK2"
+                ],
+                "product": "site-specific DNA-methyltransferase (adenine-specific)"
+            },
+            "genes": [
+                "dam"
+            ],
+            "id": "BFHBAAEHFG_6",
+            "locus": "BFHBAA_00030"
+        },
+        {
+            "type": "cds",
+            "contig": "contig_1",
+            "start": 3526,
+            "stop": 3867,
+            "strand": "-",
+            "frame": 2,
+            "gene": null,
+            "product": "hypothetical protein",
+            "db_xrefs": [
+                "PFAM:PF08681.15"
+            ],
+            "nt": "GTGCTTAATTTAGCTGTATTTACGCTTGACACCCACCTCAATCCCCCATTGTACATCAATCCGACACCAAAAGGACACACTATGCCAGCAACCGAACGTATCAATATCCGCACCACACCCCACGCCAAAGCCTTGATTGAAAAGGCAAGCCAATGTCTTGGCGTGTCGGTCAGTAGCTTTATGGCTCAAAGTGCCTACGAAAAAGCCCTAAGTCTAGAACAGTCCGAAACCATTTATCTAAATCAAGATGAATGGCAAAAAGCCCTTGCCATGCTTGACGATGAGCCGTCTGATGAGATAAACGCACTTTTGGCAAGGGGCTATCGTGTTATCGGTCGTTAA",
+            "aa": "MLNLAVFTLDTHLNPPLYINPTPKGHTMPATERINIRTTPHAKALIEKASQCLGVSVSSFMAQSAYEKALSLEQSETIYLNQDEWQKALAMLDDEPSDEINALLARGYRVIGR",
+            "aa_hexdigest": "2e08ff84a061257102bc92b83ff4792b",
+            "start_type": "GTG",
+            "rbs_motif": "TAA",
+            "hypothetical": true,
+            "genes": [],
+            "pfams": [
+                {
+                    "id": "PF08681.15",
+                    "name": "DUF1778",
+                    "length": 67,
+                    "aa_cov": 0.584070796460177,
+                    "hmm_cov": 1.0,
+                    "evalue": 3.548436449699271e-18,
+                    "score": 53.209434509277344,
+                    "start": 33,
+                    "stop": 98
+                }
+            ],
+            "seq_stats": {
+                "molecular_weight": 12585.24059999999,
+                "isoelectric_point": 5.519032096862792
+            },
+            "id": "BFHBAAEHFG_7",
+            "locus": "BFHBAA_00035"
+        },
+        {
+            "type": "cds",
+            "contig": "contig_1",
+            "start": 4046,
+            "stop": 4273,
+            "strand": "+",
+            "frame": 2,
+            "gene": null,
+            "product": "DUF2188 domain-containing protein",
+            "db_xrefs": [
+                "RefSeq:WP_003663282.1",
+                "SO:0001217",
+                "UniParc:UPI000202ABA2",
+                "UniRef:UniRef100_A0A1E9VW76",
+                "UniRef:UniRef50_Q72BD2",
+                "UniRef:UniRef90_A0A1E9VW76"
+            ],
+            "nt": "ATGGGTAAAAATCAGCACGTTGTGCCGCACAAAGACGGTTGGGCAGTTCAAGGCGAAGGTAACTCAAAACCAACACGAGTTACCAGTACACAAAAAGAAGCCATTCAGATTGCACAAGATATTGCACGCAATCAACAATCTGACACCAAGATCCATGGTAGAGATGGAAAGATTCGTGCAGGCAATAGTTATGGAAATGACCCATTTCCACCAAAAGACACTAAATAG",
+            "aa": "MGKNQHVVPHKDGWAVQGEGNSKPTRVTSTQKEAIQIAQDIARNQQSDTKIHGRDGKIRAGNSYGNDPFPPKDTK",
+            "aa_hexdigest": "26fb178c1c03fa1b2a987c3f6a027654",
+            "start_type": "ATG",
+            "rbs_motif": null,
+            "ups": {
+                "uniparc_id": "UPI000202ABA2",
+                "ncbi_nrp_id": "WP_003663282.1",
+                "uniref100_id": "UniRef100_A0A1E9VW76",
+                "db_xrefs": [
+                    "SO:0001217",
+                    "UniParc:UPI000202ABA2",
+                    "RefSeq:WP_003663282.1",
+                    "UniRef:UniRef100_A0A1E9VW76"
+                ]
+            },
+            "ips": {
+                "uniref100_id": "UniRef100_A0A1E9VW76",
+                "uniref90_id": "UniRef90_A0A1E9VW76"
+            },
+            "psc": {
+                "uniref90_id": "UniRef90_A0A1E9VW76",
+                "product": "DUF2188 domain-containing protein",
+                "uniref50_id": "UniRef50_Q72BD2"
+            },
+            "pscc": {
+                "uniref50_id": "UniRef50_Q72BD2",
+                "db_xrefs": [
+                    "SO:0001217",
+                    "UniRef:UniRef50_Q72BD2"
+                ],
+                "product": "DUF2188 domain-containing protein"
+            },
+            "genes": [],
+            "id": "BFHBAAEHFG_8",
+            "locus": "BFHBAA_00040"
+        },
+        {
+            "type": "cds",
+            "contig": "contig_1",
+            "start": 4360,
+            "stop": 4530,
+            "strand": "+",
+            "frame": 1,
+            "gene": null,
+            "product": "hypothetical protein",
+            "db_xrefs": [],
+            "nt": "ATGACGGTGAAGGCTGTATTGTCAGATAATCCAAGCATGGTAATGAGATATGTAACAGAATCGAAAGATTCTTATCAATACCAATGGTTTGCAGGAAAAAAATTAGAATCCGGTATGTTTCCGCATAGCTCTTTAATCATCGTAGACGACAAAGAGTCTACAAATGAATGA",
+            "aa": "MTVKAVLSDNPSMVMRYVTESKDSYQYQWFAGKKLESGMFPHSSLIIVDDKESTNE",
+            "aa_hexdigest": "398d8a87db1773985abee02012e9be56",
+            "start_type": "ATG",
+            "rbs_motif": null,
+            "hypothetical": true,
+            "genes": [],
+            "seq_stats": {
+                "molecular_weight": 6420.1939999999995,
+                "isoelectric_point": 5.189024925231932
+            },
+            "id": "BFHBAAEHFG_9",
+            "locus": "BFHBAA_00045"
+        }
+    ],
+    "sequences": [
+        {
+            "id": "contig_1",
+            "description": "[organism=Moraxella catarrhalis] [strain=46321_2#69_DpnI_flank2000bp] [gcode=11] [topology=linear]",
+            "sequence": "CGCCTCAAATTCATCATCTGATTATATTATTTAGTTATACTAAATATCAATGGTCTTGTGTGTTTCGTATCAATGAAACAAGCCAGCTGGTTTCTATCTTTGGTATTTTGCCTGAAGTGGTGCCTGATAGTCATTTTGCGATGATGCTAATGGCGATCGCTAAGGCAAATCTATCAATCCCTTTTGGGAGTATTGAGCTTGACCCAACCGATGGCGAGGTACACGCCAAAGTTAGCTTGGATGCTGAATTTACTCCATTAAGCGATAACGCTTTGGGCGTGCATTTGCAAGGTGTGGCAAGCCTAACTGAACTTGCCCAAAGGCTGTATGATGATGTACTTTATGAAGCCGACCCCAGCCCCATCATTACTGATTACCTGCAGCACCCTACCGATGCTCATACCAAAGACCTTTTAGATCAATACTTTGAGCCAACCGATCAATATCAGTGATAGATTTGATTATATTTTTGCATTTTGGTTAAGCCATGCTAAAAATTGCTTATTCACCCCTATTTTGTCATCACCTGCCAGTCTCTCACCGCTTTCCCATGGCAAAATATGACCTCATCCCCAAAAAACTGCTTACCGATGGCATCATCACGCAAGATAATTTATTTCATCCCGAGCTGTTATCAGAACAAGAGATTCTAAGCACGCACACCGCTGATTATTGGCACAAATTAAAAACAGGCACGCTCACGGACAAAGAGATTCGCAAAATCGGTCTGCCCATGTCCGCCAGTCTCATCAAGCGAGAACGCTACATTACGCACGCCACTTACGAATGTGCCTTGTACGCCAAAAAATATGGCATCTCTTTGTCAGTATCAGGTGGCACGCATCACGGATTTGCTGACCACGGTGAGGGTTTTTGTGTGTTTAATGACGTGTGCGTGGCGAGCAATTTGCTCTTAGCACGAGGGCAAGCCAAACGCATTTTAAGCGTGGATTTGGATGTGCATCAAGGTAACGGCAATGCCTCCATCATGGCAAATAACCCTGCTGTCTTTGTGTTTAGCATACACGGCAAAAAGAACTATCCCTTTTATAAACCCCCATCTGACCTAGACATAGAGCTTGATGATGGTACGGATGATAATGCGTATTTGACGATGCTGGGTGAGACTTTGCCCAAGATTATCCGTGAGTTTGACCCTGACATGCTATTTTATCAAGCAGGCGTGGATGTGCTGGCGACGGATAAACTGGGTAAATTATCGCTTAGCATGGCAGGTTGCTATGAGCGAGATAAGCTAGTACTCACCACCGCACACAAGGCGGGCATCCCTGTCGCTGTTGTCATGGGTGGGGGCTATTCACCTGACATTGAGACGGTGGTGGCGGCTCATTGTGGGGTGTTTGGGGTGGCCGTGGGGTTGATGACATCTTAAAGTGCCTTTACACCAAACTAATCTGCTCACGAATTTTTTGTTTAAATTCATATTTTGATTTGGGTGTAATTGCTTGATAACGCCTTTTTGATAATTCTAAAAATTCCAATTCTTTATCAATGCCGATAAATTGCCTACCCAAAATGGTTGCTGCAATGCCTGTTGTACCAGAACCTGAGAATGGATCTAAAATCAAATCGCCTTTTTGGGTAGATGATAATATAATACGAGATAAAAGCCCAAGTGGTTTTTGAGTAGGGTGTTTGCCCTGTGTCTTTTCCCAGCTACCCACCGCAGGCAATCGCCAAACATCTTTGGCTTGTTTATCACCATTTAATTTTTTCATCAAATCATAGTTAAAATAATGTGGTATCTTAGAATATTTTCTTGCCCAAATTATCCATTCACTTGAATAAGTAAAATAACGGCAAGAGAAATACGAAGTAATTTTTAATCAGAAACATCATCAAATTCCACCAAAACAAAATCACCCCAATCCAGTACAATATCTTCATTTTGATAGGATTCTTGTACGATACGAATGGCTTCATCAATGTTACTTGCTTGAATCTCAATAATTTTTGATAAAGTCTCTTGAAGTTGTATTTTATAGGTTTGCATATTTTACCTTTTTATATCGACCACGGGCAACGAATTCAATCAATCCTTTATCTCTTAAAATTTGCAACTGCTGTCTAATTTTATCTTTAATAAAGTTATTGTTTGGGTATTTTATTTTTAATATCTCTTCAAAATCATAAATATCTTTTAGGTTAAAAGTATCTTTTGAAATACTATCTATACACATCATTATGTCCAATATCCAACCTCTTGACTCTATATTCTTAGTGCGAATAAATAAGGTATTATTAAAATGTTCTTGCACCAAATTTTGATTAATTATTTGAGAATTTTTGACCAAAAAAATTTTACCAAAATCAACAACATTGGATATATCAATATTGCATCCAACCCAGCCTGCACGCCTTGCATTGGGCGACAAAGGCTTTCTTTTGATAATAATACTTGGAGTAAAAAATTGTTTTGGTATAATCAAAAAATCATTAACTCGCCACTGTTTATCATAAGTTAAGAAGAAAAAGTTTGGGCTGTTATTAGCGTTGATACGCTCTATCATCGTTGCATAAGCACCGTCTGTTATTACATTGGGCAAACGACCATTTTTACTTTTTAACTCAAATTCTTCGAGGCAATTTTGACAGTAAAAATCAGCAACAGGTCGATTGTTTTCAAATTCAGATAATGGCAGATTTCCGCATTTGGGACAATATGAGTTATTCAACACCCAATTTTCAGTTAAAACTCTTGCAATTTGAGCCTTACTACTGTATTCATTTGCTAAGTTTTTATCAAAATATAAATTCATCGTCTTTTACATGCCCTATACTCTCTTTATCTTTTTATGGCATCTACCCATATCCAATCTAATTGAATGTCATTTAACAAACATCACAATCCACTAAATTAAAATGACAGCCAAATAAAAATAATAAACCCAATACTTTGTTTATCTTTTAAAGATTAGAGCTAATGTGGGTAAACATTGATTAAATCGGCATTGTAATCATTGATGATAAGCTGTTTTAGATGTGGCAAATCGGACAATGCCCATAAGGACACCGCCCCACCACCAACGAAAGGTTCTACCAAACAAAAATCTTGTGAGTAAACAAAATCAGGCAAGCGTTTTTGAATTTTATCAAGCAAAGAATTCTTACCGCCCGCCCATTTTATAAAAGGTTTCATGACTTTTCTATTGTTTATCATAATAAGTTAAGCACATAGACCAAAAGATGATCCATTTGCTGTTGTTAGGATCACAAATTCCCCAACGCCCCCACCTGCTTCTCCACTTCCACCAATTGCCCAATCAACACGCAACCAATCGGAGCGGTTGGGTGCTGTTTTTTGAGAAAAACAGGGTCATCAGCTTGGCAAATGGCGGTATTGGACAGGGTGTAAAACCCGCGATTTTTTGAGTTTGGTCATCAAACGCACAATAAACCACCGCTTCATAACGCTTAATGTATTGACTGGCACGAATTTTTAAAAAATCATTCAGCACCGCCACGCCACAATCAAAACTCTCCCTATCAAAACTTTTGTCAAATTTAACGACCGATAACACGATAGCCCCTTGCCAAAAGTGCGTTTATCTCATCAGACGGCTCATCGTCAAGCATGGCAAGGGCTTTTTGCCATTCATCTTGATTTAGATAAATGGTTTCGGACTGTTCTAGACTTAGGGCTTTTTCGTAGGCACTTTGAGCCATAAAGCTACTGACCGACACGCCAAGACATTGGCTTGCCTTTTCAATCAAGGCTTTGGCGTGGGGTGTGGTGCGGATATTGATACGTTCGGTTGCTGGCATAGTGTGTCCTTTTGGTGTCGGATTGATGTACAATGGGGGATTGAGGTGGGTGTCAAGCGTAAATACAGCTAAATTAAGCACTTAAAAAATTAATACTAAAAATTTTAACACAATATATTGAAAAAAATTTGAAAGAACACATAATATATAGTGCATGTATGGCTAGTATACTTATTTTTAATACTTAAGAATGATAACTATCCTTACAAGCAATTTATAAAGTAAATCCAATAACCCCCTTAATTTAGGAGAATATTCCATGGGTAAAAATCAGCACGTTGTGCCGCACAAAGACGGTTGGGCAGTTCAAGGCGAAGGTAACTCAAAACCAACACGAGTTACCAGTACACAAAAAGAAGCCATTCAGATTGCACAAGATATTGCACGCAATCAACAATCTGACACCAAGATCCATGGTAGAGATGGAAAGATTCGTGCAGGCAATAGTTATGGAAATGACCCATTTCCACCAAAAGACACTAAATAGTTGGAGATTTTAGGATGAAAAATGAAAGTGTTAAATAAATATTTGCCGTTGGACAAGTTGTAAAATTAAAGTCAGGCGGTCCAAACATGACGGTGAAGGCTGTATTGTCAGATAATCCAAGCATGGTAATGAGATATGTAACAGAATCGAAAGATTCTTATCAATACCAATGGTTTGCAGGAAAAAAATTAGAATCCGGTATGTTTCCGCATAGCTCTTTAATCATCGTAGACGACAAAGAGTCTACAAATGAATGAGCTTGATACTGTTGTTGATTGGATGTTAATTCGGTTAAATCAAGACACTTGTCTTTATCAAGATGATGTTATAGATTATTTAATTAAAGCCAATCTTGAACACTTGACAGCTGAAAATGCTGAAGGTAATCAGGTCTTGAGGGATAAAGTTCTTGCAGTATTCAAACAAAAAACATTAGACGATGTTGTTTGGGTTCAAAGGGGATTGTATTGGCGGTTTAGGGTTTTAGAGGATGAGCCAAGTAGAATG",
+            "length": 4780,
+            "complete": false,
+            "type": "contig",
+            "topology": "linear",
+            "simple_id": "contig_1",
+            "orig_id": "46321_2#69|Mcat_Seroresistant_12|CMELOK_05335|dpnC|contig_1:1131043-1135822|strand=-|len=4780bp",
+            "orig_description": ""
+        }
+    ],
+    "run": {
+        "start": "2026-11-24 21:08:12",
+        "end": "2026-11-24 21:14:55"
+    },
+    "version": {
+        "bakta": "1.9.4",
+        "db": {
+            "version": "5.1",
+            "type": "full"
+        }
+    }
+}

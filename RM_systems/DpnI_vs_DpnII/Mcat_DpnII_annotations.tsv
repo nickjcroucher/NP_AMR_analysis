@@ -1,0 +1,31 @@
+Sample	Gene	Start	End	Strand
+46321_1#317	hypothetical protein	175	1929	+
+46321_1#317	mboIAM	2001	2885	+
+46321_1#317	mboI	2857	3729	+
+46321_1#317	Methyltransferase	3710	4552	+
+46321_1#317	acuC	4560	5465	-
+46321_1#317	Bacterial sensory transduction regulator family protein	5501	6226	-
+46321_2#352	hypothetical protein	175	1929	+
+46321_2#352	mboIAM	2001	2885	+
+46321_2#352	mboI	2857	3729	+
+46321_2#352	Methyltransferase	3710	4552	+
+46321_2#352	acuC	4560	5465	-
+46321_2#352	Bacterial sensory transduction regulator family protein	5501	6136	-
+46321_2#81	Bacterial sensory transduction regulator family protein	327	1052	+
+46321_2#81	acuC	1088	1993	+
+46321_2#81	Methyltransferase	2001	2822	-
+46321_2#81	mboI	2824	3666	-
+46321_2#81	mboIAM	3668	4552	-
+46321_2#81	hypothetical protein	4625	6379	-
+46321_2#99	hypothetical protein	175	1929	+
+46321_2#99	mboIAM	2001	2885	+
+46321_2#99	mboI	2857	3729	+
+46321_2#99	Methyltransferase	3710	4552	+
+46321_2#99	acuC	4560	5465	-
+46321_2#99	Bacterial sensory transduction regulator family protein	5501	6226	-
+46472_2#312_day1_colony1	Bacterial sensory transduction regulator family protein	327	1052	+
+46472_2#312_day1_colony1	acuC	1088	1993	+
+46472_2#312_day1_colony1	Methyltransferase	2001	2822	-
+46472_2#312_day1_colony1	mboI	2824	3666	-
+46472_2#312_day1_colony1	mboIAM	3668	4573	-
+46472_2#312_day1_colony1	hypothetical protein	4624	6378	-

@@ -1,0 +1,14 @@
+# Annotated with Bakta
+# Software: v1.9.4
+# Database: v5.1, full
+# DOI: 10.1099/mgen.0.000685
+# URL: github.com/oschwengers/bakta
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+46321_1#313|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:78999-84915|strand=+,-|len=5917bp	cds	220	801	+	CMCEHF_00005	pgpA	Phosphatidylglycerophosphatase A	COG:COG1267, COG:I, SO:0001217, UniRef:UniRef50_A0A0X8K760, UniRef:UniRef90_A0A1B8QM39
+46321_1#313|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:78999-84915|strand=+,-|len=5917bp	cds	1225	1497	+	CMCEHF_00010		Type I restriction-modification system methyltransferase subunit	RefSeq:WP_227506585.1, SO:0001217, UniParc:UPI000AF781E8, UniRef:UniRef100_UPI000AF781E8, UniRef:UniRef50_A0A378QY98, UniRef:UniRef90_UPI000AF781E8
+46321_1#313|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:78999-84915|strand=+,-|len=5917bp	cds	1439	1792	+	CMCEHF_00015		hypothetical protein	RefSeq:WP_227543751.1, SO:0001217, UniParc:UPI001D0D8F0C, UniRef:UniRef100_UPI001D0D8F0C, UniRef:UniRef50_UPI001D0D8F0C, UniRef:UniRef90_UPI001D0D8F0C
+46321_1#313|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:78999-84915|strand=+,-|len=5917bp	cds	2001	2867	+	CMCEHF_00020		hypothetical protein	RefSeq:WP_003664986.1, SO:0001217, UniParc:UPI000202A225, UniRef:UniRef100_UPI000202A225, UniRef:UniRef50_UPI000202A265, UniRef:UniRef90_UPI000202A265
+46321_1#313|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:78999-84915|strand=+,-|len=5917bp	cds	2853	3917	-	CMCEHF_00025	dcm	DNA (cytosine-5-)-methyltransferase	EC:2.1.1.37, KEGG:K00558, RefSeq:WP_152720313.1, SO:0001217, UniParc:UPI00128C2ECE, UniRef:UniRef100_UPI00128C2ECE, UniRef:UniRef50_A0A7Z2J5J7, UniRef:UniRef90_UPI000202AE99
+46321_1#313|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:78999-84915|strand=+,-|len=5917bp	cds	3919	4125	-	CMCEHF_00030		helix-turn-helix transcriptional regulator	RefSeq:WP_003660435.1, SO:0001217, UniParc:UPI000202A267, UniRef:UniRef100_UPI000202A267, UniRef:UniRef50_D9SRC6, UniRef:UniRef90_UPI000202A267
+46321_1#313|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:78999-84915|strand=+,-|len=5917bp	cds	4224	4715	+	CMCEHF_00035		restriction endonuclease	SO:0001217, UniRef:UniRef50_K2APN7, UniRef:UniRef90_UPI0018845528
+46321_1#313|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:78999-84915|strand=+,-|len=5917bp	cds	4868	5800	-	CMCEHF_00040	hslO	Redox-regulated molecular chaperone, HSP33 family	COG:COG1281, COG:O, RefSeq:WP_003657270.1, SO:0001217, UniParc:UPI0001D26487, UniRef:UniRef100_A0A3A9S055, UniRef:UniRef50_A0A1E7R9U7, UniRef:UniRef90_A0A3A9S055

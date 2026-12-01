@@ -1,0 +1,7 @@
+Cohort	Species	Site	Raw_Rows	NA_Fits	Tested_Unitigs	PanGenome_Patterns	Bonf_Tested_P	Bonf_Tested_Log10	Pattern_GW_P	Pattern_GW_Log10	Suggestive_Log10
+Mcat_Pooled	M. catarrhalis	Pooled	700444	0	700444	606924	7.138329e-08	7.1464	8.238264e-08	7.0842	5.7831
+Mcat_Cambodia	M. catarrhalis	Cambodia	468443	0	468443	379237	1.067366e-07	6.9717	1.318437e-07	6.8799	5.5789
+Mcat_Thailand	M. catarrhalis	Thailand	642666	0	642666	517759	7.780091e-08	7.109	9.657003e-08	7.0152	5.7141
+Hinf_Pooled	H. influenzae	Pooled	769316	0	769316	663039	6.499280e-08	7.1871	7.541035e-08	7.1226	5.8215
+Hinf_Cambodia	H. influenzae	Cambodia	754896	0	754896	557823	6.623429e-08	7.1789	8.963417e-08	7.0475	5.7465
+Hinf_Thailand	H. influenzae	Thailand	830298	0	830298	397369	6.021934e-08	7.2203	1.258276e-07	6.9002	5.5992

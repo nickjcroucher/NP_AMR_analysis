@@ -1,0 +1,12 @@
+# Annotated with Bakta
+# Software: v1.9.4
+# Database: v5.1, full
+# DOI: 10.1099/mgen.0.000685
+# URL: github.com/oschwengers/bakta
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+46472_2#146_Cluster_3_contig_1_1157029_1162806_strand_-	cds	23	175	+	IEACNC_00005		hypothetical protein	
+46472_2#146_Cluster_3_contig_1_1157029_1162806_strand_-	cds	365	1906	+	IEACNC_00010	ilvA	threonine ammonia-lyase, biosynthetic	COG:COG1171, COG:E, EC:4.3.1.19, GO:0004794, GO:0009097, SO:0001217, UniRef:UniRef50_A0A345P6E0, UniRef:UniRef90_A0A198V0I0
+46472_2#146_Cluster_3_contig_1_1157029_1162806_strand_-	cds	2001	2759	+	IEACNC_00015		Type II site-specific deoxyribonuclease	SO:0001217, UniRef:UniRef50_P24617, UniRef:UniRef90_A0A853KSL2
+46472_2#146_Cluster_3_contig_1_1157029_1162806_strand_-	cds	2756	3778	+	IEACNC_00020	dcm	Cytosine-specific methyltransferase	EC:2.1.1.37, KEGG:K00558, SO:0001217, UniRef:UniRef50_P08455, UniRef:UniRef90_A0A853KSP9
+46472_2#146_Cluster_3_contig_1_1157029_1162806_strand_-	cds	3793	4194	+	IEACNC_00025	hslR	Ribosomal 50S subunit-recycling heat shock protein, contains S4 domain	COG:COG1188, COG:J, SO:0001217, UniRef:UniRef50_P44754, UniRef:UniRef90_A0A3S9QCD2
+46472_2#146_Cluster_3_contig_1_1157029_1162806_strand_-	cds	4279	5355	+	IEACNC_00030	murB	UDP-N-acetylmuramate dehydrogenase	COG:COG0812, COG:M, EC:1.3.1.98, GO:0008762, GO:0071949, SO:0001217, UniRef:UniRef50_A0A198UIF1, UniRef:UniRef90_A0A198UIF1

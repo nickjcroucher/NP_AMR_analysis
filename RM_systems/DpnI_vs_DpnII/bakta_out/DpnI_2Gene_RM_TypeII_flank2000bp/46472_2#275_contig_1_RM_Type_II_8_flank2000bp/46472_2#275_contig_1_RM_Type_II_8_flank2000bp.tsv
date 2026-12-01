@@ -1,0 +1,15 @@
+# Annotated with Bakta
+# Software: v1.9.4
+# Database: v5.1, full
+# DOI: 10.1099/mgen.0.000685
+# URL: github.com/oschwengers/bakta
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+46472_2#275|DpnI|contig_1_RM_Type_II_8|genes=2|contig_1:929821-935737|strand=+,-|len=5917bp	cds	117	1049	+	LOHPKB_00005	hslO	Redox-regulated molecular chaperone, HSP33 family	COG:COG1281, COG:O, RefSeq:WP_003657270.1, SO:0001217, UniParc:UPI0001D26487, UniRef:UniRef100_A0A3A9S055, UniRef:UniRef50_A0A1E7R9U7, UniRef:UniRef90_A0A3A9S055
+46472_2#275|DpnI|contig_1_RM_Type_II_8|genes=2|contig_1:929821-935737|strand=+,-|len=5917bp	cds	1203	1694	-	LOHPKB_00010		restriction endonuclease	SO:0001217, UniRef:UniRef50_K2APN7, UniRef:UniRef90_UPI0018845528
+46472_2#275|DpnI|contig_1_RM_Type_II_8|genes=2|contig_1:929821-935737|strand=+,-|len=5917bp	cds	1793	1999	+	LOHPKB_00015		helix-turn-helix transcriptional regulator	RefSeq:WP_003660435.1, SO:0001217, UniParc:UPI000202A267, UniRef:UniRef100_UPI000202A267, UniRef:UniRef50_D9SRC6, UniRef:UniRef90_UPI000202A267
+46472_2#275|DpnI|contig_1_RM_Type_II_8|genes=2|contig_1:929821-935737|strand=+,-|len=5917bp	cds	2001	3065	+	LOHPKB_00020	dcm	DNA (cytosine-5-)-methyltransferase	EC:2.1.1.37, KEGG:K00558, RefSeq:WP_003660436.1, SO:0001217, UniParc:UPI000202AE99, UniRef:UniRef100_UPI000202AE99, UniRef:UniRef50_A0A7Z2J5J7, UniRef:UniRef90_UPI000202AE99
+46472_2#275|DpnI|contig_1_RM_Type_II_8|genes=2|contig_1:929821-935737|strand=+,-|len=5917bp	cds	3051	3917	-	LOHPKB_00025		hypothetical protein	RefSeq:WP_003664986.1, SO:0001217, UniParc:UPI000202A225, UniRef:UniRef100_UPI000202A225, UniRef:UniRef50_UPI000202A265, UniRef:UniRef90_UPI000202A265
+46472_2#275|DpnI|contig_1_RM_Type_II_8|genes=2|contig_1:929821-935737|strand=+,-|len=5917bp	cds	4126	4479	-	LOHPKB_00030		hypothetical protein	RefSeq:WP_227543751.1, SO:0001217, UniParc:UPI001D0D8F0C, UniRef:UniRef100_UPI001D0D8F0C, UniRef:UniRef50_UPI001D0D8F0C, UniRef:UniRef90_UPI001D0D8F0C
+46472_2#275|DpnI|contig_1_RM_Type_II_8|genes=2|contig_1:929821-935737|strand=+,-|len=5917bp	cds	4421	4693	-	LOHPKB_00035		Type I restriction-modification system methyltransferase subunit	RefSeq:WP_227506585.1, SO:0001217, UniParc:UPI000AF781E8, UniRef:UniRef100_UPI000AF781E8, UniRef:UniRef50_A0A378QY98, UniRef:UniRef90_UPI000AF781E8
+46472_2#275|DpnI|contig_1_RM_Type_II_8|genes=2|contig_1:929821-935737|strand=+,-|len=5917bp	cds	4690	5076	-	LOHPKB_00040		hypothetical protein	
+46472_2#275|DpnI|contig_1_RM_Type_II_8|genes=2|contig_1:929821-935737|strand=+,-|len=5917bp	cds	5159	5740	-	LOHPKB_00045	pgpA	Phosphatidylglycerophosphatase A	COG:COG1267, COG:I, RefSeq:WP_003660442.1, SO:0001217, UniParc:UPI000202AE9C, UniRef:UniRef100_UPI000202AE9C, UniRef:UniRef50_A0A0X8K760, UniRef:UniRef90_A0A1B8QM39

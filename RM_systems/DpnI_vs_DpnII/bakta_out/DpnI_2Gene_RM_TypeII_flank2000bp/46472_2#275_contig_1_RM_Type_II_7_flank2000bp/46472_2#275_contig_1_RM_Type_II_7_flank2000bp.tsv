@@ -1,0 +1,12 @@
+# Annotated with Bakta
+# Software: v1.9.4
+# Database: v5.1, full
+# DOI: 10.1099/mgen.0.000685
+# URL: github.com/oschwengers/bakta
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+46472_2#275|DpnI|contig_1_RM_Type_II_7|genes=2|contig_1:854043-862337|strand=-,-|len=8295bp	cds	832	1983	-	BNDJKD_00005		hypothetical protein	RefSeq:WP_003669064.1, SO:0001217, UniParc:UPI000202A0BB, UniRef:UniRef100_UPI000202A0BB, UniRef:UniRef50_UPI000202A0BB, UniRef:UniRef90_UPI000202A0BB
+46472_2#275|DpnI|contig_1_RM_Type_II_7|genes=2|contig_1:854043-862337|strand=-,-|len=8295bp	cds	2001	3248	-	BNDJKD_00010		LlaJI family restriction endonuclease	RefSeq:WP_049156264.1, SO:0001217, UniParc:UPI0006678C47, UniRef:UniRef100_UPI0006678C47, UniRef:UniRef50_UPI000202A0BC, UniRef:UniRef90_UPI000202A0BC
+46472_2#275|DpnI|contig_1_RM_Type_II_7|genes=2|contig_1:854043-862337|strand=-,-|len=8295bp	cds	3238	4890	-	BNDJKD_00015		ATPase dynein-related AAA domain-containing protein	RefSeq:WP_003669069.1, SO:0001217, UniParc:UPI000202A0BD, UniRef:UniRef100_UPI000202A0BD, UniRef:UniRef50_A0A1T0CDE8, UniRef:UniRef90_A0A1T0CDE8
+46472_2#275|DpnI|contig_1_RM_Type_II_7|genes=2|contig_1:854043-862337|strand=-,-|len=8295bp	cds	4919	6295	-	BNDJKD_00020	dcm	Cytosine-specific methyltransferase	RefSeq:WP_003669072.1, SO:0001217, UniParc:UPI000202A0BE, UniRef:UniRef100_UPI000202A0BE, UniRef:UniRef50_K6YHI5, UniRef:UniRef90_A0A1T0CDI0
+46472_2#275|DpnI|contig_1_RM_Type_II_7|genes=2|contig_1:854043-862337|strand=-,-|len=8295bp	cds	6360	7187	-	BNDJKD_00025		transposase	RefSeq:WP_049156255.1, SO:0001217, UniParc:UPI0006660D21, UniRef:UniRef100_UPI0006660D21, UniRef:UniRef50_N8XGR8, UniRef:UniRef90_UPI000202AB74
+46472_2#275|DpnI|contig_1_RM_Type_II_7|genes=2|contig_1:854043-862337|strand=-,-|len=8295bp	cds	7544	8281	-	BNDJKD_00030		anhydro-N-acetylmuramic acid kinase	SO:0001217, UniRef:UniRef50_UPI00257E6BDA

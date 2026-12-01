@@ -1,0 +1,31 @@
+Sample	Gene_Label	Role	Start	End	Strand
+46321_1#317	Hypothetical	Flanking	175	1929	+
+46321_1#317	DpnM (6mA MTase)	6mA_MTase	2001	2885	+
+46321_1#317	DpnII (REase)	REase	2857	3729	+
+46321_1#317	MTase	MTase	3710	4552	+
+46321_1#317	acuC	Flanking	4560	5465	-
+46321_1#317	Regulator	Flanking	5501	6226	-
+46321_2#352	Hypothetical	Flanking	175	1929	+
+46321_2#352	DpnM (6mA MTase)	6mA_MTase	2001	2885	+
+46321_2#352	DpnII (REase)	REase	2857	3729	+
+46321_2#352	MTase	MTase	3710	4552	+
+46321_2#352	acuC	Flanking	4560	5465	-
+46321_2#352	Regulator	Flanking	5501	6136	-
+46321_2#81	Regulator	Flanking	327	1052	+
+46321_2#81	acuC	Flanking	1088	1993	+
+46321_2#81	MTase	MTase	2001	2822	-
+46321_2#81	DpnII (REase)	REase	2824	3666	-
+46321_2#81	DpnM (6mA MTase)	6mA_MTase	3668	4552	-
+46321_2#81	Hypothetical	Flanking	4625	6379	-
+46321_2#99	Hypothetical	Flanking	175	1929	+
+46321_2#99	DpnM (6mA MTase)	6mA_MTase	2001	2885	+
+46321_2#99	DpnII (REase)	REase	2857	3729	+
+46321_2#99	MTase	MTase	3710	4552	+
+46321_2#99	acuC	Flanking	4560	5465	-
+46321_2#99	Regulator	Flanking	5501	6226	-
+46472_2#312_day1_colony1	Regulator	Flanking	327	1052	+
+46472_2#312_day1_colony1	acuC	Flanking	1088	1993	+
+46472_2#312_day1_colony1	MTase	MTase	2001	2822	-
+46472_2#312_day1_colony1	DpnII (REase)	REase	2824	3666	-
+46472_2#312_day1_colony1	DpnM (6mA MTase)	6mA_MTase	3668	4573	-
+46472_2#312_day1_colony1	Hypothetical	Flanking	4624	6378	-

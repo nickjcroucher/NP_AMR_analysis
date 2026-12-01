@@ -1,0 +1,15 @@
+# Annotated with Bakta
+# Software: v1.9.4
+# Database: v5.1, full
+# DOI: 10.1099/mgen.0.000685
+# URL: github.com/oschwengers/bakta
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+46321_2#69|Mcat_Seroresistant_12|CMELOK_05335|dpnC|contig_1:1131043-1135822|strand=-|len=4780bp	cds	60	452	+	BFHBAA_00005		hypothetical protein	
+46321_2#69|Mcat_Seroresistant_12|CMELOK_05335|dpnC|contig_1:1131043-1135822|strand=-|len=4780bp	cds	488	1393	+	BFHBAA_00010	acuC	Acetoin utilization deacetylase AcuC or a related deacetylase	COG:COG0123, COG:Q, RefSeq:WP_120652007.1, SO:0001217, UniParc:UPI000EA925DC, UniRef:UniRef100_UPI000EA925DC, UniRef:UniRef50_A0A1U6GQ73, UniRef:UniRef90_A0A198UJ30
+46321_2#69|Mcat_Seroresistant_12|CMELOK_05335|dpnC|contig_1:1131043-1135822|strand=-|len=4780bp	cds	1401	1739	-	BFHBAA_00015		Methyltransferase	SO:0001217, UniParc:UPI0001D26517, UniRef:UniRef100_A0A3S9QI24, UniRef:UniRef50_P34721, UniRef:UniRef90_A0A1V4GSG4
+46321_2#69|Mcat_Seroresistant_12|CMELOK_05335|dpnC|contig_1:1131043-1135822|strand=-|len=4780bp	cds	1844	2014	-	BFHBAA_00020		DpnD/PcfM-like protein	RefSeq:WP_003660722.1, SO:0001217, UniParc:UPI0001D26516, UniRef:UniRef100_A0A198UR22, UniRef:UniRef50_A0A378PJL4, UniRef:UniRef90_A0A378PJL4
+46321_2#69|Mcat_Seroresistant_12|CMELOK_05335|dpnC|contig_1:1131043-1135822|strand=-|len=4780bp	cds	2001	2780	-	BFHBAA_00025	dpnC	Type II restriction enzyme DpnI dpnC	RefSeq:WP_003660724.1, SO:0001217, UniParc:UPI0001D26515, UniRef:UniRef100_A0A198UR43, UniRef:UniRef50_P0A459, UniRef:UniRef90_A0A198UR43
+46321_2#69|Mcat_Seroresistant_12|CMELOK_05335|dpnC|contig_1:1131043-1135822|strand=-|len=4780bp	cds	2942	3160	-	BFHBAA_00030	dam	DNA-adenine methylase	COG:COG0338, COG:L, RefSeq:WP_003660726.1, SO:0001217, UniParc:UPI0001D26514, UniRef:UniRef100_A0A3S9QCY5, UniRef:UniRef50_A0A378PIK2, UniRef:UniRef90_A0A378PIK2
+46321_2#69|Mcat_Seroresistant_12|CMELOK_05335|dpnC|contig_1:1131043-1135822|strand=-|len=4780bp	cds	3526	3867	-	BFHBAA_00035		hypothetical protein	PFAM:PF08681.15
+46321_2#69|Mcat_Seroresistant_12|CMELOK_05335|dpnC|contig_1:1131043-1135822|strand=-|len=4780bp	cds	4046	4273	+	BFHBAA_00040		DUF2188 domain-containing protein	RefSeq:WP_003663282.1, SO:0001217, UniParc:UPI000202ABA2, UniRef:UniRef100_A0A1E9VW76, UniRef:UniRef50_Q72BD2, UniRef:UniRef90_A0A1E9VW76
+46321_2#69|Mcat_Seroresistant_12|CMELOK_05335|dpnC|contig_1:1131043-1135822|strand=-|len=4780bp	cds	4360	4530	+	BFHBAA_00045		hypothetical protein	

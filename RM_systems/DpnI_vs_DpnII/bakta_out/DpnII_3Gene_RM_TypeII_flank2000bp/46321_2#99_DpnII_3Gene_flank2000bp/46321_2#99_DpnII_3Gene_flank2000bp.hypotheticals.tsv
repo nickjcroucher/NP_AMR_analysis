@@ -1,0 +1,4 @@
+#Annotated with Bakta v1.9.4, https://github.com/oschwengers/bakta
+#Database v5.1, https://doi.org/10.5281/zenodo.4247252
+#Sequence Id	Start	Stop	Strand	Locus Tag	Mol Weight [kDa]	Iso El. Point	Pfam hits	Dbxrefs
+contig_1	175	1929	+	PFBLJP_00005	66.6	5.6	PF00133.26|tRNA-synt_1, PF08264.17|Anticodon_1, PF10458.13|Val_tRNA-synt_C	PFAM:PF00133.26, PFAM:PF08264.17, PFAM:PF10458.13

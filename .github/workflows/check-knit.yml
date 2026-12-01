@@ -53,10 +53,10 @@ jobs:
             gggenes
             gggenomes
             readr
-            cowplot
             glmmTMB
             performance
             see
+            vegan
 
       - name: Render NP_AMR_analysis.Rmd
         run: |

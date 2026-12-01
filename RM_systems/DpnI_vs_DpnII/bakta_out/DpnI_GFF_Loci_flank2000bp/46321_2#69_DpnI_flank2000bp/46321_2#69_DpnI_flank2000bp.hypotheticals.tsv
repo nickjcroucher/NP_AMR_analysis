@@ -1,0 +1,6 @@
+#Annotated with Bakta v1.9.4, https://github.com/oschwengers/bakta
+#Database v5.1, https://doi.org/10.5281/zenodo.4247252
+#Sequence Id	Start	Stop	Strand	Locus Tag	Mol Weight [kDa]	Iso El. Point	Pfam hits	Dbxrefs
+contig_1	60	452	+	BFHBAA_00005	14.4	4.2		
+contig_1	3526	3867	-	BFHBAA_00035	12.6	5.5	PF08681.15|DUF1778	PFAM:PF08681.15
+contig_1	4360	4530	+	BFHBAA_00045	6.4	5.2		

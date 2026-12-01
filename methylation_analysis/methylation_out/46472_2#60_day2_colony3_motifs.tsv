@@ -1,0 +1,4 @@
+	index	Motif	Motif_raw	Methylation_type	Genome_sites	Methylated_sites	Methylation_coverage	Average_Percent_Methylation_per_site	Methylated_position_1	Methylated_position_1_percent	Methylated_position_2	Methylated_position_2_percent
+0	0	ACANNNNNNCTTG	1-VACADNNNNDCTTGN	6mA	310	307	0.99	0.84	11	49.754	3	49.425
+1	1	No Motif Assigned	NA	6mA	NA	302	NA	0.83	NA	NA	NA	NA
+2	0	No Motif Assigned	NA	5mC	NA	79	NA	0.74	NA	NA	NA	NA

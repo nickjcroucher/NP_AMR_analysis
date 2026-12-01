@@ -1,0 +1,5 @@
+Cohort	Species	Site	Raw_Rows	NA_Fits	Tested_Unitigs	PanGenome_Patterns	Bonf_Tested_P	Bonf_Tested_Log10	Pattern_GW_P	Pattern_GW_Log10	Suggestive_Log10
+Clean_Mcat_single_Balanced1to1	M. catarrhalis	Balanced1to1	667865	0	667865	504859	7.486543e-08	7.1257	9.903755e-08	7.0042	5.7032
+Clean_Mcat_single_Pooled	M. catarrhalis	Pooled	579647	0	579647	501671	8.625940e-08	7.0642	9.966691e-08	7.0014	5.7004
+Clean_Mcat_single_Cambodia	M. catarrhalis	Cambodia	539897	0	539897	468257	9.261026e-08	7.0333	1.067790e-07	6.9715	5.6705
+Clean_Mcat_single_Thailand	M. catarrhalis	Thailand	600356	0	600356	488472	8.328392e-08	7.0794	1.023600e-07	6.9899	5.6888

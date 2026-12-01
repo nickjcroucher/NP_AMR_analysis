@@ -1,0 +1,37 @@
+seq_id	gene	product	start	end	strand
+46321_1#20_DpnI	yihA	YihA family ribosome biogenesis GTP-binding protein	30	347	+
+46321_1#20_DpnI	rsmI	16S rRNA (cytidine(1402)-2'-O)-methyltransferase	350	1186	+
+46321_1#20_DpnI	yqeY	Uncharacterized conserved protein YqeY%2C may have tRNA amino acid amidase activity	1212	1658	+
+46321_1#20_DpnI	nuoI	YfhL family 4Fe-4S dicluster ferredoxin	1736	1996	-
+46321_1#20_DpnI	-	Type II restriction endonuclease	2001	2741	-
+46321_1#20_DpnI	dcm	DNA (cytosine-5-)-methyltransferase	2716	3684	-
+46321_1#20_DpnI	yegQ	tRNA 5-hydroxyuridine modification protein YegQ	3714	5123	-
+46321_1#247_DpnI	yihA	YihA family ribosome biogenesis GTP-binding protein	30	347	+
+46321_1#247_DpnI	rsmI	16S rRNA (cytidine(1402)-2'-O)-methyltransferase	350	1186	+
+46321_1#247_DpnI	yqeY	Uncharacterized conserved protein YqeY%2C may have tRNA amino acid amidase activity	1212	1658	+
+46321_1#247_DpnI	nuoI	YfhL family 4Fe-4S dicluster ferredoxin	1736	1996	-
+46321_1#247_DpnI	-	Type II restriction endonuclease	2001	2741	-
+46321_1#247_DpnI	dcm	DNA (cytosine-5-)-methyltransferase	2716	3684	-
+46321_1#247_DpnI	yegQ	tRNA 5-hydroxyuridine modification protein YegQ	3714	5123	-
+46321_1#313_DpnI	pgpA	Phosphatidylglycerophosphatase A	220	801	+
+46321_1#313_DpnI	-	Type I restriction-modification system methyltransferase subunit	1225	1497	+
+46321_1#313_DpnI	-	hypothetical protein	1439	1792	+
+46321_1#313_DpnI	-	hypothetical protein	2001	2867	+
+46321_1#313_DpnI	dcm	DNA (cytosine-5-)-methyltransferase	2853	3917	-
+46321_1#313_DpnI	-	helix-turn-helix transcriptional regulator	3919	4125	-
+46321_1#313_DpnI	-	restriction endonuclease	4224	4715	+
+46321_1#313_DpnI	hslO	Redox-regulated molecular chaperone%2C HSP33 family	4868	5800	-
+46321_2#69_DpnI	-	Restriction endonuclease	164	1891	-
+46321_2#69_DpnI	dcm	DNA-cytosine methylase	2001	3233	+
+46321_2#69_DpnI	-	putative restriction endonuclease	3223	4344	+
+46321_2#69_DpnI	-	hypothetical protein	4344	4478	+
+46321_2#69_DpnI	-	Putative site-specific DNA-methyltransferase	4425	4811	-
+46321_2#69_DpnI	-	Type III restriction system methylase	4813	5412	-
+46321_2#69_DpnI	-	hypothetical protein	5757	6098	-
+46321_2#9_DpnI	yegQ	tRNA 5-hydroxyuridine modification protein YegQ	577	1986	+
+46321_2#9_DpnI	dcm	DNA (cytosine-5-)-methyltransferase	2016	2984	+
+46321_2#9_DpnI	-	Type II restriction endonuclease	2959	3699	+
+46321_2#9_DpnI	nuoI	YfhL family 4Fe-4S dicluster ferredoxin	3704	3964	+
+46321_2#9_DpnI	yqeY	Uncharacterized conserved protein YqeY%2C may have tRNA amino acid amidase activity	4042	4488	-
+46321_2#9_DpnI	rsmI	16S rRNA (cytidine(1402)-2'-O)-methyltransferase	4514	5350	-
+46321_2#9_DpnI	yihA	YihA family ribosome biogenesis GTP-binding protein	5353	5670	-

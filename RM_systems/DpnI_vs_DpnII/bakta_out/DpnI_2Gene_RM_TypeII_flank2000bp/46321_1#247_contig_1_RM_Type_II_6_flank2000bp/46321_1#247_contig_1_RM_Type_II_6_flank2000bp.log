@@ -1,0 +1,128 @@
+00:29:11.112 - INFO - UTILS - version=1.9.4
+00:29:11.113 - INFO - UTILS - developer: Oliver Schwengers, github.com/oschwengers
+00:29:11.113 - INFO - UTILS - command: /opt/conda/bin/bakta --db /data/pam/software/bakta/v5.1 --genus Moraxella --species catarrhalis --strain 46321_1#247_contig_1_RM_Type_II_6_flank2000bp --prefix 46321_1#247_contig_1_RM_Type_II_6_flank2000bp --keep-contig-headers --threads 8 --force --output /lustre/scratch124/pam/farm-links/team377/ss58/scratch/DpnI_vs_DpnII_bakta/bakta_out/DpnI_2Gene_RM_TypeII_flank2000bp/46321_1#247_contig_1_RM_Type_II_6_flank2000bp /lustre/scratch124/pam/farm-links/team377/ss58/scratch/DpnI_vs_DpnII_bakta/DpnI_2Gene_RM_TypeII_flank2000bp/46321_1#247_contig_1_RM_Type_II_6_flank2000bp.fasta
+00:29:11.113 - INFO - UTILS - local time: 2026-11-25 00:29:11
+00:29:11.113 - INFO - UTILS - machine: type=x86_64, cores=256
+00:29:11.113 - INFO - UTILS - system: type=Linux, release=5.15.0-203-generic
+00:29:11.113 - INFO - UTILS - python: version=3.8.19, implementation=CPython
+00:29:11.113 - INFO - CONFIG - threads=8
+00:29:11.113 - INFO - CONFIG - verbose=False
+00:29:11.113 - INFO - CONFIG - debug=False
+00:29:11.118 - INFO - CONFIG - database: type=parameter, path=/lustre/scratch125/pam/software/bakta/v5.1
+00:29:11.119 - INFO - CONFIG - tmp-path=/tmp/tmp96tael6p
+00:29:11.119 - INFO - CONFIG - genome-path=/lustre/scratch125/pam/teams/team377/ss58/DpnI_vs_DpnII_bakta/DpnI_2Gene_RM_TypeII_flank2000bp/46321_1#247_contig_1_RM_Type_II_6_flank2000bp.fasta
+00:29:11.119 - INFO - CONFIG - min_contig_length=1
+00:29:11.119 - INFO - CONFIG - prefix=46321_1#247_contig_1_RM_Type_II_6_flank2000bp
+00:29:11.119 - INFO - CONFIG - output-path=/lustre/scratch125/pam/teams/team377/ss58/DpnI_vs_DpnII_bakta/bakta_out/DpnI_2Gene_RM_TypeII_flank2000bp/46321_1#247_contig_1_RM_Type_II_6_flank2000bp
+00:29:11.119 - INFO - CONFIG - force=True
+00:29:11.119 - INFO - CONFIG - genus=Moraxella
+00:29:11.119 - INFO - CONFIG - species=catarrhalis
+00:29:11.119 - INFO - CONFIG - strain=46321_1#247_contig_1_RM_Type_II_6_flank2000bp
+00:29:11.119 - INFO - CONFIG - plasmid=None
+00:29:11.119 - INFO - CONFIG - complete=False
+00:29:11.119 - INFO - CONFIG - prodigal_tf=None
+00:29:11.120 - INFO - CONFIG - translation_table=11
+00:29:11.120 - INFO - CONFIG - gram=?
+00:29:11.120 - INFO - CONFIG - compliant=False
+00:29:11.120 - INFO - CONFIG - meta=False
+00:29:11.120 - INFO - CONFIG - locus=None
+00:29:11.120 - INFO - CONFIG - locus-tag=None
+00:29:11.120 - INFO - CONFIG - keep_contig_headers=True
+00:29:11.120 - INFO - CONFIG - replicon-table=None
+00:29:11.120 - INFO - CONFIG - regions=None
+00:29:11.120 - INFO - CONFIG - skip-tRNA=False
+00:29:11.120 - INFO - CONFIG - skip-tmRNA=False
+00:29:11.120 - INFO - CONFIG - skip-rRNA=False
+00:29:11.120 - INFO - CONFIG - skip-ncRNA=False
+00:29:11.120 - INFO - CONFIG - skip-ncRNA-region=False
+00:29:11.120 - INFO - CONFIG - skip-CRISPR=False
+00:29:11.120 - INFO - CONFIG - skip-CDS=False
+00:29:11.120 - INFO - CONFIG - skip-pseudo=False
+00:29:11.120 - INFO - CONFIG - skip-sORF=False
+00:29:11.120 - INFO - CONFIG - skip-gap=False
+00:29:11.120 - INFO - CONFIG - skip-ori=False
+00:29:11.120 - INFO - CONFIG - skip-plot=False
+00:29:11.121 - INFO - DB - detected: major=5, minor=1, type=full, date=2024-01-19
+00:29:11.296 - INFO - UTILS - dependency: tool=tRNAscan-SE, version=v2.0.12, path=/opt/conda/bin/tRNAscan-SE
+00:29:11.307 - INFO - UTILS - dependency: tool=Aragorn, version=v1.2.41, path=/opt/conda/bin/aragorn
+00:29:11.332 - INFO - UTILS - dependency: tool=CMscan, version=v1.1.5, path=/opt/conda/bin/cmscan
+00:29:11.356 - INFO - UTILS - dependency: tool=PilerCR, version=v1.6.0, path=/opt/conda/bin/pilercr
+00:29:11.494 - INFO - UTILS - dependency: tool=Pyrodigal, version=v3.5.2, path=/opt/conda/bin/python3
+00:29:11.509 - INFO - UTILS - dependency: tool=AMRFinderPlus, version=v3.12.8, path=/opt/conda/bin/amrfinder
+00:29:11.641 - INFO - UTILS - dependency: tool=Pyhmmer, version=v0.10.15, path=/opt/conda/bin/python3
+00:29:11.682 - INFO - UTILS - dependency: tool=Diamond, version=v2.1.8, path=/opt/conda/bin/diamond
+00:29:12.464 - INFO - UTILS - dependency: tool=Blastn, version=v2.16.0, path=/opt/conda/bin/blastn
+00:29:13.166 - INFO - UTILS - dependency: tool=Circos, version=v0.69.8, path=/opt/conda/bin/circos
+00:29:13.180 - INFO - FASTA - imported: id=46321_1#247|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:1245137-1250835|strand=-,-|len=5699bp, length=5699, description=, genomic=True, dna=True
+00:29:13.180 - INFO - MAIN - imported sequences=1
+00:29:13.180 - INFO - UTILS - qc: revised sequence: id=46321_1#247|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:1245137-1250835|strand=-,-|len=5699bp, orig-id=, type=contig, complete=False, topology=linear, name=, description='', orig-description=''
+00:29:13.180 - INFO - FASTA - write genome sequences: path=/tmp/tmp96tael6p/contigs.fna, description=False, wrap=False
+00:29:13.465 - INFO - T_RNA - predicted=0
+00:29:13.478 - INFO - TM_RNA - predicted=0
+00:29:13.519 - INFO - R_RNA - predicted=0
+00:29:14.328 - INFO - NC_RNA - predicted=0
+00:29:14.540 - INFO - NC_RNA_REGION - predicted=0
+00:29:14.558 - INFO - CRISPR - predicted=0
+00:29:14.558 - INFO - CDS - skip creation of prodigal training info object: meta=True, closed=True
+00:29:14.572 - INFO - CDS - contig=46321_1#247|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:1245137-1250835|strand=-,-|len=5699bp, start=30, stop=347, strand=+, frame=3, truncated=no, start-type=ATG, RBS-motif=None
+00:29:14.572 - INFO - CDS - contig=46321_1#247|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:1245137-1250835|strand=-,-|len=5699bp, start=350, stop=1186, strand=+, frame=2, truncated=no, start-type=ATG, RBS-motif=None
+00:29:14.572 - INFO - CDS - contig=46321_1#247|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:1245137-1250835|strand=-,-|len=5699bp, start=1212, stop=1658, strand=+, frame=3, truncated=no, start-type=ATG, RBS-motif=TAA
+00:29:14.572 - INFO - CDS - contig=46321_1#247|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:1245137-1250835|strand=-,-|len=5699bp, start=1736, stop=1996, strand=-, frame=2, truncated=no, start-type=ATG, RBS-motif=TAA
+00:29:14.572 - INFO - CDS - contig=46321_1#247|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:1245137-1250835|strand=-,-|len=5699bp, start=2001, stop=2741, strand=-, frame=1, truncated=no, start-type=ATG, RBS-motif=None
+00:29:14.573 - INFO - CDS - contig=46321_1#247|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:1245137-1250835|strand=-,-|len=5699bp, start=2716, stop=3684, strand=-, frame=3, truncated=no, start-type=ATG, RBS-motif=TAAAA
+00:29:14.573 - INFO - CDS - contig=46321_1#247|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:1245137-1250835|strand=-,-|len=5699bp, start=3714, stop=5123, strand=-, frame=1, truncated=no, start-type=ATG, RBS-motif=AAAAAA
+00:29:14.573 - INFO - CDS - contig=46321_1#247|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:1245137-1250835|strand=-,-|len=5699bp, start=30, stop=347, strand=+, nt=[ATGACTGATA..GAATGAATAA]
+00:29:14.573 - INFO - CDS - contig=46321_1#247|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:1245137-1250835|strand=-,-|len=5699bp, start=350, stop=1186, strand=+, nt=[ATGAATGGCA..CCATATTTAA]
+00:29:14.573 - INFO - CDS - contig=46321_1#247|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:1245137-1250835|strand=-,-|len=5699bp, start=1212, stop=1658, strand=+, nt=[ATGACTTTAA..GACGGCATAG]
+00:29:14.573 - INFO - CDS - contig=46321_1#247|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:1245137-1250835|strand=-,-|len=5699bp, start=1736, stop=1996, strand=-, nt=[ATGGCACTAA..AAAATCATAA]
+00:29:14.573 - INFO - CDS - contig=46321_1#247|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:1245137-1250835|strand=-,-|len=5699bp, start=2001, stop=2741, strand=-, nt=[ATGAACAACA..TGAGCTTTAA]
+00:29:14.573 - INFO - CDS - contig=46321_1#247|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:1245137-1250835|strand=-,-|len=5699bp, start=2716, stop=3684, strand=-, nt=[ATGGATTTTT..ACTTGATTGA]
+00:29:14.573 - INFO - CDS - contig=46321_1#247|DpnI|contig_1_RM_Type_II_6|genes=2|contig_1:1245137-1250835|strand=-,-|len=5699bp, start=3714, stop=5123, strand=-, nt=[ATGACCTCCC..TTATAGCTAA]
+00:29:14.573 - INFO - CDS - predicted=7
+00:29:14.738 - INFO - ORF - discarded=0
+00:29:14.919 - INFO - UPS - looked-up=5
+00:29:14.948 - INFO - IPS - looked-up=5
+00:29:14.949 - INFO - ORF - write internal aa seqs: # seqs=2, path=/tmp/tmp96tael6p/cds.psc.faa
+00:33:50.774 - INFO - PSC - found: PSC=1, PSCC=1
+00:33:50.788 - INFO - PSC - looked-up=7
+00:33:50.800 - INFO - PSCC - looked-up=7
+00:33:50.801 - INFO - ORF - write internal aa seqs: # seqs=7, path=/tmp/tmp96tael6p/cds.expert.faa
+00:33:51.652 - INFO - EXPERT-AMRFINDER - found=0
+00:33:53.857 - INFO - EXPERT_AA_SEQ - found=0
+00:33:53.858 - INFO - ANNOTATION - fix gene: extract symbol from protein name. symbol=yihA
+00:33:53.858 - INFO - ANNOTATION - fix gene: lowercase first char. new=yqeY, old=YqeY
+00:33:53.858 - INFO - ANNOTATION - fix gene: lowercase first char. new=yqeY, old=YqeY
+00:33:53.858 - INFO - ANNOTATION - fix gene: extract symbol from protein name. symbol=yfhL
+00:33:53.858 - INFO - ANNOTATION - fix gene: lowercase first char. new=nuoI, old=NuoI
+00:33:53.858 - INFO - ANNOTATION - fix gene: lowercase first char. new=nuoI, old=NuoI
+00:33:53.859 - INFO - ANNOTATION - fix gene: extract symbol from protein name. symbol=yegQ
+00:33:53.869 - INFO - S_ORF - predicted=114
+00:33:53.934 - INFO - S_ORF - sORF filter: # valid=20, # discarded=94
+00:33:54.010 - INFO - ORF - discarded=0
+00:33:54.204 - INFO - UPS - looked-up=0
+00:33:54.209 - INFO - IPS - looked-up=0
+00:33:54.209 - INFO - ORF - write internal aa seqs: # seqs=20, path=/tmp/tmp96tael6p/sorf.faa
+00:33:54.397 - INFO - S_ORF - found=0
+00:33:54.399 - INFO - PSC - looked-up=0
+00:33:54.401 - INFO - PSCC - looked-up=0
+00:33:55.478 - INFO - ORI - predicted=0
+00:33:55.636 - INFO - ORI - predicted=0
+00:33:55.637 - INFO - UTILS - generated sequence tag prefix: prefix=HPKJOANKIG, length=10, MD5=19438A7420588E15B3D73F1276E2FE4F
+00:33:55.637 - INFO - MAIN - selected features=7
+00:33:55.637 - INFO - UTILS - generated sequence tag prefix: prefix=HPKJOA, length=6, MD5=19438A7420588E15B3D73F1276E2FE4F
+00:33:55.637 - INFO - MAIN - locus tag prefix=HPKJOA
+00:33:55.637 - INFO - UTILS - genome-size=5699
+00:33:55.637 - INFO - UTILS - GC=0.394
+00:33:55.638 - INFO - UTILS - N=0.000
+00:33:55.638 - INFO - UTILS - N50=5699
+00:33:55.638 - INFO - UTILS - coding-ratio=0.874
+00:33:55.638 - INFO - TSV - write tsv: path=/lustre/scratch125/pam/teams/team377/ss58/DpnI_vs_DpnII_bakta/bakta_out/DpnI_2Gene_RM_TypeII_flank2000bp/46321_1#247_contig_1_RM_Type_II_6_flank2000bp/46321_1#247_contig_1_RM_Type_II_6_flank2000bp.tsv
+00:33:55.642 - INFO - GFF - write GFF3: path=/lustre/scratch125/pam/teams/team377/ss58/DpnI_vs_DpnII_bakta/bakta_out/DpnI_2Gene_RM_TypeII_flank2000bp/46321_1#247_contig_1_RM_Type_II_6_flank2000bp/46321_1#247_contig_1_RM_Type_II_6_flank2000bp.gff3
+00:33:55.648 - INFO - INSDC - write GenBank: path=/lustre/scratch125/pam/teams/team377/ss58/DpnI_vs_DpnII_bakta/bakta_out/DpnI_2Gene_RM_TypeII_flank2000bp/46321_1#247_contig_1_RM_Type_II_6_flank2000bp/46321_1#247_contig_1_RM_Type_II_6_flank2000bp.gbff
+00:33:55.659 - INFO - INSDC - write EMBL: path=/lustre/scratch125/pam/teams/team377/ss58/DpnI_vs_DpnII_bakta/bakta_out/DpnI_2Gene_RM_TypeII_flank2000bp/46321_1#247_contig_1_RM_Type_II_6_flank2000bp/46321_1#247_contig_1_RM_Type_II_6_flank2000bp.embl
+00:33:55.661 - INFO - FASTA - write genome sequences: path=/lustre/scratch125/pam/teams/team377/ss58/DpnI_vs_DpnII_bakta/bakta_out/DpnI_2Gene_RM_TypeII_flank2000bp/46321_1#247_contig_1_RM_Type_II_6_flank2000bp/46321_1#247_contig_1_RM_Type_II_6_flank2000bp.fna, description=True, wrap=True
+00:33:55.664 - INFO - FASTA - write feature nucleotide sequences: path=/lustre/scratch125/pam/teams/team377/ss58/DpnI_vs_DpnII_bakta/bakta_out/DpnI_2Gene_RM_TypeII_flank2000bp/46321_1#247_contig_1_RM_Type_II_6_flank2000bp/46321_1#247_contig_1_RM_Type_II_6_flank2000bp.ffn
+00:33:55.667 - INFO - FASTA - write translated CDS/sORF: path=/lustre/scratch125/pam/teams/team377/ss58/DpnI_vs_DpnII_bakta/bakta_out/DpnI_2Gene_RM_TypeII_flank2000bp/46321_1#247_contig_1_RM_Type_II_6_flank2000bp/46321_1#247_contig_1_RM_Type_II_6_flank2000bp.faa
+00:33:55.699 - INFO - PLOT - write circular genome plot: file-name=46321_1#247_contig_1_RM_Type_II_6_flank2000bp, output-dir=/lustre/scratch125/pam/teams/team377/ss58/DpnI_vs_DpnII_bakta/bakta_out/DpnI_2Gene_RM_TypeII_flank2000bp/46321_1#247_contig_1_RM_Type_II_6_flank2000bp
+00:33:56.345 - WARNING - PLOT - Circos failed! circos-error-code=255
+00:33:56.350 - INFO - MAIN - removed tmp dir: /tmp/tmp96tael6p

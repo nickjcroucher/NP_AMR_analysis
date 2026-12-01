@@ -1,0 +1,12 @@
+# Annotated with Bakta
+# Software: v1.9.4
+# Database: v5.1, full
+# DOI: 10.1099/mgen.0.000685
+# URL: github.com/oschwengers/bakta
+#Sequence Id	Type	Start	Stop	Strand	Locus Tag	Gene	Product	DbXrefs
+46472_2#312_day1_colony1|DpnII|contig_1_RM_Type_II_8|genes=3|contig_1:1205963-1212514|strand=-,-,-|len=6552bp	cds	327	1052	+	EFMLKK_00005		Bacterial sensory transduction regulator family protein	SO:0001217, UniRef:UniRef50_A0A198XVM3, UniRef:UniRef90_A0A198XBE6
+46472_2#312_day1_colony1|DpnII|contig_1_RM_Type_II_8|genes=3|contig_1:1205963-1212514|strand=-,-,-|len=6552bp	cds	1088	1993	+	EFMLKK_00010	acuC	Acetoin utilization deacetylase AcuC or a related deacetylase	COG:COG0123, COG:Q, SO:0001217, UniRef:UniRef50_A0A1U6GQ73, UniRef:UniRef90_A0A198UJ30
+46472_2#312_day1_colony1|DpnII|contig_1_RM_Type_II_8|genes=3|contig_1:1205963-1212514|strand=-,-,-|len=6552bp	cds	2001	2822	-	EFMLKK_00015		Methyltransferase	SO:0001217, UniRef:UniRef50_P34721, UniRef:UniRef90_A0A1V4GSG4
+46472_2#312_day1_colony1|DpnII|contig_1_RM_Type_II_8|genes=3|contig_1:1205963-1212514|strand=-,-,-|len=6552bp	cds	2824	3666	-	EFMLKK_00020	mboI	Type II restriction enzyme MboI	EC:3.1.21.4, GO:0003677, GO:0009036, GO:0009307, KEGG:K01155, SO:0001217, UniRef:UniRef50_P34719, UniRef:UniRef90_P34719
+46472_2#312_day1_colony1|DpnII|contig_1_RM_Type_II_8|genes=3|contig_1:1205963-1212514|strand=-,-,-|len=6552bp	cds	3668	4573	-	EFMLKK_00025	mboIAM	Type II methyltransferase M1-MboI	EC:2.1.1.72, GO:0003677, GO:0009007, GO:0009307, KEGG:K06223, SO:0001217, UniRef:UniRef50_P34720, UniRef:UniRef90_P34720
+46472_2#312_day1_colony1|DpnII|contig_1_RM_Type_II_8|genes=3|contig_1:1205963-1212514|strand=-,-,-|len=6552bp	cds	4624	6378	-	EFMLKK_00030		hypothetical protein	PFAM:PF00133.26, PFAM:PF08264.17, PFAM:PF10458.13

@@ -1,6 +1,6 @@
 ---
 title: "NP AMR analyses"
-author: "Sunheng Kaing & Nicholas Croucher"
+author: "Sekou Sissoko, Sunheng Kaing, Nicholas Croucher"
 date: "`r Sys.Date()`"
 output:
   html_document: default
@@ -20,8 +20,36 @@ require(ggrepel)
 require(patchwork)
 require(igraph)
 require(gggenes)
-require(gggenomes)
 require(readr)
+require(bluster) 
+require(vegan) 
+require(TreeSummarizedExperiment) 
+require(SummarizedExperiment)
+require(dendextend)
+require(ggdendro)
+require(umap)
+require(data.table)
+library(dplyr)
+library(tidyr)
+require(pheatmap)
+require(ggplot2)
+require(viridis)
+require(gt)
+require(reshape2)
+require(knitr)
+require(ggnewscale)
+require(ggbeeswarm)
+require(scales)
+require(grid)
+require(gridExtra)
+require(magick)
+require(ggtree)
+require(aplot)
+require(ape)
+require(ggh4x)
+require(gggenomes)
+require(Biostrings)
+require(magrittr)
 require(cowplot)
 library(viridis)
 library(ape)
@@ -30,6 +58,14 @@ library(glmmTMB)
 library(performance)
 library(see)
 
+# mia / IRanges / S4Vectors mask several dplyr verbs; force the dplyr versions
+# mia / IRanges mask several dplyr verbs; force the dplyr versions globally
+for (fn in c("inner_join", "left_join", "right_join", "full_join", "slice",
+             "select", "filter", "rename", "mutate", "arrange", "count")) {
+  assign(fn, getExportedValue("dplyr", fn), envir = globalenv())
+}
+# Output folders are not tracked by git; create them so ggsave() works in CI
+dir.create("Papers/Mcat_Hflu_paper/Figures", recursive = TRUE, showWarnings = FALSE)
 source("./R/comparison_plotting.R")
 
 # Plotting aesthetics
@@ -136,12 +172,12 @@ merge_clusters_by_distance <- function(df, dist_df, plasmid_dist_threshold, size
   # --- Extract connected components ---
   components_df <- tibble(
     Sample_Name    = V(g)$name,
-    merged_cluster = components(g)$membership
+    merged_cluster = igraph::components(g)$membership
   )
   
   # --- Join back to original df ---
   df |>
-    left_join(components_df, by = "Sample_Name")
+    dplyr::left_join(components_df, by = "Sample_Name")
 }
 
 associate_resistance_plasmids <- function(m_df, amr_cols = NULL, plasmid_cols = NULL) {
@@ -1519,7 +1555,7 @@ We will use these two files to merge getting chronological data set.
 ```{r, merge data, echo=TRUE}
 
 sample_assemblies_df <- 
-  right_join(as_tibble(assembly_stats_df),
+  dplyr::right_join(as_tibble(assembly_stats_df),
              as_tibble(sample_df),
              by = "npg_run_id")
 
@@ -4950,6 +4986,4256 @@ Microreact visualisations are available from:
 
 - *H. influenzae*: https://microreact.org/project/qCSg4Ut9QYfAXo3tK3gTDu-h-influenzae-poppunk
 
+### Figure 1: Population structure 
+
+```{r fig_poppunk_and_gene_frequencies, message=FALSE, warning=FALSE, fig.width=18.5, fig.height=10.5}
+# ==============================================================================
+# 1. PANEL A: HAEMOPHILUS INFLUENZAE POPPUNK TREE (n = 4,219)
+# ==============================================================================
+tree_hflu <- ape::read.tree("./PopPUNK_analysis/Hflu_viz_core_NJ.nwk")
+
+meta_hflu <- readr::read_csv(
+  "./PopPUNK_analysis/Hflu_viz_microreact_clusters.csv",
+  show_col_types = FALSE
+) %>%
+  dplyr::rename(label = 1, Cluster_Raw = 2) %>%
+  dplyr::mutate(
+    label       = as.character(label),
+    Cluster_Raw = as.factor(Cluster_Raw)
+  )
+
+n_hflu_clusters <- dplyr::n_distinct(meta_hflu[["Cluster_Raw"]])
+set.seed(42)
+hflu_pal <- sample(grDevices::hcl.colors(n_hflu_clusters, palette = "Dark 3"))
+
+p_tree_hflu <- ggtree::ggtree(tree_hflu, layout = "circular", open.angle = 15, size = 0.25, color = "#64748B") %<+% meta_hflu +
+  ggtree::geom_tippoint(aes(color = Cluster_Raw), size = 1.0, alpha = 0.80, show.legend = FALSE) +
+  ggtree::geom_treescale(x = 0, y = 0, fontsize = 2.6, linesize = 0.5, offset = 2) +
+  ggplot2::scale_color_manual(values = hflu_pal) +
+  ggplot2::ggtitle(expression(bolditalic("Haemophilus influenzae") ~ bold("(n = 4,219)"))) +
+  ggplot2::theme(
+    plot.title  = ggplot2::element_text(size = 11.5, hjust = 0.5, margin = ggplot2::margin(b = 2)),
+    plot.margin = ggplot2::margin(t = 6, r = 6, b = 6, l = 6)
+  )
+
+# ==============================================================================
+# 2. PANEL B: MORAXELLA CATARRHALIS POPULATION STRUCTURE (n = 2,462)
+# ==============================================================================
+tree_mcat <- ape::read.tree("./PopPUNK_analysis/Mcat_seroClassification_viz_core_NJ.nwk")
+
+cluster_labels <- tibble::tibble(
+  Cluster = 1:4,
+  Label   = c("Seroresistant", "Serosensitive", "Atypical 1", "Atypical 2")
+)
+
+meta_mcat <- readr::read_csv(
+  "./PopPUNK_analysis/Mcat_seroClassification_db_clusters.csv",
+  show_col_types = FALSE
+) %>%
+  dplyr::left_join(cluster_labels, by = "Cluster") %>%
+  dplyr::rename(label = Taxon) %>%
+  dplyr::mutate(
+    label = as.character(label),
+    Label = factor(Label, levels = c("Seroresistant", "Serosensitive", "Atypical 1", "Atypical 2"))
+  )
+
+mcat_cols <- c(
+  "Seroresistant" = "#B91C1C",
+  "Serosensitive" = "#1E3A8A",
+  "Atypical 1"    = "#E69F00",
+  "Atypical 2"    = "#0F766E"
+)
+
+p_tree_mcat <- ggtree::ggtree(tree_mcat, layout = "circular", open.angle = 15, size = 0.25, color = "#64748B") %<+% meta_mcat +
+  ggtree::geom_tippoint(aes(color = Label), size = 1.1, alpha = 0.85) +
+  ggtree::geom_treescale(x = 0, y = 0, fontsize = 2.6, linesize = 0.5, offset = 2) +
+  ggplot2::scale_color_manual(values = mcat_cols, name = "Lineage") +
+  ggplot2::ggtitle(expression(bolditalic("Moraxella catarrhalis") ~ bold("(n = 2,462)"))) +
+  ggplot2::theme(
+    plot.title      = ggplot2::element_text(size = 11.5, hjust = 0.5, margin = ggplot2::margin(b = 2)),
+    legend.position = "bottom",
+    legend.title    = ggplot2::element_text(face = "bold", size = 8.5),
+    legend.text     = ggplot2::element_text(size = 8.0),
+    legend.key.size = ggplot2::unit(0.32, "cm"),
+    plot.margin     = ggplot2::margin(t = 6, r = 6, b = 6, l = 6)
+  )
+
+# ==============================================================================
+# 3. PANEL C: CROSS-COHORT GENE FREQUENCY MATRIX + EXPLICIT SPECIES LEGEND
+# ==============================================================================
+p_gene_freq <- plot_mcat_cluster_pairs_two_species(
+  dplyr::bind_rows(
+    Mcat_gene_preabsence %>% 
+      process_gene_frequencies(Mcat_microreact_df) %>% 
+      dplyr::mutate(Species = "Moraxella catarrhalis"),
+    Hinflu_gene_preabsence %>% 
+      process_gene_frequencies(Hflu_microreact_df) %>% 
+      dplyr::mutate(Species = "Haemophilus influenzae")
+  ),
+  species1         = "Moraxella catarrhalis",
+  species2         = "Haemophilus influenzae",
+  species_palette  = species_palette,
+  drakenstein_name = "Drakenstein",
+  hist_on_diagonal = TRUE
+)
+
+# Build a clean species legend strip matching species_palette
+legend_df <- tibble::tibble(
+  Species = factor(
+    c("Moraxella catarrhalis", "Haemophilus influenzae"),
+    levels = c("Moraxella catarrhalis", "Haemophilus influenzae")
+  ),
+  x = c(1, 2),
+  y = c(1, 1)
+)
+
+p_species_legend <- ggplot2::ggplot(legend_df, ggplot2::aes(x = x, y = y, color = Species)) +
+  ggplot2::geom_point(size = 3.5) +
+  ggplot2::scale_color_manual(
+    values = species_palette,
+    labels = c(
+      "Moraxella catarrhalis"  = expression(italic("Moraxella catarrhalis") ~ "(upper triangle)"),
+      "Haemophilus influenzae" = expression(italic("Haemophilus influenzae") ~ "(lower triangle)")
+    ),
+    name = "Species:"
+  ) +
+  ggplot2::theme_void() +
+  ggplot2::theme(
+    legend.position = "bottom",
+    legend.title    = ggplot2::element_text(face = "bold", size = 9.5),
+    legend.text     = ggplot2::element_text(size = 9.0),
+    plot.margin     = ggplot2::margin(t = 0, r = 0, b = 4, l = 0)
+  )
+
+# Combine the 5x5 matrix and its legend into a single cohesive Panel C
+p_panel_C <- patchwork::wrap_plots(
+  patchwork::wrap_elements(full = p_gene_freq),
+  cowplot::ggdraw(cowplot::get_plot_component(p_species_legend, "guide-box-bottom", return_all = TRUE)),
+  ncol    = 1,
+  heights = c(1.0, 0.05)
+)
+
+# ==============================================================================
+# 4. ASSEMBLE PANELS A, B, C & EXPORT HIGH-RES FILES
+# ==============================================================================
+left_trees <- patchwork::wrap_plots(p_tree_hflu, p_tree_mcat, ncol = 1)
+
+fig_pop_and_freq <- patchwork::wrap_plots(
+  left_trees,
+  patchwork::wrap_elements(full = p_panel_C),
+  ncol   = 2,
+  widths = c(0.68, 1.45)
+) +
+  patchwork::plot_annotation(
+    tag_levels = list(c("A", "B", "C"))
+  ) &
+  ggplot2::theme(
+    plot.tag = ggplot2::element_text(face = "bold", size = 15, color = "black")
+  )
+
+print(fig_pop_and_freq)
+
+ggplot2::ggsave(
+  filename = "Papers/Mcat_Hflu_paper/Figures/Figure_PopPUNK_Trees_and_Gene_Frequencies.png",
+  plot     = fig_pop_and_freq,
+  width    = 18.5,
+  height   = 10.5,
+  dpi      = 300,
+  bg       = "white"
+)
+```
+
+
+
+## Compare gene frequencies across locations
+
+Key hypothesis for the evolution of plasmids is that they enable the local adaptation of strains. Therefore we can plot their frequency across locations.
+
+### Frequency of plasmids across populations
+
+### Frequency of plasmid-borne genes across populations
+
+### Figure2: Plasmids analysis
+```{r plot_three_panel_A_tSNE_B_Heatmap_C_Replicon, echo=FALSE, message=FALSE, warning=FALSE, fig.width=21, fig.height=13.5}
+
+# ==============================================================================
+# 1. PANEL A: PLASMID t-SNE & SIZE-MERGED CLUSTERING (946 PLASMIDS)
+# ==============================================================================
+cluster_sizes <- plasmid_reclustering_df %>%
+  dplyr::count(merged_cluster)
+
+small_clusters <- cluster_sizes %>% dplyr::filter(n <= 25) %>% dplyr::pull(merged_cluster)
+large_clusters <- cluster_sizes %>% dplyr::filter(n >  25) %>% dplyr::pull(merged_cluster)
+
+cluster_centroids <- plasmid_reclustering_df %>%
+  dplyr::filter(!is.na(merged_cluster), !is.na(tsne1D), !is.na(tsne2D)) %>%
+  dplyr::group_by(merged_cluster, new_plasmid_name) %>%
+  dplyr::summarise(
+    tsne1D = mean(tsne1D),
+    tsne2D = mean(tsne2D),
+    radius = max(sqrt((tsne1D - mean(tsne1D))^2 + (tsne2D - mean(tsne2D))^2)),
+    .groups = "drop"
+  ) %>%
+  dplyr::mutate(
+    nudge_x = sign(tsne1D) * (radius + 2),
+    nudge_y = sign(tsne2D) * (radius + 2)
+  )
+
+panel_A <- ggplot2::ggplot(
+  plasmid_reclustering_df %>%
+    dplyr::filter(
+      !is.na(tsne1D), !is.na(tsne2D),
+      !is.infinite(tsne1D), !is.infinite(tsne2D)
+    ),
+  ggplot2::aes(
+    x      = tsne1D,
+    y      = tsne2D,
+    colour = Species,
+    shape  = Cohort
+  )
+) +
+  ggforce::geom_mark_ellipse(
+    data   = function(x) dplyr::filter(x, merged_cluster %in% small_clusters & !is.na(merged_cluster)),
+    ggplot2::aes(group = new_plasmid_name),
+    expand = 0.015,
+    alpha  = 0.15,
+    colour = "black"
+  ) +
+  ggforce::geom_mark_hull(
+    data      = function(x) dplyr::filter(x, merged_cluster %in% large_clusters & !is.na(merged_cluster)),
+    ggplot2::aes(group = new_plasmid_name),
+    expand    = 0.015,
+    alpha     = 0.15,
+    colour    = "black",
+    concavity = 10
+  ) +
+  ggplot2::geom_point(size = 1.8) +
+  ggrepel::geom_label_repel(
+    data               = cluster_centroids,
+    ggplot2::aes(x = tsne1D, y = tsne2D, label = new_plasmid_name),
+    inherit.aes        = FALSE,
+    colour             = "black",
+    size               = 2.6,
+    fontface           = "bold",
+    fill               = ggplot2::alpha("white", 0.78),
+    label.size         = 0.2,
+    point.padding      = ggplot2::unit(0.8, "lines"),
+    box.padding        = ggplot2::unit(0.4, "lines"),
+    nudge_x            = cluster_centroids$nudge_x * 0.45 * sign(cluster_centroids$tsne1D),
+    nudge_y            = cluster_centroids$nudge_y * 0.45 * sign(cluster_centroids$tsne2D),
+    max.overlaps       = Inf,
+    min.segment.length = 0,
+    segment.size       = 0.25,
+    segment.colour     = "grey45"
+  ) +
+  ggplot2::scale_colour_manual(
+    values = species_palette,
+    labels = c(
+      "Haemophilus influenzae" = expression(italic("Haemophilus influenzae")),
+      "Moraxella catarrhalis"  = expression(italic("Moraxella catarrhalis"))
+    )
+  ) +
+  ggplot2::theme_bw(base_size = 10) +
+  ggplot2::theme(
+    legend.position = "right",
+    legend.title    = ggplot2::element_text(face = "bold", size = 9),
+    legend.text     = ggplot2::element_text(size = 8.5),
+    plot.title      = ggplot2::element_text(face = "bold", size = 10.5, color = "#0f172a"),
+    plot.margin     = ggplot2::margin(t = 6, r = 8, b = 6, l = 8)
+  ) +
+  ggplot2::labs(
+    title = "Sequence-Similarity & Size Clustering of Plasmids",
+    x     = "t-SNE 1",
+    y     = "t-SNE 2"
+  )
+
+# ==============================================================================
+# 2. PANEL B: EXACT 23-CLUSTER PLASMID AMR HEATMAP (tmp_amr_df_NJC.csv)
+# ==============================================================================
+ab_res_df <- amr_df %>%
+  dplyr::select(npg_run_id, AB_resistance) %>%
+  dplyr::filter(!is.na(AB_resistance), AB_resistance != "") %>%
+  tidyr::separate_rows(AB_resistance, sep = ",") %>%
+  dplyr::mutate(Gene = trimws(AB_resistance)) %>%
+  dplyr::distinct(npg_run_id, Gene)
+
+hflu_plasmids <- plasmid_reclustering_df %>%
+  dplyr::filter(Species == "Haemophilus influenzae", !is.na(new_plasmid_name)) %>%
+  dplyr::distinct(npg_run_id, new_plasmid_name)
+
+plas_counts <- hflu_plasmids %>%
+  dplyr::count(new_plasmid_name, name = "N_Plasmids")
+
+hm_exact <- hflu_plasmids %>%
+  dplyr::inner_join(plas_counts, by = "new_plasmid_name") %>%
+  dplyr::inner_join(ab_res_df, by = "npg_run_id", relationship = "many-to-many") %>%
+  dplyr::count(new_plasmid_name, N_Plasmids, Gene, name = "N_Present") %>%
+  dplyr::mutate(Proportion = N_Present / N_Plasmids) %>%
+  tidyr::complete(
+    tidyr::nesting(new_plasmid_name, N_Plasmids),
+    Gene,
+    fill = list(N_Present = 0L, Proportion = 0)
+  )
+
+mat_s6 <- hm_exact %>%
+  dplyr::select(Gene, new_plasmid_name, Proportion) %>%
+  tidyr::pivot_wider(names_from = new_plasmid_name, values_from = Proportion, values_fill = 0) %>%
+  tibble::column_to_rownames("Gene") %>%
+  as.matrix()
+
+g_ord <- sort(rownames(mat_s6))
+p_ord <- colnames(mat_s6)[hclust(dist(t(mat_s6)), method = "ward.D2")$order]
+
+hm_exact <- hm_exact %>%
+  dplyr::mutate(
+    Gene             = factor(Gene, levels = g_ord),
+    new_plasmid_name = factor(new_plasmid_name, levels = p_ord)
+  )
+
+panel_B <- ggplot2::ggplot(hm_exact, ggplot2::aes(x = new_plasmid_name, y = Gene, fill = Proportion)) +
+  ggplot2::geom_tile(color = "grey80", linewidth = 0.3) +
+  ggplot2::scale_fill_gradientn(
+    colours = c("#ffffe5", "#fee391", "#fe9929", "#ec7014", "#cc4c02", "#99000d"),
+    limits  = c(0, 1),
+    name    = "Proportion"
+  ) +
+  ggplot2::theme_minimal(base_size = 10) +
+  ggplot2::theme(
+    axis.text.x      = ggplot2::element_text(angle = 55, hjust = 1, vjust = 1, size = 8.0, color = "black", face = "bold"),
+    axis.text.y      = ggplot2::element_text(face = "bold.italic", size = 8.2, color = "black"),
+    axis.title       = ggplot2::element_text(face = "bold", size = 9.5),
+    panel.grid       = ggplot2::element_blank(),
+    legend.position  = "right",
+    legend.title     = ggplot2::element_text(face = "bold", size = 9),
+    legend.key.height = ggplot2::unit(0.8, "cm"),
+    plot.title       = ggplot2::element_text(face = "bold", size = 10.5, color = "#0f172a"),
+    plot.margin      = ggplot2::margin(t = 6, r = 8, b = 6, l = 8)
+  ) +
+  ggplot2::labs(
+    title = expression(bold("Isolate-Level AMR Co-Occurrence Across ") * bolditalic("H. influenzae") ~ bold("Plasmid Clusters")),
+    x     = "Plasmid",
+    y     = "Resistance Gene"
+  )
+
+# ==============================================================================
+# 3. PANEL C: CONTIG-LEVEL 4-WAY REPLICON PARTITIONING (915 ASSEMBLIES)
+# ==============================================================================
+amr_mge <- readr::read_tsv(
+  "plasmid_panaroo_mapping/amrfinder_genes_assigned_mge.tsv",
+  show_col_types = FALSE
+)
+
+hflu_samples <- amr_mge %>%
+  dplyr::filter(.data[["Element symbol"]] == "hmrM") %>%
+  dplyr::distinct(Sample) %>%
+  dplyr::pull(Sample)
+
+amr_panel_df <- amr_mge %>%
+  dplyr::mutate(
+    Species = ifelse(Sample %in% hflu_samples, "Haemophilus influenzae", "Moraxella catarrhalis"),
+    Clean_Label = dplyr::case_when(
+      grepl("^blaBRO", .data[["Element symbol"]]) ~ "blaBRO-1 / blaBRO-2",
+      grepl("^blaROB", .data[["Element symbol"]]) ~ "blaROB-1",
+      .data[["Element symbol"]] == "hmrM"         ~ "hmrM (efflux control)",
+      TRUE                                        ~ .data[["Element symbol"]]
+    ),
+    Replicon_4Way = dplyr::case_when(
+      grepl("Plasmid", Assigned_Replicon_Context)  ~ "Plasmid",
+      grepl("ICE", Assigned_Replicon_Context)      ~ "ICE",
+      grepl("Prophage", Assigned_Replicon_Context) ~ "Prophage",
+      TRUE                                         ~ "Chromosomal"
+    )
+  ) %>%
+  dplyr::filter(
+    Type %in% c("AMR", "STRESS") | Clean_Label == "hmrM (efflux control)"
+  ) %>%
+  dplyr::count(Species, Clean_Label, Replicon_4Way) %>%
+  tidyr::pivot_wider(names_from = Replicon_4Way, values_from = n, values_fill = 0L) %>%
+  dplyr::mutate(
+    Category                   = "AMR & Metal Resistance",
+    Total_CDS_Copies           = Plasmid + ICE + Prophage + Chromosomal,
+    Plasmid_CDS_Copies         = Plasmid,
+    ICE_CDS_Copies             = ICE,
+    Prophage_CDS_Copies        = Prophage,
+    Chromosomal_CDS_Copies     = Chromosomal,
+    Plasmid_Proportion_Pct     = 100 * Plasmid_CDS_Copies / Total_CDS_Copies,
+    ICE_Proportion_Pct         = 100 * ICE_CDS_Copies / Total_CDS_Copies,
+    Prophage_Proportion_Pct    = 100 * Prophage_CDS_Copies / Total_CDS_Copies,
+    Chromosomal_Proportion_Pct = 100 * Chromosomal_CDS_Copies / Total_CDS_Copies,
+    Mobile_Total_Pct           = Plasmid_Proportion_Pct + ICE_Proportion_Pct + Prophage_Proportion_Pct
+  ) %>%
+  dplyr::filter(
+    Total_CDS_Copies >= 5,
+    Species == "Moraxella catarrhalis" |
+      Mobile_Total_Pct >= 1.0 |
+      Clean_Label %in% c("hmrM (efflux control)", "dfrA4", "aph(3')-Ia")
+  ) %>%
+  dplyr::group_by(Species) %>%
+  dplyr::arrange(dplyr::desc(Mobile_Total_Pct), dplyr::desc(Plasmid_Proportion_Pct), dplyr::desc(Total_CDS_Copies), .by_group = TRUE) %>%
+  dplyr::slice_head(n = 20) %>%
+  dplyr::ungroup()
+
+prop_df <- readr::read_tsv(
+  "plasmid_panaroo_mapping/panaroo_gene_cluster_plasmid_ice_proportions_decoded.tsv",
+  show_col_types = FALSE
+)
+
+panaroo_b_df <- prop_df %>%
+  dplyr::mutate(
+    Plasmid_Proportion_Pct     = 100 * Plasmid_CDS_Copies / Total_CDS_Copies,
+    ICE_Proportion_Pct         = 100 * ICE_CDS_Copies / Total_CDS_Copies,
+    Prophage_Proportion_Pct    = 100 * Prophage_CDS_Copies / Total_CDS_Copies,
+    Chromosomal_Proportion_Pct = 100 * Chromosomal_CDS_Copies / Total_CDS_Copies,
+    Mobile_Total_Pct           = Plasmid_Proportion_Pct + ICE_Proportion_Pct + Prophage_Proportion_Pct,
+Category = dplyr::case_when(
+(Functional_Category == "Defense / Anti-R-M / Toxin-Antitoxin" | Prophage_Proportion_Pct >= 10.0) &
+Functional_Category != "AMR" &
+(Mobile_Total_Pct >= 5.0 | Panaroo_Gene_Cluster %in% c("hsdM", "group_1301", "group_1255", "group_1508")) ~ "Defence & Toxin-Antitoxin",
+TRUE ~ NA_character_
+),
+Clean_Label = dplyr::case_when(
+Species == "Haemophilus influenzae" & Panaroo_Gene_Cluster == "group_3699" ~ "vbhA (antitoxin, AB621)",
+Species == "Haemophilus influenzae" & Panaroo_Gene_Cluster == "group_1169" ~ "vbhA (antitoxin, AE025)",
+Species == "Haemophilus influenzae" & Panaroo_Gene_Cluster == "group_997"  ~ "fic (toxin, AE025)",
+Species == "Haemophilus influenzae" & Panaroo_Gene_Cluster == "group_3523" ~ "AbiQ (phage defence, AE025)",
+Species == "Haemophilus influenzae" & Panaroo_Gene_Cluster == "chpB"       ~ "chpB (toxin, AE025)",
+Species == "Haemophilus influenzae" & Panaroo_Gene_Cluster == "chpS"       ~ "chpS (antitoxin, AE025)",
+Species == "Haemophilus influenzae" & Panaroo_Gene_Cluster == "vbhA"       ~ "vbhA (antitoxin, AE025)",
+Species == "Haemophilus influenzae" & Panaroo_Gene_Cluster == "group_1301" ~ "hsdM (Type I R-M, locus 1)",
+Species == "Haemophilus influenzae" & Panaroo_Gene_Cluster == "group_1255" ~ "hsdM (Type I R-M, locus 2)",
+Species == "Haemophilus influenzae" & Panaroo_Gene_Cluster == "group_1508" ~ "hsdM (Type I R-M, locus 3)",
+Species == "Moraxella catarrhalis" & Panaroo_Gene_Cluster == "group_824"   ~ "HEPN (phage defence, AB778)",
+TRUE ~ Recovered_Gene_Label
+)
+) %>%
+dplyr::filter(!is.na(Category), !grepl("^group_", Clean_Label), Total_CDS_Copies >= 3) %>%
+dplyr::group_by(Species, Category) %>%
+dplyr::arrange(dplyr::desc(Mobile_Total_Pct), dplyr::desc(Plasmid_Proportion_Pct), dplyr::desc(Total_CDS_Copies), .by_group = TRUE) %>%
+dplyr::slice_head(n = 18) %>%
+dplyr::mutate(Clean_Label = make.unique(Clean_Label, sep = " #")) %>%
+dplyr::ungroup()
+plot_genes_df <- dplyr::bind_rows(amr_panel_df, panaroo_b_df) %>%
+dplyr::mutate(
+Y_Label = sprintf("%s (n = %s)", Clean_Label, format(Total_CDS_Copies, big.mark = ",")),
+Bar_Annotation = purrr::pmap_chr(
+list(Plasmid_CDS_Copies, ICE_CDS_Copies, Prophage_CDS_Copies, Total_CDS_Copies,
+Plasmid_Proportion_Pct, ICE_Proportion_Pct, Prophage_Proportion_Pct),
+function(p_n, i_n, v_n, tot, p_pct, i_pct, v_pct) {
+if (p_n == tot) return(sprintf("100%% plasmid (%d/%d)", p_n, tot))
+if (i_n == tot) return(sprintf("100%% ICE (%d/%d)", i_n, tot))
+if (v_n == tot) return(sprintf("100%% phage (%d/%d)", v_n, tot))
+parts <- c()
+if (p_n > 0) parts <- c(parts, sprintf("%.1f%% plas", p_pct))
+if (i_n > 0) parts <- c(parts, sprintf("%.1f%% ICE", i_pct))
+if (v_n > 0) parts <- c(parts, sprintf("%.1f%% phage", v_pct))
+if (length(parts) == 0) return("100% chromosomal")
+if (length(parts) == 1) {
+n_mob <- max(p_n, i_n, v_n)
+return(sprintf("%s (%d/%d)", parts, n_mob, tot))
+}
+paste(parts, collapse = " | ")
+}
+)
+)
+build_category_panel <- function(cat_name, sub_title, show_x = FALSE, show_strip = FALSE) {
+sub_df <- plot_genes_df %>% dplyr::filter(Category == cat_name)
+gene_ord <- sub_df %>%
+dplyr::arrange(Mobile_Total_Pct, Plasmid_Proportion_Pct, Total_CDS_Copies) %>%
+dplyr::pull(Y_Label) %>%
+unique()
+sub_long <- sub_df %>%
+tidyr::pivot_longer(
+cols = c(Plasmid_Proportion_Pct, ICE_Proportion_Pct, Prophage_Proportion_Pct, Chromosomal_Proportion_Pct),
+names_to = "Location",
+values_to = "Proportion_Pct"
+) %>%
+dplyr::mutate(
+Y_Label = factor(Y_Label, levels = gene_ord),
+Location = factor(
+dplyr::recode(
+Location,
+"Plasmid_Proportion_Pct"     = "Plasmid-encoded (geNomad + MOB-suite)",
+"ICE_Proportion_Pct"         = "ICE-encoded (CONJscan)",
+"Prophage_Proportion_Pct"    = "Prophage / Viral (geNomad)",
+"Chromosomal_Proportion_Pct" = "Strictly Chromosomal"
+),
+levels = c(
+"Plasmid-encoded (geNomad + MOB-suite)",
+"ICE-encoded (CONJscan)",
+"Prophage / Viral (geNomad)",
+"Strictly Chromosomal"
+)
+)
+)
+ggplot2::ggplot(sub_long, ggplot2::aes(x = Proportion_Pct, y = Y_Label, fill = Location)) +
+ggplot2::geom_col(width = 0.72, color = "white", linewidth = 0.35) +
+ggplot2::geom_text(
+data = sub_df %>% dplyr::mutate(Y_Label = factor(Y_Label, levels = gene_ord)),
+ggplot2::aes(
+x     = 101.8,
+y     = Y_Label,
+label = Bar_Annotation,
+color = dplyr::case_when(
+Plasmid_CDS_Copies > 0  ~ "#1c4587",
+ICE_CDS_Copies > 0      ~ "#d97706",
+Prophage_CDS_Copies > 0 ~ "#059669",
+TRUE                    ~ "#64748b"
+)
+),
+inherit.aes = FALSE,
+hjust       = 0,
+size        = 2.6,
+fontface    = "bold"
+) +
+ggplot2::scale_color_identity() +
+ggplot2::scale_fill_manual(
+values = c(
+"Plasmid-encoded (geNomad + MOB-suite)" = "#1c4587",
+"ICE-encoded (CONJscan)"                = "#f59e0b",
+"Prophage / Viral (geNomad)"            = "#10b981",
+"Strictly Chromosomal"                  = "#cbd5e1"
+),
+name = "Contig Replicon Call"
+) +
+ggplot2::scale_x_continuous(
+limits = c(0, 178),
+breaks = c(0, 25, 50, 75, 100),
+labels = function(x) paste0(x, "%"),
+expand = c(0, 0)
+) +
+  
+ggplot2::facet_wrap(~ Species, ncol = 2, scales = "free_y") +
+ggplot2::theme_classic(base_size = 10.5) +
+ggplot2::theme(
+axis.line.y      = ggplot2::element_blank(),
+axis.ticks.y     = ggplot2::element_blank(),
+axis.title.y     = ggplot2::element_blank(),
+axis.title.x     = if (show_x) ggplot2::element_text(face = "bold", size = 10, margin = ggplot2::margin(t = 6)) else ggplot2::element_blank(),
+axis.text.y      = ggplot2::element_text(face = "bold", color = "black", size = 8.4),
+axis.text.x      = if (show_x) ggplot2::element_text(color = "black", size = 9) else ggplot2::element_blank(),
+axis.ticks.x     = if (show_x) ggplot2::element_line() else ggplot2::element_blank(),
+strip.background = if (show_strip) ggplot2::element_rect(fill = "#e2e8f0", color = "#cbd5e1", linewidth = 0.5) else ggplot2::element_blank(),
+strip.text.x     = if (show_strip) ggplot2::element_text(face = "bold.italic", color = "black", size = 10.5, margin = ggplot2::margin(t = 5, b = 5)) else ggplot2::element_blank(),
+panel.spacing.x  = ggplot2::unit(1.1, "lines"),
+plot.title       = ggplot2::element_text(face = "bold", size = 10.2, color = "#0f172a", margin = ggplot2::margin(b = 3)),
+legend.position  = "bottom",
+legend.title     = ggplot2::element_text(face = "bold", size = 9),
+legend.text      = ggplot2::element_text(size = 8.5)
+) +
+ggplot2::labs(title = sub_title, x = "Proportion of Total CDS Copies (%)")
+}
+p_c_top <- build_category_panel("AMR & Metal Resistance",    "Antimicrobial & Metal Resistance Determinants (AMRFinderPlus)", show_x = FALSE, show_strip = TRUE)
+p_c_bot <- build_category_panel("Defence & Toxin-Antitoxin", "Defence Systems & Toxin–Antitoxin Modules (Panaroo)",         show_x = TRUE,  show_strip = FALSE)
+panel_C <- (p_c_top / p_c_bot) +
+patchwork::plot_layout(heights = c(1.0, 1.15), guides = "collect") &
+ggplot2::theme(legend.position = "bottom")
+#4. ASSEMBLE 3-PANEL FIGURE (LEFT: A / B | RIGHT: C) & EXPORT
+left_col_AB <- patchwork::wrap_plots(
+panel_A,
+panel_B,
+ncol    = 1,
+heights = c(0.95, 1.05)
+)
+fig_3panel <- patchwork::wrap_plots(
+left_col_AB,
+patchwork::wrap_elements(full = panel_C),
+ncol   = 2,
+widths = c(0.95, 1.40)
+) +
+patchwork::plot_annotation(
+tag_levels = list(c("A", "B", "C")),
+caption    = stringr::str_wrap(
+"Notes: (A) t-SNE ordination and size-aware clustering (Euclidean distance < 4, size difference < 2,500 bp) of 946 MOB-suite reconstructed plasmids across cohorts and species. (B) Isolate-level AMR allele co-occurrence across the 23 H. influenzae plasmid clusters. (C) Contig-level 4-way replicon partitioning across 915 assemblies (632 H. influenzae, 283 M. catarrhalis) integrating geNomad v1.12.0, CONJscan v2.1.0, MOB-suite, and AMRFinderPlus v4.0.23.",
+width = 200
+)
+) &
+  ggplot2::theme(
+plot.tag     = ggplot2::element_text(face = "bold", size = 15, color = "black"),
+plot.caption = ggplot2::element_text(hjust = 0, size = 8.5, color = "#334155")
+)
+print(fig_3panel)
+ggplot2::ggsave(
+filename = "Papers/Mcat_Hflu_paper/Figures/Figure2_Replicon_Partitioning_and_Plasmid_Heatmap.png",
+plot     = fig_3panel,
+width    = 21,
+height   = 13.5,
+dpi      = 300,
+bg       = "white"
+)
+
+```
+
+#### UMAP Analysis of Mixed Bacterial Samples to Reveal structure.   
+
+To further explore patterns in species composition, a UMAP analysis was performed on species abundance data using the UMAP package, and samples were colored according to previously defined clusters.  
+
+```{r UMAP_analysis, message=FALSE, warning=FALSE, fig.width=8.5, fig.height=5.5}
+Mixed_bacteria_samples <- parse_bracken("./sample_data/6588_bracken_summary_report.tsv.gz")%>%
+  mutate(Species_Detected1 = str_extract(Classification, "[^|]+$")) %>%
+  mutate(Species_Detected2 = str_extract(Species_Detected1, "[^_]+_[^_]+$")) %>%
+  mutate(Species=str_replace(Species_Detected2,"_"," "))%>%
+  select(-Classification,-Species_Detected1,-Species_Detected2)%>%
+  select(Species,everything())%>%
+  filter(
+    str_count(Species, "\\S+") == 2,            # keep only two-word names
+    !str_detect(Species, "\\[.*\\]"),           # remove brackets
+    !str_detect(Species, "\\(.*\\)"),
+    !str_detect(Species, "^\\d") ,             # remove strings starting with a number
+    str_detect(Species, "^[A-Z][a-z]+\\s[a-z]+$"),
+    !str_detect(Species, "ATCC|FSL|DSM|taxon|sp|PCC"), # remove 'sp' 'PCC' 'ATCC' etc
+    Species%in%species_sample_df$Detected_species,
+    Species!="Homo sapiens")%>% # keep species in species_sample_df 
+  column_to_rownames("Species") %>%
+  t() %>%
+  as.data.frame() %>%
+  rownames_to_column(var ="npg_run_id" )%>%
+  dplyr::left_join(
+    species_sample_df %>% select(npg_run_id, Country, Description),
+    by = "npg_run_id"
+  )%>%
+  distinct(npg_run_id, .keep_all = TRUE)%>%
+  mutate(npg_run_id = as.factor(npg_run_id))%>%
+  column_to_rownames(var = "npg_run_id")%>%
+  filter(Description=="Mixed bacteria")
+```
+
+
+### CTS analyis
+
+#### Add sample cluster
+
+1. I first created a tse object using TreeSummarizedExperiment.  
+2. I filtered out species with low prevalence (< 20% of samples at detection >= 0.01), lumping rare taxa into `"Other"`.  
+3. I computed Bray–Curtis dissimilarities with `vegan::vegdist()` and clustered samples using Ward.D2 hierarchical clustering (`k = 6`).  
+4. I generated a table with the number of samples contributing for each cluster.  
+5. I extracted the hclust data from metadata and assigned each sample its dominant taxon.  
+6. I used `as.dendrogram` and `color_branches` functions from `dendextend` package to convert hclust data and color the graph.  
+
+``` {r Samples clustering}                  
+metadata = species_sample_df%>%
+filter(npg_run_id%in%rownames(Mixed_bacteria_samples))%>%
+  distinct(npg_run_id, .keep_all = TRUE) %>%
+  column_to_rownames(var = "npg_run_id")
+
+tse <- TreeSummarizedExperiment(
+  assays = list(counts = Mixed_bacteria_samples%>%
+                  select(-Country,-Description)%>%
+                  t() %>%
+                  as.matrix()),
+  colData=metadata
+)
+
+# Agglomerate by prevalence (taxa with counts >= 0.01 in >= 20% of samples; rest lumped into "Other")
+counts_mat <- as.matrix(assay(tse, "counts"))
+prevalent_idx <- rowMeans(counts_mat >= (1 / 100)) >= (20 / 100)
+prev_counts <- counts_mat[prevalent_idx, , drop = FALSE]
+if (any(!prevalent_idx)) {
+  other_row <- matrix(
+    colSums(counts_mat[!prevalent_idx, , drop = FALSE]),
+    nrow = 1,
+    dimnames = list("Other", colnames(counts_mat))
+  )
+  prev_counts <- rbind(prev_counts, other_row)
+}
+
+alt_prev <- TreeSummarizedExperiment(
+  assays = list(counts = prev_counts),
+  colData = colData(tse)
+)
+
+# Add sample cluster using vegan Bray-Curtis dissimilarity and Ward.D2 hierarchical clustering
+bray_dist <- vegan::vegdist(t(prev_counts), method = "bray")
+hclust_data <- stats::hclust(bray_dist, method = "ward.D2")
+alt_prev$hclust <- factor(stats::cutree(hclust_data, k = 6))
+metadata(alt_prev)$clusters <- list(hclust = hclust_data)
+
+# Assign each sample its dominant taxon
+alt_prev$dominant_taxa <- rownames(prev_counts)[max.col(t(prev_counts), ties.method = "first")]
+altExp(tse, "prevalent") <- alt_prev
+
+table(altExp(tse, "prevalent")$hclust)
+
+# Get hclust data from metadata
+hclust_data <- metadata(altExp(tse, "prevalent"))$clusters$hclust
+
+dendro <- as.dendrogram(hclust_data)
+k <- length(unique(altExp(tse, "prevalent")$hclust))
+
+# Color the branches by clusters
+cols <- scales::hue_pal()(k)
+
+# Order the colors to be equivalent to your factor levels
+cols <- cols[c(2, 1, 3, 4, 5, 6)]
+dend <- color_branches(dendro, k = k, col = unlist(cols))
+
+# Label the samples by their dominant taxon (aligned to dendrogram leaf order)
+labels(dend) <- altExp(tse, "prevalent")$dominant_taxa[order.dendrogram(dend)]
+dend <- color_labels(dend, k = k, col = unlist(cols))
+ 
+# Adjust frame for the figure
+par(mar = c(9, 3, 0.5, 0.5))
+
+# Plot dendrogram
+dend <- dendextend::set(dend, "labels_cex", 0.5)
+plot(dend)
+
+ 
+```
+
+#### Dominant species per clester.  
+
+Dominant species were extracted from individual samples across clusters to identify species contributions to each cluster.  
+
+A summary table was generated to quantify the frequency with which each species appeared as the dominant species within clusters, and corresponding proportions were calculated.  
+
+These proportions were visualized using a bar plot produced with ggplot2.  
+
+
+```{r species_contribution_to_clusters, message=FALSE, warning=FALSE, fig.width=8.5, fig.height=5.5}
+library(dplyr)
+library(tibble)
+library(ggplot2)
+library(scales)
+
+# 1. Extract dominant taxa and hierarchical microbiota clusters from TreeSummarizedExperiment
+Dominant_taxa_sample <- as.data.frame(altExp(tse, "prevalent")$dominant_taxa) %>%
+  dplyr::bind_cols(as.data.frame(altExp(tse, "prevalent")$hclust)) %>%
+  tibble::rownames_to_column(var = "npg_run_id")
+
+colnames(Dominant_taxa_sample) <- c("npg_run_id", "Dominant_Species", "Cluster")
+
+# 2. Collapse to Top 8 most frequent dominant species + "Other"
+top8_species <- Dominant_taxa_sample %>%
+  dplyr::filter(!is.na(Dominant_Species), Dominant_Species != "Other") %>%
+  dplyr::count(Dominant_Species, sort = TRUE) %>%
+  dplyr::slice_head(n = 8) %>%
+  dplyr::pull(Dominant_Species)
+
+Dominant_taxa_sample <- Dominant_taxa_sample %>%
+  dplyr::mutate(
+    Dominant_Species_Top = ifelse(Dominant_Species %in% top8_species, as.character(Dominant_Species), "Other"),
+    Dominant_Species_Top = factor(Dominant_Species_Top, levels = c(top8_species, "Other")),
+    Cluster_Num          = suppressWarnings(as.numeric(as.character(Cluster)))
+  )
+
+cluster_levels <- Dominant_taxa_sample %>%
+  dplyr::distinct(Cluster, Cluster_Num) %>%
+  dplyr::arrange(Cluster_Num, Cluster) %>%
+  dplyr::pull(Cluster)
+
+Dominant_taxa_sample <- Dominant_taxa_sample %>%
+  dplyr::mutate(Cluster = factor(Cluster, levels = cluster_levels))
+
+# 3. Compute per-cluster proportions and sample counts (n)
+cluster_totals <- Dominant_taxa_sample %>%
+  dplyr::count(Cluster, name = "Cluster_n")
+
+table_Dominant_taxa <- Dominant_taxa_sample %>%
+  dplyr::count(Cluster, Dominant_Species_Top, name = "Frequency") %>%
+  dplyr::left_join(cluster_totals, by = "Cluster") %>%
+  dplyr::mutate(Proportion = Frequency / Cluster_n)
+
+# 4. Apply Okabe-Ito 8-colour palette to Top 8 species + light grey for "Other"
+okabe_ito_8 <- c(
+  "#E69F00",  # orange
+  "#56B4E9",  # sky blue
+  "#009E73",  # bluish green
+  "#F0E442",  # yellow
+  "#0072B2",  # blue
+  "#D55E00",  # vermillion
+  "#CC79A7",  # reddish purple
+  "#000000"   # black
+)
+
+species_colors <- c(
+  setNames(okabe_ito_8[seq_along(top8_species)], top8_species),
+  "Other" = "#CBD5E1"
+)
+
+# 5. Render publication-ready stacked bar plot with n per microbiota cluster
+plot_dominanat_taxa <- ggplot(table_Dominant_taxa, aes(x = Cluster, y = Proportion, fill = Dominant_Species_Top)) +
+  geom_col(position = "stack", width = 0.72, color = "white", linewidth = 0.25) +
+  geom_text(
+    data        = cluster_totals,
+    aes(x = Cluster, y = 1.02, label = paste0("n=", Cluster_n)),
+    inherit.aes = FALSE,
+    size        = 3.1,
+    fontface    = "bold",
+    color       = "#1E293B"
+  ) +
+  scale_fill_manual(
+    values = species_colors,
+    labels = function(x) ifelse(x == "Other", "Other", parse(text = paste0("italic('", x, "')"))),
+    name   = "Dominant Taxon"
+  ) +
+  scale_y_continuous(
+    limits = c(0, 1.08),
+    breaks = seq(0, 1, 0.25),
+    labels = scales::number_format(accuracy = 0.01),
+    expand = c(0, 0)
+  ) +
+  theme_classic(base_size = 11) +
+  theme(
+    plot.title       = element_text(size = 12, face = "bold", hjust = 0, margin = margin(b = 8)),
+    axis.title.x     = element_text(face = "bold", size = 10.5, margin = margin(t = 6)),
+    axis.title.y     = element_text(face = "bold", size = 10.5, margin = margin(r = 6)),
+    axis.text.x      = element_text(color = "black", size = 9.5, face = "bold"),
+    axis.text.y      = element_text(color = "black", size = 9.5),
+    axis.line        = element_line(colour = "black", linewidth = 0.5),
+    legend.position  = "right",
+    legend.title     = element_text(face = "bold", size = 9.5),
+    legend.text      = element_text(size = 8.8),
+    legend.key.size  = unit(0.42, "cm"),
+    panel.grid.major = element_blank(),
+    panel.grid.minor = element_blank()
+  ) +
+  labs(
+    title = "Dominant Taxa Across Microbiota Clusters",
+    x     = "Microbiota Cluster",
+    y     = "Proportion"
+  )
+
+print(plot_dominanat_taxa)
+```
+
+### Species co-colonising samples accross clusters.  
+
+Additionally, the proportion of each species within individual samples across clusters was calculated and visualized using a stacked bar plot.    
+
+#### Proportion of species in samples.  
+
+```{r Proportion of species in individual samples }
+Mixed_bacteria_samples_cluster<- Mixed_bacteria_samples%>%
+  rownames_to_column(var="npg_run_id")%>%
+  dplyr::left_join(
+    Dominant_taxa_sample %>% select(npg_run_id,Cluster),
+    by = "npg_run_id") %>%
+  distinct(npg_run_id, .keep_all = TRUE)
+
+Matrix_cluster = Mixed_bacteria_samples_cluster%>%
+  select(-Country,-Description,-Cluster)%>%
+  column_to_rownames(var="npg_run_id")
+
+Metadata_cluster = Mixed_bacteria_samples_cluster%>%
+  select(npg_run_id,Country,Description,Cluster)
+  
+prop_cluster <- sweep(Matrix_cluster, 1, rowSums(Matrix_cluster), FUN = "/")%>%
+ as.data.frame() %>%
+  rownames_to_column(var="npg_run_id")%>%
+  pivot_longer(
+    cols = -npg_run_id,
+    names_to = "Species",
+    values_to = "Proportion"
+  )%>%
+  dplyr::left_join(Metadata_cluster, by = "npg_run_id")%>%
+  arrange(Cluster, npg_run_id) %>%
+  mutate(npg_run_id = factor(npg_run_id, levels = unique(npg_run_id)))
+
+plot_all_dominat_taxa=ggplot(prop_cluster, aes(x = Proportion, y = npg_run_id, fill = Species)) +
+  geom_bar(stat = "identity") +
+  facet_wrap(~ Cluster, scales = "free_y", ncol = 1,strip.position = "right") +
+  scale_fill_manual(values = species_colors)+
+  labs(x = "Proportion", y = "Samples") +
+  theme_bw()+
+  theme(strip.text.y.left = element_text(angle = 0),
+        axis.text.x = element_text(size = 20, vjust=.5, hjust=1),
+        axis.title.x = element_text(face="bold", size=30),
+        axis.title.y = element_text(face="bold", size=30),
+        strip.text = element_text(face="bold", size = 50)
+        )
+plot_all_dominat_taxa
+```
+
+
+#### Proportion of top 10 species in samples.    
+
+```{r Pproportion of top 10 species in individual samples }
+top_species <- prop_cluster %>%
+  group_by(Species) %>%
+  summarise(total = sum(Proportion)) %>%
+  top_n(10, total) %>%
+  pull(Species)
+
+  prop_cluster$Species <- ifelse(prop_cluster$Species %in% top_species,
+                                 prop_cluster$Species, "Other")
+  prop_cluster <- prop_cluster %>%
+    group_by(Cluster, npg_run_id) %>%
+    mutate(total = sum(Proportion)) %>%
+    ungroup() %>%
+    arrange(Cluster, total) %>%
+    mutate(npg_run_id = factor(npg_run_id, levels = unique(npg_run_id)))
+  
+plot_top10_taxa=ggplot(prop_cluster, aes(x = Proportion, y = npg_run_id, fill = Species)) +
+    geom_bar(stat = "identity", width = 0.8) +
+    facet_wrap(~ Cluster, scales = "free_y", ncol = 1,strip.position = "right") +
+    scale_x_continuous(expand = c(0, 0)) +
+    scale_fill_manual(values = species_colors)+
+    labs(x = "Relative abundance", y = "Samples") +
+    theme_bw() +
+    theme(
+      strip.text.y.left = element_text(angle = 0),
+      axis.text.x = element_text(size = 20, vjust=.5, hjust=1),
+      axis.title.x = element_text(face="bold", size=30),
+      axis.title.y = element_text(face="bold", size=30),
+      strip.text = element_text(face="bold",size = 50)
+      )
+plot_top10_taxa
+
+```
+
+After sample clustering, I clustered species using `TreeSummarizedExperiment` and base R hierarchical clustering.  
+
+#### Add species cluster 
+To add species cluster:   
+1. I first calculated the distance between species.  
+2. I converted the distance matrix into hclust object and use cutree function to add species clusters.  
+3. I ordered clusters and ploted using r base.  
+
+```{r Species clustering }
+mat <- assay(tse)
+dist_mat <- dist(mat, method = "euclidean") # distance between species
+hc <- hclust(dist_mat)
+
+clusters <- cutree(hc, k = 6)  # 
+ord <- hc$order
+clusters_ordered <- clusters[ord]
+cluster_order <- unique(clusters_ordered)
+cols <- 2:(k+1)
+
+plot(hc, labels = FALSE, main = "Species Clustering Dendrogram",
+     xlab = "Species", sub = "")
+
+rect.hclust(hc, k = k, border = cols)
+
+# Species names
+species <- rownames(tse)
+
+# Cluster list
+cluster_list <- split(species, clusters)
+
+# Reorder cluster list to match rectangles
+cluster_list <- cluster_list[as.character(cluster_order)]
+
+legend_labels <- sapply(seq_along(cluster_list), function(i) {
+  if (i == 6) {
+    paste("Cluster", i, ":", paste(cluster_list[[i]][1])," and other species" ) # only first species
+  } else {
+    paste("Cluster", i, ":", paste(cluster_list[[i]], collapse = ", "))
+  }
+})
+legend("topright",
+       legend = legend_labels,
+       pch = 15,
+       col = 2:(k+1),
+       lty = 1,
+       cex = 0.7,
+       bty = "n")
+
+```
+
+
+
+
+```{r UMAP_plot, message=FALSE, warning=FALSE, fig.width=8.5, fig.height=5.5}
+
+# 1. Run 2D UMAP on taxonomic abundance matrix
+umap_samples <- umap::umap(
+  Mixed_bacteria_samples %>% dplyr::select(-Country, -Description),
+  n_components = 2,
+  random_state = 15
+)
+
+layout_df <- as.data.frame(umap_samples[["layout"]])
+colnames(layout_df) <- c("UMAP1", "UMAP2")
+
+# 2. Join country metadata and microbiota clusters from Panel A
+umap_values_per_country <- layout_df %>%
+  dplyr::mutate(Country = Mixed_bacteria_samples$Country) %>%
+  tibble::rownames_to_column(var = "npg_run_id") %>%
+  dplyr::left_join(
+    Dominant_taxa_sample %>% dplyr::select(npg_run_id, Cluster),
+    by = "npg_run_id"
+  ) %>%
+  dplyr::distinct(npg_run_id, .keep_all = TRUE)
+
+if (is.factor(Dominant_taxa_sample$Cluster)) {
+  umap_values_per_country <- umap_values_per_country %>%
+    dplyr::mutate(Cluster = factor(Cluster, levels = levels(Dominant_taxa_sample$Cluster)))
+}
+
+country_counts <- umap_values_per_country %>%
+  dplyr::count(Country, name = "Country_n") %>%
+  dplyr::mutate(Country_Label = sprintf("%s (n = %d)", Country, Country_n))
+
+umap_values_per_country <- umap_values_per_country %>%
+  dplyr::left_join(country_counts %>% dplyr::select(Country, Country_Label), by = "Country")
+
+# 3. Single-taxon clusters match p3 taxon colours; mixed Clusters 4 & 5 use distinct non-taxon colours
+cluster_colors_matched <- c(
+  "1" = "#009E73",  # S. pneumoniae-dominated (bluish green)
+  "2" = "#E69F00",  # M. catarrhalis-dominated (orange)
+  "3" = "#56B4E9",  # H. influenzae-dominated (sky blue)
+  "4" = "#6A3D9A",  # Mixed M. catarrhalis + H. influenzae (deep purple)
+  "5" = "#475569",  # Diverse / polymicrobial (slate charcoal)
+  "6" = "#F0E442"   # S. aureus-dominated (yellow)
+)
+
+# 4. Render publication-ready UMAP scatter plot
+p_umap <- ggplot(
+  umap_values_per_country,
+  aes(x = UMAP1, y = UMAP2, colour = Cluster, shape = Country_Label)
+) +
+  geom_point(size = 2.2, alpha = 0.82) +
+  scale_colour_manual(
+    values   = cluster_colors_matched,
+    na.value = "#CBD5E1",
+    name     = "Microbiota Cluster"
+  ) +
+  scale_shape_manual(
+    values = c(16, 17, 15, 18),
+    name   = "Country"
+  ) +
+  guides(
+    colour = guide_legend(override.aes = list(size = 3.2, alpha = 1), order = 1),
+    shape  = guide_legend(override.aes = list(size = 3.2, alpha = 1), order = 2)
+  ) +
+  theme_classic(base_size = 11) +
+  theme(
+    plot.title       = element_text(size = 12, face = "bold", hjust = 0, margin = margin(b = 8)),
+    axis.title.x     = element_text(face = "bold", size = 10.5, margin = margin(t = 6)),
+    axis.title.y     = element_text(face = "bold", size = 10.5, margin = margin(r = 6)),
+    axis.text        = element_text(color = "black", size = 9.5),
+    axis.line        = element_line(colour = "black", linewidth = 0.5),
+    legend.position  = "right",
+    legend.title     = element_text(face = "bold", size = 9.5),
+    legend.text      = element_text(size = 8.8),
+    legend.key.size  = unit(0.42, "cm"),
+    panel.grid.major = element_blank(),
+    panel.grid.minor = element_blank()
+  ) +
+  labs(
+    title = "UMAP Ordination of Nasopharyngeal Microbiota Across Countries",
+    x     = "UMAP 1",
+    y     = "UMAP 2"
+  )
+
+print(p_umap)
+```
+
+
+### Correlation analysis
+
+
+#### Visualisation of pearson correlation: Species co_colonisation in mixed infection from deep sequencing data in Cambodia and Thailand (With all species without merging)
+```{r compositional_taxon_correlation, message=FALSE, warning=FALSE, fig.width=7.2, fig.height=6.8}
+
+# =====================================================================
+# 0. SETTINGS (change here, nothing else needs editing)
+# =====================================================================
+min_prevalence <- 0.05   # keep taxa present (>0) in at least 5% of samples
+fdr_cutoff     <- 0.05   # BH-adjusted permutation p-value
+min_abs_rho    <- 0.30   # a star needs BOTH FDR < cutoff AND |rho_p| >= this
+n_perm         <- 200
+seed           <- 42
+
+# ---------------------------------------------------------------------
+# MERGING RULES (decided from taxonomy, NOT from the correlation results)
+# Closely related species share reads in metagenomic classifiers, which creates artificial
+# positive blocks. Rule: merge every close relative of the two TARGET species, but never merge
+# the targets themselves, so the H. influenzae vs M. catarrhalis test is not touched by merging.
+# Names = PCRE regex on column names, values = new label. Set to NULL to switch merging off.
+# ---------------------------------------------------------------------
+collapse_patterns <- c(
+  "^Moraxella (?!catarrhalis)"      = "Moraxella other spp. (merged)",
+  "^Haemophilus (?!influenzae)"     = "Haemophilus other spp. (merged)",
+  "^Acinetobacter"                  = "Acinetobacter (merged)",
+  "^Enterobacter"                   = "Enterobacter (merged)",
+  "^Staphylococcus|^Mammaliicoccus" = "Staphylococcaceae (merged)",
+  "^Bacillus"                       = "Bacillus (merged)"
+)
+
+# Sensitivity schemes: the pair is re-tested under each one (section 3b)
+schemes <- list(
+  "No merging"                                = NULL,
+  "Main (non-target relatives merged)"        = collapse_patterns,
+  "Genus level (Moraxella vs Haemophilus)"    = c("^Moraxella" = "Moraxella (genus)",
+                                                  "^Haemophilus" = "Haemophilus (genus)")
+)
+
+# Taxa shown in the MAIN figure. Correlations are always computed on ALL retained taxa and
+# then subset for display. Names missing from the data are ignored.
+key_taxa <- c(
+  "Haemophilus influenzae", "Haemophilus other spp. (merged)",
+  "Moraxella catarrhalis", "Moraxella other spp. (merged)",
+  "Streptococcus pneumoniae", "Streptococcus mitis",
+  "Staphylococcaceae (merged)", "Neisseria subflava",
+  "Klebsiella pneumoniae", "Escherichia coli"
+)
+
+# Pair to box in the figure and to print numbers for
+highlight_pair <- c("Haemophilus influenzae", "Moraxella catarrhalis")
+
+# =====================================================================
+# 1. FUNCTIONS (base R + ggplot2)
+# =====================================================================
+
+# Merge groups of columns by summing them, then drop rare taxa.
+prep_matrix <- function(mat, collapse = collapse_patterns, min_prev = min_prevalence) {
+  mat <- as.matrix(mat)
+  if (!is.null(collapse)) {
+    for (pat in names(collapse)) {
+      hit <- grep(pat, colnames(mat), perl = TRUE)
+      if (length(hit) > 1) {
+        merged <- rowSums(mat[, hit, drop = FALSE])
+        mat <- cbind(mat[, -hit, drop = FALSE], merged)
+        colnames(mat)[ncol(mat)] <- collapse[[pat]]
+      }
+    }
+  }
+  prev <- colMeans(mat > 0)
+  mat[, prev >= min_prev, drop = FALSE]
+}
+
+clr_transform <- function(X) {
+  logX <- log(X)
+  logX - rowMeans(logX)
+}
+
+# rho_p = 1 - var(zi - zj) / (var(zi) + var(zj)) = 2 cov(zi, zj) / (var(zi) + var(zj))
+# Same result as the double loop in the original code, fully vectorised.
+rho_p_matrix <- function(Z) {
+  C <- stats::cov(Z)
+  v <- diag(C)
+  rho <- 2 * C / outer(v, v, "+")
+  diag(rho) <- 1
+  rho
+}
+
+# Proportionality + permutation FDR.
+# pseudocount = NULL -> half the smallest non-zero value in the matrix (the original 1e-6 is
+# far below real abundances, so every zero became a huge negative log value).
+compute_clr_proportionality <- function(mat, n_perm = 200, seed = 42, pseudocount = NULL) {
+  if (is.null(pseudocount)) pseudocount <- min(mat[mat > 0]) / 2
+  X   <- mat + pseudocount
+  rho <- rho_p_matrix(clr_transform(X))
+  dimnames(rho) <- list(colnames(mat), colnames(mat))
+
+  lt  <- lower.tri(rho)
+  obs <- abs(rho[lt])
+
+  # Null: shuffle each taxon independently across samples, recompute rho_p.
+  # NOTE: one null pooled over all pairs (per-pair p-values would need >15,000 permutations
+  # to pass FDR). State this in the methods.
+  set.seed(seed)
+  null_vals <- unlist(lapply(seq_len(n_perm), function(b) {
+    Xp <- apply(X, 2, sample)
+    abs(rho_p_matrix(clr_transform(Xp))[lt])
+  }))
+  raw_p <- vapply(obs, function(x) (sum(null_vals >= x) + 1) / (length(null_vals) + 1), numeric(1))
+  fdr   <- p.adjust(raw_p, method = "BH")
+
+  fdr_m <- matrix(1, nrow = nrow(rho), ncol = ncol(rho), dimnames = dimnames(rho))
+  fdr_m[lt] <- fdr
+  fdr_m[upper.tri(fdr_m)] <- t(fdr_m)[upper.tri(fdr_m)]
+
+  list(cor = rho, fdr = fdr_m, pseudocount = pseudocount)
+}
+
+# Matrix -> long data frame (base R) with star labels and ordered factors
+to_long <- function(res, ordered_taxa) {
+  taxa <- rownames(res$cor)
+  n    <- length(taxa)
+  df <- data.frame(
+    Var1        = rep(taxa, times = n),   # row taxon (varies fastest, matches as.vector order)
+    Var2        = rep(taxa, each  = n),   # column taxon
+    Correlation = as.vector(res$cor),
+    FDR         = as.vector(res$fdr),
+    stringsAsFactors = FALSE
+  )
+  df$Sig_Label <- ifelse(df$Var1 != df$Var2 & df$FDR < fdr_cutoff &
+                           abs(df$Correlation) >= min_abs_rho, "*", "")
+  df$Var1 <- factor(df$Var1, levels = ordered_taxa)
+  df$Var2 <- factor(df$Var2, levels = rev(ordered_taxa))
+  df
+}
+
+subset_taxa <- function(df, taxa) {
+  keep <- which(as.character(df$Var1) %in% taxa & as.character(df$Var2) %in% taxa)
+  df <- df[keep, , drop = FALSE]
+  df$Var1 <- factor(as.character(df$Var1), levels = taxa)
+  df$Var2 <- factor(as.character(df$Var2), levels = rev(taxa))
+  df
+}
+
+italic_species_lab <- function(x) parse(text = paste0("italic('", x, "')"))
+
+plot_heatmap <- function(df, title, subtitle = NULL, text_size = 3, axis_size = 8,
+                         highlight = NULL, facet = FALSE) {
+  p <- ggplot(df, aes(x = Var1, y = Var2, fill = Correlation)) +
+    geom_tile(color = "white", linewidth = 0.25) +
+    geom_text(aes(label = Sig_Label), color = "black", size = text_size, vjust = 0.78, fontface = "bold") +
+    scale_fill_gradient2(
+      low = "#2166AC", mid = "#FFFFFF", high = "#B2182B", midpoint = 0,
+      limits = c(-1, 1), breaks = c(-1, -0.5, 0, 0.5, 1),
+      name = expression(bold("CLR proportionality (" * rho[p] * ")"))
+    ) +
+    scale_x_discrete(labels = italic_species_lab) +
+    scale_y_discrete(labels = italic_species_lab) +
+    coord_fixed() +
+    theme_classic(base_size = 11) +
+    theme(
+      plot.title.position = "plot",
+      plot.title      = element_text(size = 12, face = "bold", hjust = 0),
+      plot.subtitle   = element_text(size = 8.5, color = "#334155", margin = margin(b = 6)),
+      axis.title      = element_blank(),
+      axis.text.x     = element_text(angle = 90, hjust = 1, vjust = 0.5, color = "black", size = axis_size),
+      axis.text.y     = element_text(color = "black", size = axis_size),
+      axis.line       = element_blank(),
+      axis.ticks      = element_line(color = "black", linewidth = 0.35),
+      legend.position = "bottom",
+      legend.title    = element_text(size = 9, vjust = 0.8),
+      legend.text     = element_text(size = 8),
+      legend.key.width = unit(1.1, "cm"), legend.key.height = unit(0.3, "cm")
+    ) +
+    labs(title = title, subtitle = subtitle)
+
+  if (!is.null(highlight)) {
+    hl <- df[which((df$Var1 == highlight[1] & df$Var2 == highlight[2]) |
+                   (df$Var1 == highlight[2] & df$Var2 == highlight[1])), , drop = FALSE]
+    if (nrow(hl) > 0) {
+      p <- p + geom_tile(data = hl, aes(x = Var1, y = Var2), inherit.aes = FALSE,
+                         fill = NA, color = "black", linewidth = 1)
+    }
+  }
+  if (facet) p <- p + facet_wrap(~ Country, ncol = 2)
+  p
+}
+
+report_pair <- function(res, pair, label) {
+  a <- pair[1]; b <- pair[2]
+  if (all(pair %in% colnames(res$cor))) {
+    cat(sprintf("%-10s %s vs %s: rho_p = %.3f, FDR = %.3g\n", label, a, b,
+                res$cor[a, b], res$fdr[a, b]))
+  } else {
+    cat(sprintf("%-10s pair not present after filtering\n", label))
+  }
+}
+
+# =====================================================================
+# 2. DATA: merge/filter ONCE on all samples so every panel uses the same taxa and order
+# =====================================================================
+country <- Mixed_bacteria_samples[["Country"]]
+abund   <- as.data.frame(Mixed_bacteria_samples)
+abund   <- abund[, !(colnames(abund) %in% c("Country", "Description")), drop = FALSE]
+full    <- prep_matrix(abund)
+
+n_total    <- nrow(full)
+n_cambodia <- sum(country == "Cambodia")
+n_thailand <- sum(country == "Thailand")
+
+# Pseudocount fixed once so pooled and per-country results are comparable
+pc <- min(full[full > 0]) / 2
+
+# =====================================================================
+# 3. POOLED ANALYSIS (computed on ALL retained taxa)
+# =====================================================================
+pooled_res <- compute_clr_proportionality(full, n_perm = n_perm, seed = seed, pseudocount = pc)
+
+hc <- hclust(as.dist(1 - pooled_res$cor), method = "average")
+ordered_taxa <- colnames(full)[hc$order]
+
+pooled_df <- to_long(pooled_res, ordered_taxa)
+
+cat("\n--- Pair of interest ---\n")
+report_pair(pooled_res, highlight_pair, "Pooled")
+
+# ---------------------------------------------------------------------
+# 3b. SENSITIVITY: is the H. influenzae vs M. catarrhalis result robust to merging?
+# ---------------------------------------------------------------------
+cat("\n--- Sensitivity of the pair to merging ---\n")
+for (nm in names(schemes)) {
+  m_s  <- prep_matrix(abund, collapse = schemes[[nm]])
+  pr   <- if (grepl("Genus", nm)) c("Haemophilus (genus)", "Moraxella (genus)") else highlight_pair
+  res_s <- compute_clr_proportionality(m_s, n_perm = n_perm, seed = seed,
+                                       pseudocount = min(m_s[m_s > 0]) / 2)
+  report_pair(res_s, pr, substr(nm, 1, 10))
+}
+# =====================================================================
+# 4. COUNTRY ANALYSES (same taxa, same pseudocount, same order as the pooled analysis)
+# =====================================================================
+country_dfs <- lapply(c("Cambodia", "Thailand"), function(ctry) {
+  sub_m <- full[country == ctry, , drop = FALSE]
+  sub_m <- sub_m[, colSums(sub_m > 0) > 1, drop = FALSE]     # need variance within the country
+  res_c <- compute_clr_proportionality(sub_m, n_perm = n_perm, seed = seed, pseudocount = pc)
+  report_pair(res_c, highlight_pair, ctry)
+  d <- to_long(res_c, ordered_taxa)
+  d$Country <- sprintf("%s (n = %d)", ctry, nrow(sub_m))
+  d
+})
+names(country_dfs) <- c("Cambodia", "Thailand")
+
+pooled_df$Country <- sprintf("Pooled (n = %d)", n_total)
+all_panels_df <- rbind(pooled_df, country_dfs[["Cambodia"]], country_dfs[["Thailand"]])
+panel_levels  <- unique(all_panels_df$Country)
+panel_letters <- c("A", "B", "C")
+
+# =====================================================================
+# 5. MAIN FIGURE: key taxa, three panels (A pooled, B Cambodia, C Thailand)
+# =====================================================================
+shown   <- intersect(ordered_taxa, key_taxa)
+main_df <- subset_taxa(all_panels_df, shown)
+main_df$Country <- factor(main_df$Country, levels = panel_levels,
+                          labels = paste0(panel_letters, "   ", panel_levels))
+
+p_main <- plot_heatmap(
+  main_df,
+  title    = "Pairwise taxon abundance correlation",
+  subtitle = sprintf("* FDR < %.2f and |rho_p| >= %.2f; box = H. influenzae vs M. catarrhalis. Same taxa and order in all panels.",
+                     fdr_cutoff, min_abs_rho),
+  text_size = 3, axis_size = 8, highlight = highlight_pair, facet = TRUE
+) + theme(strip.background = element_rect(fill = "#e2e8f0", color = "#cbd5e1"),
+          strip.text = element_text(face = "bold", size = 10, hjust = 0))
+print(p_main)
+
+# =====================================================================
+# 6. SUPPLEMENTS: all retained taxa (pooled) and all retained taxa by country
+# =====================================================================
+p_full <- plot_heatmap(
+  pooled_df,
+  title    = "Pairwise taxon abundance correlation, all retained taxa",
+  subtitle = sprintf("Pooled (n = %d). Taxa in >= %.0f%% of samples. * FDR < %.2f and |rho_p| >= %.2f",
+                     n_total, 100 * min_prevalence, fdr_cutoff, min_abs_rho),
+  text_size = 2.3, axis_size = 7, highlight = highlight_pair
+)
+
+supp_country_df <- rbind(country_dfs[["Cambodia"]], country_dfs[["Thailand"]])
+p_supp <- plot_heatmap(
+  supp_country_df,
+  title = "Taxon abundance correlation by country, all retained taxa", subtitle = NULL,
+  text_size = 2.8, axis_size = 6, highlight = highlight_pair, facet = TRUE
+) + theme(strip.background = element_rect(fill = "#e2e8f0", color = "#cbd5e1"),
+          strip.text = element_text(face = "bold", size = 10))
+
+# =====================================================================
+# 7. Write down
+# =====================================================================
+cat(sprintf("\nTaxa retained: %d | pseudocount = %.3g | merged groups: %s\n",
+            ncol(full), pc,
+            ifelse(is.null(collapse_patterns), "none", paste(collapse_patterns, collapse = ", "))))
+```
+
+```{r check_within_cluster_and_country_rho, message=FALSE, warning=FALSE}
+# Build `abund` and `full` from `Mixed_bacteria_samples` if not yet created
+if (!exists("full") || !is.matrix(full)) {
+  abund <- as.data.frame(Mixed_bacteria_samples)
+  abund <- abund[, !(colnames(abund) %in% c("Country", "Description")), drop = FALSE]
+  full  <- prep_matrix(abund)
+}
+
+highlight_pair <- c("Haemophilus influenzae", "Moraxella catarrhalis")
+full <- as.matrix(abund)
+
+# 1. Align sample IDs, Country, and Microbiota Cluster
+cluster_country_df <- Mixed_bacteria_samples %>%
+  tibble::rownames_to_column(var = "npg_run_id") %>%
+  dplyr::select(npg_run_id, Country) %>%
+  dplyr::inner_join(
+    Dominant_taxa_sample %>% dplyr::select(npg_run_id, Cluster),
+    by = "npg_run_id"
+  ) %>%
+  dplyr::distinct(npg_run_id, .keep_all = TRUE)
+
+# 2. Tabulate Cluster x Country (count and % within each country)
+cluster_country_tab <- cluster_country_df %>%
+  dplyr::count(Country, Cluster, name = "n") %>%
+  dplyr::group_by(Country) %>%
+  dplyr::mutate(
+    Pct = round((n / sum(n)) * 100, 1),
+    Summary = sprintf("%d (%.1f%%)", n, Pct)
+  ) %>%
+  dplyr::ungroup() %>%
+  dplyr::select(Cluster, Country, Summary) %>%
+  tidyr::pivot_wider(names_from = Country, values_from = Summary, values_fill = "0 (0.0%)") %>%
+  dplyr::arrange(Cluster)
+
+cat("=== 1. Microbiota Cluster x Country (% Within Each Country) ===\n")
+print(cluster_country_tab, n = Inf)
+
+# 3. Compute rho_p for H. influenzae vs M. catarrhalis within each Cluster x Country (n >= 30)
+sp1 <- highlight_pair[1]
+sp2 <- highlight_pair[2]
+
+strata <- cluster_country_df %>%
+  dplyr::count(Cluster, Country, name = "N_Samples") %>%
+  dplyr::arrange(Cluster, Country)
+
+within_cc_list <- lapply(seq_len(nrow(strata)), function(i) {
+  cl   <- strata$Cluster[i]
+  ctry <- strata$Country[i]
+  n_s  <- strata$N_Samples[i]
+
+  if (n_s < 30) {
+    return(data.frame(
+      Cluster   = as.character(cl),
+      Country   = ctry,
+      N_Samples = n_s,
+      rho_p     = NA_real_,
+      FDR       = NA_real_,
+      Status    = "Skipped (n < 30)",
+      stringsAsFactors = FALSE
+    ))
+  }
+
+  ids <- cluster_country_df %>%
+    dplyr::filter(Cluster == cl, Country == ctry) %>%
+    dplyr::pull(npg_run_id)
+
+  sub_m <- full[rownames(full) %in% ids, , drop = FALSE]
+  sub_m <- sub_m[, colSums(sub_m > 0) > 1, drop = FALSE]
+
+  if (!all(c(sp1, sp2) %in% colnames(sub_m))) {
+    return(data.frame(
+      Cluster   = as.character(cl),
+      Country   = ctry,
+      N_Samples = n_s,
+      rho_p     = NA_real_,
+      FDR       = NA_real_,
+      Status    = "Zero variance in target taxon",
+      stringsAsFactors = FALSE
+    ))
+  }
+
+  res_cc <- compute_clr_proportionality(sub_m, n_perm = n_perm, seed = seed, pseudocount = pc)
+  data.frame(
+    Cluster   = as.character(cl),
+    Country   = ctry,
+    N_Samples = nrow(sub_m),
+    rho_p     = round(res_cc$cor[sp1, sp2], 3),
+    FDR       = signif(res_cc$fdr[sp1, sp2], 3),
+    Status    = "Evaluated (n >= 30)",
+    stringsAsFactors = FALSE
+  )
+})
+
+within_cc_df <- dplyr::bind_rows(within_cc_list)
+
+cat("\n=== 2. Within-Cluster x Within-Country CLR Proportionality (H. influenzae vs M. catarrhalis) ===\n")
+print(within_cc_df)
+
+# Side-by-side comparison table across Cambodia vs Thailand for clusters where n >= 30
+side_by_side_df <- within_cc_df %>%
+  dplyr::mutate(
+    Result = ifelse(
+      is.na(rho_p),
+      sprintf("n=%d (NA)", N_Samples),
+      sprintf("rho_p=%.3f (FDR=%.2g, n=%d)", rho_p, FDR, N_Samples)
+    )
+  ) %>%
+  dplyr::select(Cluster, Country, Result) %>%
+  tidyr::pivot_wider(names_from = Country, values_from = Result)
+
+cat("\n=== 3. Side-by-Side Comparison (Cambodia vs Thailand Within Each Cluster) ===\n")
+print(side_by_side_df)
+```
+
+```{r analytical_checks_cluster_country_and_within_cluster_rho, message=FALSE, warning=FALSE}
+library(dplyr)
+library(tidyr)
+
+# Restore full from abund (since `full` was overwritten earlier in the session)
+full <- as.matrix(abund)
+
+# 1. Chi-square test of Microbiota Cluster distribution across Cambodia vs Thailand
+chisq_res <- stats::chisq.test(table(cluster_country_df[["Cluster"]], cluster_country_df[["Country"]]))
+cat(sprintf(
+  "Chi-square test (Cluster vs Country): X2 = %.2f, df = %d, p = %.3g\n\n",
+  chisq_res[["statistic"]], chisq_res[["parameter"]], chisq_res[["p.value"]]
+))
+
+# 2. Within-cluster CLR proportionality (rho_p) for H. influenzae vs M. catarrhalis
+cat("=== Within-Cluster CLR Proportionality (H. influenzae vs M. catarrhalis) ===\n")
+within_cluster_results <- lapply(sort(unique(cluster_country_df[["Cluster"]])), function(cl) {
+  ids_cl <- cluster_country_df[["npg_run_id"]][cluster_country_df[["Cluster"]] == cl]
+  sub_m  <- full[rownames(full) %in% ids_cl, , drop = FALSE]
+  sub_m  <- sub_m[, colSums(sub_m > 0) > 1, drop = FALSE]
+
+  if (nrow(sub_m) >= 10 && all(highlight_pair %in% colnames(sub_m))) {
+    res_cl <- compute_clr_proportionality(sub_m, n_perm = n_perm, seed = seed, pseudocount = pc)
+    sp1 <- highlight_pair[1]
+    sp2 <- highlight_pair[2]
+    data.frame(
+      Cluster   = as.character(cl),
+      N_Samples = nrow(sub_m),
+      rho_p     = round(res_cl[["cor"]][sp1, sp2], 3),
+      FDR       = signif(res_cl[["fdr"]][sp1, sp2], 3),
+      stringsAsFactors = FALSE
+    )
+  } else {
+    data.frame(
+      Cluster   = as.character(cl),
+      N_Samples = nrow(sub_m),
+      rho_p     = NA_real_,
+      FDR       = NA_real_,
+      stringsAsFactors = FALSE
+    )
+  }
+})
+
+within_cluster_df <- dplyr::bind_rows(within_cluster_results)
+print(within_cluster_df)
+```
+
+
+
+```{r fig_umap_clusters_prop_and_clr, message=FALSE, warning=FALSE, fig.width=12.4, fig.height=8.6}
+library(dplyr)
+library(ggplot2)
+library(cowplot)
+
+fig_w <- 12.4
+fig_h <- 8.6
+
+common_theme <- theme(
+  axis.title.x    = element_text(face = "bold", size = 11, margin = margin(t = 4)),
+  axis.title.y    = element_text(face = "bold", size = 11, margin = margin(r = 3)),
+  axis.text.x     = element_text(color = "black", size = 10),
+  axis.text.y     = element_text(color = "black", size = 10),
+  legend.title    = element_text(face = "bold", size = 10),
+  legend.text     = element_text(size = 9.5),
+  legend.key.size = unit(0.32, "cm"),
+  legend.margin   = margin(l = 2, r = 0),
+  plot.margin     = margin(t = 14, r = 6, b = 4, l = 8)
+)
+
+# ==============================================================================
+# 1. Panel A: UMAP
+# ==============================================================================
+cluster_distinct_pal <- c(
+  "1" = "#1B9E77", "2" = "#7570B3", "3" = "#E7298A",
+  "4" = "#66A61E", "5" = "#A6761D", "6" = "#666666"
+)
+
+pA_umap <- p_umap + labs(title = NULL) +
+  scale_colour_manual(values = cluster_distinct_pal, na.value = "#CBD5E1",
+                      name = "Microbiota Cluster") +
+  scale_shape_discrete(labels = c("Cambodia", "Thailand"), name = "Country") +
+  coord_cartesian() +
+  common_theme + theme(legend.position = "right")
+
+# ==============================================================================
+# 2. Panel B: Dominant taxa across microbiota clusters
+# ==============================================================================
+pB_clusters <- plot_dominanat_taxa + labs(title = NULL) + common_theme +
+  theme(axis.text.x = element_text(color = "black", size = 9.5, face = "bold"),
+        legend.position = "right") +
+  coord_cartesian()
+
+for (i in seq_along(pB_clusters[["layers"]])) {
+  if (inherits(pB_clusters[["layers"]][[i]][["geom"]], "GeomText")) {
+    pB_clusters[["layers"]][[i]][["aes_params"]][["size"]] <- 2.8
+    pB_clusters[["layers"]][[i]][["geom_params"]][["check_overlap"]] <- TRUE
+  }
+}
+
+abbr_taxon <- function(x) {
+  lab <- sub("^([A-Z])[a-z]+ ", "\\1. ", x)
+  parse(text = ifelse(x == "Other", "'Other'", paste0("italic('", lab, "')")))
+}
+fill_scale <- pB_clusters[["scales"]]$get_scales("fill")
+if (!is.null(fill_scale)) fill_scale[["labels"]] <- abbr_taxon
+
+# ==============================================================================
+# 3. Panel C: Target-species read proportion by group (>= 50% GWAS threshold)
+# ==============================================================================
+tot_reads_all <- rowSums(
+  Mixed_bacteria_samples_cluster %>%
+    dplyr::select(-npg_run_id, -Country, -Description, -Cluster)
+)
+
+prop_check_df <- dplyr::bind_rows(
+  Mixed_bacteria_samples_cluster %>%
+    dplyr::mutate(Total_Reads = tot_reads_all) %>%
+    dplyr::filter(Cluster %in% c(2, 4)) %>%
+    dplyr::transmute(
+      Group       = ifelse(Cluster == 2, "Mcat\nC2", "Mcat\nC4"),
+      Target_Prop = (`Moraxella catarrhalis` / Total_Reads) * 100,
+      Included    = Target_Prop >= 50
+    ),
+  Mixed_bacteria_samples_cluster %>%
+    dplyr::mutate(Total_Reads = tot_reads_all) %>%
+    dplyr::filter(Cluster %in% c(3, 4)) %>%
+    dplyr::transmute(
+      Group       = ifelse(Cluster == 3, "Hinf\nC3", "Hinf\nC4"),
+      Target_Prop = (`Haemophilus influenzae` / Total_Reads) * 100,
+      Included    = Target_Prop >= 50
+    )
+) %>%
+  dplyr::mutate(Group = factor(Group, levels = c("Mcat\nC2", "Mcat\nC4", "Hinf\nC3", "Hinf\nC4")))
+
+group_counts_c <- prop_check_df %>%
+  dplyr::group_by(Group) %>%
+  dplyr::summarise(Label = sprintf("%d/%d", sum(Included), dplyr::n()), .groups = "drop")
+
+set.seed(42)
+pC_prop <- ggplot(prop_check_df, aes(x = Group, y = Target_Prop)) +
+  geom_violin(fill = "#E2E8F0", color = NA, alpha = 0.7, scale = "width") +
+  geom_jitter(aes(color = Included), width = 0.18, size = 0.9, alpha = 0.65) +
+  geom_hline(yintercept = 50, linetype = "dashed", color = "#B91C1C", linewidth = 0.55) +
+  geom_text(data = group_counts_c, aes(x = Group, y = 106, label = Label),
+            inherit.aes = FALSE, size = 2.7, fontface = "bold", color = "#1E293B") +
+  scale_color_manual(
+    values = c("TRUE" = "#0F766E", "FALSE" = "#94A3B8"),
+    labels = c("TRUE" = ">= 50% (GWAS)", "FALSE" = "< 50% (excluded)"),
+    name   = NULL
+  ) +
+  scale_y_continuous(limits = c(0, 114), breaks = c(0, 25, 50, 75, 100)) +
+  labs(x = NULL, y = "Target species reads (%)") +
+  theme_classic(base_size = 11) + common_theme +
+  theme(
+    axis.text.x     = element_text(color = "black", size = 9.5, face = "bold"),
+    legend.position = "bottom",
+    legend.text     = element_text(size = 8.8, face = "bold"),
+    legend.key.size = unit(0.26, "cm"),
+    legend.margin   = margin(t = -4, b = 0)
+  )
+
+# ==============================================================================
+# 4. Panel D: Three CLR proportionality heatmaps
+# ==============================================================================
+main_df_clean <- main_df
+main_df_clean[["Country"]] <- factor(
+  sub("^[A-C]\\s+", "", as.character(main_df[["Country"]])),
+  levels = panel_levels
+)
+
+hl_rows <- which(
+  (main_df_clean[["Var1"]] == highlight_pair[[1]] & main_df_clean[["Var2"]] == highlight_pair[[2]]) |
+  (main_df_clean[["Var1"]] == highlight_pair[[2]] & main_df_clean[["Var2"]] == highlight_pair[[1]])
+)
+
+pD_cor <- ggplot(main_df_clean, aes(x = Var1, y = Var2, fill = Correlation)) +
+  geom_tile(color = "white", linewidth = 0.4) +
+  geom_text(aes(label = Sig_Label), color = "black", size = 4.8,
+            vjust = 0.78, fontface = "bold") +
+  geom_tile(data = main_df_clean[hl_rows, , drop = FALSE],
+            aes(x = Var1, y = Var2), inherit.aes = FALSE,
+            fill = NA, color = "black", linewidth = 1.2) +
+  scale_fill_gradient2(
+    low = "#2166AC", mid = "#FFFFFF", high = "#B2182B", midpoint = 0,
+    limits = c(-1, 1), breaks = c(-1, -0.5, 0, 0.5, 1),
+    name = expression(bold("CLR proportionality (" * rho[p] * ")"))
+  ) +
+  scale_x_discrete(labels = italic_species_lab) +
+  scale_y_discrete(labels = italic_species_lab) +
+  facet_wrap(~ Country, ncol = 3) +
+  theme_classic(base_size = 11.5) +
+  theme(
+    axis.title        = element_blank(),
+    axis.text.x       = element_text(angle = 45, hjust = 1, vjust = 1, color = "black", size = 9.5),
+    axis.text.y       = element_text(color = "black", size = 9.5),
+    axis.line         = element_blank(),
+    axis.ticks        = element_line(color = "black", linewidth = 0.45),
+    strip.background  = element_rect(fill = "#e2e8f0", color = "#cbd5e1", linewidth = 0.5),
+    strip.text        = element_text(face = "bold", size = 10.5, color = "black",
+                                     margin = margin(t = 4, b = 4)),
+    panel.spacing.x   = unit(1, "lines"),
+    legend.position   = "bottom",
+    legend.title      = element_text(size = 10, vjust = 0.8),
+    legend.text       = element_text(size = 9.5),
+    legend.key.width  = unit(1.4, "cm"),
+    legend.key.height = unit(0.36, "cm"),
+    legend.box.margin = margin(t = -4, b = 0),
+    plot.margin       = margin(t = 14, r = 6, b = 4, l = 8)
+  )
+
+# ==============================================================================
+# 5. Assemble and Export Figure 1 (Top: A, B, C | Bottom: D)
+# ==============================================================================
+top_row <- cowplot::plot_grid(
+  pA_umap, pB_clusters, pC_prop,
+  labels         = c("A", "B", "C"),
+  label_size     = 14,
+  label_fontface = "bold",
+  label_x        = 0.01,
+  label_y        = 0.99,
+  nrow           = 1,
+  rel_widths     = c(1.20, 1.35, 0.95)
+)
+
+combined_fig <- cowplot::plot_grid(
+  top_row, pD_cor,
+  labels         = c("", "D"),
+  label_size     = 14,
+  label_fontface = "bold",
+  label_x        = 0.005,
+  label_y        = 0.99,
+  ncol           = 1,
+  rel_heights    = c(0.88, 1.22)
+)
+
+print(combined_fig)
+
+ggplot2::ggsave(
+  filename = "Papers/Mcat_Hflu_paper/Figures/Figure3_UMAP_Microbiota_Clusters_GWAS_QC_and_CLR.png",
+  plot     = combined_fig,
+  width    = fig_w,
+  height   = fig_h,
+  dpi      = 300,
+  bg       = "white"
+)
+```
+
+```{r figS0_cluster_composition_by_country, message=FALSE, warning=FALSE, fig.width=6.2, fig.height=4.4}
+library(ggplot2)
+
+tab     <- table(cluster_country_df[["Cluster"]], cluster_country_df[["Country"]])
+chisq_d <- stats::chisq.test(tab)
+pct     <- 100 * sweep(tab, 2, colSums(tab), "/")
+
+d_df <- as.data.frame(as.table(pct), stringsAsFactors = FALSE)
+colnames(d_df) <- c("Cluster", "Country", "Pct")
+d_df[["Country"]] <- factor(
+  d_df[["Country"]],
+  levels = c("Cambodia", "Thailand"),
+  labels = c("Cambodia", "Thailand")
+)
+
+pSupp_country <- ggplot(d_df, aes(x = Cluster, y = Pct, fill = Country)) +
+  geom_col(position = position_dodge(width = 0.86), width = 0.56,
+           color = "white", linewidth = 0.25) +
+  geom_text(aes(label = sprintf("%.0f%%", Pct)),
+            position = position_dodge(width = 0.86), vjust = -0.4,
+            size = 2.8, fontface = "bold", color = "#1E293B", check_overlap = TRUE) +
+  scale_fill_manual(values = c("#1E293B", "#94A3B8"), name = NULL) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.16))) +
+  annotate("text", x = Inf, y = Inf, hjust = 1.02, vjust = 1.6, size = 3.2, color = "#334155",
+           label = sprintf("Chi-square = %.0f, df = %d, p = %.0e",
+                           chisq_d[["statistic"]], chisq_d[["parameter"]], chisq_d[["p.value"]])) +
+  labs(x = "Microbiota Cluster", y = "% of samples in country") +
+  theme_classic(base_size = 11) +
+  theme(
+    axis.title.x    = element_text(face = "bold", size = 11, margin = margin(t = 4)),
+    axis.title.y    = element_text(face = "bold", size = 11, margin = margin(r = 3)),
+    axis.text.x     = element_text(color = "black", size = 10, face = "bold"),
+    axis.text.y     = element_text(color = "black", size = 10),
+    legend.position = "top",
+    legend.margin   = margin(0, 0, 0, 0),
+    legend.text     = element_text(size = 9.5, face = "bold"),
+    plot.margin     = margin(t = 12, r = 8, b = 6, l = 8)
+  )
+
+print(pSupp_country)
+
+ggplot2::ggsave("Papers/Mcat_Hflu_paper/Figures/Figure_Supp1_Cluster_Composition_By_Country.png", pSupp_country, width = 6.2, height = 4.4, dpi = 300, bg = "white")
+```
+
+
+
+#### Gwas analysis
+
+
+## Genome assembly using SPAdes
+
+Metagenomic samples enriched for *Moraxella catarrhalis* were assembled using SPAdes prior to downstream comparative genomics and GWAS analysis.
+
+```bash
+spades.py \
+  --careful \
+  -1 sample_R1.fastq.gz \
+  -2 sample_R2.fastq.gz \
+  -o spades_output/
+```
+
+# Kraken2 filtering of *Moraxella catarrhalis* contigs
+
+To minimise contamination from mixed metagenomic assemblies, contigs assigned to *Moraxella catarrhalis* were extracted using Kraken2 classification and SeqKit filtering.
+
+```bash
+#!/bin/bash
+
+module load kraken2/2.1.2
+module load seqkit/v2.9.0
+
+SPADES_DIR="spades_mcat_only"
+OUTDIR="spades_mcat_kraken_filtered"
+
+THREADS=8
+TAXID=480
+
+for f in "$SPADES_DIR"/*.fasta
+do
+
+    sample=$(basename "$f" .fasta)
+
+    kraken2 \
+        --db k2_standard_08gb \
+        --threads "$THREADS" \
+        --report "$OUTDIR/${sample}.report" \
+        --output "$OUTDIR/${sample}.kraken.out" \
+        "$f"
+
+    awk -v tax="$TAXID" \
+      '$3==tax {print $2}' \
+      "$OUTDIR/${sample}.kraken.out" \
+      > "$OUTDIR/${sample}.mcat.ids"
+
+    seqkit grep \
+      -f "$OUTDIR/${sample}.mcat.ids" \
+      "$f" \
+      > "$OUTDIR/${sample}.Mcat.fasta"
+
+done
+```
+
+Only contigs classified as *Moraxella catarrhalis* were retained for downstream unitig-based GWAS analysis.
+
+# Unitig calling
+
+Unitigs were generated from filtered *Moraxella catarrhalis* assemblies using `unitig-caller`.
+
+```bash
+#!/bin/bash
+
+module load unitig-caller/1.3.0
+
+unitig-caller \
+    --call \
+    --refs Mcat_clean_list.txt \
+    --pyseer \
+    --out unitig_mcat \
+    --kmer 31 \
+    --threads 8
+```
+
+Unitig presence–absence matrices were generated for Pyseer-compatible bacterial GWAS analysis.
+
+# Mash distance matrix generation
+
+Pairwise Mash distances were calculated to estimate genome similarity between *Moraxella catarrhalis* isolates.
+
+```bash
+#!/bin/bash
+
+module load mash/2.1.1
+
+find spades_mcat_kraken_filtered \
+  -name "*.Mcat.fasta" \
+  > assemblies.txt
+
+mash sketch \
+    -p 16 \
+    -l assemblies.txt
+
+mash dist \
+    assemblies.txt.msh \
+    assemblies.txt.msh \
+    > mcat_mash_square.tsv
+```
+
+# Convert Mash distances into kinship matrix
+
+```{r}
+
+mash <- fread(
+  "GWAS_analysis/Mcat_results/mcat_mash_distances.clean.tsv",
+  header = FALSE
+)
+
+colnames(mash) <- c(
+  "A",
+  "B",
+  "dist",
+  "pval",
+  "shared"
+)
+
+dist_mat <- acast(
+  mash,
+  A ~ B,
+  value.var = "dist"
+)
+
+dist_mat[is.na(dist_mat)] <- 0
+
+dist_mat <- (
+  dist_mat +
+  t(dist_mat)
+) / 2
+
+diag(dist_mat) <- 0
+
+kinship <- 1 - dist_mat
+
+write.table(
+  kinship,
+  "GWAS_analysis/Mcat_results/mcat_mash_kinship_matrix.tsv",
+  sep = "\t",
+  quote = FALSE
+)
+```
+
+Mash distances were converted into a kinship matrix to account for bacterial population structure during GWAS analysis.
+
+# Pyseer GWAS analysis
+
+A linear mixed-model GWAS was performed using Pyseer with the Mash kinship matrix and unitig presence–absence data.
+
+```bash
+#!/bin/bash
+
+module load pyseer/1.4.0
+
+pyseer \
+  --phenotypes Mcat_phenotype_pyseer.txt \
+  --kmers unitig_mcat_fixed.pyseer.gz \
+  --similarity mcat_mash_kinship_matrix.tsv \
+  --lmm \
+  --min-af 0.01 \
+  --cpu 8 \
+  > mcat_pyseer_unitig_results_update.txt
+```
+
+Significant unitigs associated with *M. catarrhalis* co-colonisation phenotypes were identified using a linear mixed-model framework controlling for genomic relatedness.
+
+# Extract significant unitigs
+
+```bash
+awk '$4 < 1e-10 {print $1}' \
+mcat_pyseer_unitig_results_update.txt \
+> significant_kmers.txt
+```
+
+Significant unitigs were subsequently annotated and visualised using downstream R analyses and Manhattan plots.
+
+
+
+```{r export_pyseer_covariates, message=FALSE, warning=FALSE}
+library(dplyr)
+
+dir.create("GWAS_analysis/pyseer_covariates", recursive = TRUE, showWarnings = FALSE)
+
+tot_reads <- rowSums(
+  Mixed_bacteria_samples_cluster %>%
+    dplyr::select(-npg_run_id, -Country, -Description, -Cluster)
+)
+
+Mcat_samples_GWAS_country <- Mixed_bacteria_samples_cluster %>%
+  dplyr::filter(Cluster %in% c(2, 4), (`Moraxella catarrhalis` / tot_reads) >= 0.50) %>%
+  dplyr::distinct(sample = npg_run_id, Country)
+
+Hflu_samples_GWAS_country <- Mixed_bacteria_samples_cluster %>%
+  dplyr::filter(Cluster %in% c(3, 4), (`Haemophilus influenzae` / tot_reads) >= 0.50) %>%
+  dplyr::distinct(sample = npg_run_id, Country)
+
+# 1. M. catarrhalis covariates (log10 target reads per sample)
+mcat_cov_all <- Mixed_bacteria_samples_cluster %>%
+  dplyr::filter(npg_run_id %in% Mcat_samples_GWAS_country[["sample"]]) %>%
+  dplyr::transmute(
+    sample = npg_run_id,
+    log10_mcat_reads = round(log10(`Moraxella catarrhalis` + 1), 4)
+  ) %>%
+  dplyr::distinct(sample, .keep_all = TRUE)
+
+write.table(mcat_cov_all, "GWAS_analysis/pyseer_covariates/Mcat_pooled_covariates.txt", sep = "\t", row.names = FALSE, quote = FALSE)
+
+for (ctry in c("Cambodia", "Thailand")) {
+  ids <- Mcat_samples_GWAS_country %>% dplyr::filter(Country == ctry) %>% dplyr::pull(sample)
+  sub_cov <- mcat_cov_all %>% dplyr::filter(sample %in% ids)
+  write.table(sub_cov, sprintf("GWAS_analysis/pyseer_covariates/Mcat_%s_covariates.txt", ctry), sep = "\t", row.names = FALSE, quote = FALSE)
+}
+
+# 2. H. influenzae covariates (log10 target reads per sample)
+hinf_cov_all <- Mixed_bacteria_samples_cluster %>%
+  dplyr::filter(npg_run_id %in% Hflu_samples_GWAS_country[["sample"]]) %>%
+  dplyr::transmute(
+    sample = npg_run_id,
+    log10_hinf_reads = round(log10(`Haemophilus influenzae` + 1), 4)
+  ) %>%
+  dplyr::distinct(sample, .keep_all = TRUE)
+
+write.table(hinf_cov_all, "GWAS_analysis/pyseer_covariates/Hinf_pooled_covariates.txt", sep = "\t", row.names = FALSE, quote = FALSE)
+
+for (ctry in c("Cambodia", "Thailand")) {
+  ids <- Hflu_samples_GWAS_country %>% dplyr::filter(Country == ctry) %>% dplyr::pull(sample)
+  sub_cov <- hinf_cov_all %>% dplyr::filter(sample %in% ids)
+  write.table(sub_cov, sprintf("GWAS_analysis/pyseer_covariates/Hinf_%s_covariates.txt", ctry), sep = "\t", row.names = FALSE, quote = FALSE)
+}
+
+list.files("GWAS_analysis/pyseer_covariates")
+```
+
+
+
+```{r check_cov_adjusted_gwas, message=FALSE, warning=FALSE}
+library(dplyr)
+library(readr)
+
+# 1. Load genome-wide significance thresholds for BOTH GWAS datasets
+meta_thresh_tbl <- readr::read_tsv(
+  "GWAS_analysis/GWAS_PanGenome_Significance_Thresholds.tsv",
+  show_col_types = FALSE
+)
+
+single_thresh_tbl <- readr::read_tsv(
+  "GWAS_analysis/mcat_single_SR_SS_gwas/clean_results/Clean_Mcat_single_SR_SS_PanGenome_Significance_Thresholds.tsv",
+  show_col_types = FALSE
+)
+
+gwas_thresh_tbl <- dplyr::bind_rows(
+  meta_thresh_tbl   %>% dplyr::mutate(GWAS_Type = "Metagenomic"),
+  single_thresh_tbl %>% dplyr::mutate(GWAS_Type = "Single-Colony SR vs. SS")
+)
+
+thr <- setNames(gwas_thresh_tbl[["Pattern_GW_Log10"]], gwas_thresh_tbl[["Cohort"]])
+
+# 2. Unified parser for both Metagenomic and Single-Colony pyseer annotated outputs
+parse_cov_run <- function(path, gwas_type, species, cohort, ref_chrom, beta_sign = -1) {
+  raw <- read.delim(path, header = FALSE, sep = "\t", stringsAsFactors = FALSE, fill = TRUE)
+  has_notes_col <- ncol(raw) >= 9 && any(grepl(":", raw[["V9"]]))
+
+  df <- raw %>%
+    dplyr::mutate(
+      notes      = if (has_notes_col) V8 else "",
+      annotation = if (has_notes_col) ifelse(grepl(":", V9), V9, ifelse(grepl(":", V8), V8, "")) else V8
+    ) %>%
+    dplyr::filter(!grepl("bad-chisq", notes), annotation != "") %>%
+    dplyr::transmute(
+      GWAS_Type = gwas_type,
+      Species   = species,
+      Cohort    = cohort,
+      variant   = V1,
+      af        = as.numeric(V2),
+      filter_p  = as.numeric(V3),
+      lrt_p     = as.numeric(V4),
+      beta      = beta_sign * as.numeric(V5),
+      se        = as.numeric(V6),
+      first_hit = sub(",.*", "", annotation),
+      chrom     = sub(":.*", "", first_hit),
+      pos_mb    = as.numeric(sub(".*:(\\d+)-.*", "\\1", first_hit)) / 1e6,
+      logp      = pmin(-log10(lrt_p), 30),
+      raw_gene  = sub("^cds-", "", sub(".*;", "", first_hit)),
+      gene      = dplyr::case_when(
+        raw_gene == "WP_038440277.1" ~ "S6 peptidase (iga/hap)",
+        raw_gene == "WP_005689023.1" ~ "plsC",
+        raw_gene == ""               ~ "intergenic",
+        TRUE                         ~ raw_gene
+      )
+    ) %>%
+    dplyr::filter(!is.na(pos_mb), !is.na(lrt_p), chrom == ref_chrom)
+
+  p_all  <- df[["lrt_p"]][df[["lrt_p"]] > 0 & df[["lrt_p"]] < 1]
+  lambda <- stats::median(stats::qchisq(1 - p_all, df = 1), na.rm = TRUE) / stats::qchisq(0.5, df = 1)
+  attr(df, "lambda") <- lambda
+  attr(df, "p_all")  <- p_all
+  df
+}
+
+# 3. Parse Metagenomic GWAS runs (beta_sign = -1 preserves your original sign convention)
+mcat_pool_cov <- parse_cov_run("GWAS_analysis/rerun_cov/Mcat_pooled_cov_annotated.txt",   "Metagenomic", "M. catarrhalis", "Pooled",   "CP002005.1",    beta_sign = -1)
+mcat_cam_cov  <- parse_cov_run("GWAS_analysis/rerun_cov/Mcat_Cambodia_cov_annotated.txt", "Metagenomic", "M. catarrhalis", "Cambodia", "CP002005.1",    beta_sign = -1)
+mcat_tha_cov  <- parse_cov_run("GWAS_analysis/rerun_cov/Mcat_Thailand_cov_annotated.txt", "Metagenomic", "M. catarrhalis", "Thailand", "CP002005.1",    beta_sign = -1)
+
+hinf_pool_cov <- parse_cov_run("GWAS_analysis/rerun_cov/Hinf_pooled_cov_annotated.txt",   "Metagenomic", "H. influenzae",  "Pooled",   "NZ_CP085952.1", beta_sign = -1)
+hinf_cam_cov  <- parse_cov_run("GWAS_analysis/rerun_cov/Hinf_Cambodia_cov_annotated.txt", "Metagenomic", "H. influenzae",  "Cambodia", "NZ_CP085952.1", beta_sign = -1)
+hinf_tha_cov  <- parse_cov_run("GWAS_analysis/rerun_cov/Hinf_Thailand_cov_annotated.txt", "Metagenomic", "H. influenzae",  "Thailand", "NZ_CP085952.1", beta_sign = -1)
+
+# 4. Parse Kraken2-Cleaned Single-Colony SR vs. SS GWAS runs (beta_sign = +1: + = SR, - = SS)
+sdir <- "GWAS_analysis/mcat_single_SR_SS_gwas/clean_results"
+single_bal_cov  <- parse_cov_run(file.path(sdir, "Clean_Mcat_single_SR_SS_Balanced1to1_cov_annotated.txt"), "Single-Colony SR vs. SS", "M. catarrhalis", "Balanced1to1", "CP002005.1", beta_sign = 1)
+single_pool_cov <- parse_cov_run(file.path(sdir, "Clean_Mcat_single_SR_SS_Pooled_cov_annotated.txt"),       "Single-Colony SR vs. SS", "M. catarrhalis", "Pooled",       "CP002005.1", beta_sign = 1)
+single_cam_cov  <- parse_cov_run(file.path(sdir, "Clean_Mcat_single_SR_SS_Cambodia_cov_annotated.txt"),     "Single-Colony SR vs. SS", "M. catarrhalis", "Cambodia",     "CP002005.1", beta_sign = 1)
+single_tha_cov  <- parse_cov_run(file.path(sdir, "Clean_Mcat_single_SR_SS_Thailand_cov_annotated.txt"),     "Single-Colony SR vs. SS", "M. catarrhalis", "Thailand",     "CP002005.1", beta_sign = 1)
+
+# 5. Unified list of all 10 GWAS cohorts
+cov_runs <- list(
+  Mcat_Pooled                    = mcat_pool_cov,
+  Mcat_Cambodia                  = mcat_cam_cov,
+  Mcat_Thailand                  = mcat_tha_cov,
+  Hinf_Pooled                    = hinf_pool_cov,
+  Hinf_Cambodia                  = hinf_cam_cov,
+  Hinf_Thailand                  = hinf_tha_cov,
+  Clean_Mcat_single_Balanced1to1 = single_bal_cov,
+  Clean_Mcat_single_Pooled       = single_pool_cov,
+  Clean_Mcat_single_Cambodia     = single_cam_cov,
+  Clean_Mcat_single_Thailand     = single_tha_cov
+)
+
+# 6. Genomic inflation (lambda) & hit counts across all 10 runs
+cov_lambda_tbl <- dplyr::bind_rows(lapply(names(cov_runs), function(nm) {
+  d <- cov_runs[[nm]]
+  data.frame(
+    Cohort    = nm,
+    GWAS_Type = d[["GWAS_Type"]][1],
+    Species   = d[["Species"]][1],
+    Site      = d[["Cohort"]][1],
+    N_Mapped  = nrow(d),
+    Lambda    = round(attr(d, "lambda"), 3),
+    GW_Log10  = round(thr[[nm]], 2),
+    Sig_GW    = sum(d[["logp"]] >= thr[[nm]]),
+    Sig_1e5   = sum(d[["logp"]] >= 5)
+  )
+}))
+print(cov_lambda_tbl)
+
+# 7. Gene-level peak summary table across all 10 runs
+cov_top_tbl <- dplyr::bind_rows(cov_runs) %>%
+  dplyr::filter(logp >= 5) %>%
+  dplyr::group_by(GWAS_Type, Species, Cohort, gene) %>%
+  dplyr::summarise(
+    N_Sig        = dplyr::n(),
+    Peak_NegLogP = round(max(logp), 2),
+    Best_Beta    = round(beta[which.max(logp)], 3),
+    Best_SE      = round(se[which.max(logp)], 3),
+    .groups      = "drop"
+  ) %>%
+  dplyr::arrange(GWAS_Type, Species, Cohort, dplyr::desc(Peak_NegLogP))
+
+print(cov_top_tbl, n = 60)
+```
+
+
+```{r fig4_part1_panelsA_to_G, message=FALSE, warning=FALSE}
+# ==============================================================================
+# 1. Panel A: Target-species read proportion by group (50% threshold, built from data)
+# ==============================================================================
+tot_reads_all <- rowSums(
+  Mixed_bacteria_samples_cluster %>%
+    dplyr::select(-npg_run_id, -Country, -Description, -Cluster)
+)
+
+prop_check_df <- dplyr::bind_rows(
+  Mixed_bacteria_samples_cluster %>%
+    dplyr::mutate(Total_Reads = tot_reads_all) %>%
+    dplyr::filter(Cluster %in% c(2, 4)) %>%
+    dplyr::transmute(
+      Group       = ifelse(Cluster == 2, "Mcat\nC2", "Mcat\nC4"),
+      Target_Prop = (`Moraxella catarrhalis` / Total_Reads) * 100,
+      Included    = Target_Prop >= 50
+    ),
+  Mixed_bacteria_samples_cluster %>%
+    dplyr::mutate(Total_Reads = tot_reads_all) %>%
+    dplyr::filter(Cluster %in% c(3, 4)) %>%
+    dplyr::transmute(
+      Group       = ifelse(Cluster == 3, "Hinf\nC3", "Hinf\nC4"),
+      Target_Prop = (`Haemophilus influenzae` / Total_Reads) * 100,
+      Included    = Target_Prop >= 50
+    )
+) %>%
+  dplyr::mutate(Group = factor(Group, levels = c("Mcat\nC2", "Mcat\nC4", "Hinf\nC3", "Hinf\nC4")))
+
+group_counts_a <- prop_check_df %>%
+  dplyr::group_by(Group) %>%
+  dplyr::summarise(Label = sprintf("%d/%d", sum(Included), dplyr::n()), .groups = "drop")
+
+set.seed(42)
+pA_sized <- ggplot(prop_check_df, aes(x = Group, y = Target_Prop)) +
+  geom_violin(fill = "#E2E8F0", color = NA, alpha = 0.7, scale = "width") +
+  geom_jitter(aes(color = Included), width = 0.18, size = 0.9, alpha = 0.65) +
+  geom_hline(yintercept = 50, linetype = "dashed", color = "#B91C1C", linewidth = 0.55) +
+  geom_text(data = group_counts_a, aes(x = Group, y = 106, label = Label),
+            inherit.aes = FALSE, size = 2.7, fontface = "bold", color = "#1E293B") +
+  scale_color_manual(values = c("TRUE" = "#0F766E", "FALSE" = "#94A3B8"),
+                     labels = c("TRUE" = ">= 50% (GWAS)", "FALSE" = "< 50% (excluded)"), name = NULL) +
+  scale_y_continuous(limits = c(0, 114), breaks = c(0, 25, 50, 75, 100)) +
+  labs(x = NULL, y = "Target species reads (%)") +
+  theme_classic(base_size = 10) +
+  theme(axis.title.y    = element_text(face = "bold", size = 11.0, margin = margin(r = 3)),
+        axis.text       = element_text(color = "black", size = 10.5),
+        axis.text.x     = element_text(face = "bold"),
+        legend.position = "bottom",
+        legend.text     = element_text(size = 9.5, face = "bold"),
+        legend.key.size = unit(0.28, "cm"),
+        legend.margin   = margin(t = -4, b = 0),
+        plot.margin     = margin(t = 14, r = 6, b = 4, l = 6))
+
+# ==============================================================================
+# 2. Panels B-G: Depth-adjusted Manhattan plots with pan-genome thresholds
+# ==============================================================================
+gwas_thresh_tbl <- readr::read_tsv("GWAS_analysis/GWAS_PanGenome_Significance_Thresholds.tsv", show_col_types = FALSE)
+thr <- setNames(gwas_thresh_tbl[["Pattern_GW_Log10"]], gwas_thresh_tbl[["Cohort"]])
+
+y_max_mcat <- max(c(mcat_pool_cov[["logp"]], mcat_cam_cov[["logp"]], mcat_tha_cov[["logp"]], thr[c("Mcat_Pooled", "Mcat_Cambodia", "Mcat_Thailand")] + 0.8), na.rm = TRUE) * 1.06
+y_max_hinf <- max(c(hinf_pool_cov[["logp"]], hinf_cam_cov[["logp"]], hinf_tha_cov[["logp"]], thr[c("Hinf_Pooled", "Hinf_Cambodia", "Hinf_Thailand")] + 0.8), na.rm = TRUE) * 1.06
+
+plot_manhattan_panel <- function(df, targets, col_map, bonf_line, ymax, title_expr,
+                                 show_x = FALSE, show_legend = FALSE) {
+  df_plot <- df %>% dplyr::mutate(Highlight = ifelse(gene %in% targets, gene, "other"))
+  x_max   <- max(df_plot[["pos_mb"]], na.rm = TRUE)
+
+  p_val <- 10^(-bonf_line)
+  expo  <- floor(log10(p_val))
+  mant  <- round(p_val / (10^expo), 2)
+  p_lbl <- as.expression(bquote(italic(p) == .(sprintf("%.2f", mant)) %*% 10^.(expo)))
+
+  ggplot(df_plot, aes(x = pos_mb, y = logp)) +
+    geom_point(data = subset(df_plot, Highlight == "other"), color = "#CBD5E1", size = 0.6, alpha = 0.55) +
+    geom_point(data = subset(df_plot, Highlight != "other"), aes(color = Highlight), size = 1.5, alpha = 0.9) +
+    geom_hline(yintercept = bonf_line, linetype = "dashed", color = "#0F172A", linewidth = 0.5) +
+    annotate("text", x = x_max * 1.24, y = bonf_line + (ymax * 0.03),
+             label = p_lbl, hjust = 1, vjust = 0, size = 2.6, color = "#0F172A") +
+    scale_color_manual(values = col_map, name = NULL, drop = FALSE) +
+    scale_x_continuous(expand = expansion(mult = c(0.02, 0.25))) +
+    scale_y_continuous(limits = c(0, ymax), expand = c(0, 0)) +
+    labs(
+      title = title_expr,
+      x     = if (show_x) "Genome position (Mb)" else NULL,
+      y     = expression(bold(-log[10](italic(p))))
+    ) +
+    theme_classic(base_size = 11) +
+    theme(plot.title = element_text(size = 10.2, face = "bold", hjust = 0, margin = margin(b = 2)),
+          axis.title.x = element_text(face = "bold", size = 11.0, margin = margin(t = 2)),
+          axis.title.y = element_text(face = "bold", size = 11.0, margin = margin(r = 2)),
+          axis.text = element_text(color = "black", size = 10.5),
+          legend.position = if (show_legend) "bottom" else "none",
+          legend.text = element_text(size = 9.5, face = "italic"),
+          legend.key.size = unit(0.26, "cm"),
+          legend.margin = margin(t = -3, b = 0),
+          plot.margin = margin(t = 12, r = 6, b = 3, l = 6))
+}
+
+mcat_targets <- c("uspA2H", "uspA1", "mid", "afeD", "fadH", "thrS")
+mcat_cols <- c("uspA2H" = "#D55E00", "uspA1" = "#E69F00", "mid" = "#0072B2",
+               "afeD" = "#009E73", "fadH" = "#CC79A7", "thrS" = "#56B4E9", "other" = "#CBD5E1")
+
+pB_mcat_pool <- plot_manhattan_panel(
+  mcat_pool_cov, mcat_targets, mcat_cols, thr[["Mcat_Pooled"]], y_max_mcat,
+  expression(bold(italic("M. catarrhalis") * ": Pooled (exploratory; " * lambda * " = 2.63)"))
+)
+pC_mcat_cam <- plot_manhattan_panel(
+  mcat_cam_cov, mcat_targets, mcat_cols, thr[["Mcat_Cambodia"]], y_max_mcat,
+  expression(bold(italic("M. catarrhalis") * ": Cambodia (exploratory; " * lambda * " = 1.85)"))
+)
+pD_mcat_tha <- plot_manhattan_panel(
+  mcat_tha_cov, mcat_targets, mcat_cols, thr[["Mcat_Thailand"]], y_max_mcat,
+  expression(bold(italic("M. catarrhalis") * ": Thailand (" * lambda * " = 1.09)")),
+  show_x = TRUE, show_legend = TRUE
+)
+
+hinf_targets <- c("S6 peptidase (iga/hap)", "purK", "licD", "rfaD", "lsgC", "typA", "plsC")
+hinf_cols <- c(
+  "S6 peptidase (iga/hap)" = "#7C3AED",
+  "purK"                   = "#0D9488",
+  "licD"                   = "#DC2626",
+  "rfaD"                   = "#0891B2",
+  "lsgC"                   = "#DB2777",
+  "typA"                   = "#D97706",
+  "plsC"                   = "#1D4ED8",
+  "other"                  = "#CBD5E1"
+)
+
+pE_hinf_pool <- plot_manhattan_panel(
+  hinf_pool_cov, hinf_targets, hinf_cols, thr[["Hinf_Pooled"]], y_max_hinf,
+  expression(bold(italic("H. influenzae") * ": Pooled (" * lambda * " = 0.85)"))
+)
+pF_hinf_cam <- plot_manhattan_panel(
+  hinf_cam_cov, hinf_targets, hinf_cols, thr[["Hinf_Cambodia"]], y_max_hinf,
+  expression(bold(italic("H. influenzae") * ": Cambodia (" * lambda * " = 0.87)"))
+)
+pG_hinf_tha <- plot_manhattan_panel(
+  hinf_tha_cov, hinf_targets, hinf_cols, thr[["Hinf_Thailand"]], y_max_hinf,
+  expression(bold(italic("H. influenzae") * ": Thailand (" * lambda * " = 0.87)")),
+  show_x = TRUE, show_legend = TRUE
+)
+```
+
+```{r fig4_mcat_single_vs_meta, message=FALSE, warning=FALSE, fig.width=12.4, fig.height=8.8}
+library(dplyr)
+library(ggplot2)
+library(cowplot)
+
+# Load genome-wide significance thresholds for BOTH Metagenomic and Single-Colony GWAS
+meta_thresh_tbl <- readr::read_tsv(
+  "GWAS_analysis/GWAS_PanGenome_Significance_Thresholds.tsv",
+  show_col_types = FALSE
+)
+
+single_thresh_tbl <- readr::read_tsv(
+  "GWAS_analysis/mcat_single_SR_SS_gwas/clean_results/Clean_Mcat_single_SR_SS_PanGenome_Significance_Thresholds.tsv",
+  show_col_types = FALSE
+)
+
+gwas_thresh_tbl <- dplyr::bind_rows(meta_thresh_tbl, single_thresh_tbl)
+thr <- setNames(gwas_thresh_tbl[["Pattern_GW_Log10"]], gwas_thresh_tbl[["Cohort"]])
+
+# ==============================================================================
+# 1. Shared Manhattan Panel Helper
+# ==============================================================================
+plot_manhattan_panel <- function(df, targets, col_map, bonf_line, ymax, title_expr,
+                                 show_x = FALSE, show_legend = FALSE) {
+  df_plot <- df %>% dplyr::mutate(Highlight = ifelse(gene %in% targets, gene, "other"))
+  x_max   <- max(df_plot[["pos_mb"]], na.rm = TRUE)
+
+  p_val <- 10^(-bonf_line)
+  expo  <- floor(log10(p_val))
+  mant  <- round(p_val / (10^expo), 2)
+  p_lbl <- as.expression(bquote(italic(p) == .(sprintf("%.2f", mant)) %*% 10^.(expo)))
+
+  ggplot(df_plot, aes(x = pos_mb, y = logp)) +
+    geom_point(data = subset(df_plot, Highlight == "other"), color = "#CBD5E1", size = 0.6, alpha = 0.55) +
+    geom_point(data = subset(df_plot, Highlight != "other"), aes(color = Highlight), size = 1.5, alpha = 0.9) +
+    geom_hline(yintercept = bonf_line, linetype = "dashed", color = "#0F172A", linewidth = 0.5) +
+    annotate("label", x = x_max * 1.01, y = bonf_line + (ymax * 0.03),
+             label = p_lbl, hjust = 1, vjust = 0, size = 2.5, color = "#0F172A",
+             fill = scales::alpha("white", 0.85), label.size = 0, label.padding = unit(0.1, "lines")) +
+    scale_color_manual(values = col_map, name = NULL, drop = FALSE) +
+    scale_x_continuous(limits = c(0, x_max * 1.02), breaks = c(0, 0.5, 1.0, 1.5, 1.9), expand = c(0.01, 0)) +
+    scale_y_continuous(limits = c(0, ymax), expand = c(0, 0)) +
+    labs(
+      title = title_expr,
+      x     = if (show_x) "Genome position (Mb)" else NULL,
+      y     = expression(bold(-log[10](italic(p))))
+    ) +
+    theme_classic(base_size = 11) +
+    theme(
+      plot.title      = element_text(size = 9.8, face = "bold", hjust = 0, margin = margin(b = 2)),
+      axis.title.x    = element_text(face = "bold", size = 11.0, margin = margin(t = 2)),
+      axis.title.y    = element_text(face = "bold", size = 11.0, margin = margin(r = 2)),
+      axis.text       = element_text(color = "black", size = 10.5),
+      legend.position = if (show_legend) "bottom" else "none",
+      legend.text     = element_text(size = 9.2, face = "italic"),
+      legend.key.size = unit(0.26, "cm"),
+      legend.margin   = margin(t = -3, b = 0),
+      plot.margin     = margin(t = 12, r = 6, b = 3, l = 6)
+    )
+}
+
+# ==============================================================================
+# 2. Left Column (A, B, C): Single-Infection Serum Resistance (SR vs. SS) GWAS
+# ==============================================================================
+mcat_single_targets <- c("uspA2H", "uspA1", "mid", "ompCD", "copB", "mcaP", "murF")
+mcat_single_cols <- c(
+  "uspA2H" = "#D55E00", "uspA1" = "#E69F00", "mid" = "#0072B2",
+  "ompCD"  = "#0F766E", "copB"  = "#7C3AED", "mcaP" = "#DC2626",
+  "murF"   = "#0891B2", "other" = "#CBD5E1"
+)
+
+single_cohorts <- c("Clean_Mcat_single_Pooled", "Clean_Mcat_single_Cambodia", "Clean_Mcat_single_Thailand")
+
+y_max_single <- max(
+  c(single_pool_cov[["logp"]], single_cam_cov[["logp"]], single_tha_cov[["logp"]],
+    thr[single_cohorts] + 0.8),
+  na.rm = TRUE
+) * 1.06
+
+pA_single_pool <- plot_manhattan_panel(
+  single_pool_cov, mcat_single_targets, mcat_single_cols, thr[["Clean_Mcat_single_Pooled"]], y_max_single,
+  expression(bold("Single-infection " * italic("M. catarrhalis") * ": Pooled (485 SR vs. 59 SS; exploratory, " * lambda * " = 11.30)"))
+)
+pB_single_cam <- plot_manhattan_panel(
+  single_cam_cov, mcat_single_targets, mcat_single_cols, thr[["Clean_Mcat_single_Cambodia"]], y_max_single,
+  expression(bold("Single-infection " * italic("M. catarrhalis") * ": Cambodia (408 SR vs. 34 SS; exploratory, " * lambda * " = 10.84)"))
+)
+pC_single_tha <- plot_manhattan_panel(
+  single_tha_cov, mcat_single_targets, mcat_single_cols, thr[["Clean_Mcat_single_Thailand"]], y_max_single,
+  expression(bold("Single-infection " * italic("M. catarrhalis") * ": Thailand (77 SR vs. 25 SS; " * lambda * " = 4.32)")),
+  show_x = TRUE, show_legend = TRUE
+)
+
+# ==============================================================================
+# 3. Right Column (D, E, F): Metagenomic Co-Colonisation GWAS
+# ==============================================================================
+mcat_meta_targets <- c("uspA2H", "uspA1", "mid", "afeD", "fadH", "thrS")
+mcat_meta_cols <- c(
+  "uspA2H" = "#D55E00", "uspA1" = "#E69F00", "mid" = "#0072B2",
+  "afeD"   = "#009E73", "fadH"  = "#CC79A7", "thrS" = "#56B4E9", "other" = "#CBD5E1"
+)
+
+y_max_meta <- max(
+  c(mcat_pool_cov[["logp"]], mcat_cam_cov[["logp"]], mcat_tha_cov[["logp"]],
+    thr[c("Mcat_Pooled", "Mcat_Cambodia", "Mcat_Thailand")] + 0.8),
+  na.rm = TRUE
+) * 1.06
+
+pD_meta_pool <- plot_manhattan_panel(
+  mcat_pool_cov, mcat_meta_targets, mcat_meta_cols, thr[["Mcat_Pooled"]], y_max_meta,
+  expression(bold("Metagenomic " * italic("M. catarrhalis") * ": Pooled (137 Co-colonised vs. 504 Single; exploratory, " * lambda * " = 2.63)"))
+)
+pE_meta_cam <- plot_manhattan_panel(
+  mcat_cam_cov, mcat_meta_targets, mcat_meta_cols, thr[["Mcat_Cambodia"]], y_max_meta,
+  expression(bold("Metagenomic " * italic("M. catarrhalis") * ": Cambodia (107 Co-colonised vs. 267 Single; exploratory, " * lambda * " = 1.85)"))
+)
+pF_meta_tha <- plot_manhattan_panel(
+  mcat_tha_cov, mcat_meta_targets, mcat_meta_cols, thr[["Mcat_Thailand"]], y_max_meta,
+  expression(bold("Metagenomic " * italic("M. catarrhalis") * ": Thailand (30 Co-colonised vs. 237 Single; " * lambda * " = 1.09)")),
+  show_x = TRUE, show_legend = TRUE
+)
+
+# ==============================================================================
+# 4. Assemble and Export Figure 4 (A-C Single-Infection | D-F Metagenomic)
+# ==============================================================================
+left_single <- cowplot::plot_grid(
+  pA_single_pool, pB_single_cam, pC_single_tha,
+  labels = c("A", "B", "C"), label_size = 14, label_fontface = "bold",
+  ncol = 1, rel_heights = c(1, 1, 1.32)
+)
+
+right_meta <- cowplot::plot_grid(
+  pD_meta_pool, pE_meta_cam, pF_meta_tha,
+  labels = c("D", "E", "F"), label_size = 14, label_fontface = "bold",
+  ncol = 1, rel_heights = c(1, 1, 1.32)
+)
+
+fig4_combined <- cowplot::plot_grid(
+  left_single, right_meta,
+  nrow = 1, rel_widths = c(1, 1)
+)
+print(fig4_combined)
+
+ggplot2::ggsave("Papers/Mcat_Hflu_paper/Figures/Figure4_Mcat_SingleColony_and_Metagenomic_GWAS.png", fig4_combined, width = 12.4, height = 8.8, dpi = 300, bg = "white")
+```
+
+
+
+```{r figS2_gwas_qq_all_10_cohorts, message=FALSE, warning=FALSE, fig.width=12.4, fig.height=8.4}
+library(dplyr)
+library(ggplot2)
+library(cowplot)
+
+make_qq_df <- function(run_obj, prefix_label) {
+  p <- attr(run_obj, "p_all")
+  if (is.null(p)) {
+    p <- run_obj[["lrt_p"]][run_obj[["lrt_p"]] > 0 & run_obj[["lrt_p"]] < 1]
+  }
+  p   <- sort(p)
+  ch  <- run_obj[["Cohort"]][1]
+  lam <- attr(run_obj, "lambda")
+  if (is.null(lam)) {
+    lam <- stats::median(stats::qchisq(1 - p, df = 1), na.rm = TRUE) / stats::qchisq(0.5, df = 1)
+  }
+
+  df <- data.frame(
+    Facet_Label = sprintf("bold('%s — %s (' * lambda * ' = %.2f)')", prefix_label, ch, lam),
+    Expected    = -log10(stats::ppoints(length(p))),
+    Observed    = pmin(-log10(p), 30),
+    stringsAsFactors = FALSE
+  )
+  tail_df <- df %>% dplyr::filter(Expected >= 2.5)
+  body_df <- df %>% dplyr::filter(Expected < 2.5)
+  if (nrow(body_df) > 6000) {
+    body_df <- body_df[round(seq(1, nrow(body_df), length.out = 6000)), ]
+  }
+  dplyr::bind_rows(body_df, tail_df)
+}
+
+plot_qq_row <- function(df_row, ncol_grid, show_x = FALSE) {
+  df_row[["Facet_Label"]] <- factor(df_row[["Facet_Label"]], levels = unique(df_row[["Facet_Label"]]))
+  ggplot(df_row, aes(x = Expected, y = Observed)) +
+    geom_abline(intercept = 0, slope = 1, linetype = "dashed", color = "#DC2626", linewidth = 0.5) +
+    geom_point(size = 0.75, alpha = 0.65, color = "#1E293B") +
+    facet_wrap(~ Facet_Label, ncol = ncol_grid, scales = "free", labeller = label_parsed) +
+    labs(
+      x = if (show_x) expression(bold("Expected " * -log[10](italic(p)))) else NULL,
+      y = expression(bold("Observed " * -log[10](italic(p))))
+    ) +
+    theme_classic(base_size = 10) +
+    theme(
+      strip.background = element_rect(fill = "#e2e8f0", color = "#cbd5e1", linewidth = 0.4),
+      strip.text       = element_text(size = 8.6, color = "black"),
+      axis.title       = element_text(face = "bold", size = 9.8),
+      axis.text        = element_text(color = "black", size = 9.2),
+      plot.margin      = margin(t = 8, r = 6, b = 4, l = 6)
+    )
+}
+
+# Row 1: Single-Colony M. catarrhalis (4 cohorts)
+qq_row1_df <- dplyr::bind_rows(
+  make_qq_df(single_bal_cov,  "Single-colony Mcat"),
+  make_qq_df(single_pool_cov, "Single-colony Mcat"),
+  make_qq_df(single_cam_cov,  "Single-colony Mcat"),
+  make_qq_df(single_tha_cov,  "Single-colony Mcat")
+)
+pQQ_row1 <- plot_qq_row(qq_row1_df, ncol_grid = 4, show_x = FALSE)
+
+# Row 2: Metagenomic M. catarrhalis (3 cohorts)
+qq_row2_df <- dplyr::bind_rows(
+  make_qq_df(mcat_pool_cov, "Metagenomic Mcat"),
+  make_qq_df(mcat_cam_cov,  "Metagenomic Mcat"),
+  make_qq_df(mcat_tha_cov,  "Metagenomic Mcat")
+)
+pQQ_row2 <- plot_qq_row(qq_row2_df, ncol_grid = 3, show_x = FALSE)
+
+# Row 3: Metagenomic H. influenzae (3 cohorts)
+qq_row3_df <- dplyr::bind_rows(
+  make_qq_df(hinf_pool_cov, "Metagenomic Hinf"),
+  make_qq_df(hinf_cam_cov,  "Metagenomic Hinf"),
+  make_qq_df(hinf_tha_cov,  "Metagenomic Hinf")
+)
+pQQ_row3 <- plot_qq_row(qq_row3_df, ncol_grid = 3, show_x = TRUE)
+
+figS2_qq <- cowplot::plot_grid(
+  pQQ_row1, pQQ_row2, pQQ_row3,
+  labels = c("A", "B", "C"), label_size = 14, label_fontface = "bold",
+  ncol = 1, rel_heights = c(1, 1, 1.08)
+)
+print(figS2_qq)
+
+ggplot2::ggsave("Papers/Mcat_Hflu_paper/Figures/Figure_Supp2_GWAS_QQ_and_Lambda_All10.png", figS2_qq, width = 12.4, height = 8.4, dpi = 300, bg = "white")
+```
+
+```{r figS3_remaining_gwas_manhattans, message=FALSE, warning=FALSE, fig.width=12.2, fig.height=9.8}
+library(dplyr)
+library(ggplot2)
+library(cowplot)
+
+# ==============================================================================
+# 0. Self-Contained Thresholds, Helpers & Target Definitions
+# ==============================================================================
+# WITH THIS:
+meta_thresh_tbl <- readr::read_tsv(
+  "GWAS_analysis/GWAS_PanGenome_Significance_Thresholds.tsv",
+  show_col_types = FALSE
+)
+
+single_thresh_tbl <- readr::read_tsv(
+  "GWAS_analysis/mcat_single_SR_SS_gwas/clean_results/Clean_Mcat_single_SR_SS_PanGenome_Significance_Thresholds.tsv",
+  show_col_types = FALSE
+)
+
+gwas_thresh_tbl <- dplyr::bind_rows(meta_thresh_tbl, single_thresh_tbl)
+thr <- setNames(gwas_thresh_tbl[["Pattern_GW_Log10"]], gwas_thresh_tbl[["Cohort"]])
+
+
+plot_manhattan_panel <- function(df, targets, col_map, bonf_line, ymax, title_expr,
+                                 show_x = FALSE, show_legend = FALSE) {
+  df_plot <- df %>% dplyr::mutate(Highlight = ifelse(gene %in% targets, gene, "other"))
+  x_max   <- max(df_plot[["pos_mb"]], na.rm = TRUE)
+
+  p_val <- 10^(-bonf_line)
+  expo  <- floor(log10(p_val))
+  mant  <- round(p_val / (10^expo), 2)
+  p_lbl <- as.expression(bquote(italic(p) == .(sprintf("%.2f", mant)) %*% 10^.(expo)))
+
+  ggplot(df_plot, aes(x = pos_mb, y = logp)) +
+    geom_point(data = subset(df_plot, Highlight == "other"), color = "#CBD5E1", size = 0.6, alpha = 0.55) +
+    geom_point(data = subset(df_plot, Highlight != "other"), aes(color = Highlight), size = 1.5, alpha = 0.9) +
+    geom_hline(yintercept = bonf_line, linetype = "dashed", color = "#0F172A", linewidth = 0.5) +
+    annotate("text", x = x_max * 1.22, y = bonf_line + (ymax * 0.03),
+             label = p_lbl, hjust = 1, vjust = 0, size = 2.6, color = "#0F172A") +
+    scale_color_manual(values = col_map, name = NULL, drop = FALSE) +
+    scale_x_continuous(expand = expansion(mult = c(0.02, 0.25))) +
+    scale_y_continuous(limits = c(0, ymax), expand = c(0, 0)) +
+    labs(
+      title = title_expr,
+      x     = if (show_x) "Genome position (Mb)" else NULL,
+      y     = expression(bold(-log(italic(p))))
+    ) +
+    theme_classic(base_size = 11) +
+    theme(
+      plot.title      = element_text(size = 9.8, face = "bold", hjust = 0, margin = margin(b = 2)),
+      axis.title.x    = element_text(face = "bold", size = 11.0, margin = margin(t = 2)),
+      axis.title.y    = element_text(face = "bold", size = 11.0, margin = margin(r = 2)),
+      axis.text       = element_text(color = "black", size = 10.5),
+      legend.position = if (show_legend) "bottom" else "none",
+      legend.text     = element_text(size = 9.2, face = "italic"),
+      legend.key.size = unit(0.26, "cm"),
+      legend.margin   = margin(t = -3, b = 0),
+      plot.margin     = margin(t = 10, r = 6, b = 3, l = 6)
+    )
+}
+
+track_exact_lead_unitig <- function(d_pool, d_cam, d_tha, targets, strip_label) {
+  leads <- d_pool %>%
+    dplyr::filter(gene %in% targets) %>%
+    dplyr::group_by(gene) %>%
+    dplyr::slice_max(order_by = logp, n = 1, with_ties = FALSE) %>%
+    dplyr::ungroup()
+
+  pool_rows <- leads %>%
+    dplyr::transmute(
+      Panel = strip_label, Gene = gene, Cohort = "Pooled",
+      Beta = beta, CI_Low = beta - 1.96 * se, CI_High = beta + 1.96 * se
+    )
+
+  cam_rows <- d_cam %>%
+    dplyr::select(-gene) %>%
+    dplyr::inner_join(leads %>% dplyr::select(gene, variant), by = "variant") %>%
+    dplyr::transmute(
+      Panel = strip_label, Gene = gene, Cohort = "Cambodia",
+      Beta = beta, CI_Low = beta - 1.96 * se, CI_High = beta + 1.96 * se
+    )
+
+  tha_rows <- d_tha %>%
+    dplyr::select(-gene) %>%
+    dplyr::inner_join(leads %>% dplyr::select(gene, variant), by = "variant") %>%
+    dplyr::transmute(
+      Panel = strip_label, Gene = gene, Cohort = "Thailand",
+      Beta = beta, CI_Low = beta - 1.96 * se, CI_High = beta + 1.96 * se
+    )
+
+  dplyr::bind_rows(pool_rows, cam_rows, tha_rows)
+}
+
+mcat_single_targets <- c("uspA2H", "uspA1", "mid", "ompCD", "copB", "mcaP", "murF")
+mcat_single_cols <- c(
+  "uspA2H" = "#D55E00", "uspA1" = "#E69F00", "mid" = "#0072B2",
+  "ompCD"  = "#0F766E", "copB"  = "#7C3AED", "mcaP" = "#DC2626",
+  "murF"   = "#0891B2", "other" = "#CBD5E1"
+)
+
+# ==============================================================================
+# 1. Row 1 (Top): Country-Matched Balanced 1:1 Single-Colony M. catarrhalis (N = 118)
+# ==============================================================================
+bal_leads <- single_bal_cov %>%
+  dplyr::filter(gene %in% mcat_single_targets) %>%
+  dplyr::group_by(gene) %>%
+  dplyr::slice_max(order_by = logp, n = 1, with_ties = FALSE) %>%
+  dplyr::ungroup()
+
+pool_exact_for_bal <- single_pool_cov %>%
+  dplyr::select(-gene) %>%
+  dplyr::inner_join(bal_leads %>% dplyr::select(gene, variant), by = "variant")
+
+forest_bal_df <- dplyr::bind_rows(
+  bal_leads %>% dplyr::transmute(
+    Panel = "Balanced 1:1 sensitivity check (N = 118)",
+    Gene = gene, Cohort = "Balanced 1:1 (59 vs 59)",
+    Beta = beta, CI_Low = beta - 1.96 * se, CI_High = beta + 1.96 * se
+  ),
+  pool_exact_for_bal %>% dplyr::transmute(
+    Panel = "Balanced 1:1 sensitivity check (N = 118)",
+    Gene = gene, Cohort = "Pooled (485 vs 59)",
+    Beta = beta, CI_Low = beta - 1.96 * se, CI_High = beta + 1.96 * se
+  )
+) %>%
+  dplyr::mutate(
+    Cohort = factor(Cohort, levels = c("Balanced 1:1 (59 vs 59)", "Pooled (485 vs 59)")),
+    Gene   = factor(Gene,   levels = rev(mcat_single_targets))
+  )
+
+pS3_A_bal_forest <- ggplot(forest_bal_df, aes(x = Beta, y = Gene, color = Cohort, shape = Cohort)) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "#475569", linewidth = 0.5) +
+  geom_errorbarh(aes(xmin = CI_Low, xmax = CI_High),
+                 position = position_dodge(width = 0.6), height = 0.25, linewidth = 0.55) +
+  geom_point(position = position_dodge(width = 0.6), size = 2.2) +
+  scale_color_manual(
+    values = c("Balanced 1:1 (59 vs 59)" = "#0B3C49", "Pooled (485 vs 59)" = "#64748B"),
+    drop = FALSE, name = NULL
+  ) +
+  scale_shape_manual(values = c("Balanced 1:1 (59 vs 59)" = 16, "Pooled (485 vs 59)" = 17), drop = FALSE, name = NULL) +
+  facet_grid(Panel ~ .) +
+  labs(x = expression(bold("Seroresistant enrichment (" * beta * " ± 95% CI)")), y = NULL) +
+  theme_classic(base_size = 11) +
+  theme(
+    strip.background = element_rect(fill = "#e2e8f0", color = "#cbd5e1", linewidth = 0.4),
+    strip.text       = element_text(face = "bold", size = 10.0, color = "black"),
+    axis.title.x     = element_text(face = "bold", size = 10.5, margin = margin(t = 4)),
+    axis.text.y      = element_text(face = "bold.italic", color = "black", size = 10.0),
+    axis.text.x      = element_text(color = "black", size = 10.0),
+    legend.position  = "bottom",
+    legend.text      = element_text(size = 9.0, face = "bold"),
+    legend.key.size  = unit(0.28, "cm"),
+    legend.margin    = margin(t = -3, b = 0),
+    plot.margin      = margin(t = 12, r = 8, b = 4, l = 6)
+  )
+
+y_max_bal <- max(c(single_bal_cov[["logp"]], thr[["Clean_Mcat_single_Balanced1to1"]] + 0.8), na.rm = TRUE) * 1.06
+
+pS3_B_bal_manh <- plot_manhattan_panel(
+  single_bal_cov, mcat_single_targets, mcat_single_cols,
+  thr[["Clean_Mcat_single_Balanced1to1"]], y_max_bal,
+  expression(bold("Single-colony " * italic("M. catarrhalis") * ": Country-matched Balanced 1:1 (N = 118; " * lambda * " = 4.28)")),
+  show_x = TRUE, show_legend = TRUE
+)
+
+row1_s3 <- cowplot::plot_grid(
+  pS3_A_bal_forest, pS3_B_bal_manh,
+  labels = c("A", "B"), label_size = 14, label_fontface = "bold",
+  nrow = 1, rel_widths = c(0.95, 1.45)
+)
+
+# ==============================================================================
+# 2. Row 2 (Bottom): Metagenomic H. influenzae GWAS (Pooled, Cambodia, Thailand)
+# ==============================================================================
+hinf_targets <- c("S6 peptidase (iga/hap)", "purK", "licD", "rfaD", "lsgC", "typA", "plsC")
+hinf_cols <- c(
+  "S6 peptidase (iga/hap)" = "#7C3AED",
+  "purK"                   = "#0D9488",
+  "licD"                   = "#DC2626",
+  "rfaD"                   = "#0891B2",
+  "lsgC"                   = "#DB2777",
+  "typA"                   = "#D97706",
+  "plsC"                   = "#1D4ED8",
+  "other"                  = "#CBD5E1"
+)
+
+y_max_hinf <- max(
+  c(hinf_pool_cov[["logp"]], hinf_cam_cov[["logp"]], hinf_tha_cov[["logp"]],
+    thr[c("Hinf_Pooled", "Hinf_Cambodia", "Hinf_Thailand")] + 0.8),
+  na.rm = TRUE
+) * 1.06
+
+forest_hinf_df <- track_exact_lead_unitig(
+  hinf_pool_cov, hinf_cam_cov, hinf_tha_cov,
+  hinf_targets, "Metagenomic: H. influenzae"
+) %>%
+  dplyr::filter(!(Gene == "rfaD" & Cohort != "Pooled")) %>%
+  dplyr::mutate(
+    Gene_Label = ifelse(Gene == "rfaD", "rfaD (n=9, pooled)", Gene),
+    Cohort     = factor(Cohort, levels = c("Pooled", "Cambodia", "Thailand")),
+    Gene_Label = factor(
+      Gene_Label,
+      levels = rev(ifelse(hinf_targets == "rfaD", "rfaD (n=9, pooled)", hinf_targets))
+    )
+  )
+
+pS3_C_hinf_forest <- ggplot(forest_hinf_df, aes(x = Beta, y = Gene_Label, color = Cohort, shape = Cohort)) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "#475569", linewidth = 0.5) +
+  geom_errorbarh(aes(xmin = CI_Low, xmax = CI_High),
+                 position = position_dodge(width = 0.65), height = 0.25, linewidth = 0.55) +
+  geom_point(position = position_dodge(width = 0.65), size = 2.1) +
+  scale_color_manual(values = c("Pooled" = "#0B3C49", "Cambodia" = "#1E293B", "Thailand" = "#94A3B8"), drop = FALSE, name = NULL) +
+  scale_shape_manual(values = c("Pooled" = 16, "Cambodia" = 17, "Thailand" = 15), drop = FALSE, name = NULL) +
+  facet_grid(Panel ~ .) +
+  labs(x = expression(bold("Co-colonisation enrichment (" * beta * " ± 95% CI)")), y = NULL) +
+  theme_classic(base_size = 11) +
+  theme(
+    strip.background = element_rect(fill = "#e2e8f0", color = "#cbd5e1", linewidth = 0.4),
+strip.text       = element_text(face = "bold.italic", size = 10.0, color = "black"),
+axis.title.x     = element_text(face = "bold", size = 10.5, margin = margin(t = 4)),
+axis.text.y      = element_text(face = "bold.italic", color = "black", size = 10.0),
+axis.text.x      = element_text(color = "black", size = 10.0),
+legend.position  = "bottom",
+legend.text      = element_text(size = 9.2, face = "bold"),
+legend.key.size  = unit(0.28, "cm"),
+legend.margin    = margin(t = -3, b = 0),
+plot.margin      = margin(t = 12, r = 8, b = 4, l = 6)
+)
+pS3_D_hinf_pool <- plot_manhattan_panel(
+hinf_pool_cov, hinf_targets, hinf_cols, thr[["Hinf_Pooled"]], y_max_hinf,
+expression(bold("Metagenomic " * italic("H. influenzae") * ": Pooled (" * lambda * " = 0.85)"))
+)
+pS3_E_hinf_cam <- plot_manhattan_panel(
+hinf_cam_cov, hinf_targets, hinf_cols, thr[["Hinf_Cambodia"]], y_max_hinf,
+expression(bold("Metagenomic " * italic("H. influenzae") * ": Cambodia (" * lambda * " = 0.87)"))
+)
+pS3_F_hinf_tha <- plot_manhattan_panel(
+hinf_tha_cov, hinf_targets, hinf_cols, thr[["Hinf_Thailand"]], y_max_hinf,
+expression(bold("Metagenomic " * italic("H. influenzae") * ": Thailand (" * lambda * " = 0.87)")),
+show_x = TRUE, show_legend = TRUE
+)
+hinf_right <- cowplot::plot_grid(
+pS3_D_hinf_pool, pS3_E_hinf_cam, pS3_F_hinf_tha,
+labels = c("D", "E", "F"), label_size = 14, label_fontface = "bold",
+ncol = 1, rel_heights = c(1, 1, 1.32)
+)
+row2_s3 <- cowplot::plot_grid(
+pS3_C_hinf_forest, hinf_right,
+labels = c("C", ""), label_size = 14, label_fontface = "bold",
+nrow = 1, rel_widths = c(0.95, 1.45)
+)
+figS3_remaining <- cowplot::plot_grid(row1_s3, row2_s3, ncol = 1, rel_heights = c(0.62, 1.0))
+print(figS3_remaining)
+ggplot2::ggsave("Papers/Mcat_Hflu_paper/Figures/Figure_Supp3_Balanced_SingleColony_and_Hinf_GWAS.png", figS3_remaining, width = 12.2, height = 9.8, dpi = 300, bg = "white")
+```
+
+
+
+## Phylogenetic analysis
+
+TO DO: Gubbins
+
+### Analysis of recombination across populations
+
+```{r fig5_chunk1_panelA, message=FALSE, warning=FALSE}
+
+GUB_DIR <- if (dir.exists("Gubbins_analysis")) "Gubbins_analysis" else "."
+
+COUNTRY_COLORS <- c(
+  "Cambodia"       = "#1b9e77",
+  "Thailand"       = "#d95f02",
+  "United Kingdom" = "#386cb0",
+  "South Africa"   = "#e6ab02",
+  "Mixed / Other"  = "grey35"
+)
+
+norm_id <- function(x) gsub("#", "_", trimws(x), fixed = TRUE)
+
+parse_gubbins_gff <- function(gff_path) {
+  gff <- tryCatch(read.delim(gff_path, comment.char = "#", header = FALSE, quote = "", stringsAsFactors = FALSE), error = function(e) NULL)
+  if (is.null(gff) || nrow(gff) == 0) return(data.frame(taxon = character(), start = integer(), end = integer(), type = character()))
+  dplyr::bind_rows(lapply(seq_len(nrow(gff)), function(i) {
+    taxa_str <- sub('.*taxa="([^"]+)".*', "\\1", gff[["V9"]][i])
+    taxa <- scan(text = taxa_str, what = character(), quiet = TRUE)
+    if (length(taxa) == 0) return(NULL)
+    data.frame(
+      taxon = taxa,
+      start = as.integer(gff[["V4"]][i]),
+      end   = as.integer(gff[["V5"]][i]),
+      type  = ifelse(length(taxa) > 1, "Ancestral (Internal)", "Terminal (Leaf)"),
+      stringsAsFactors = FALSE
+    )
+  }))
+}
+
+bakta_all <- read.delim(file.path(GUB_DIR, "recombination_hotspot_results/bakta_genes_in_recombination_blocks.tsv"), stringsAsFactors = FALSE)
+cl_tbl    <- read.delim(file.path(GUB_DIR, "recombination_hotspot_results/cluster_level_recombination_enrichment.tsv"), stringsAsFactors = FALSE)
+
+identify_antigen <- function(product, locus, len_bp) {
+  prod  <- ifelse(is.na(product), "", trimws(product))
+  p_low <- tolower(prod)
+  if (grepl("ubiquitous surface protein a1", p_low)) return("uspA1")
+  if (grepl("ubiquitous surface protein a2", p_low) || prod == "UspA2") return("uspA2H")
+  if (grepl("transferrin-binding protein b", p_low)) return("tbpB")
+  if ((prod == "YadA-like family protein" || grepl("methyl-accepting transducer", p_low)) && len_bp >= 3500) return("mid")
+  return(NA_character_)
+}
+
+format_label <- function(gene, product, locus, len_bp) {
+  ag <- identify_antigen(product, locus, len_bp)
+  if (!is.na(ag)) return(ag)
+  g <- ifelse(is.na(gene), "", trimws(gene))
+  if (g != "" && g != "NA" && !grepl("universal stress protein", product, ignore.case = TRUE)) return(g)
+  return(locus)
+}
+build_croucher_panel <- function(cluster_name, title_expr, n_top = 8) {
+  tre_path  <- file.path(GUB_DIR, "gubbins_clusters", cluster_name, paste0(cluster_name, ".final_tree.tre"))
+  gff_path  <- file.path(GUB_DIR, "gubbins_clusters", cluster_name, paste0(cluster_name, ".recombination_predictions.gff"))
+  meta_path <- file.path(GUB_DIR, paste0(cluster_name, "_Metadata.tsv"))
+
+  genome_len <- cl_tbl[["genome_bp"]][cl_tbl[["cluster"]] == cluster_name]
+  tree <- ape::ladderize(ape::read.tree(tre_path))
+  tip_order <- tree[["tip.label"]][tree[["edge"]][tree[["edge"]][, 2] <= length(tree[["tip.label"]]), 2]]
+  n_tips <- length(tip_order)
+
+  tip_country <- setNames(rep("Mixed / Other", n_tips), tree[["tip.label"]])
+  if (file.exists(meta_path)) {
+    meta_df  <- read.delim(meta_path, stringsAsFactors = FALSE)
+    meta_map <- setNames(trimws(meta_df[["Country"]]), norm_id(meta_df[["Sample"]]))
+    matched  <- meta_map[norm_id(tree[["tip.label"]])]
+    valid    <- !is.na(matched) & matched != ""
+    tip_country[valid] <- matched[valid]
+  }
+
+  node_country <- character(n_tips + tree[["Nnode"]])
+  node_country[1:n_tips] <- tip_country[tree[["tip.label"]]]
+  children_list <- split(tree[["edge"]][, 2], tree[["edge"]][, 1])
+  for (parent in rev(sort(unique(tree[["edge"]][, 1])))) {
+    kid_cols <- unique(node_country[children_list[[as.character(parent)]]])
+    kid_cols <- kid_cols[kid_cols != ""]
+    node_country[parent] <- ifelse(length(kid_cols) == 1, kid_cols, "Mixed / Other")
+  }
+
+  coords <- ape::plotPhyloCoor(tree, direction = "rightwards")
+  edges <- as.data.frame(tree[["edge"]])
+  edges[["x0"]] <- coords[edges[["V1"]], 1]; edges[["y0"]] <- coords[edges[["V1"]], 2]
+  edges[["x1"]] <- coords[edges[["V2"]], 1]; edges[["y1"]] <- coords[edges[["V2"]], 2]
+  edges[["Country"]] <- node_country[edges[["V2"]]]
+
+  present_countries <- intersect(c("Cambodia", "Thailand", "United Kingdom", "South Africa"), unique(tip_country))
+  if (length(present_countries) == 0) present_countries <- unique(tip_country)
+  key_df <- data.frame(Country = factor(present_countries, levels = names(COUNTRY_COLORS)),
+                       y = rev(seq_along(present_countries)))
+
+  p_key <- ggplot(key_df) +
+    geom_segment(aes(x = 0.12, xend = 0.45, y = y, yend = y, color = Country), linewidth = 1.2) +
+    geom_text(aes(x = 0.53, y = y, label = Country), hjust = 0, vjust = 0.5, size = 2.9) +
+    scale_color_manual(values = COUNTRY_COLORS) +
+    scale_x_continuous(limits = c(0, 2.25), expand = c(0, 0)) +
+    scale_y_continuous(limits = c(0.3, length(present_countries) + 1.35), expand = c(0, 0)) +
+    annotate("text", x = 1.12, y = length(present_countries) + 0.85, label = "Key", fontface = "bold", size = 3.2) +
+    theme_void() +
+    theme(legend.position = "none",
+          panel.border = element_rect(color = "black", fill = "white", linewidth = 0.5),
+          plot.margin = margin(t = 4, r = 6, b = 4, l = 6))
+
+  p_tree <- ggplot(edges) +
+    geom_segment(aes(x = x0, y = y0, xend = x0, yend = y1, color = Country), linewidth = 0.4) +
+    geom_segment(aes(x = x0, y = y1, xend = x1, yend = y1, color = Country), linewidth = 0.4) +
+    scale_color_manual(values = COUNTRY_COLORS) +
+    scale_y_continuous(limits = c(0.5, n_tips + 0.5), expand = c(0, 0)) +
+    scale_x_continuous(expand = expansion(mult = c(0.02, 0.01))) +
+    theme_void() +
+    theme(legend.position = "none", plot.margin = margin(t = 0, r = 2, b = 2, l = 5))
+
+  hot_df <- bakta_all %>%
+    dplyr::filter(cluster == cluster_name, feature_type == "CDS", recomb_events_overlapping > 0) %>%
+    dplyr::mutate(len_bp = cum_end - cum_start + 1, ag_name = mapply(identify_antigen, product, locus_tag, len_bp)) %>%
+    dplyr::arrange(dplyr::desc(recomb_events_overlapping), dplyr::desc(recomb_pct_covered))
+
+  selected <- data.frame()
+  for (r in seq_len(nrow(hot_df))) {
+    if (nrow(selected) >= n_top) break
+    pos <- hot_df[["cum_start"]][r]
+    ev  <- hot_df[["recomb_events_overlapping"]][r]
+    if (nrow(selected) == 0 || all(abs(selected[["cum_start"]] - pos) > 120000)) {
+      chosen <- hot_df[r, ]
+      near_ag <- hot_df %>%
+        dplyr::filter(!is.na(ag_name), abs(cum_start - pos) <= 10000, recomb_events_overlapping >= 0.8 * ev) %>%
+        dplyr::slice_head(n = 1)
+      if (nrow(near_ag) == 1) chosen <- near_ag
+      selected <- rbind(selected, chosen)
+    }
+  }
+
+  p_genes <- ggplot() +
+    geom_segment(aes(x = 0, xend = genome_len, y = 0.35, yend = 0.35), color = "black", linewidth = 0.5) +
+    scale_x_continuous(limits = c(0, genome_len), expand = expansion(mult = c(0.01, 0.08))) +
+    scale_y_continuous(limits = c(0, 7.2), expand = c(0, 0)) +
+    coord_cartesian(clip = "off") +
+    labs(title = title_expr, x = NULL, y = NULL) +
+    theme_void(base_size = 10) +
+    theme(plot.title = element_text(size = 11.5, hjust = 0, margin = margin(b = 8)),
+          plot.margin = margin(t = 6, r = 20, b = 0, l = 2))
+
+  if (nrow(selected) > 0) {
+    selected <- selected %>%
+      dplyr::arrange(cum_start) %>%
+      dplyr::mutate(
+        g_lbl    = mapply(format_label, gene, product, locus_tag, len_bp),
+        full_lbl = paste0(g_lbl, " (", recomb_events_overlapping, ")"),
+        y_text   = c(0.75, 1.55, 2.35, 3.15)[((seq_len(dplyr::n()) - 1) %% 4) + 1]
+      )
+    p_genes <- p_genes +
+      geom_rect(data = selected, aes(xmin = cum_start, xmax = cum_end, ymin = 0.20, ymax = 0.50), fill = "#cb181d") +
+      geom_segment(data = selected, aes(x = (cum_start + cum_end)/2, xend = (cum_start + cum_end)/2, y = 0.50, yend = y_text - 0.05), color = "grey45", linewidth = 0.3) +
+      geom_text(data = selected, aes(x = (cum_start + cum_end)/2, y = y_text, label = full_lbl), angle = 28, hjust = 0, vjust = 0, size = 2.4, fontface = "bold", color = "#7f0000")
+  }
+
+  list(p_key = p_key, p_tree = p_tree, p_genes = p_genes, selected = selected,
+       gff_path = gff_path, genome_len = genome_len, tip_order = tip_order, n_tips = n_tips)
+}
+
+```
+
+```{r fig5_four_panel_enrichment_synthesis, message=FALSE, warning=FALSE, fig.width=12.4, fig.height=9.8}
+
+# ==============================================================================
+# Exact helper from image_eWZza1_.png (tracks Pooled, Cambodia, and Thailand)
+# ==============================================================================
+track_same_lead_unitig <- function(d_pool, d_cam, d_tha, targets, strip_label, pooled_only_genes = character(0)) {
+  leads <- d_pool %>%
+    dplyr::filter(gene %in% targets) %>%
+    dplyr::group_by(gene) %>%
+    dplyr::slice_max(order_by = logp, n = 1, with_ties = FALSE) %>%
+    dplyr::ungroup()
+
+  lead_signs <- leads %>% dplyr::select(gene, lead_beta = beta)
+
+  extract_cohort <- function(df_sub, cohort_name) {
+    exact <- df_sub %>%
+      dplyr::select(-gene) %>%
+      dplyr::inner_join(leads %>% dplyr::select(gene, variant), by = "variant") %>%
+      dplyr::filter(!(gene %in% pooled_only_genes))
+
+    missing_genes <- setdiff(setdiff(leads[["gene"]], exact[["gene"]]), pooled_only_genes)
+    fallback <- df_sub %>%
+      dplyr::filter(gene %in% missing_genes) %>%
+      dplyr::left_join(lead_signs, by = "gene") %>%
+      dplyr::mutate(same_dir = sign(beta) == sign(lead_beta)) %>%
+      dplyr::group_by(gene) %>%
+      dplyr::arrange(dplyr::desc(same_dir), dplyr::desc(logp)) %>%
+      dplyr::slice_head(n = 1) %>%
+      dplyr::ungroup()
+
+    dplyr::bind_rows(exact, fallback) %>%
+      dplyr::transmute(
+        Panel = strip_label, Gene = gene, Cohort = cohort_name,
+        Beta = beta, CI_Low = beta - 1.96 * se, CI_High = beta + 1.96 * se
+      )
+  }
+
+  pool_rows <- leads %>%
+    dplyr::transmute(
+      Panel = strip_label, Gene = gene, Cohort = "Pooled",
+      Beta = beta, CI_Low = beta - 1.96 * se, CI_High = beta + 1.96 * se
+    )
+
+  dplyr::bind_rows(
+    pool_rows,
+    extract_cohort(d_cam, "Cambodia"),
+    extract_cohort(d_tha, "Thailand")
+  )
+}
+
+# ==============================================================================
+# 1. Panel A: Single-infection M. catarrhalis enrichment (exact image_eWZza1_.png)
+# ==============================================================================
+mcat_single_targets <- c("uspA2H", "uspA1", "mid", "ompCD", "copB", "mcaP", "murF")
+
+forest_5A_df <- track_same_lead_unitig(
+  single_pool_cov, single_cam_cov, single_tha_cov,
+  mcat_single_targets, "Single-infection: Serum resistance (SR)"
+) %>%
+  dplyr::mutate(
+    Cohort = factor(Cohort, levels = c("Pooled", "Cambodia", "Thailand")),
+    Gene   = factor(Gene,   levels = rev(mcat_single_targets))
+  )
+
+p5A <- ggplot(forest_5A_df, aes(x = Beta, y = Gene, color = Cohort, shape = Cohort)) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "#475569", linewidth = 0.5) +
+  geom_errorbarh(aes(xmin = CI_Low, xmax = CI_High), position = position_dodge(width = 0.65), height = 0.25, linewidth = 0.55) +
+  geom_point(position = position_dodge(width = 0.65), size = 2.1) +
+  scale_color_manual(values = c("Pooled" = "#0B3C49", "Cambodia" = "#1E293B", "Thailand" = "#94A3B8"), drop = FALSE, name = NULL) +
+  scale_shape_manual(values = c("Pooled" = 16, "Cambodia" = 17, "Thailand" = 15), drop = FALSE, name = NULL) +
+  facet_grid(Panel ~ ., scales = "free_y", space = "free_y") +
+   labs(
+    title = expression(bold("Single-infection " * italic("M. catarrhalis") * ": Serum resistance (SR)")),
+    x     = expression(bold("Seroresistant enrichment (" * beta * " ± 95% CI)")),
+    y     = NULL
+  ) +
+
+  theme_classic(base_size = 11) +
+  theme(strip.background = element_rect(fill = "#e2e8f0", color = "#cbd5e1", linewidth = 0.4),
+        strip.text = element_text(face = "bold", size = 10.2, color = "black"),
+        axis.title.x = element_text(face = "bold", size = 10.5, margin = margin(t = 3)),
+        axis.text.y = element_text(face = "bold.italic", color = "black", size = 10.0),
+        axis.text.x = element_text(color = "black", size = 10.0),
+        legend.position = "bottom",
+        legend.text = element_text(size = 9.2, face = "bold"),
+        legend.key.size = unit(0.28, "cm"),
+        legend.margin = margin(t = -3, b = 0),
+        plot.title = element_text(size = 10.5, face = "bold", hjust = 0, margin = margin(b = 4)),
+        plot.margin = margin(t = 14, r = 8, b = 4, l = 6))
+
+# ==============================================================================
+# 2. Panel B: Metagenomic M. catarrhalis enrichment (exact image_eWZza1_.png)
+# ==============================================================================
+mcat_targets <- c("uspA2H", "uspA1", "mid", "afeD", "fadH", "thrS")
+
+forest_5B_df <- track_same_lead_unitig(
+  mcat_pool_cov, mcat_cam_cov, mcat_tha_cov,
+  mcat_targets, "Metagenomic: Co-colonisation"
+) %>%
+  dplyr::mutate(
+    Cohort = factor(Cohort, levels = c("Pooled", "Cambodia", "Thailand")),
+    Gene   = factor(Gene,   levels = rev(mcat_targets))
+  )
+
+p5B <- ggplot(forest_5B_df, aes(x = Beta, y = Gene, color = Cohort, shape = Cohort)) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "#475569", linewidth = 0.5) +
+  geom_errorbarh(aes(xmin = CI_Low, xmax = CI_High), position = position_dodge(width = 0.65), height = 0.25, linewidth = 0.55) +
+  geom_point(position = position_dodge(width = 0.65), size = 2.1) +
+  scale_color_manual(values = c("Pooled" = "#0B3C49", "Cambodia" = "#1E293B", "Thailand" = "#94A3B8"), drop = FALSE, name = NULL) +
+  scale_shape_manual(values = c("Pooled" = 16, "Cambodia" = 17, "Thailand" = 15), drop = FALSE, name = NULL) +
+  facet_grid(Panel ~ ., scales = "free_y", space = "free_y") +
+    labs(
+    title = expression(bold("Metagenomic " * italic("M. catarrhalis") * ": Co-colonisation")),
+    x     = expression(bold("Co-colonisation enrichment (" * beta * " ± 95% CI)")),
+    y     = NULL
+  ) +
+
+  theme_classic(base_size = 11) +
+  theme(strip.background = element_rect(fill = "#e2e8f0", color = "#cbd5e1", linewidth = 0.4),
+        strip.text = element_text(face = "bold", size = 10.2, color = "black"),
+        axis.title.x = element_text(face = "bold", size = 10.5, margin = margin(t = 3)),
+        axis.text.y = element_text(face = "bold.italic", color = "black", size = 10.0),
+        axis.text.x = element_text(color = "black", size = 10.0),
+        legend.position = "bottom",
+        legend.text = element_text(size = 9.2, face = "bold"),
+        legend.key.size = unit(0.28, "cm"),
+        legend.margin = margin(t = -3, b = 0),
+        plot.title = element_text(size = 10.5, face = "bold", hjust = 0, margin = margin(b = 4)),
+        plot.margin = margin(t = 14, r = 8, b = 4, l = 6))
+
+# ==============================================================================
+# 3. Panel C: Metagenomic H. influenzae enrichment (exact validated style)
+# ==============================================================================
+hinf_targets <- c("S6 peptidase (iga/hap)", "purK", "licD", "rfaD", "lsgC", "typA", "plsC")
+
+forest_5C_df <- track_same_lead_unitig(
+  hinf_pool_cov, hinf_cam_cov, hinf_tha_cov,
+  hinf_targets, "H. influenzae", pooled_only_genes = "rfaD"
+) %>%
+  dplyr::mutate(
+    Gene_Label = ifelse(Gene == "rfaD", "rfaD (n=9, pooled)", Gene),
+    Cohort     = factor(Cohort, levels = c("Pooled", "Cambodia", "Thailand")),
+    Gene_Label = factor(
+      Gene_Label,
+      levels = rev(ifelse(hinf_targets == "rfaD", "rfaD (n=9, pooled)", hinf_targets))
+    )
+  )
+
+p5C <- ggplot(forest_5C_df, aes(x = Beta, y = Gene_Label, color = Cohort, shape = Cohort)) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "#475569", linewidth = 0.5) +
+  geom_errorbarh(aes(xmin = CI_Low, xmax = CI_High), position = position_dodge(width = 0.65), height = 0.25, linewidth = 0.55) +
+  geom_point(position = position_dodge(width = 0.65), size = 2.1) +
+  scale_color_manual(values = c("Pooled" = "#0B3C49", "Cambodia" = "#1E293B", "Thailand" = "#94A3B8"), drop = FALSE, name = NULL) +
+  scale_shape_manual(values = c("Pooled" = 16, "Cambodia" = 17, "Thailand" = 15), drop = FALSE, name = NULL) +
+  facet_grid(Panel ~ ., scales = "free_y", space = "free_y") +
+    labs(
+    title = expression(bold("Metagenomic " * italic("H. influenzae") * ": Co-colonisation")),
+    x     = expression(bold("Co-colonisation enrichment (" * beta * " ± 95% CI)")),
+    y     = NULL
+  ) +
+
+  theme_classic(base_size = 11) +
+  theme(strip.background = element_rect(fill = "#e2e8f0", color = "#cbd5e1", linewidth = 0.4),
+        strip.text = element_text(face = "bold.italic", size = 10.5, color = "black"),
+        axis.title.x = element_text(face = "bold", size = 10.5, margin = margin(t = 3)),
+        axis.text.y = element_text(face = "bold.italic", color = "black", size = 10.0),
+        axis.text.x = element_text(color = "black", size = 10.0),
+        legend.position = "bottom",
+        legend.text = element_text(size = 9.2, face = "bold"),
+        legend.key.size = unit(0.28, "cm"),
+        legend.margin = margin(t = -3, b = 0),
+        plot.title = element_text(size = 10.5, face = "bold", hjust = 0, margin = margin(b = 4)),
+        plot.margin = margin(t = 14, r = 8, b = 4, l = 6))
+
+# ==============================================================================
+# 4. Panel D: Gubbins circular-permutation enrichment (exact validated p3B)
+# ==============================================================================
+perm_df <- readr::read_tsv(
+  file.path(GUB_DIR, "hotspot_check", "gene_loci_vs_gubbins_permutation.tsv"),
+  show_col_types = FALSE
+) %>%
+  dplyr::arrange(dplyr::desc(Species == "H. influenzae"), Median_Fold) %>%
+  dplyr::mutate(
+    y_num     = dplyr::row_number(),
+    y_num     = ifelse(Species == "M. catarrhalis", y_num + 1.2, y_num),
+    Sig_Group = ifelse(FDR_BH < 0.05, "FDR < 0.05", "NS (FDR >= 0.05)"),
+    Sp_Sig    = paste(Species, Sig_Group, sep = " | ")
+  )
+
+mcat_y <- perm_df %>% dplyr::filter(Species == "M. catarrhalis") %>% dplyr::pull(y_num)
+hinf_y <- perm_df %>% dplyr::filter(Species == "H. influenzae") %>% dplyr::pull(y_num)
+
+y_exprs <- lapply(seq_len(nrow(perm_df)), function(i) {
+  gn <- perm_df[["Gene"]][i]
+  if (perm_df[["FDR_BH"]][i] < 0.05) bquote(bolditalic(.(gn))) else bquote(italic(.(gn)))
+})
+
+y_top_limit <- max(mcat_y) + 2.6
+
+p5D_main <- ggplot(perm_df, aes(x = Median_Fold, y = y_num, color = Species, fill = Sp_Sig, shape = Sig_Group)) +
+  geom_vline(xintercept = 1, linetype = "dashed", color = "grey45", linewidth = 0.5) +
+  geom_errorbarh(aes(xmin = Q25_Fold, xmax = Q75_Fold), height = 0.28, linewidth = 0.65, show.legend = FALSE) +
+  geom_point(size = 2.9, stroke = 1.05) +
+  scale_color_manual(
+values = c("M. catarrhalis" = "darkorange", "H. influenzae" = "steelblue"),
+guide  = "none"
+) +
+scale_fill_manual(
+values = c(
+"M. catarrhalis | FDR < 0.05"       = "darkorange",
+"H. influenzae | FDR < 0.05"        = "steelblue",
+"M. catarrhalis | NS (FDR >= 0.05)" = "white",
+"H. influenzae | NS (FDR >= 0.05)"  = "white"
+),
+guide = "none"
+) +
+scale_shape_manual(
+values = c("FDR < 0.05" = 16, "NS (FDR >= 0.05)" = 21),
+name   = "Permutation Enrichment:"
+) +
+guides(shape = guide_legend(override.aes = list(color = "#333333", fill = c("#333333", "white"), size = 2.9))) +
+scale_x_continuous(expand = expansion(mult = c(0.05, 0.12))) +
+scale_y_continuous(breaks = perm_df[["y_num"]], labels = y_exprs, limits = c(0.4, y_top_limit), expand = c(0, 0)) +
+labs(x = "Median fold enrichment across lineages (IQR)", y = NULL) +
+theme_classic(base_size = 10) +
+theme(
+axis.text.y     = element_text(size = 9.2, color = "black"),
+legend.position = "bottom",
+legend.title    = element_text(size = 8.5, face = "bold"),
+legend.text     = element_text(size = 8.0),
+plot.margin     = margin(t = 14, r = 4, b = 4, l = 4)
+)
+sp_bars <- data.frame(
+xmin = c(0.80, 0.80), xmax = c(0.90, 0.90),
+ymin = c(min(mcat_y) - 0.35, min(hinf_y) - 0.35),
+ymax = c(max(mcat_y) + 0.35, max(hinf_y) + 0.35),
+fill = c("darkorange", "steelblue")
+)
+p5D_sp <- ggplot() +
+geom_rect(data = sp_bars, aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax), fill = sp_bars[["fill"]]) +
+geom_text(aes(x = 0.45, y = mean(mcat_y), label = "M. catarrhalis"), angle = 90, fontface = "bold.italic", size = 3.2) +
+geom_text(aes(x = 0.45, y = mean(hinf_y), label = "H. influenzae"), angle = 90, fontface = "bold.italic", size = 3.2) +
+scale_x_continuous(limits = c(0, 1), expand = c(0, 0)) +
+scale_y_continuous(limits = c(0.4, y_top_limit), expand = c(0, 0)) +
+theme_void() +
+theme(plot.margin = margin(t = 14, r = 0, b = 34, l = 4))
+p5D_tbl <- ggplot(perm_df) +
+geom_text(aes(x = 0.25, y = y_num, label = Sig_Lineages_Label,
+fontface = ifelse(FDR_BH < 0.05, "bold", "plain")), size = 3.2) +
+geom_text(aes(x = 0.78, y = y_num, label = Total_Recomb_Events), size = 3.2) +
+annotate("text", x = 0.25, y = max(mcat_y) + 0.95, label = "Lineages\np < 0.05", vjust = 0, fontface = "bold", size = 3.0, lineheight = 0.95) +
+annotate("text", x = 0.78, y = max(mcat_y) + 0.95, label = "Recomb.\nevents", vjust = 0, fontface = "bold", size = 3.0, lineheight = 0.95) +
+scale_x_continuous(limits = c(0, 1.08), expand = c(0, 0)) +
+scale_y_continuous(limits = c(0.4, y_top_limit), expand = c(0, 0)) +
+theme_void() +
+theme(plot.margin = margin(t = 14, r = 8, b = 34, l = 2))
+p5D <- cowplot::plot_grid(
+p5D_sp, p5D_main, p5D_tbl,
+nrow = 1, rel_widths = c(0.22, 1.45, 0.55), align = "h", axis = "tb"
+)
+#5. Assemble and Export Figure 3 (A, B, C, D)
+fig5_pub <- cowplot::plot_grid(
+p5A, p5B, p5C, p5D,
+labels         = c("A", "B", "C", "D"),
+label_size     = 14,
+label_fontface = "bold",
+ncol           = 2,
+rel_widths     = c(0.95, 1.15),
+rel_heights    = c(0.92, 1.08)
+)
+print(fig5_pub)
+out_png <- file.path("Papers/Mcat_Hflu_paper/Figures/", "Figure5_GWAS_and_Recombination_Enrichment_ABCD.png")
+ggplot2::ggsave(out_png, fig5_pub, width = 12.4, height = 9.8, dpi = 300, bg = "white")
+```
+
+```{r supp_part1_helpers, message=FALSE, warning=FALSE}
+all_bakta_blocks_df <- readr::read_tsv(
+  file.path(GUB_DIR, "recombination_hotspot_results", "bakta_genes_in_recombination_blocks.tsv"),
+  show_col_types = FALSE
+)
+
+exact_locus_labels <- c(
+  # --- M. catarrhalis: mid (fis .. purH locus) ---
+  "HAGPII_05225" = "mid", "CMELOK_04920" = "mid", "CMELOK_04925" = "mid",
+  "BKODBH_07365" = "mid", "AKNDGP_03775" = "mid", "MEGIMD_00735" = "mid",
+  "FDKGNJ_05050" = "mid", "FDKGNJ_05055" = "mid", "JNDHOD_04835" = "mid",
+  "BECJIL_00850" = "mid", "KBMNNM_03860" = "mid", "IHCGLK_03810" = "mid",
+  "KJLNDK_05045" = "mid", "KJLNDK_05050" = "mid", "BNAFAF_04120" = "mid",
+  "GFPGDH_05270" = "mid", "ONJAIJ_03930" = "mid",
+  # --- M. catarrhalis: uspA1 (leuA .. yjjB locus, UniRef50_B5L5S3 / A0A7Z1A4X3) ---
+  "HAGPII_02205" = "uspA1", "JNDHOD_07915" = "uspA1", "KBMNNM_07090" = "uspA1", "ONJAIJ_01195" = "uspA1",
+  # --- M. catarrhalis: uspA2 (lysR .. tsaD locus, UniRef50_Q9XD55 / A0A198XCQ5 / A0A853KP86) ---
+  "HAGPII_06560" = "uspA2", "AKNDGP_02430" = "uspA2", "MEGIMD_02060" = "uspA2",
+  "FDKGNJ_03720" = "uspA2", "JNDHOD_03540" = "uspA2", "BECJIL_02140" = "uspA2",
+  "KBMNNM_02480" = "uspA2", "IHCGLK_02470" = "uspA2", "KJLNDK_06315" = "uspA2",
+  "BNAFAF_05460" = "uspA2", "GFPGDH_06585" = "uspA2", "ONJAIJ_05295" = "uspA2",
+  # --- M. catarrhalis: uspA2H (UniRef50_M4QG80 / Q9L962) ---
+  "CMELOK_02270" = "uspA2H", "CMELOK_06235" = "uspA2H",
+  "BKODBH_01430" = "uspA2H", "BKODBH_06035" = "uspA2H",
+  "AKNDGP_07135" = "uspA2H", "MEGIMD_06890" = "uspA2H",
+  "FDKGNJ_08015" = "uspA2H", "BECJIL_07125" = "uspA2H",
+  "IHCGLK_06460" = "uspA2H", "KJLNDK_02220" = "uspA2H",
+  # --- Other verified GFF3 locus tags across H. influenzae & M. catarrhalis ---
+  "HFGHJO_01240" = "ompP2", "HFGHJO_04145" = "hgpC2", "AIOOBK_05505" = "TonB-dependent receptor",
+  "AIOOBK_08075" = "FHA-domain adhesin", "OJHINJ_06135" = "Recombinase", "KOFPIN_06905" = "Permease",
+  "HAGPII_03265" = "Phage tape-measure", "HAGPII_04065" = "Phage/toxin nuclease",
+  "CMELOK_01615" = "hypothetical protein", "CMELOK_03325" = "Phage tape-measure", "CMELOK_07290" = "DUF924 protein",
+  "BKODBH_00055" = "DUF4393 protein", "AKNDGP_01385" = "acrB/D/F efflux", "AKNDGP_08175" = "Phage tape-measure",
+  "FDKGNJ_06960" = "Phage tape-measure", "JNDHOD_06545" = "Phage protein", "BECJIL_02865" = "lbpA/B",
+  "BECJIL_08200" = "Phage tail protein", "BECJIL_09065" = "Ankyrin repeat protein", "KBMNNM_05990" = "Phage protein",
+  "KJLNDK_07425" = "Patatin-like phospholipase", "BNAFAF_00180" = "p120", "BNAFAF_02530" = "Multidrug ABC permease",
+  "BNAFAF_06220" = "uvrA", "GFPGDH_08595" = "Restriction endonuclease"
+)
+
+resolve_clean_gene_label <- function(gene_vec, lt_vec, prod_vec, fallback_vec = NULL) {
+  sapply(seq_along(lt_vec), function(i) {
+    g  <- ifelse(is.na(gene_vec[i]), "", trimws(as.character(gene_vec[i])))
+    lt <- ifelse(is.na(lt_vec[i]), "", trimws(as.character(lt_vec[i])))
+    pr <- gsub("%2C", ",", ifelse(is.na(prod_vec[i]), "", trimws(as.character(prod_vec[i]))), fixed = TRUE)
+    fb <- if (!is.null(fallback_vec) && !is.na(fallback_vec[i])) trimws(as.character(fallback_vec[i])) else ""
+    lp <- tolower(pr)
+
+    if (lt %in% names(exact_locus_labels)) return(exact_locus_labels[[lt]])
+    if (g != "" && g != "NA" && g != lt) return(g)
+    if (grepl("transferrin-binding protein b", lp)) return("tbpB")
+    if (grepl("lactoferrin binding protein b", lp)) return("lbpB")
+    if (grepl("outer membrane protein p1", lp)) return("ompP1")
+    if (grepl("immunoglobulin a1 protease|s6 family peptidase", lp)) return("iga")
+    if (grepl("heme-hemopexin utilization protein a", lp)) return("hxuA")
+    if (grepl("heme/hemopexin utilization protein c", lp)) return("hxuC")
+    if (grepl("surface lipoprotein assembly modifier", lp)) return("slam")
+    if (grepl("phage tail length tape-measure|tape measure protein", lp)) return("Phage tape-measure")
+    if (grepl("barnase-endou-colicine5", lp)) return("Phage/toxin nuclease")
+    if (grepl("tip attachment protein j", lp)) return("Phage tip protein J")
+    if (grepl("duf3298", lp)) return("DUF3298 protein")
+    if (grepl("abc transmembrane type-1", lp)) return("ABC transporter")
+    if (pr != "" && pr != "NA") {
+      if (nchar(pr) > 30) return(paste0(substr(pr, 1, 28), "...")) else return(pr)
+    }
+    if (fb != "" && fb != "NA") return(fb)
+    if (lt != "" && lt != "NA") return(lt)
+    return("CDS")
+  })
+}
+
+render_croucher_supp <- function(cluster_name, title_expr, n_top = 8) {
+  obj <- build_croucher_panel(cluster_name, title_expr, n_top)
+  rec_df <- parse_gubbins_gff(obj[["gff_path"]])
+  if (nrow(rec_df) > 0) rec_df <- rec_df %>% dplyr::filter(taxon %in% obj[["tip_order"]]) %>% dplyr::mutate(y = match(taxon, obj[["tip_order"]]))
+  bins <- seq(1, obj[["genome_len"]], by = 5000)
+  raw_blocks <- unique(rec_df[, c("start", "end", "type")])
+  counts <- sapply(bins, function(b) if (nrow(raw_blocks) == 0) 0 else sum(raw_blocks[["start"]] <= b + 4999 & raw_blocks[["end"]] >= b))
+  cap_val <- max(10, ceiling(stats::quantile(counts, 0.98, na.rm = TRUE)))
+  mid_val <- round(cap_val / 2)
+  dens_df <- data.frame(xmin = bins, xmax = pmin(bins + 4999, obj[["genome_len"]]), count = pmin(counts, cap_val))
+
+  y_sync <- scale_y_continuous(limits = c(0.5, obj[["n_tips"]] + 0.5), expand = c(0, 0))
+  x_sync <- scale_x_continuous(limits = c(0, obj[["genome_len"]]), expand = expansion(mult = c(0.01, 0.14)),
+                               breaks = seq(0, obj[["genome_len"]], by = 500000), labels = function(x) sprintf("%.1f Mb", x / 1e6))
+
+  p_tree_clean <- obj[["p_tree"]] + y_sync + theme(legend.position = "none", plot.margin = margin(t = 0, r = 2, b = 0, l = 2))
+  p_dens <- ggplot(dens_df, aes(xmin = xmin, xmax = xmax, ymin = 0, ymax = 1, fill = count)) +
+    geom_rect() +
+    scale_fill_gradientn(colors = c("#2166ac", "#762a83", "#d73027"), limits = c(0, cap_val),
+                         breaks = c(0, mid_val, cap_val), labels = c("0", as.character(mid_val), paste0(">=", cap_val)),
+                         name = "Density of recombinations:") +
+    guides(fill = guide_colorbar(title.position = "top", title.hjust = 0.5, direction = "horizontal", barwidth = unit(3.8, "cm"), barheight = unit(0.24, "cm"))) +
+    scale_x_continuous(limits = c(0, obj[["genome_len"]]), expand = expansion(mult = c(0.01, 0.14))) +
+    scale_y_continuous(expand = c(0, 0)) +
+    theme_void(base_size = 9) +
+    theme(legend.position = "top", legend.title = element_text(size = 8.2, face = "bold"), legend.text = element_text(size = 7.5),
+          plot.margin = margin(t = 0, r = 12, b = 1, l = 2), panel.border = element_rect(color = "black", fill = NA, linewidth = 0.4))
+
+  p_mat <- ggplot() + x_sync + y_sync + labs(x = "Reference Genome Position", y = NULL) +
+    theme_classic(base_size = 10) +
+    theme(axis.text.y = element_blank(), axis.ticks.y = element_blank(), axis.line.y = element_blank(),
+          legend.position = "bottom", legend.title = element_text(size = 8.5, face = "bold"), legend.text = element_text(size = 8.0),
+          legend.margin = margin(t = -2, b = 0), plot.margin = margin(t = 0, r = 12, b = 0, l = 2),
+          panel.border = element_rect(color = "grey30", fill = "white", linewidth = 0.4))
+
+  if (nrow(rec_df) > 0) {
+    p_mat <- p_mat + geom_rect(data = rec_df, aes(xmin = start, xmax = end, ymin = y - 0.42, ymax = y + 0.42, fill = type)) +
+      scale_fill_manual(values = c("Ancestral (Internal)" = "#d73027", "Terminal (Leaf)" = "#3182bd"), name = "Recombination Branch:")
+  }
+
+  sel_df <- obj[["selected"]] %>%
+    dplyr::mutate(cum_start = as.numeric(cum_start), cum_end = as.numeric(cum_end), mid_x = (cum_start + cum_end) / 2)
+
+  cl_rows <- all_bakta_blocks_df %>%
+    dplyr::filter(cluster == cluster_name) %>%
+    dplyr::mutate(cum_start = as.numeric(cum_start), cum_end = as.numeric(cum_end)) %>%
+    dplyr::distinct(locus_tag, .keep_all = TRUE)
+
+  matched_idx <- sapply(seq_len(nrow(sel_df)), function(i) {
+    cs <- sel_df[["cum_start"]][i]
+    ce <- sel_df[["cum_end"]][i]
+    hits <- which(abs(cl_rows[["cum_start"]] - cs) <= 100 & abs(cl_rows[["cum_end"]] - ce) <= 100)
+    if (length(hits) == 0) NA_integer_ else hits
+  })
+
+  n_rows <- nrow(sel_df)
+  g_vec  <- ifelse(!is.na(matched_idx), cl_rows[["gene"]][matched_idx], "")
+  lt_vec <- ifelse(!is.na(matched_idx), cl_rows[["locus_tag"]][matched_idx], "")
+  pr_vec <- ifelse(!is.na(matched_idx), cl_rows[["product"]][matched_idx], "")
+  fb_vec <- if ("display_name" %in% names(sel_df)) sel_df[["display_name"]] else if ("label" %in% names(sel_df)) sub(" \\([0-9]+\\)", "", sel_df[["label"]]) else rep("", n_rows)
+  ev_vec <- ifelse(!is.na(matched_idx), cl_rows[["recomb_events_overlapping"]][matched_idx],
+                   if ("recomb_events_overlapping" %in% names(sel_df)) sel_df[["recomb_events_overlapping"]] else gsub(".*\\(\vert{}\\)", "", sel_df[["label"]]))
+
+  sel_df <- sel_df %>%
+    dplyr::mutate(
+      Clean_Gene  = resolve_clean_gene_label(g_vec, lt_vec, pr_vec, fb_vec),
+      Clean_Label = sprintf("%s (%s)", Clean_Gene, ev_vec)
+    ) %>%
+    dplyr::arrange(cum_start) %>%
+    dplyr::mutate(
+      nudge_x = ifelse(dplyr::lag(mid_x, default = -1e9) > mid_x - (obj[["genome_len"]] * 0.045), obj[["genome_len"]] * 0.025, 0)
+    )
+
+  p_mat <- p_mat + geom_vline(data = sel_df, aes(xintercept = mid_x), linetype = "dotted", color = "#cb181d", alpha = 0.55, linewidth = 0.35)
+
+  p_genes_clean <- ggplot() +
+    geom_segment(aes(x = 0, xend = obj[["genome_len"]], y = 0, yend = 0), linewidth = 0.7, color = "black") +
+    geom_rect(data = sel_df, aes(xmin = cum_start, xmax = cum_end, ymin = -0.05, ymax = 0.05), fill = "#cb181d", color = "#cb181d") +
+    geom_segment(data = sel_df, aes(x = mid_x, xend = mid_x + nudge_x, y = 0.05, yend = 0.14), color = "grey45", linewidth = 0.35) +
+geom_text(data = sel_df, aes(x = mid_x + nudge_x, y = 0.16, label = Clean_Label), angle = 35, hjust = 0, vjust = 0, size = 2.75, fontface = "bold", color = "black") +
+scale_x_continuous(limits = c(0, obj[["genome_len"]]), expand = expansion(mult = c(0.01, 0.14))) +
+scale_y_continuous(limits = c(-0.08, 1.05), expand = c(0, 0)) +
+labs(title = title_expr) +
+theme_void(base_size = 10) +
+theme(plot.title = element_text(size = 11.5, face = "bold", hjust = 0, margin = margin(t = 4, b = 10)), plot.margin = margin(t = 6, r = 12, b = 2, l = 2))
+options("aplot_guides" = "keep")
+dens_leg <- cowplot::get_legend(p_dens)
+combined_croucher <- p_mat %>% aplot::insert_left(p_tree_clean, width = 0.31) %>%
+aplot::insert_top(p_dens + theme(legend.position = "none"), height = 0.07) %>% aplot::insert_top(p_genes_clean, height = 0.46)
+cowplot::ggdraw(aplot::as.patchwork(combined_croucher)) +
+cowplot::draw_plot(obj[["p_key"]], x = 0.01, y = 0.72, width = 0.23, height = 0.25) +
+cowplot::draw_grob(dens_leg, x = 0.71, y = 0.89, width = 0.26, height = 0.08)
+}
+```
+
+```{r supp_part2_export, message=FALSE, warning=FALSE, fig.width=11.5, fig.height=6.8}
+format_cluster_title <- function(cl) {
+  if (grepl("^Mcat_Seroresistant_", cl)) {
+    bquote(bolditalic("M. catarrhalis") * bold(" Seroresistant lineage " * .(sub("^Mcat_Seroresistant_", "", cl)) * ": recombination hotspots"))
+  } else if (grepl("^Mcat_Serosensitive_", cl)) {
+    bquote(bolditalic("M. catarrhalis") * bold(" Serosensitive lineage " * .(sub("^Mcat_Serosensitive_", "", cl)) * ": recombination hotspots"))
+  } else {
+    bquote(bolditalic("H. influenzae") * bold(" cluster " * .(sub("^Hflu_cl", "", cl)) * ": recombination hotspots"))
+  }
+}
+
+supp_dir <- file.path("Papers/Mcat_Hflu_paper/Figures/", "Supplementary_Gubbins_Plots")
+dir.create(supp_dir, showWarnings = FALSE, recursive = TRUE)
+disk_clusters <- sort(list.dirs(file.path(GUB_DIR, "gubbins_clusters"), full.names = FALSE, recursive = FALSE))
+
+supp_plots <- list()
+for (cl in disk_clusters) {
+  p_cl <- tryCatch(render_croucher_supp(cl, format_cluster_title(cl)), error = function(e) { message("Skipped ", cl, ": ", conditionMessage(e)); NULL })
+  if (!is.null(p_cl)) {
+    supp_plots[[cl]] <- p_cl
+    ggplot2::ggsave(file.path(supp_dir, paste0("Supp_Gubbins_", cl, ".png")), p_cl, width = 11.5, height = 6.8, bg = "white")
+  }
+}
+
+combined_supp_pdf <- file.path(supp_dir, "Supplementary_Figure_All_Clusters_Gubbins_Hotspots.pdf")
+grDevices::pdf(combined_supp_pdf, width = 11.5, height = 6.8)
+for (cl in names(supp_plots)) print(supp_plots[[cl]])
+grDevices::dev.off()
+
+message("Saved ", length(supp_plots), " cluster plots -> ", normalizePath(combined_supp_pdf, mustWork = FALSE))
+```
+
+```{r fig_defense_panelA, message=FALSE, warning=FALSE, fig.width=3.6, fig.height=3.6}
+
+def_contrib_raw <- readr::read_tsv(
+  "RM_systems/Non_longitudinal_isolates/NonLongitudinal49_Defense_Repertoire_Contribution_By_Species.tsv",
+  show_col_types = FALSE
+)
+
+sys_order <- c("RM", "Cas", "Zorya", "VP1840", "AbiAlpha", "dGTPase", "PrrC", "Other (<5%)")
+
+def_plot_df <- def_contrib_raw %>%
+  dplyr::mutate(
+    System_Grouped = ifelse(Contribution_Pct < 5, "Other (<5%)", Defense_System)
+  ) %>%
+  dplyr::group_by(Species, Species_Isolates, Total_Species_Defenses, System_Grouped) %>%
+  dplyr::summarise(
+    System_Count     = sum(System_Count),
+    Contribution_Pct = 100 * sum(System_Count) / dplyr::first(Total_Species_Defenses),
+    .groups          = "drop"
+  ) %>%
+  dplyr::mutate(
+    System_Grouped = factor(System_Grouped, levels = sys_order),
+    Species_Factor = factor(Species, levels = c("Moraxella catarrhalis", "Haemophilus influenzae"))
+  ) %>%
+  dplyr::arrange(Species_Factor, System_Grouped)
+
+okabe_ito_def <- c(
+  "RM"          = "#0B3C49",
+  "Cas"         = "#D55E00",
+  "Zorya"       = "#009E73",
+  "VP1840"      = "#0072B2",
+  "AbiAlpha"    = "#CC79A7",
+  "dGTPase"     = "#E69F00",
+  "PrrC"        = "#56B4E9",
+  "Other (<5%)" = "#CBD5E1"
+)
+
+x_labs <- c(
+  "Moraxella catarrhalis"  = expression(atop(bolditalic("M. catarrhalis"), bold("(n = 26; 252)"))),
+  "Haemophilus influenzae" = expression(atop(bolditalic("H. influenzae"), bold("(n = 23; 242)")))
+)
+
+pA_defense <- ggplot(def_plot_df, aes(x = Species_Factor, y = Contribution_Pct, fill = System_Grouped)) +
+  geom_col(width = 0.45, color = "white", linewidth = 0.25) +
+  geom_text(
+    aes(
+      group = System_Grouped,
+      label = ifelse(Contribution_Pct >= 6, sprintf("%.1f%%", Contribution_Pct), ""),
+      color = ifelse(System_Grouped %in% c("RM", "Cas", "VP1840"), "white", "black")
+    ),
+    position = position_stack(vjust = 0.5),
+    size = 2.5, fontface = "bold", show.legend = FALSE
+  ) +
+  scale_fill_manual(values = okabe_ito_def, name = "Defense system", drop = FALSE) +
+  scale_color_identity() +
+  scale_x_discrete(labels = x_labs, expand = expansion(add = 0.42)) +
+  scale_y_continuous(limits = c(0, 100.5), breaks = c(0, 25, 50, 75, 100), expand = c(0, 0)) +
+  labs(x = NULL, y = "Contribution to defense repertoire (%)") +
+  theme_classic(base_size = 9.5) +
+  theme(
+    axis.title.y    = element_text(face = "bold", size = 9.5, margin = margin(r = 3)),
+    axis.text.x     = element_text(color = "black", size = 8.5),
+    axis.text.y     = element_text(color = "black", size = 8.5),
+    legend.title    = element_text(face = "bold", size = 8.5),
+    legend.text     = element_text(size = 8.0),
+    legend.key.size = unit(0.24, "cm"),
+    legend.margin   = margin(l = 0, r = 0),
+    plot.margin     = margin(t = 10, r = 4, b = 4, l = 4)
+  )
+
+print(pA_defense)
+```
+```{r fig_defense_panelB, message=FALSE, warning=FALSE, fig.width=3.6, fig.height=3.6}
+
+def_long_raw <- readr::read_tsv(
+  "RM_systems/Non_longitudinal_isolates/NonLongitudinal49_DefenseFinder_Systems_Long.tsv",
+  show_col_types = FALSE
+)
+
+rm_order <- c("Type I", "Type II", "Type IIG", "Type III", "Type IV")
+
+rm_plot_df <- def_long_raw %>%
+  dplyr::filter(Defense_System == "RM") %>%
+  dplyr::mutate(
+    Subtype_Clean  = sub("_\\d+\\$", "", Subtype),
+    Subtype_Clean  = sub("^RM_Type_", "Type ", Subtype_Clean),
+    Subtype_Clean  = factor(Subtype_Clean, levels = rm_order),
+    Species_Factor = factor(Species, levels = c("Moraxella catarrhalis", "Haemophilus influenzae"))
+  ) %>%
+  dplyr::filter(!is.na(Subtype_Clean), !is.na(Species_Factor)) %>%
+  dplyr::group_by(Species, Species_Factor, Subtype_Clean) %>%
+  dplyr::summarise(RM_Count = dplyr::n(), .groups = "drop") %>%
+  dplyr::group_by(Species, Species_Factor) %>%
+  dplyr::mutate(
+    Total_RM         = sum(RM_Count),
+    Contribution_Pct = 100 * RM_Count / Total_RM
+  ) %>%
+  dplyr::ungroup() %>%
+  dplyr::arrange(Species_Factor, Subtype_Clean)
+
+rm_cols <- c(
+  "Type I"   = "#1E3A8A",
+  "Type II"  = "#0F766E",
+  "Type IIG" = "#E69F00",
+  "Type III" = "#CC79A7",
+  "Type IV"  = "#56B4E9"
+)
+
+rm_tot_by_sp <- rm_plot_df %>%
+  dplyr::distinct(Species, Total_RM) %>%
+  { setNames(.[["Total_RM"]], .[["Species"]]) }
+
+x_labs_rm <- c(
+  "Moraxella catarrhalis"  = bquote(atop(bolditalic("M. catarrhalis"), bold(.(sprintf("(n = %d RM)", rm_tot_by_sp[["Moraxella catarrhalis"]]))))),
+  "Haemophilus influenzae" = bquote(atop(bolditalic("H. influenzae"),  bold(.(sprintf("(n = %d RM)", rm_tot_by_sp[["Haemophilus influenzae"]])))))
+)
+
+pB_rm_subtypes <- ggplot(rm_plot_df, aes(x = Species_Factor, y = Contribution_Pct, fill = Subtype_Clean)) +
+  geom_col(width = 0.45, color = "white", linewidth = 0.25) +
+  geom_text(
+    aes(
+      group = Subtype_Clean,
+      label = ifelse(Contribution_Pct >= 6, sprintf("%.1f%%", Contribution_Pct), ""),
+      color = ifelse(Subtype_Clean %in% c("Type I", "Type II"), "white", "black")
+    ),
+    position = position_stack(vjust = 0.5),
+    size = 2.5, fontface = "bold", show.legend = FALSE
+  ) +
+  scale_fill_manual(values = rm_cols, name = "RM subtype", drop = TRUE, na.translate = FALSE) +
+  scale_color_identity() +
+  scale_x_discrete(labels = x_labs_rm, expand = expansion(add = 0.42)) +
+  scale_y_continuous(limits = c(0, 100.5), breaks = c(0, 25, 50, 75, 100), expand = c(0, 0)) +
+  labs(x = NULL, y = "Contribution to RM repertoire (%)") +
+  theme_classic(base_size = 9.5) +
+  theme(
+    axis.title.y    = element_text(face = "bold", size = 9.5, margin = margin(r = 3)),
+    axis.text.x     = element_text(color = "black", size = 8.5),
+    axis.text.y     = element_text(color = "black", size = 8.5),
+    legend.title    = element_text(face = "bold", size = 8.5),
+    legend.text     = element_text(size = 8.0),
+    legend.key.size = unit(0.24, "cm"),
+    legend.margin   = margin(l = 0, r = 0),
+    plot.margin     = margin(t = 10, r = 4, b = 4, l = 4)
+  )
+
+print(pB_rm_subtypes)
+```
+
+# DNA methylation downstream analysis
+
+## Load sample metadata
+```{r Long read data sample_metadata}
+Run1 = fread("methylation_analysis/sample_list_run1.txt",header = F)
+Run2 = fread("methylation_analysis/sample_list_run2.txt",header = F)
+colnames(Run1) = colnames(Run2) = c("Assembly","Bam","Sample","Species")
+Long_read_sample_df = bind_rows(Run1,Run2) %>%select(Sample,Species)
+```
+
+## Import methylation motif files
+```{r import_methylation}
+files <- list.files(path = "methylation_analysis/methylation_out/", pattern = "_motifs.tsv$")
+
+all <- list()
+
+for (f in files) {
+  df <- fread(paste0("methylation_analysis/methylation_out/", f))
+  Sample <- substr(f, 1, nchar(f) - 11)
+  df <- df %>% dplyr::select(-V1, -index)
+  df[["Sample"]] <- Sample
+  df <- df %>% dplyr::select(Sample, dplyr::everything())
+  all[[f]] <- df
+}
+
+df_meth <- dplyr::bind_rows(all)
+
+summary(df_meth[, c(
+  "Genome_sites",
+  "Methylated_sites",
+  "Methylation_coverage",
+  "Average_Percent_Methylation_per_site"
+)])
+
+df_meth <- df_meth %>%
+  dplyr::mutate(
+    Motif = trimws(Motif),
+    Motif = dplyr::recode(
+      Motif,
+      "YGAGNNNNNTTA"   = "GAGNNNNNTTA",
+      "WGAGNNNNNTGA"   = "GAGNNNNNTGA",
+      "ACANNNNNNCTTG"  = "CAAGNNNNNNTGT",
+      "CAAGNNCWNNTGT"  = "CAAGNNNNNNTGT",
+      "GCANNNNNNNTTC"  = "GAANNNNNNNTGC",
+      "TAANNNNNCTC"    = "GAGNNNNNTTA",
+      "GGCCW"          = "GGCC",
+      "WGGCC"          = "GGCC",
+      "GGCCNW"         = "GGCC",
+      "WGGCCNW"        = "GGCC",
+      "MCCGG"          = "CCGG",
+      "CCGGNR"         = "CCGG",
+      "GCGCY"          = "GCGC",
+      "RGCGC"          = "GCGC",
+      "GCGCMA"         = "GCGC",
+      "RGCGCNY"        = "GCGC",
+      "SATCGATS"       = "MTCGAK",
+      "SMTCGAKS"       = "MTCGAK",
+      "ACGNNNNNNACT"   = "AGTNNNNNNCGT",
+      "AGGNNNWNNCAT"   = "ATGNNNNNNCCT",
+      "AGGNWNNNNCAT"   = "ATGNNNNNNCCT",
+      "ATTCG"          = "CGAAT",
+      "CAAYNNNNNNTAAA" = "TTTANNNNNNRTTG",
+      "CAAYNNNNNNTGT"  = "ACANNNNNNRTTG",
+      "CCAANNNNNNNTGA" = "TCANNNNNNNTTGG",
+      "TCANNNNNCTC"    = "GAGNNNNNTGA",
+      "TCANNNNNWTGG"   = "CCANNNNNNTGA",
+      "TAAANNNNNNTGG"  = "CCANNNNNNTTTA",
+      "GAAGG"          = "CCTTC",
+      "TCTGG"          = "CCAGA",
+      "CGANMNNNNRTTT"  = "CGANNNNNNRTTT",
+      "AAAYNNNNNNTATG" = "CATANNNNNNRTTT",
+      "CATANNSNNNRTTT" = "CATANNNNNNRTTT",
+      "GACNNYNNNNTGC"  = "GACNNNNNNNTGC",
+      "GGANNWNNNNRTG"  = "GGANNNNNNNRTG",
+      "ATGNNWNNNCCT"   = "ATGNNNNNNCCT",
+      "CTANNNNNGTC"    = "GACNNNNNTAG",
+      "AAAACNMNNNNTANG" = "AAAACNNNNNNTANG",
+      .default         = Motif
+    )
+  )
+
+# Three-tier methylation state classification on raw library calls (Genome_sites >= 20)
+df_meth_qc <- df_meth %>%
+  dplyr::filter(Motif != "No Motif Assigned", Genome_sites >= 20) %>%
+  dplyr::mutate(
+    State = dplyr::case_when(
+      Methylation_coverage >= 0.90                              ~ "Full (\u226590%)",
+      Methylation_coverage < 0.90 & Methylation_coverage >= 0.65 ~ "Partial (65\u201389%)",
+      Methylation_coverage < 0.65 & Methylation_coverage >= 0.50 ~ "Low (50\u201364%)",
+      TRUE                                                      ~ "Unmethylated / Absent (<50%)"
+    )
+  )
+
+print(table(df_meth_qc[["Methylation_type"]], df_meth_qc[["State"]]))
+
+```
+
+
+
+```{r fig_methylation_panelC, message=FALSE, warning=FALSE, fig.width=4.8, fig.height=5.6}
+
+min_isolates <- 2  # Show motifs present (Full >=90%) in >=2 isolates of at least one species
+
+# 1. Load the 49 selected isolates + Species lookup
+samples49_df <- readr::read_tsv(
+  "RM_systems/Non_longitudinal_isolates/NonLongitudinal49_DefenseFinder_PresenceAbsence_Matrix.tsv",
+  show_col_types = FALSE
+) %>%
+  dplyr::transmute(
+    Sample_49 = Sample_ID,
+    Base_ID   = sub("_day1_colony1$", "", Sample_ID),
+    Species
+  )
+
+# 2. Filter df_meth to the 49 isolates and Full methylation (>= 0.90)
+meth_full_49 <- df_meth %>%
+  dplyr::mutate(Base_ID = sub("_day1_colony1$", "", Sample)) %>%
+  dplyr::inner_join(samples49_df, by = "Base_ID") %>%
+  dplyr::filter(Methylation_coverage >= 0.90)
+
+# 3. Summarize unique isolates per Species x Methylation_type x Motif
+motif_sp_raw <- meth_full_49 %>%
+  dplyr::group_by(Species, Methylation_type, Motif) %>%
+  dplyr::summarise(N_Isolates = dplyr::n_distinct(Sample_49), .groups = "drop")
+
+keep_motifs <- motif_sp_raw %>%
+  dplyr::group_by(Methylation_type, Motif) %>%
+  dplyr::summarise(Max_N = max(N_Isolates), .groups = "drop") %>%
+  dplyr::filter(Max_N >= min_isolates) %>%
+  dplyr::select(Methylation_type, Motif)
+
+# 4. Complete grid across both species and flag shared/species-specific groups
+species_levels <- c("Moraxella catarrhalis", "Haemophilus influenzae")
+
+heatmap_df <- keep_motifs %>%
+  tidyr::crossing(Species = species_levels) %>%
+  dplyr::left_join(motif_sp_raw, by = c("Species", "Methylation_type", "Motif")) %>%
+  dplyr::mutate(
+    N_Isolates   = tidyr::replace_na(N_Isolates, 0L),
+    Total_Sp     = ifelse(Species == "Moraxella catarrhalis", 26L, 23L),
+    Pct_Isolates = 100 * N_Isolates / Total_Sp
+  ) %>%
+  dplyr::group_by(Methylation_type, Motif) %>%
+  dplyr::mutate(
+    Is_Overlap = sum(N_Isolates > 0) == 2,
+    Mcat_Pct   = Pct_Isolates[Species == "Moraxella catarrhalis"],
+    Hinf_Pct   = Pct_Isolates[Species == "Haemophilus influenzae"],
+    Group_Rank = dplyr::case_when(
+      Is_Overlap    ~ 1L,  # 1. Shared in both species
+      Mcat_Pct > 0  ~ 2L,  # 2. M. catarrhalis-only
+      Hinf_Pct > 0  ~ 3L   # 3. H. influenzae-only
+    ),
+    Max_Prev   = pmax(Mcat_Pct, Hinf_Pct)
+  ) %>%
+  dplyr::ungroup()
+
+# 5. Order facets (6mA on top, 5mC below) and rows top-to-bottom within each panel
+motif_order <- heatmap_df %>%
+  dplyr::distinct(Methylation_type, Motif, Group_Rank, Max_Prev, Mcat_Pct, Hinf_Pct) %>%
+  dplyr::arrange(
+    factor(Methylation_type, levels = c("6mA", "5mC")),
+    Group_Rank,
+    dplyr::desc(Max_Prev),
+    dplyr::desc(Mcat_Pct),
+    dplyr::desc(Hinf_Pct),
+    Motif
+  ) %>%
+  dplyr::pull(Motif) %>%
+  unique()
+
+heatmap_df <- heatmap_df %>%
+  dplyr::mutate(
+    Motif            = factor(Motif, levels = rev(motif_order)),
+    Species_Factor   = factor(Species, levels = species_levels),
+    Methylation_type = factor(Methylation_type, levels = c("6mA", "5mC")),
+    Tile_Label       = ifelse(N_Isolates == 0, "", sprintf("%.0f%% (%d)", Pct_Isolates, N_Isolates)),
+    Overlap_Key      = ifelse(Is_Overlap & N_Isolates > 0, "Detected in both species", NA_character_)
+  )
+
+x_labs_hm <- c(
+  "Moraxella catarrhalis"  = expression(bolditalic("M. catarrhalis") ~ bold("(n = 26)")),
+  "Haemophilus influenzae" = expression(bolditalic("H. influenzae")  ~ bold("(n = 23)"))
+)
+
+pC_meth_heatmap <- ggplot(heatmap_df, aes(x = Species_Factor, y = Motif, fill = Pct_Isolates)) +
+  geom_tile(color = "white", linewidth = 0.45) +
+  geom_tile(
+    data = subset(heatmap_df, !is.na(Overlap_Key)),
+    aes(linetype = Overlap_Key),
+    fill = NA, color = "#0F172A", linewidth = 0.85,
+    width = 0.96, height = 0.94
+  ) +
+  geom_text(
+    aes(
+      label = Tile_Label,
+      color = ifelse(Pct_Isolates >= 45, "white", "#1E293B")
+    ),
+    size = 2.45, fontface = "bold"
+  ) +
+  scale_fill_gradientn(
+    colours = c("#FFFFFF", "#BAE6FD", "#0284C7", "#0B3C49"),
+    values  = c(0, 0.01, 0.45, 1),
+    limits  = c(0, 100),
+    breaks  = c(0, 25, 50, 75, 100),
+    name    = "Prevalence in species (% of isolates)"
+  ) +
+  scale_linetype_manual(
+    values = c("Detected in both species" = "solid"),
+    name   = NULL,
+    guide  = guide_legend(
+      override.aes = list(fill = "#FFFFFF", color = "#0F172A", linewidth = 0.85)
+    )
+  ) +
+  scale_color_identity() +
+  scale_x_discrete(labels = x_labs_hm, expand = c(0, 0)) +
+  scale_y_discrete(expand = c(0, 0)) +
+  facet_grid(Methylation_type ~ ., scales = "free_y", space = "free_y") +
+  labs(x = NULL, y = NULL) +
+  theme_classic(base_size = 9.5) +
+  theme(
+    axis.text.x        = element_text(color = "black", size = 8.2),
+    axis.text.y        = element_text(color = "black", size = 8.2, face = "bold", family = "mono"),
+    axis.line          = element_blank(),
+    axis.ticks         = element_line(color = "black", linewidth = 0.4),
+    strip.background   = element_rect(fill = "#E2E8F0", color = "#CBD5E1", linewidth = 0.4),
+    strip.text.y       = element_text(face = "bold", size = 9.0, color = "black", angle = 0),
+    panel.spacing.y    = unit(0.45, "lines"),
+    legend.position    = "bottom",
+    legend.box         = "vertical",
+    legend.box.just    = "center",
+    legend.spacing.y   = unit(0.15, "cm"),
+    legend.title       = element_text(face = "bold", size = 8.0),
+    legend.text        = element_text(size = 7.8),
+    legend.key.width   = unit(0.85, "cm"),
+    legend.key.height  = unit(0.26, "cm"),
+    plot.margin        = margin(t = 10, r = 6, b = 4, l = 6)
+  )
+
+print(pC_meth_heatmap)
+```
+
+```{r fig_synteny_panelD_complete, message=FALSE, warning=FALSE, fig.width=20, fig.height=7.5}
+inner_join <- dplyr::inner_join
+
+base_path <- "R"
+syn_dir   <- "RM_systems/DpnI_vs_DpnII/synteny_data"
+
+source(file.path(base_path, "comparison_plotting_highlight_sequences.R"))
+
+# ==============================================================================
+# 1. LEFT SUB-PANEL: H. influenzae orphan dam locus (5 isolates)
+# ==============================================================================
+hinf_samples <- c(
+  "46321_1#350",
+  "46472_2#372",
+  "46321_1#160",
+  "46321_2#12",
+  "46321_2#232"
+)
+
+fasta_hinf <- file.path(syn_dir, "hinf_fastas", paste0(hinf_samples, ".fasta"))
+links_hinf <- read_paf(file.path(syn_dir, "Hinf_dam_comp.paf"))
+seqs_hinf  <- read_seqs(fasta_hinf, .id = "bin_id")
+
+seq_id_lookup_hinf <- seqs_hinf %>%
+  dplyr::select(bin_id, true_seq_id = seq_id)
+
+feats_hinf <- readr::read_tsv(
+  file.path(syn_dir, "Hinf_dam_annotations.tsv"),
+  show_col_types = FALSE
+) %>%
+  dplyr::mutate(bin_id = seq_id, feat_id = gene) %>%
+  dplyr::filter(bin_id %in% hinf_samples) %>%
+  dplyr::select(-seq_id) %>%
+  dplyr::left_join(seq_id_lookup_hinf, by = "bin_id") %>%
+  dplyr::rename(seq_id = true_seq_id) %>%
+  dplyr::mutate(bin_id = factor(bin_id, levels = hinf_samples)) %>%
+  dplyr::arrange(bin_id) %>%
+  dplyr::mutate(
+    gene = dplyr::if_else(as.character(bin_id) == "46321_1#350", feat_id, NA_character_)
+  )
+
+sequence_names_hinf <- list(
+  "46321_1#350" = "bold('46321_1#350')",
+  "46472_2#372" = "bold('46472_2#372')",
+  "46321_1#160" = "bold('46321_1#160')",
+  "46321_2#12"  = "bold('46321_2#12')",
+  "46321_2#232" = "bold('46321_2#232')"
+)
+
+gene_annotations_hinf <- list(
+  "ribA" = "italic('ribA')",
+  "pgpB" = "italic('pgpB')",
+  "dam"  = "bolditalic('dam')",
+  "aroB" = "italic('aroB')",
+  "aroK" = "italic('aroK')"
+)
+
+gene_colours_hinf <- list(
+  "dam"  = "#4169E1",
+  "ribA" = "#999999",
+  "pgpB" = "#999999",
+  "aroB" = "#999999",
+  "aroK" = "#999999"
+)
+
+plot_hinf <- plot_locus_comparison(
+  seqs             = seqs_hinf,
+  feats            = feats_hinf,
+  links            = links_hinf,
+  sequence_names   = sequence_names_hinf,
+  gene_annotations = gene_annotations_hinf,
+  gene_colours     = gene_colours_hinf,
+  sync             = FALSE
+) +
+  ggplot2::ggtitle(expression(bolditalic("H. influenzae") ~ bold("orphan ") * bolditalic("dam") ~ bold("locus"))) +
+  ggplot2::theme(
+    plot.title  = ggplot2::element_text(size = 11.5, hjust = 0, margin = ggplot2::margin(b = 18)),
+    plot.margin = ggplot2::margin(t = 18, r = 15, b = 15, l = 45, unit = "pt")
+  )
+
+# ==============================================================================
+# 2. RIGHT SUB-PANEL: M. catarrhalis DpnI vs. DpnII allelic replacement (8 isolates)
+# ==============================================================================
+dpni_samples <- c(
+  "46321_1#20_DpnI",
+  "46321_1#247_DpnI",
+  "46321_1#313_DpnI"
+)
+
+dpnii_samples <- c(
+  "46321_1#317_DpnII",
+  "46321_2#99_DpnII",
+  "46321_2#352_DpnII",
+  "46321_2#81_DpnII",
+  "46472_2#312_day1_colony1_DpnII"
+)
+
+all_samples <- c(dpni_samples, dpnii_samples)
+
+all_fastas <- file.path(syn_dir, "dpni_dpnii_fastas", paste0(all_samples, ".fasta"))
+links_raw  <- read_paf(file.path(syn_dir, "DpnI_vs_DpnII_comp.paf"))
+seqs_raw   <- read_seqs(all_fastas, .id = "bin_id")
+
+seq_len_map <- setNames(seqs_raw[["length"]], seqs_raw[["seq_id"]])
+seq_id_lookup <- seqs_raw %>%
+  dplyr::select(bin_id, true_seq_id = seq_id, seq_len = length)
+
+flip_ids <- c(
+  "46321_1#20_DpnI",
+  "46321_1#247_DpnI",
+  "46321_2#81_DpnII",
+  "46472_2#312_day1_colony1_DpnII"
+)
+
+feats_oriented <- readr::read_tsv(
+  file.path(syn_dir, "DpnI_vs_DpnII_clean_annotations.tsv"),
+  show_col_types = FALSE
+) %>%
+  dplyr::rename(bin_id = Sample, feat_id = Gene_Label, start = Start, end = End, strand = Strand) %>%
+  dplyr::filter(bin_id %in% all_samples) %>%
+  dplyr::left_join(seq_id_lookup, by = "bin_id") %>%
+  dplyr::mutate(
+    feat_id    = dplyr::if_else(grepl("_DpnI$", bin_id) & feat_id == "MTase", "MTase*", feat_id),
+    is_flipped = bin_id %in% flip_ids,
+    new_start  = dplyr::if_else(is_flipped, seq_len - end + 1L, start),
+    new_end    = dplyr::if_else(is_flipped, seq_len - start + 1L, end),
+    strand     = dplyr::if_else(is_flipped, dplyr::if_else(strand == "+", "-", "+"), strand),
+    start      = new_start,
+    end        = new_end,
+    seq_id     = true_seq_id
+  )
+
+dpnii_cutoff <- feats_oriented %>%
+  dplyr::filter(grepl("_DpnII$", bin_id), feat_id == "acuC") %>%
+  dplyr::transmute(seq_id, max_coord = end + 60L)
+
+seqs_all <- seqs_raw %>%
+  dplyr::left_join(dpnii_cutoff, by = "seq_id") %>%
+  dplyr::mutate(length = dplyr::if_else(!is.na(max_coord), pmin(length, max_coord), length)) %>%
+  dplyr::select(-max_coord)
+
+feats_all <- feats_oriented %>%
+  dplyr::left_join(dpnii_cutoff, by = "seq_id") %>%
+  dplyr::filter(is.na(max_coord) | end <= max_coord) %>%
+  dplyr::select(-max_coord) %>%
+  dplyr::mutate(bin_id = factor(bin_id, levels = all_samples)) %>%
+  dplyr::arrange(bin_id, start) %>%
+  dplyr::mutate(
+    gene = dplyr::case_when(
+      as.character(bin_id) == "46321_1#20_DpnI" ~ feat_id,
+      as.character(bin_id) == "46321_1#317_DpnII" & feat_id %in% c("DpnM (6mA MTase)", "DpnII (REase)") ~ feat_id,
+      TRUE ~ NA_character_
+    )
+  )
+
+links_all <- links_raw %>%
+  dplyr::filter(seq_id %in% seqs_all[["seq_id"]], seq_id2 %in% seqs_all[["seq_id"]]) %>%
+  dplyr::mutate(
+    L1     = seq_len_map[seq_id],
+    L2     = seq_len_map[seq_id2],
+    flip1  = seq_id %in% flip_ids,
+    flip2  = seq_id2 %in% flip_ids,
+    s1_new = dplyr::if_else(flip1, L1 - end + 1L, start),
+    e1_new = dplyr::if_else(flip1, L1 - start + 1L, end),
+    s2_new = dplyr::if_else(flip2, L2 - end2 + 1L, start2),
+    e2_new = dplyr::if_else(flip2, L2 - start2 + 1L, end2),
+    start  = s1_new,
+    end    = e1_new,
+    start2 = s2_new,
+    end2   = e2_new,
+    strand = dplyr::if_else(
+      xor(flip1, flip2),
+      dplyr::if_else(strand == "+", "-", "+"),
+      strand
+    )
+  ) %>%
+  dplyr::left_join(dpnii_cutoff, by = "seq_id") %>%
+  dplyr::rename(max1 = max_coord) %>%
+  dplyr::left_join(dpnii_cutoff, by = c("seq_id2" = "seq_id")) %>%
+  dplyr::rename(max2 = max_coord) %>%
+  dplyr::mutate(
+    end  = dplyr::if_else(!is.na(max1), pmin(end, max1), end),
+    end2 = dplyr::if_else(!is.na(max2), pmin(end2, max2), end2)
+  ) %>%
+  dplyr::filter(end > start, end2 > start2) %>%
+  dplyr::select(-L1, -L2, -flip1, -flip2, -s1_new, -e1_new, -s2_new, -e2_new, -max1, -max2)
+
+sequence_names_all <- list(
+  "46321_1#20_DpnI"                = "bold('46321_1#20') ~ ' ' ~ italic('(DpnI)')",
+  "46321_1#247_DpnI"               = "bold('46321_1#247') ~ ' ' ~ italic('(DpnI)')",
+  "46321_1#313_DpnI"               = "bold('46321_1#313') ~ ' ' ~ italic('(DpnI)')",
+  "46321_1#317_DpnII"              = "bold('46321_1#317') ~ ' ' ~ italic('(DpnII)')",
+  "46321_2#99_DpnII"               = "bold('46321_2#99') ~ ' ' ~ italic('(DpnII)')",
+  "46321_2#352_DpnII"              = "bold('46321_2#352') ~ ' ' ~ italic('(DpnII)')",
+  "46321_2#81_DpnII"               = "bold('46321_2#81') ~ ' ' ~ italic('(DpnII)')",
+  "46472_2#312_day1_colony1_DpnII" = "bold('312_d1_c1') ~ ' ' ~ italic('(DpnII)')"
+)
+
+gene_annotations_all <- list(
+  "DpnI (REase)"     = "bold('DpnI')",
+  "DpnD"             = "italic('dpnD')",
+  "dam (remnant)"    = "italic('dam*')",
+  "MTase*"           = "italic('MTase*')",
+  "DpnM (6mA MTase)" = "bold('DpnM')",
+  "DpnII (REase)"    = "bold('DpnII')",
+  "MTase"            = "bold('MTase')",
+  "acuC"             = "italic('acuC')",
+  "valS"             = "italic('valS')",
+  "Hypothetical"     = "italic('Hyp')"
+)
+
+gene_colours_all <- list(
+  "DpnI (REase)"     = "#E69F00",
+  "DpnD"             = "#F0E442",
+  "dam (remnant)"    = "#56B4E9",
+  "MTase*"           = "#D8B2D8",
+  "DpnM (6mA MTase)" = "#4169E1",
+  "DpnII (REase)"    = "#CD5C5C",
+  "MTase"            = "#BC80BD",
+  "acuC"             = "#7F7F7F",
+  "valS"             = "#999999",
+  "Hypothetical"     = "#BDBDBD"
+)
+
+plot_dpni_vs_dpnii <- plot_locus_comparison(
+  seqs             = seqs_all,
+  feats            = feats_all,
+  links            = links_all,
+  sequence_names   = sequence_names_all,
+  gene_annotations = gene_annotations_all,
+  gene_colours     = gene_colours_all,
+  sync             = FALSE
+) +
+  ggplot2::ggtitle(expression(bolditalic("M. catarrhalis") ~ bold("mutually exclusive DpnI vs. DpnII allelic replacement at the ") * bolditalic("acuC") ~ bold("locus"))) +
+  ggplot2::theme(
+    plot.title  = ggplot2::element_text(size = 11.5, hjust = 0, margin = ggplot2::margin(b = 18)),
+    plot.margin = ggplot2::margin(t = 18, r = 20, b = 15, l = 75, unit = "pt")
+  )
+
+# ==============================================================================
+# 3. COMBINE BOTH SUB-PANELS INTO PANEL D
+# ==============================================================================
+pD_synteny <- patchwork::wrap_plots(
+  plot_hinf,
+  plot_dpni_vs_dpnii,
+  ncol   = 2,
+  widths = c(0.85, 1.15)
+) +
+  patchwork::plot_annotation(
+    tag_levels = list(c("D", ""))
+  ) &
+  ggplot2::theme(
+    plot.tag = ggplot2::element_text(face = "bold", size = 14)
+  )
+
+print(pD_synteny)
+```
+
+```{r assemble_Figure4_two_rows_A_to_F, message=FALSE, warning=FALSE, fig.width=19, fig.height=11.5}
+
+inner_join <- dplyr::inner_join
+base_path <- "R"
+source(file.path(base_path, "comparison_plotting_highlight_sequences.R"))
+
+# ==============================================================================
+# 1. PANEL F: GROUP SIMILAR FLANKING LOCI TOGETHER (C6, C7, C0 | C1, C2 | C3, C4, C5)
+# ==============================================================================
+dir_5mc <- "RM_systems/Mcat_RM_Type_II_Loci/synteny_5mC"
+
+# Order tracks so homologous flanking loci sit directly adjacent to each other:
+# 1) anmK hotspot: C6, C7, C0
+# 2) Type III-adjacent flank: C1, C2
+# 3) Distinct single-locus insertion sites: C3 (ilvA-murB), C4 (arsR), C5 (yegQ-nuoI)
+samples_5mc <- c(
+  "46321_2#205_Cluster_6",
+  "46321_2#325_Cluster_7",
+  "46321_2#352_Cluster_0",
+  "46321_2#69_Cluster_1",
+  "46321_1#243_Cluster_2",
+  "46472_2#146_Cluster_3",
+  "46321_1#345_d1_c1_Cluster_4",
+  "46321_1#241_Cluster_5"
+)
+
+fastas_5mc <- file.path(dir_5mc, "fastas", paste0(samples_5mc, ".fasta"))
+links_5mc  <- read_paf(file.path(dir_5mc, "Mcat_TypeII_all10_comp.paf")) %>%
+  dplyr::filter(seq_id %in% samples_5mc, seq_id2 %in% samples_5mc)
+seqs_5mc   <- read_seqs(fastas_5mc, .id = "bin_id")
+
+seq_id_lookup_5mc <- seqs_5mc %>%
+  dplyr::select(bin_id, true_seq_id = seq_id)
+
+feats_5mc <- readr::read_tsv(
+  file.path(dir_5mc, "Mcat_TypeII_all10_annotations.tsv"),
+  show_col_types = FALSE
+) %>%
+  dplyr::filter(seq_id %in% samples_5mc) %>%
+  dplyr::mutate(
+    feat_id = dplyr::case_when(
+      gene == "dcm" | grepl("cytosine", product, ignore.case = TRUE) ~ "5mC MTase",
+      grepl("NgoFVII|LlaJI|restriction endonuclease|deoxyribonuclease", product, ignore.case = TRUE) &
+        !grepl("methyl", product, ignore.case = TRUE) ~ "Type II REase",
+      seq_id == "46321_1#243_Cluster_2" & start == 3051 ~ "Type II REase",
+      grepl("transposase", product, ignore.case = TRUE) ~ "Transposase",
+      grepl("Type III|site-specific DNA-methyltransferase", product, ignore.case = TRUE) ~ "Other RM",
+      grepl("HEPN|DUF262|PD-D/EXK", product) ~ "Defense",
+      gene != "-" ~ gene,
+      TRUE ~ "Other"
+    ),
+    gene_label = dplyr::case_when(
+      feat_id == "5mC MTase"    ~ "5mC MTase",
+      feat_id == "Type II REase" ~ dplyr::case_when(
+        grepl("NgoFVII", product) ~ "NgoFVII REase",
+        grepl("LlaJI", product)   ~ "LlaJI REase",
+        TRUE                      ~ "Type II REase"
+      ),
+      feat_id == "Transposase"   ~ "Tnp",
+      gene %in% c("anmK", "czcD", "ilvA", "hslR", "murB", "yegQ", "nuoI", "hslO", "pgpA", "arsR") ~ gene,
+      TRUE ~ NA_character_
+    )
+  ) %>%
+  dplyr::rename(bin_id = seq_id) %>%
+  dplyr::left_join(seq_id_lookup_5mc, by = "bin_id") %>%
+  dplyr::mutate(
+    seq_id = true_seq_id,
+    bin_id = factor(bin_id, levels = samples_5mc)
+  ) %>%
+  dplyr::arrange(bin_id, start) %>%
+  dplyr::mutate(gene = gene_label)
+
+sequence_names_5mc <- list(
+  "46321_2#205_Cluster_6"       = "bold('46321_2#205') ~ ' ' ~ italic('(C6)')",
+  "46321_2#325_Cluster_7"       = "bold('46321_2#325') ~ ' ' ~ italic('(C7)')",
+  "46321_2#352_Cluster_0"       = "bold('46321_2#352') ~ ' ' ~ italic('(C0)')",
+  "46321_2#69_Cluster_1"        = "bold('46321_2#69') ~ ' ' ~ italic('(C1)')",
+  "46321_1#243_Cluster_2"       = "bold('46321_1#243') ~ ' ' ~ italic('(C2)')",
+  "46472_2#146_Cluster_3"       = "bold('46472_2#146') ~ ' ' ~ italic('(C3)')",
+  "46321_1#345_d1_c1_Cluster_4" = "bold('345_d1_c1') ~ ' ' ~ italic('(C4)')",
+  "46321_1#241_Cluster_5"       = "bold('46321_1#241') ~ ' ' ~ italic('(C5)')"
+)
+
+gene_annotations_5mc <- list(
+  "5mC MTase"     = "bold('5mC MTase')",
+  "Type II REase" = "bold('Type II REase')",
+  "Transposase"   = "italic('tnp')",
+  "Other RM"      = "italic('RM')",
+  "Defense"       = "italic('Def')",
+  "anmK"          = "italic('anmK')",
+  "czcD"          = "italic('czcD')",
+  "ilvA"          = "italic('ilvA')",
+  "hslR"          = "italic('hslR')",
+  "murB"          = "italic('murB')",
+  "yegQ"          = "italic('yegQ')",
+  "nuoI"          = "italic('nuoI')",
+  "hslO"          = "italic('hslO')",
+  "pgpA"          = "italic('pgpA')",
+  "arsR"          = "italic('arsR')",
+  "Other"         = "italic('Hyp')"
+)
+
+gene_colours_5mc <- list(
+  "5mC MTase"     = "#008080",
+  "Type II REase" = "#CD5C5C",
+  "Transposase"   = "#E69F00",
+  "Other RM"      = "#BC80BD",
+  "Defense"       = "#56B4E9",
+  "anmK"          = "#7F7F7F",
+  "czcD"          = "#7F7F7F",
+  "ilvA"          = "#8C8C8C",
+  "hslR"          = "#8C8C8C",
+  "murB"          = "#8C8C8C",
+  "yegQ"          = "#8C8C8C",
+  "nuoI"          = "#8C8C8C",
+  "hslO"          = "#8C8C8C",
+  "pgpA"          = "#8C8C8C",
+  "arsR"          = "#8C8C8C",
+  "Other"         = "#BDBDBD"
+)
+
+plot_mcat_5mC <- plot_locus_comparison(
+  seqs             = seqs_5mc,
+  feats            = feats_5mc,
+  links            = links_5mc,
+  sequence_names   = sequence_names_5mc,
+  gene_annotations = gene_annotations_5mc,
+  gene_colours     = gene_colours_5mc,
+  sync             = FALSE
+) +
+  ggplot2::labs(title = NULL) +
+  ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0.03, 0.14))) +
+  ggplot2::coord_cartesian(clip = "off") +
+  ggplot2::theme(
+    plot.title  = ggplot2::element_blank(),
+    plot.margin = ggplot2::margin(t = 2, r = 30, b = 5, l = 85, unit = "pt")
+  )
+
+# ==============================================================================
+# 2. CLEAN PANELS A–E FOR COMPACT 2-ROW LAYOUT
+# ==============================================================================
+pC_meth_heatmap_right <- pC_meth_heatmap +
+  ggplot2::theme(
+    legend.position   = "right",
+    legend.box        = "vertical",
+    legend.box.just   = "left",
+    legend.title      = ggplot2::element_text(face = "bold", size = 8.2),
+    legend.text       = ggplot2::element_text(size = 7.8),
+    legend.key.width  = ggplot2::unit(0.35, "cm"),
+    legend.key.height = ggplot2::unit(0.65, "cm"),
+    plot.margin       = ggplot2::margin(t = 5, r = 10, b = 2, l = 10)
+  ) +
+  ggplot2::guides(
+    fill = ggplot2::guide_colorbar(
+      title          = "Prevalence in\nspecies (%)",
+      title.position = "top",
+      barwidth       = ggplot2::unit(0.45, "cm"),
+      barheight      = ggplot2::unit(3.2, "cm")
+    )
+  )
+
+plot_hinf_clean <- plot_hinf +
+  ggplot2::labs(title = NULL) +
+  ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0.03, 0.14))) +
+  ggplot2::coord_cartesian(clip = "off") +
+  ggplot2::theme(
+    plot.title  = ggplot2::element_blank(),
+    plot.margin = ggplot2::margin(t = 2, r = 45, b = 5, l = 50, unit = "pt")
+  )
+
+plot_dpni_vs_dpnii_clean <- plot_dpni_vs_dpnii +
+  ggplot2::labs(title = NULL) +
+  ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0.03, 0.14))) +
+  ggplot2::coord_cartesian(clip = "off") +
+  ggplot2::theme(
+    plot.title  = ggplot2::element_blank(),
+    plot.margin = ggplot2::margin(t = 2, r = 20, b = 5, l = 85, unit = "pt")
+  )
+
+# ==============================================================================
+# 3. ASSEMBLE INTO TWO ROWS: ROW 1 (A, B, C) | ROW 2 (D, E, F)
+# ==============================================================================
+row_1_ABC <- patchwork::wrap_plots(
+  pA_defense + ggplot2::theme(plot.margin = ggplot2::margin(t = 5, r = 5, b = 2, l = 5)),
+  pB_rm_subtypes + ggplot2::theme(plot.margin = ggplot2::margin(t = 5, r = 5, b = 2, l = 5)),
+  pC_meth_heatmap_right,
+  ncol   = 3,
+  widths = c(0.95, 0.90, 1.35)
+)
+
+row_2_DEF <- patchwork::wrap_plots(
+  plot_hinf_clean,
+  plot_dpni_vs_dpnii_clean,
+  plot_mcat_5mC,
+  ncol   = 3,
+  widths = c(0.80, 1.05, 1.15)
+)
+
+figure4_two_rows <- (row_1_ABC / row_2_DEF) +
+  patchwork::plot_layout(heights = c(1.0, 1.0)) +
+  patchwork::plot_annotation(
+    tag_levels = list(c("A", "B", "C", "D", "E", "F"))
+  ) &
+  ggplot2::theme(
+    plot.tag = ggplot2::element_text(face = "bold", size = 15, color = "black")
+  )
+
+print(figure4_two_rows)
+
+ggplot2::ggsave(
+  filename = "Papers/Mcat_Hflu_paper/Figures/Figure6_TwoRows_Panels_A_to_F.png",
+  plot     = figure4_two_rows,
+  width    = 19,
+  height   = 11.5,
+  dpi      = 300,
+  bg       = "white"
+)
+
+```
+TO DO: fastGEAR
+
 # Analysis of long-read data
 
 ## Accessing long-read data
@@ -5059,6 +9345,8 @@ Methylase: group_2030.
 ## Passage analysis from long-read data
 
 Also a passage was run of four isolates. Each was started from a single colony on THY. Each was grown for 24 h in 10 mL Mix media. Successive inoculations used 100 uL. Four colonies were picked from each day from THY plates.
+
+
 
 # Analysis of deep sequencing data
 
