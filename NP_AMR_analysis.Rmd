@@ -2187,6 +2187,17 @@ mean(hmrM_dists)
 
 ```
 
+### Diversity of *ftsI* in *M. catarrhalis*
+
+
+
+### Diversity of *ftsI* in *H. influenzae*
+
+```{bash Get Hflu FtsI,eval=FALSE}
+python get_resistance_loci.py --gene-data ../../panaroo/Hflu_gene_data.csv.tar.gz --presence ../panaroo_output/Hflu_gene_presence_absence.tar.gz --query Hflu_ftsI.aa --output Hflu_ftsI.csv
+
+```
+
 ## Identify capsules in the single isolate datasets
 
 ### Analysis of *H. influenzae* capsules
@@ -2742,19 +2753,31 @@ Mcat_Hflu_mobsuite <- read.table("./MOB_suite/all_mobtyping_output.csv",
 Mcat_Hflu_mobsuite_summary_df <-
   Mcat_Hflu_mobsuite %>% 
     dplyr::select(npg_run_id,plasmid) %>%
-    dplyr::inner_join(dplyr::bind_rows(Mcat_filter,
-                                       Hflu_filter),
+    dplyr::inner_join(dplyr::bind_rows(Mcat_filter |> dplyr::mutate(Species = "Moraxella catarrhalis"),
+                                       Hflu_filter |> dplyr::mutate(Species = "Haemophilus influenzae")),
                       by = "npg_run_id") %>%
     dplyr::mutate(Present = "Present") %>% 
-    tidyr::pivot_wider(id_cols = npg_run_id,
+    tidyr::pivot_wider(id_cols = c(npg_run_id,Species),
                        names_from = plasmid,
                        values_from = "Present",
                        values_fill = "Absent")
 
 plasmid_col_names <-
-  colnames(Mcat_Hflu_mobsuite_summary_df)[colnames(Mcat_Hflu_mobsuite_summary_df)!="npg_run_id"]
+  colnames(Mcat_Hflu_mobsuite_summary_df)[!(colnames(Mcat_Hflu_mobsuite_summary_df) %in% c("Species","npg_run_id"))]
+
+dual_species_count <-
+  nrow(
+    Mcat_Hflu_mobsuite_summary_df %>%
+      tidyr::pivot_longer(-c(npg_run_id, Species), names_to = "Plasmid", values_to = "Status") %>%
+      dplyr::filter(Status == "Present") %>%
+      dplyr::group_by(Plasmid) %>%
+      dplyr::summarise(n_species = dplyr::n_distinct(Species), .groups = "drop") %>%
+      dplyr::filter(n_species > 1)
+  )
 
 ```
+
+There are `r dual_species_count` plasmids shared between both species.
 
 ### Phylogenetic analysis of MOB suite types
 
@@ -5683,7 +5706,7 @@ plot(dend)
  
 ```
 
-#### Dominant species per clester.  
+#### Dominant species per cluster.  
 
 Dominant species were extracted from individual samples across clusters to identify species contributions to each cluster.  
 
@@ -9343,13 +9366,25 @@ Is the sharing of plasmids between species limited by RMS?
 
 Methylase: group_2030.
 
-## Passage analysis from long-read data
+# Passage analysis from long-read data
 
 Also a passage was run of four isolates. Each was started from a single colony on THY. Each was grown for 24 h in 10 mL Mix media. Successive inoculations used 100 uL. Four colonies were picked from each day from THY plates.
 
+## Microbiota cluster distribution by time since vs. before antibiotic administration (Maela/Thailand)
 
+Individual-level longitudinal antibiotic administration records (`Pneumo-DEEP_illness_abx_summary.csv`, `2,441` treatment episodes across `drug1`–`drug4`) are available exclusively for the **Maela (Thailand)** infant cohort. To test whether antibiotic exposure reshapes the nasopharyngeal microbiota across the six Bray–Curtis hierarchical clusters (`Dominant_taxa_sample`; `n = 812` deep-sequencing infant swabs, of which `n = 810` across `368` unique infants have valid non-negative infant age and `codenum`), we model treatment timing, infant age, and microbiota structure in four complementary stages:
 
-# Analysis of deep sequencing data
+1. **Exposure alignment and symmetric negative controls (`Parse antibiotic administration data`)**:
+   - Swab metadata from `Maela_infant_swabs.csv`, `20151026_maela_imm_who_data.csv`, and `pneumoDEEP_microreact_info.csv` are harmonised by `specnum` (mapping numeric `category == 1` to `"Infant"` and preserving swab-level `category` while filling `dob` within `codenum`).
+   - For each swab (`specdate`), `compute_abx_timing()` calculates **time since the most recent treatment** (`days_since = specdate - date_start`, `specdate >= date_start`) and a symmetric negative control, **time before the next treatment** (`days_before = date_start - specdate`, `specdate < date_start`), separately for **Any antibiotic** and **Amoxicillin** (`AMOX/AMPICILLIN`, the dominant prescribed agent).
+   - Swabs collected on **Day 0** (`specdate == date_start`) represent acute illness clinic visits taken at treatment initiation (prior to antibiotic clearance); they are therefore separated from strictly post-treatment swabs (`>= 1 d` after administration) and excluded from the pre-treatment negative control (`specdate < date_start`). Because future antibiotic administration cannot causally alter an earlier swab, any genuine post-treatment perturbation should appear in `days_since` (and cumulative prior courses) without appearing symmetrically in `days_before` (or cumulative future courses), which instead captures confounding by indication, frailty, or infant-level treatment propensity.
+
+2. **Global timing tests and per-cluster `1–28 d` mixed-effects enrichment (`Maela antibiotic timing cluster analysis`)**:
+   - **Global tests (`abx_global_tests`)**: Kruskal–Wallis tests on continuous `days > 0` across the six clusters, plus Monte Carlo Fisher's exact tests (`B = 20,000`) across binned time windows (`1–14 d`, `15–28 d`, `29–90 d`, `>90 d`, and no prior/later treatment; Day 0 excluded) and for binary `1–28 d` exposure.
+   - **Per-cluster repeated-measures logistic models (`abx_cluster_or_df`)**: Because infants contribute multiple longitudinal swabs (median `2.0` swabs/infant, range `1–14`), each cluster $k \in \{1,\dots,6\}$ is modelled one-vs-rest using a binomial generalised linear mixed-effects model (`glmmTMB`, logit link):
+     $$\operatorname{logit}\,P(\text{Cluster}_{ij} = k) = \beta_0 + f_{\mathrm{ns}}(\text{age\_months}_{ij};\,\mathrm{df}=3) + \beta_{\mathrm{win}}\,\mathbb{I}(\text{window}_{ij} \in [1,28]\text{ d}) + u_i, \quad u_i \sim \mathcal{N}(0, \sigma_u^2)$$
+     where $i$ indexes infant (`codenum`), $j$ indexes swab, $f_{\mathrm{ns}}(\text{age\_months}; \mathrm{df}=3)$ is a 3-degree-of-freedom natural cubic spline capturing non-linear ecological succession across `0–24` months, and $u_i$ is an infant-level random intercept controlling for within-infant correlation and time-invariant host/household confounding.
+   - **Boundary-separation safeguard (`fit_infant_binom()`)**: For sparse clusters where quasi-complete separation across infants causes the random-effect variance to diverge or the Hessian to become non-positive-definite (`!pdHess` or $\hat{\sigma}_u > 5$, specifically neonatal Cluster 6 *S. aureus*), the helper cleanly falls back to the nested fixed-effects logistic GLM (`GLM*`) and flags it in the output tables. Per-cluster Wald $p$-values and Fisher's exact $p$-values are adjusted across the 6 clusters using Benjamini–Hochberg FDR.
 
 ``` {r Parse antibiotic administration data}
 
@@ -9488,42 +9523,6 @@ treatment_sampling_df <-
     dplyr::left_join(amox_timing$nxt, by = "specnum")
 
 ```
-
-## Co-colonisation analysis of species
-
-- Which species co-exist, and which compete, based on the observed deep sequencing data?
-
-- Do seroresistant and serosensitive Moraxellae appear to compete?
-
-- Are these patterns consistent across countries?
-
-- Is there variation with age in Maela? (mother v. infant, changes in first year)
-
-- Is there variation in acute/non-acute in Maela?
-
-## Co-colonisation analysis of strains
-
-- Is the same pattern of co-colonisation observed across species (including serosensitive/seroresistant Moraxellae)?
-
-- Seroresistant/serosensitive difference in acute in Maela?
-
-- Is the same level of co-colonisation observed across countries?
-
-- Removal of prophage sequences - does this improve assignment to strains?
-
-- Are long-read references better than short-read references?
-
-## Timing of antibiotic administration and species presence
-
-- Are different species enriched after antibiotic administration in Maela?
-
-- Is there less co-colonisation between strains after antibiotic administration?
-
-### Microbiota cluster distribution by time since vs. before antibiotic administration (Maela/Thailand)
-
-Individual-level longitudinal antibiotic administration records (`Pneumo-DEEP_illness_abx_summary.csv`) are available exclusively for the **Maela (Thailand)** infant cohort. To test whether recent antibiotic exposure reshapes the nasopharyngeal microbiota across the six Bray–Curtis hierarchical clusters (`Dominant_taxa_sample`), we compare the cluster distribution as a function of **time since the most recent antibiotic administration** against a symmetric negative control: **time before the next antibiotic administration**. Both **any antibiotic** (`drug1`–`drug4`, 2,441 treatment episodes) and **amoxicillin** (`AMOX/AMPICILLIN`, the dominant prescribed agent) are evaluated separately.
-
-Because swabs collected on **Day 0** (`specdate == date_start`) represent acute illness clinic visits taken when treatment is initiated (prior to antibiotic clearance), Day 0 is separated from strictly post-treatment swabs (`>= 1` day after administration) and excluded from the pre-treatment negative control (`specdate < date_start`). Because infant age varies markedly across clusters (notably Cluster 6, *S. aureus*-dominant, which peaks in early infancy), per-cluster enrichment in recent post- and pre-treatment windows (`1–14 d` and `1–28 d`) is evaluated using both Fisher's exact tests and infant age-adjusted logistic regression (`Cluster == k ~ window + age_days`) with Benjamini–Hochberg FDR correction.
 
 ``` {r Maela antibiotic timing cluster analysis}
 
@@ -9906,7 +9905,17 @@ or_plot_df <- abx_cluster_or_df %>%
 
 ### Joint repeated-measures analysis of microbiota clusters by infant age and antibiotic exposure (Maela/Thailand)
 
-Because nasopharyngeal colonisation undergoes rapid ecological succession across the first two years of life, older infants accumulate more antibiotic courses, and **multiple longitudinal swabs are collected from the same infant (`codenum`)**, we model infant age and antibiotic exposure jointly using **mixed-effects logistic regression (`glmmTMB` with infant random intercept `(1 | codenum)`)**. Below we evaluate non-linear infant age (`splines::ns(age_months, df = 3)`), recent `1–28 d` exposure, an `age_months × recent exposure` interaction, and cumulative prior vs. future (negative-control) antibiotic/amoxicillin courses. Where a rare cluster exhibits random-effect boundary separation (`RE SD > 5`, specifically neonatal Cluster 6), the nested fixed-effects GLM is used cleanly as fallback and flagged in the table.
+Because nasopharyngeal colonisation undergoes rapid, non-linear ecological succession across the first two years of life (e.g. neonatal *S. aureus* Cluster 6 declining sharply after 3 months while *S. pneumoniae* Cluster 1 peaks at 6–12 months), older infants naturally accumulate more prior antibiotic courses, and **multiple longitudinal swabs come from the same infant (`codenum`)**, age and antibiotic exposure are strongly entangled. To separate developmental age effects from acute and cumulative antibiotic effects, we fit a matched hierarchy of nested repeated-measures binomial models (`glmmTMB` with infant random intercept `(1 | codenum)` via `fit_nested_binom()`, holding the model class — `GLMM` vs. `GLM*` fallback for neonatal Cluster 6 — fixed per cluster so likelihood-ratio tests are strictly valid):
+
+- **Baseline models**:
+  - `m_tx`: $\operatorname{logit}\,P(\text{Cluster}_{ij}=k) = \beta_0 + \beta_{\mathrm{post}}\,\text{post28}_{ij} + u_i$ (recent `1–28 d` exposure only)
+  - `m_age`: $\operatorname{logit}\,P(\text{Cluster}_{ij}=k) = \beta_0 + f_{\mathrm{ns}}(\text{age\_months}_{ij};\,\mathrm{df}=3) + u_i$ (non-linear age spline only)
+- **Joint additive model (`m_joint`)**: $\text{ns}(\text{age\_months}, \mathrm{df}=3) + \text{post28} + (1 \mid \text{codenum})$
+  - LRT(`m_tx` vs. `m_joint`) tests the **non-linear infant age effect** adjusted for recent treatment.
+  - LRT(`m_age` vs. `m_joint`) tests the **recent `1–28 d` treatment effect** adjusted for non-linear age.
+- **Age × treatment interaction (`m_int`)**: adds `age_months:post28` to `m_joint`; LRT(`m_joint` vs. `m_int`) tests whether the magnitude of the post-treatment shift changes with infant age.
+- **Cumulative exposure vs. negative control (`m_prior` and `m_future`)**: counts all strictly prior courses (`specdate > date_start`, `n_prior`) and strictly future courses (`specdate < date_start`, `n_future`) per swab and tests each against `m_age` via LRT (reported as odds ratio per course with BH FDR across clusters). Because `n_prior` increases with age while `n_future` decreases with age, conditioning simultaneously on the 3-df natural age spline and `(1 | codenum)` isolates cumulative antibiotic perturbation from both chronological age and unmeasured infant-level susceptibility.
+- **Age-stratified trajectory curves (`abx_age_cluster_plot`, Panel B)**: Population-level predicted probabilities across `0–24` months (`no recent amoxicillin` vs. `1–28 d post-amoxicillin`) are computed from `m_joint` on the link scale setting random effects to zero (`re.form = NA`, `codenum = NA`) and back-transformed with $\operatorname{logit}^{-1}(\hat{\eta} \pm 1.96\,\mathrm{SE})$.
 
 ``` {r Maela joint age and antibiotic cluster analysis}
 
@@ -10272,9 +10281,20 @@ cum_or_plot_df <- dplyr::bind_rows(
 
 ```
 
-### Species-level CLR abundance mixed-effects models and within-infant paired amoxicillin transitions
+## Species-level CLR abundance mixed-effects models and within-infant paired amoxicillin transitions
 
-Hard cluster assignments discard continuous compositional shifts within communities. To increase statistical power while accounting for repeated swabs per infant (`(1 | codenum)`), we compute centred log-ratio (CLR) abundances across the 40 filtered bacterial species (`pseudocount = 0.5`) and fit Gaussian linear mixed-effects models (`glmmTMB::glmmTMB(clr ~ splines::ns(age_months, df = 3) + exposure + (1 | codenum))`) for the five major nasopharyngeal taxa (*S. pneumoniae*, *M. catarrhalis*, *H. influenzae*, *S. aureus*, and *S. epidermidis*), comparing post-treatment effects against symmetric pre-treatment and cumulative-future negative controls. We also evaluate **within-infant paired transitions** (`[-45..-1 d]` immediately before vs. `[+1..+28 d]` after an amoxicillin course in the same infant).
+Hard cluster assignments discard continuous within-community compositional shifts and reduce statistical power when a species declines without surrendering cluster dominance. Conversely, modelling raw species relative abundances directly is biased by compositional closure (percentages summing to 100%). To overcome both limitations while controlling for repeated infant sampling (`(1 | codenum)`), we complement the cluster GLMMs with two higher-resolution analyses:
+
+1. **Centred log-ratio (CLR) linear mixed-effects models (`abx_clr_lmm_tbl`, `abx_clr_species_plot`)**:
+   - Across all `S = 40` filtered bacterial species in `Mixed_bacteria_samples`, abundances are transformed using a `0.5` pseudocount:
+     $$\text{CLR}_{ijs} = \log(x_{ijs} + 0.5) - \frac{1}{S}\sum_{s'=1}^{S}\log(x_{ijs'} + 0.5)$$
+   - For each of the five principal nasopharyngeal taxa (*S. pneumoniae*, *M. catarrhalis*, *H. influenzae*, *S. aureus*, and *S. epidermidis*), we fit maximum-likelihood Gaussian linear mixed-effects models (`glmmTMB`, identity link):
+     $$\text{CLR}_{ijs} = \beta_0 + f_{\mathrm{ns}}(\text{age\_months}_{ij};\,\mathrm{df}=3) + \beta_{\mathrm{exp}}\,X_{ij} + u_i + \varepsilon_{ij}, \quad u_i \sim \mathcal{N}(0, \sigma_u^2),\;\varepsilon_{ij} \sim \mathcal{N}(0, \sigma^2)$$
+   - Using ML estimation enables exact nested likelihood-ratio tests (`m_noage` vs. `m_age` for developmental age; `m_age` vs. `m_post`, `m_pre`, `m_prior`, and `m_future` for recent `1–28 d` and cumulative per-course shifts against their symmetric negative controls), with BH FDR applied across the five species. Population-level CLR age trajectories (`Panel A`) are generated with `re.form = NA`.
+
+2. **Within-infant paired amoxicillin transitions (`paired_clr_summary`, `paired_cluster_summary`)**:
+   - As a design-based sensitivity analysis that eliminates all time-invariant infant and household confounding without relying on parametric random-effect assumptions, we identify every distinct amoxicillin course (`codenum`, `date_start`) that has both an immediately preceding swab within `[-45, -1]` days and a post-treatment swab within `[+1, +28]` days from the **same infant** (taking the single swab closest to `date_start` on each side).
+   - Paired species shifts ($\Delta\text{CLR} = \text{CLR}_{\mathrm{post}} - \text{CLR}_{\mathrm{pre}}$) are tested via two-sided Wilcoxon signed-rank tests (and summarised with paired $t$-distribution 95% CIs), while paired binary cluster transitions (`0 -> 1` gained vs. `1 -> 0` lost) are evaluated with exact two-sided McNemar binomial tests on discordant pairs.
 
 ``` {r Maela species CLR mixed-effects and paired transitions}
 
@@ -10566,7 +10586,11 @@ p_clr_forest <- ggplot2::ggplot(
 
 ### Beta-lactamase (`blaTEM` / `blaROB` / `blaBRO`) carriage before vs. after amoxicillin in Maela infants
 
-To test directly whether β-lactamase carriage explains the contrasting post-amoxicillin trajectories of *H. influenzae* (spared) and *S. pneumoniae* (depleted), we link all Maela single-colony *H. influenzae* (`Hflu_microreact_df`) and *M. catarrhalis* (`Mcat_microreact_df`) genomes to their longitudinal infant swab metadata (`infant_swabs_df`, matching `specnum` from `Isolate` or `sample_supplier_name`) and fit repeated-measures mixed-effects logistic models (`glmmTMB` with `splines::ns(age_months, df = 3) + (1 | codenum)`), alongside symmetric pre-treatment and cumulative-future negative controls and within-infant paired amoxicillin episodes.
+To test directly whether β-lactamase carriage provides a mechanistic explanation for the contrasting post-amoxicillin trajectories observed in the CLR models (*H. influenzae* spared vs. *S. pneumoniae* depleted), we link all Maela single-colony *H. influenzae* (`Hflu_microreact_df`) and *M. catarrhalis* (`Mcat_microreact_df`) genomes to their longitudinal infant swab metadata (`infant_swabs_df`) and antibiotic records:
+
+- **Specimen linkage and gene calls**: Maela specimen identifiers (`[0-9]{2}[A-Z][0-9]{4,5}`) are extracted from `Isolate` or, where needed (e.g. `HINTVAC` *H. influenzae* isolates), from `sample_df$sample_supplier_name`, restricting to infant swabs with valid `age_days >= 0` and `codenum`. Presence indicators (`has_blaTEM`, `has_blaROB`, `has_blaTEMROB`, and `has_blaBRO`) test explicitly for `"Present"` calls across the corresponding resistance columns (`bla_overview_tbl`). Because chromosomal *M. catarrhalis* `blaBRO` is near-fixed (~99% carriage), selection modelling focuses on polymorphic *H. influenzae* `blaTEM` and combined `blaTEM`/`blaROB-1`.
+- **Mixed-effects β-lactamase selection models (`hflu_bla_glmm_tbl`, `abx_bla_carriage_plot`)**: Using the same repeated-measures binomial GLMM framework (`glmmTMB` with `splines::ns(age_months, df = 3) + (1 | codenum)`), we evaluate acute post-treatment windows (`1–14 d` and `1–28 d`) and cumulative prior courses against their symmetric pre-treatment (`1–14 d`, `1–28 d`) and cumulative-future negative controls via nested LRTs against the age-only random-intercept baseline (`m_base`).
+- **Within-infant paired β-lactamase transitions (`hflu_paired_summary`)**: For every amoxicillin course with a paired pre-treatment (`[-45, -1]` d) and post-treatment (`[+1, +28]` d) *H. influenzae* isolate from the same infant, discordant gains (`0 -> 1`) vs. losses (`1 -> 0`) are tested with exact McNemar binomial tests.
 
 ``` {r Maela blaTEM and blaBRO carriage before vs after amoxicillin}
 
