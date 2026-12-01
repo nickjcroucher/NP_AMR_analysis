@@ -4874,7 +4874,7 @@ p_species_legend <- ggplot2::ggplot(legend_df, ggplot2::aes(x = x, y = y, color 
 # Combine the 5x5 matrix and its legend into a single cohesive Panel C
 p_panel_C <- patchwork::wrap_plots(
   patchwork::wrap_elements(full = p_gene_freq),
-  ggpubr::as_ggplot(ggpubr::get_legend(p_species_legend)),
+  cowplot::ggdraw(cowplot::get_plot_component(p_species_legend, "guide-box-bottom", return_all = TRUE)),
   ncol    = 1,
   heights = c(1.0, 0.05)
 )
