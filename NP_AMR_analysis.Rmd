@@ -9352,69 +9352,135 @@ Also a passage was run of four isolates. Each was started from a single colony o
 
 ``` {r Parse antibiotic administration data}
 
-# Information on antibiotic treatment
+# Information on antibiotic treatment (Maela/Thailand cohort only)
 treatment_df <-
-  read.csv("./sample_data/Pneumo-DEEP_illness_abx_summary.csv") %>% 
-    dplyr::mutate(date_start = lubridate::as_date(date_start, format = "%m/%d/%y"))
+  read.csv("./sample_data/Pneumo-DEEP_illness_abx_summary.csv") %>%
+    dplyr::mutate(
+      date_start = lubridate::as_date(date_start, format = "%m/%d/%y"),
+      any_abx = dplyr::if_any(
+        c(drug1, drug2, drug3, drug4),
+        ~ !is.na(.x) & .x != "" & .x != "NA"
+      ),
+      is_amox = dplyr::if_any(
+        c(drug1, drug2, drug3, drug4),
+        ~ !is.na(.x) & grepl("AMOX", .x, ignore.case = TRUE)
+      )
+    ) %>%
+    dplyr::filter(!is.na(date_start), any_abx)
 
-# Information on swabs
+# Information on swabs (preserve swab-level category without filling across family codenum)
 infant_swabs_df <-
   dplyr::bind_rows(
-    read.csv("./sample_data/Maela_infant_swabs.csv") %>% 
-      dplyr::mutate(specdate = lubridate::as_date(specdate, format = "%d/%m/%Y")) %>% 
-      dplyr::select(study_code,specnum,specdate,acute) %>% 
-      dplyr::rename(codenum = study_code) %>% 
-      dplyr::mutate(acute = dplyr::if_else(acute == 0,"No","Yes")),
-    read.csv("./sample_data/20151026_maela_imm_who_data.csv") %>% 
-      dplyr::mutate(specdate = lubridate::as_date(specdate, format = "%d/%m/%Y")) %>% 
-      dplyr::select(codenum,category,dob,specdate,specnum,acute),
-    read.csv("./sample_data/pneumoDEEP_microreact_info.csv") %>% 
-      dplyr::mutate(specdate = lubridate::as_date(specdate, format = "%d/%m/%Y")) %>% 
-      dplyr::select(codenum,category,dob,specdate,specnum,acute)
-  ) %>% 
-    dplyr::distinct() %>% 
-    dplyr::group_by(codenum) %>% 
-    tidyr::fill(category,
-                dob,.direction = "updown")
+    read.csv("./sample_data/Maela_infant_swabs.csv") %>%
+      dplyr::transmute(
+        codenum  = study_code,
+        category = dplyr::if_else(is.na(category) | category == "", "Infant", as.character(category)),
+        dob      = as.Date(NA),
+        specdate = lubridate::as_date(specdate, format = "%d/%m/%Y"),
+        specnum  = specnum,
+        acute    = dplyr::if_else(acute == 0, "No", "Yes")
+      ),
+    read.csv("./sample_data/20151026_maela_imm_who_data.csv") %>%
+      dplyr::transmute(
+        codenum,
+        category = as.character(category),
+        dob      = lubridate::as_date(dob, format = "%d/%m/%Y"),
+        specdate = lubridate::as_date(specdate, format = "%d/%m/%Y"),
+        specnum,
+        acute    = as.character(acute)
+      ),
+    read.csv("./sample_data/pneumoDEEP_microreact_info.csv") %>%
+      dplyr::transmute(
+        codenum,
+        category = as.character(category),
+        dob      = lubridate::as_date(dob, format = "%d/%m/%Y"),
+        specdate = lubridate::as_date(specdate, format = "%d/%m/%Y"),
+        specnum,
+        acute    = as.character(acute)
+      )
+  ) %>%
+    dplyr::group_by(codenum) %>%
+    tidyr::fill(dob, .direction = "updown") %>%
+    dplyr::ungroup() %>%
+    dplyr::group_by(specnum) %>%
+    dplyr::summarise(
+      codenum  = dplyr::first(stats::na.omit(codenum)),
+      category = dplyr::first(stats::na.omit(category)),
+      dob      = dplyr::first(stats::na.omit(dob)),
+      specdate = dplyr::first(stats::na.omit(specdate)),
+      acute    = dplyr::first(stats::na.omit(acute)),
+      .groups  = "drop"
+    ) %>%
+    dplyr::mutate(age_days = as.numeric(specdate - dob))
 
-# For each specimen, find previous treatment
-previous_treatment_df <-
-  infant_swabs_df %>%
-    left_join(treatment_df, by = "codenum", relationship = "many-to-many") %>%
-    filter(specdate >= date_start) %>%
-    group_by(specnum) %>%
-    arrange(desc(date_start)) %>%
-    slice(1) %>%
-    mutate(days_since_previous = as.numeric(specdate - date_start)) %>%
-    select(specnum, days_since_previous, 
-           previous_treatment_date = date_start,
-           previous_drug1 = drug1, previous_drug2 = drug2)
-
-# For each specimen, find next treatment
-next_treatment_df <-
-  infant_swabs_df %>%
-    left_join(treatment_df, by = "codenum", relationship = "many-to-many") %>%
-    filter(specdate <= date_start) %>%
-    group_by(specnum) %>%
-    arrange(date_start) %>%
-    slice(1) %>%
-    mutate(days_until_next = as.numeric(date_start - specdate)) %>%
-    select(specnum, days_until_next,
-           next_treatment_date = date_start,
-           next_drug1 = drug1, next_drug2 = drug2)
-
-# Combine all information
-treatment_sampling_df <-
-  infant_swabs_df %>%
-    left_join(previous_treatment_df, by = "specnum") %>%
-    left_join(next_treatment_df, by = "specnum") %>% 
-    dplyr::right_join(
-      sample_df %>% 
-        dplyr::filter(Species == "Mixed bacteria" & Country == "Thailand") %>% 
-        dplyr::select(npg_run_id,Isolate,sample_donor_id,sample_supplier_name) %>% 
-        dplyr::mutate(specnum = gsub("_Mixed","",Isolate)),
-      by = "specnum"
+# Helper to compute time since most recent (>= date_start) and time before next (< date_start)
+# treatment episode for any treatment subset (excludes Day-0 visits from pre-treatment control)
+compute_abx_timing <- function(swabs_df, tx_df, suffix) {
+  prev_df <- swabs_df %>%
+    dplyr::inner_join(tx_df, by = "codenum", relationship = "many-to-many") %>%
+    dplyr::filter(specdate >= date_start) %>%
+    dplyr::group_by(specnum) %>%
+    dplyr::arrange(dplyr::desc(date_start)) %>%
+    dplyr::slice(1) %>%
+    dplyr::ungroup() %>%
+    dplyr::transmute(
+      specnum,
+      !!paste0("days_since_", suffix) := as.numeric(specdate - date_start),
+      !!paste0("prev_date_", suffix)  := date_start,
+      !!paste0("prev_drug1_", suffix) := drug1,
+      !!paste0("prev_drug2_", suffix) := drug2
     )
+
+  next_df <- swabs_df %>%
+    dplyr::inner_join(tx_df, by = "codenum", relationship = "many-to-many") %>%
+    dplyr::filter(specdate < date_start) %>%
+    dplyr::group_by(specnum) %>%
+    dplyr::arrange(date_start) %>%
+    dplyr::slice(1) %>%
+    dplyr::ungroup() %>%
+    dplyr::transmute(
+      specnum,
+      !!paste0("days_before_", suffix) := as.numeric(date_start - specdate),
+      !!paste0("next_date_", suffix)   := date_start,
+      !!paste0("next_drug1_", suffix)  := drug1,
+      !!paste0("next_drug2_", suffix)  := drug2
+    )
+
+  list(prev = prev_df, nxt = next_df)
+}
+
+any_abx_timing <- compute_abx_timing(infant_swabs_df, treatment_df, "any_abx")
+amox_timing    <- compute_abx_timing(infant_swabs_df, treatment_df %>% dplyr::filter(is_amox), "amox")
+
+# Backwards-compatible aliases for previous/next any-antibiotic tables
+previous_treatment_df <- any_abx_timing$prev %>%
+  dplyr::rename(
+    days_since_previous     = days_since_any_abx,
+    previous_treatment_date = prev_date_any_abx,
+    previous_drug1          = prev_drug1_any_abx,
+    previous_drug2          = prev_drug2_any_abx
+  )
+
+next_treatment_df <- any_abx_timing$nxt %>%
+  dplyr::rename(
+    days_until_next     = days_before_any_abx,
+    next_treatment_date = next_date_any_abx,
+    next_drug1          = next_drug1_any_abx,
+    next_drug2          = next_drug2_any_abx
+  )
+
+# Combine all information for Maela/Thailand deep-sequencing mixed-bacteria samples
+treatment_sampling_df <-
+  sample_df %>%
+    dplyr::filter(Species == "Mixed bacteria" & Country == "Thailand") %>%
+    dplyr::select(npg_run_id, Isolate, sample_donor_id, sample_supplier_name) %>%
+    dplyr::mutate(specnum = gsub("_Mixed", "", Isolate)) %>%
+    dplyr::distinct(npg_run_id, .keep_all = TRUE) %>%
+    dplyr::left_join(infant_swabs_df, by = "specnum") %>%
+    dplyr::left_join(any_abx_timing$prev, by = "specnum") %>%
+    dplyr::left_join(any_abx_timing$nxt, by = "specnum") %>%
+    dplyr::left_join(amox_timing$prev, by = "specnum") %>%
+    dplyr::left_join(amox_timing$nxt, by = "specnum")
 
 ```
 
@@ -9447,4 +9513,347 @@ treatment_sampling_df <-
 - Are different species enriched after antibiotic administration in Maela?
 
 - Is there less co-colonisation between strains after antibiotic administration?
+
+### Microbiota cluster distribution by time since vs. before antibiotic administration (Maela/Thailand)
+
+Individual-level longitudinal antibiotic administration records (`Pneumo-DEEP_illness_abx_summary.csv`) are available exclusively for the **Maela (Thailand)** infant cohort. To test whether recent antibiotic exposure reshapes the nasopharyngeal microbiota across the six Bray–Curtis hierarchical clusters (`Dominant_taxa_sample`), we compare the cluster distribution as a function of **time since the most recent antibiotic administration** against a symmetric negative control: **time before the next antibiotic administration**. Both **any antibiotic** (`drug1`–`drug4`, 2,441 treatment episodes) and **amoxicillin** (`AMOX/AMPICILLIN`, the dominant prescribed agent) are evaluated separately.
+
+Because swabs collected on **Day 0** (`specdate == date_start`) represent acute illness clinic visits taken when treatment is initiated (prior to antibiotic clearance), Day 0 is separated from strictly post-treatment swabs (`>= 1` day after administration) and excluded from the pre-treatment negative control (`specdate < date_start`). Because infant age varies markedly across clusters (notably Cluster 6, *S. aureus*-dominant, which peaks in early infancy), per-cluster enrichment in recent post- and pre-treatment windows (`1–14 d` and `1–28 d`) is evaluated using both Fisher's exact tests and infant age-adjusted logistic regression (`Cluster == k ~ window + age_days`) with Benjamini–Hochberg FDR correction.
+
+``` {r Maela antibiotic timing cluster analysis}
+
+# Join Maela/Thailand deep-sequencing samples with the 6 microbiota clusters
+abx_cluster_df <- treatment_sampling_df %>%
+  dplyr::inner_join(
+    Dominant_taxa_sample %>%
+      dplyr::select(npg_run_id, Dominant_Species, Cluster),
+    by = "npg_run_id"
+  ) %>%
+  dplyr::mutate(Cluster = factor(as.character(Cluster), levels = as.character(1:6)))
+
+# Descriptive labels for the 6 microbiota clusters based on dominant taxa
+abx_cluster_labels <- c(
+  "1" = "C1: S. pneumoniae",
+  "2" = "C2: M. catarrhalis",
+  "3" = "C3: H. influenzae",
+  "4" = "C4: M. catarrhalis / H. influenzae",
+  "5" = "C5: S. epidermidis / mixed",
+  "6" = "C6: S. aureus"
+)
+
+abx_cluster_palette <- c(
+  "C1: S. pneumoniae"                  = "#4E79A7",
+  "C2: M. catarrhalis"                 = "#F28E2B",
+  "C3: H. influenzae"                  = "#E15759",
+  "C4: M. catarrhalis / H. influenzae" = "#76B7B2",
+  "C5: S. epidermidis / mixed"         = "#59A14F",
+  "C6: S. aureus"                      = "#B07AA1"
+)
+
+abx_cluster_df <- abx_cluster_df %>%
+  dplyr::mutate(
+    Cluster_Label = factor(abx_cluster_labels[as.character(Cluster)], levels = unname(abx_cluster_labels))
+  )
+
+# Helper to bin timing into symmetric windows (separating Day 0 acute visits for post-treatment)
+bin_abx_window <- function(days_vec, direction = c("after", "before")) {
+  direction <- match.arg(direction)
+  if (direction == "after") {
+    factor(
+      dplyr::case_when(
+        is.na(days_vec)  ~ "No prior\ntreatment",
+        days_vec == 0    ~ "Day 0\n(clinic)",
+        days_vec <= 14   ~ "1-14 d",
+        days_vec <= 28   ~ "15-28 d",
+        days_vec <= 90   ~ "29-90 d",
+        TRUE             ~ ">90 d"
+      ),
+      levels = c("Day 0\n(clinic)", "1-14 d", "15-28 d", "29-90 d", ">90 d", "No prior\ntreatment")
+    )
+  } else {
+    factor(
+      dplyr::case_when(
+        is.na(days_vec)  ~ "No later\ntreatment",
+        days_vec <= 14   ~ "1-14 d",
+        days_vec <= 28   ~ "15-28 d",
+        days_vec <= 90   ~ "29-90 d",
+        TRUE             ~ ">90 d"
+      ),
+      levels = c("1-14 d", "15-28 d", "29-90 d", ">90 d", "No later\ntreatment")
+    )
+  }
+}
+
+# 1. Global tests (Kruskal-Wallis on continuous days > 0d, and Fisher's exact on binned windows)
+timing_specs <- tibble::tribble(
+  ~metric,                ~abx_group,       ~direction, ~direction_label,
+  "days_since_any_abx",   "Any antibiotic", "after",    "After treatment (time since)",
+  "days_before_any_abx",  "Any antibiotic", "before",   "Before treatment (negative control)",
+  "days_since_amox",      "Amoxicillin",    "after",    "After treatment (time since)",
+  "days_before_amox",     "Amoxicillin",    "before",   "Before treatment (negative control)"
+)
+
+abx_global_tests <- purrr::pmap_dfr(timing_specs, function(metric, abx_group, direction, direction_label) {
+  vals <- abx_cluster_df[[metric]]
+  pos_idx <- !is.na(vals) & vals > 0
+  kw_pos <- stats::kruskal.test(vals[pos_idx] ~ abx_cluster_df$Cluster[pos_idx])
+
+  # Contingency test across strictly post-/pre-treatment windows (excluding Day 0 acute visits)
+  bins <- bin_abx_window(vals, direction)
+  keep_no0 <- bins != "Day 0\n(clinic)"
+  tab_bins <- table(droplevels(bins[keep_no0]), abx_cluster_df$Cluster[keep_no0])
+  set.seed(42)
+  ft_bins <- stats::fisher.test(tab_bins, simulate.p.value = TRUE, B = 20000)
+
+  # Binary 1-28d vs rest across all 6 clusters
+  in_28 <- !is.na(vals) & vals >= 1 & vals <= 28
+  tab_28 <- table(in_28, abx_cluster_df$Cluster)
+  set.seed(42)
+  ft_28 <- stats::fisher.test(tab_28, simulate.p.value = TRUE, B = 20000)
+
+  tibble::tibble(
+    Antibiotic      = abx_group,
+    Timing          = direction_label,
+    N_with_event    = sum(pos_idx),
+    N_day0          = sum(!is.na(vals) & vals == 0),
+    N_1_to_14d      = sum(!is.na(vals) & vals >= 1 & vals <= 14),
+    N_1_to_28d      = sum(!is.na(vals) & vals >= 1 & vals <= 28),
+    KW_chi2_gt0     = round(unname(kw_pos$statistic), 2),
+    KW_p_gt0        = signif(kw_pos$p.value, 3),
+    Fisher_bins_p   = signif(ft_bins$p.value, 3),
+    Fisher_1_28d_p  = signif(ft_28$p.value, 3)
+  )
+})
+
+knitr::kable(
+  abx_global_tests,
+  caption = "Global tests of Maela (Thailand) deep-sequencing microbiota cluster distributions (n = 812 infant swabs) by time since vs. before antibiotic administration."
+)
+
+# 2. Per-cluster enrichment tests (unadjusted Fisher & age-adjusted logistic regression) for 1-28d window
+abx_cluster_or_df <- purrr::pmap_dfr(timing_specs, function(metric, abx_group, direction, direction_label) {
+  vals <- abx_cluster_df[[metric]]
+  purrr::map_dfr(levels(abx_cluster_df$Cluster), function(cl) {
+    d_mod <- abx_cluster_df %>%
+      dplyr::filter(!is.na(age_days)) %>%
+      dplyr::mutate(
+        in_cluster = as.integer(Cluster == cl),
+        in_window  = as.integer(!is.na(.data[[metric]]) & .data[[metric]] >= 1 & .data[[metric]] <= 28)
+      )
+
+    ft <- stats::fisher.test(table(d_mod$in_window, d_mod$in_cluster))
+    fit <- stats::glm(in_cluster ~ in_window + age_days, data = d_mod, family = stats::binomial())
+    est <- stats::coef(summary(fit))["in_window", ]
+    ci  <- suppressMessages(stats::confint.default(fit)["in_window", ])
+
+    tibble::tibble(
+      Antibiotic    = abx_group,
+      Timing        = direction_label,
+      Direction     = direction,
+      Cluster       = cl,
+      Cluster_Label = factor(abx_cluster_labels[[cl]], levels = unname(abx_cluster_labels)),
+      N_in_window   = sum(d_mod$in_window == 1),
+      N_cl_in_win   = sum(d_mod$in_window == 1 & d_mod$in_cluster == 1),
+      Fisher_OR     = unname(ft$estimate),
+      Fisher_p      = ft$p.value,
+      Adj_OR        = exp(est["Estimate"]),
+      Adj_CI_low    = exp(ci[1]),
+      Adj_CI_high   = exp(ci[2]),
+      Adj_p         = est["Pr(>|z|)"]
+    )
+  }) %>%
+    dplyr::mutate(
+      Fisher_FDR = stats::p.adjust(Fisher_p, method = "BH"),
+      Adj_FDR    = stats::p.adjust(Adj_p, method = "BH")
+    )
+})
+
+knitr::kable(
+  abx_cluster_or_df %>%
+    dplyr::transmute(
+      Antibiotic,
+      Timing,
+      Cluster = as.character(Cluster_Label),
+      `Cluster / Window` = sprintf("%d / %d", N_cl_in_win, N_in_window),
+      `Fisher OR (p)` = sprintf("%.2f (p=%.3f)", Fisher_OR, Fisher_p),
+      `Age-adj OR (95% CI)` = sprintf("%.2f (%.2f-%.2f)", Adj_OR, Adj_CI_low, Adj_CI_high),
+      `Age-adj p` = signif(Adj_p, 3),
+      `Age-adj FDR` = signif(Adj_FDR, 3)
+    ),
+  caption = "Per-cluster enrichment in the 1-28 day window after vs. before (negative control) antibiotic or amoxicillin administration in Maela, adjusted for infant age."
+)
+
+```
+
+``` {r Plot Maela antibiotic timing across microbiota clusters, fig.width=12, fig.height=9.5}
+
+# Panel A: Cluster composition across binned time windows (After vs Before, Any abx vs Amoxicillin)
+binned_long <- purrr::pmap_dfr(timing_specs, function(metric, abx_group, direction, direction_label) {
+  abx_cluster_df %>%
+    dplyr::transmute(
+      Antibiotic    = factor(abx_group, levels = c("Any antibiotic", "Amoxicillin")),
+      Timing        = factor(direction_label, levels = c("After treatment (time since)", "Before treatment (negative control)")),
+      Window        = bin_abx_window(.data[[metric]], direction),
+      Cluster_Label = Cluster_Label
+    )
+})
+
+binned_counts <- binned_long %>%
+  dplyr::count(Antibiotic, Timing, Window, Cluster_Label, name = "n") %>%
+  dplyr::group_by(Antibiotic, Timing, Window) %>%
+  dplyr::mutate(
+    total = sum(n),
+    prop  = n / total
+  ) %>%
+  dplyr::ungroup()
+
+binned_totals <- binned_counts %>%
+  dplyr::distinct(Antibiotic, Timing, Window, total)
+
+p_abx_bins <- ggplot2::ggplot(binned_counts, ggplot2::aes(x = Window, y = prop, fill = Cluster_Label)) +
+  ggplot2::geom_col(width = 0.78, colour = "white", linewidth = 0.25) +
+  ggplot2::geom_text(
+    data = binned_totals,
+    ggplot2::aes(x = Window, y = 1.03, label = paste0("n=", total)),
+    inherit.aes = FALSE,
+    size = 2.6,
+    colour = "grey20"
+  ) +
+  ggplot2::facet_grid(Antibiotic ~ Timing, scales = "free_x", space = "free_x") +
+  ggplot2::scale_fill_manual(values = abx_cluster_palette, name = "Microbiota cluster") +
+  ggplot2::scale_y_continuous(labels = scales::percent_format(accuracy = 1), limits = c(0, 1.10), expand = c(0, 0)) +
+  ggplot2::labs(
+    title = "A. Microbiota cluster proportions across time windows (Maela, Thailand; n = 812 infant swabs)",
+    x     = "Time window relative to antibiotic administration",
+    y     = "Proportion of samples"
+  ) +
+  ggplot2::theme_bw(base_size = 9.5) +
+  ggplot2::theme(
+    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.text       = ggplot2::element_text(face = "bold", size = 9),
+    axis.text.x      = ggplot2::element_text(size = 8),
+    panel.grid.major.x = ggplot2::element_blank(),
+    legend.position  = "bottom",
+    legend.title     = ggplot2::element_text(face = "bold", size = 9)
+  ) +
+  ggplot2::guides(fill = ggplot2::guide_legend(nrow = 2))
+
+# Panel B: Continuous distributions of days > 0 across clusters (After vs Before)
+cont_long <- purrr::pmap_dfr(timing_specs, function(metric, abx_group, direction, direction_label) {
+  abx_cluster_df %>%
+    dplyr::filter(!is.na(.data[[metric]]), .data[[metric]] > 0) %>%
+    dplyr::transmute(
+      Antibiotic    = factor(abx_group, levels = c("Any antibiotic", "Amoxicillin")),
+      Timing        = factor(direction_label, levels = c("After treatment (time since)", "Before treatment (negative control)")),
+      Days          = .data[[metric]],
+      Cluster_Label = Cluster_Label,
+      Cluster_Short = paste0("C", Cluster)
+    )
+})
+
+kw_annot <- abx_global_tests %>%
+  dplyr::transmute(
+    Antibiotic = factor(Antibiotic, levels = c("Any antibiotic", "Amoxicillin")),
+    Timing     = factor(Timing, levels = c("After treatment (time since)", "Before treatment (negative control)")),
+    label      = sprintf("Kruskal-Wallis p = %.3f (n = %d)", KW_p_gt0, N_with_event)
+  )
+
+p_abx_cont <- ggplot2::ggplot(cont_long, ggplot2::aes(x = Cluster_Short, y = Days, fill = Cluster_Label)) +
+  ggplot2::geom_boxplot(width = 0.55, outlier.shape = NA, alpha = 0.75, linewidth = 0.35) +
+  ggplot2::geom_jitter(width = 0.16, size = 0.65, alpha = 0.35, colour = "grey25") +
+  ggplot2::geom_text(
+    data = kw_annot,
+    ggplot2::aes(x = 3.5, y = Inf, label = label),
+    inherit.aes = FALSE,
+    vjust = 1.45,
+    size = 2.8,
+    fontface = "italic",
+    colour = "grey20"
+  ) +
+  ggplot2::facet_grid(Antibiotic ~ Timing) +
+  ggplot2::scale_fill_manual(values = abx_cluster_palette, guide = "none") +
+  ggplot2::scale_y_log10(
+    breaks = c(1, 7, 14, 28, 90, 365),
+    expand = ggplot2::expansion(mult = c(0.05, 0.15))
+  ) +
+  ggplot2::labs(
+    title = "B. Time since vs. before treatment (>0 days) across clusters",
+    x     = "Microbiota cluster",
+    y     = "Days (log10 scale)"
+  ) +
+  ggplot2::theme_bw(base_size = 9.5) +
+  ggplot2::theme(
+    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.text       = ggplot2::element_text(face = "bold", size = 9),
+    panel.grid.minor = ggplot2::element_blank()
+  )
+
+(abx_cluster_timing_plot <- cowplot::plot_grid(
+  p_abx_bins,
+  p_abx_cont,
+  ncol = 1,
+  rel_heights = c(1.15, 1.0)
+))
+
+```
+
+``` {r Plot age-adjusted cluster odds ratios after vs before antibiotics, fig.width=10, fig.height=4.8}
+
+or_plot_df <- abx_cluster_or_df %>%
+  dplyr::mutate(
+    Antibiotic = factor(Antibiotic, levels = c("Any antibiotic", "Amoxicillin")),
+    Timing     = factor(Timing, levels = c("After treatment (time since)", "Before treatment (negative control)")),
+    Cluster_Label = factor(Cluster_Label, levels = rev(unname(abx_cluster_labels))),
+    # Cap wide CIs for clean display on log scale
+    CI_low_plot  = pmax(Adj_CI_low, 0.02),
+    CI_high_plot = pmin(Adj_CI_high, 10)
+  )
+
+(abx_cluster_or_plot <- ggplot2::ggplot(
+  or_plot_df,
+  ggplot2::aes(x = Adj_OR, y = Cluster_Label, colour = Timing, shape = Timing)
+) +
+  ggplot2::geom_vline(xintercept = 1, linetype = "dashed", colour = "grey45") +
+  ggplot2::geom_errorbar(
+    ggplot2::aes(xmin = CI_low_plot, xmax = CI_high_plot),
+    width = 0.22,
+    orientation = "y",
+    position = ggplot2::position_dodge(width = 0.45),
+    linewidth = 0.65
+  ) +
+  ggplot2::geom_point(
+    size = 2.6,
+    position = ggplot2::position_dodge(width = 0.45)
+  ) +
+  ggplot2::facet_wrap(~ Antibiotic, ncol = 2) +
+  ggplot2::scale_x_log10(breaks = c(0.1, 0.25, 0.5, 1, 2, 4), limits = c(0.02, 10)) +
+  ggplot2::scale_colour_manual(
+    values = c(
+      "After treatment (time since)"        = "#D95F02",
+      "Before treatment (negative control)" = "#386CB0"
+    ),
+    name = "1-28 day window"
+  ) +
+  ggplot2::scale_shape_manual(
+    values = c(
+      "After treatment (time since)"        = 16,
+      "Before treatment (negative control)" = 17
+    ),
+    name = "1-28 day window"
+  ) +
+  ggplot2::labs(
+    title    = "Age-adjusted odds of microbiota cluster membership within 1-28 days of treatment (Maela, Thailand)",
+    subtitle = "Post-treatment exposure (orange) compared against pre-treatment negative control (blue); error bars show 95% CIs",
+    x        = "Age-adjusted odds ratio (log10 scale)",
+    y        = NULL
+  ) +
+  ggplot2::theme_bw(base_size = 10) +
+  ggplot2::theme(
+    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.text       = ggplot2::element_text(face = "bold", size = 10),
+    legend.position  = "bottom",
+    panel.grid.minor = ggplot2::element_blank()
+  ))
+
+```
 
