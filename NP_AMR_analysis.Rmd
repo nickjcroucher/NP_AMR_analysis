@@ -4900,12 +4900,12 @@ fig_pop_and_freq <- patchwork::wrap_plots(
 print(fig_pop_and_freq)
 
 ggplot2::ggsave(
-  filename    = "Papers/Mcat_Hflu_paper/Figures/Figure_PopPUNK_Trees_and_Gene_Frequencies.tiff",
-  plot        = fig_pop_and_freq,
-  width       = 18.5,
-  height      = 10.5,
-  dpi         = 300,
-  compression = "lzw"
+  filename = "Papers/Mcat_Hflu_paper/Figures/Figure_PopPUNK_Trees_and_Gene_Frequencies.png",
+  plot     = fig_pop_and_freq,
+  width    = 18.5,
+  height   = 10.5,
+  dpi      = 300,
+  bg       = "white"
 )
 ```
 
@@ -5319,13 +5319,12 @@ plot.caption = ggplot2::element_text(hjust = 0, size = 8.5, color = "#334155")
 )
 print(fig_3panel)
 ggplot2::ggsave(
-filename    = "Papers/Mcat_Hflu_paper/Figures/Figure2_Replicon_Partitioning_and_Plasmid_Heatmap.tiff",
-plot        = fig_3panel,
-width       = 21,
-height      = 13.5,
-dpi         = 300,
-compression = "lzw",
-bg          = "white"
+filename = "Papers/Mcat_Hflu_paper/Figures/Figure2_Replicon_Partitioning_and_Plasmid_Heatmap.png",
+plot     = fig_3panel,
+width    = 21,
+height   = 13.5,
+dpi      = 300,
+bg       = "white"
 )
 
 ```
@@ -5653,7 +5652,7 @@ After sample clustering, I clustered species using `TreeSummarizedExperiment` an
 #### Add species cluster 
 To add species cluster:   
 1. I first calculated the distance between species.  
-2. I converted the distance matrix into hclust object and use cutree function to add specie clusters.  
+2. I converted the distance matrix into hclust object and use cutree function to add species clusters.  
 3. I ordered clusters and ploted using r base.  
 
 ```{r Species clustering }
@@ -6441,12 +6440,12 @@ combined_fig <- cowplot::plot_grid(
 print(combined_fig)
 
 ggplot2::ggsave(
-  filename    = "Papers/Mcat_Hflu_paper/Figures/Figure3_UMAP_Microbiota_Clusters_GWAS_QC_and_CLR.tiff",
-  plot        = combined_fig,
-  width       = fig_w,
-  height      = fig_h,
-  dpi         = 300,
-  compression = "lzw"
+  filename = "Papers/Mcat_Hflu_paper/Figures/Figure3_UMAP_Microbiota_Clusters_GWAS_QC_and_CLR.png",
+  plot     = combined_fig,
+  width    = fig_w,
+  height   = fig_h,
+  dpi      = 300,
+  bg       = "white"
 )
 ```
 
@@ -6491,7 +6490,7 @@ pSupp_country <- ggplot(d_df, aes(x = Cluster, y = Pct, fill = Country)) +
 
 print(pSupp_country)
 
-ggplot2::ggsave("Papers/Mcat_Hflu_paper/Figures/Figure_Supp1_Cluster_Composition_By_Country.tiff", pSupp_country, width = 6.2, height = 4.4, dpi = 300, compression = "lzw")
+ggplot2::ggsave("Papers/Mcat_Hflu_paper/Figures/Figure_Supp1_Cluster_Composition_By_Country.png", pSupp_country, width = 6.2, height = 4.4, dpi = 300, bg = "white")
 ```
 
 
@@ -6602,7 +6601,7 @@ mash dist \
 ```{r}
 
 mash <- fread(
-  "Mcat_results/mcat_mash_distances.clean.tsv",
+  "GWAS_analysis/Mcat_results/mcat_mash_distances.clean.tsv",
   header = FALSE
 )
 
@@ -6633,7 +6632,7 @@ kinship <- 1 - dist_mat
 
 write.table(
   kinship,
-  "Mcat_results/mcat_mash_kinship_matrix.tsv",
+  "GWAS_analysis/Mcat_results/mcat_mash_kinship_matrix.tsv",
   sep = "\t",
   quote = FALSE
 )
@@ -6677,7 +6676,7 @@ Significant unitigs were subsequently annotated and visualised using downstream 
 ```{r export_pyseer_covariates, message=FALSE, warning=FALSE}
 library(dplyr)
 
-dir.create("pyseer_covariates", showWarnings = FALSE)
+dir.create("GWAS_analysis/pyseer_covariates", recursive = TRUE, showWarnings = FALSE)
 
 tot_reads <- rowSums(
   Mixed_bacteria_samples_cluster %>%
@@ -6701,12 +6700,12 @@ mcat_cov_all <- Mixed_bacteria_samples_cluster %>%
   ) %>%
   dplyr::distinct(sample, .keep_all = TRUE)
 
-write.table(mcat_cov_all, "pyseer_covariates/Mcat_pooled_covariates.txt", sep = "\t", row.names = FALSE, quote = FALSE)
+write.table(mcat_cov_all, "GWAS_analysis/pyseer_covariates/Mcat_pooled_covariates.txt", sep = "\t", row.names = FALSE, quote = FALSE)
 
 for (ctry in c("Cambodia", "Thailand")) {
   ids <- Mcat_samples_GWAS_country %>% dplyr::filter(Country == ctry) %>% dplyr::pull(sample)
   sub_cov <- mcat_cov_all %>% dplyr::filter(sample %in% ids)
-  write.table(sub_cov, sprintf("pyseer_covariates/Mcat_%s_covariates.txt", ctry), sep = "\t", row.names = FALSE, quote = FALSE)
+  write.table(sub_cov, sprintf("GWAS_analysis/pyseer_covariates/Mcat_%s_covariates.txt", ctry), sep = "\t", row.names = FALSE, quote = FALSE)
 }
 
 # 2. H. influenzae covariates (log10 target reads per sample)
@@ -6718,15 +6717,15 @@ hinf_cov_all <- Mixed_bacteria_samples_cluster %>%
   ) %>%
   dplyr::distinct(sample, .keep_all = TRUE)
 
-write.table(hinf_cov_all, "pyseer_covariates/Hinf_pooled_covariates.txt", sep = "\t", row.names = FALSE, quote = FALSE)
+write.table(hinf_cov_all, "GWAS_analysis/pyseer_covariates/Hinf_pooled_covariates.txt", sep = "\t", row.names = FALSE, quote = FALSE)
 
 for (ctry in c("Cambodia", "Thailand")) {
   ids <- Hflu_samples_GWAS_country %>% dplyr::filter(Country == ctry) %>% dplyr::pull(sample)
   sub_cov <- hinf_cov_all %>% dplyr::filter(sample %in% ids)
-  write.table(sub_cov, sprintf("pyseer_covariates/Hinf_%s_covariates.txt", ctry), sep = "\t", row.names = FALSE, quote = FALSE)
+  write.table(sub_cov, sprintf("GWAS_analysis/pyseer_covariates/Hinf_%s_covariates.txt", ctry), sep = "\t", row.names = FALSE, quote = FALSE)
 }
 
-list.files("pyseer_covariates")
+list.files("GWAS_analysis/pyseer_covariates")
 ```
 
 
@@ -6737,12 +6736,12 @@ library(readr)
 
 # 1. Load genome-wide significance thresholds for BOTH GWAS datasets
 meta_thresh_tbl <- readr::read_tsv(
-  "GWAS_PanGenome_Significance_Thresholds.tsv",
+  "GWAS_analysis/GWAS_PanGenome_Significance_Thresholds.tsv",
   show_col_types = FALSE
 )
 
 single_thresh_tbl <- readr::read_tsv(
-  "mcat_single_SR_SS_gwas/clean_results/Clean_Mcat_single_SR_SS_PanGenome_Significance_Thresholds.tsv",
+  "GWAS_analysis/mcat_single_SR_SS_gwas/clean_results/Clean_Mcat_single_SR_SS_PanGenome_Significance_Thresholds.tsv",
   show_col_types = FALSE
 )
 
@@ -6796,16 +6795,16 @@ parse_cov_run <- function(path, gwas_type, species, cohort, ref_chrom, beta_sign
 }
 
 # 3. Parse Metagenomic GWAS runs (beta_sign = -1 preserves your original sign convention)
-mcat_pool_cov <- parse_cov_run("rerun_cov/Mcat_pooled_cov_annotated.txt",   "Metagenomic", "M. catarrhalis", "Pooled",   "CP002005.1",    beta_sign = -1)
-mcat_cam_cov  <- parse_cov_run("rerun_cov/Mcat_Cambodia_cov_annotated.txt", "Metagenomic", "M. catarrhalis", "Cambodia", "CP002005.1",    beta_sign = -1)
-mcat_tha_cov  <- parse_cov_run("rerun_cov/Mcat_Thailand_cov_annotated.txt", "Metagenomic", "M. catarrhalis", "Thailand", "CP002005.1",    beta_sign = -1)
+mcat_pool_cov <- parse_cov_run("GWAS_analysis/rerun_cov/Mcat_pooled_cov_annotated.txt",   "Metagenomic", "M. catarrhalis", "Pooled",   "CP002005.1",    beta_sign = -1)
+mcat_cam_cov  <- parse_cov_run("GWAS_analysis/rerun_cov/Mcat_Cambodia_cov_annotated.txt", "Metagenomic", "M. catarrhalis", "Cambodia", "CP002005.1",    beta_sign = -1)
+mcat_tha_cov  <- parse_cov_run("GWAS_analysis/rerun_cov/Mcat_Thailand_cov_annotated.txt", "Metagenomic", "M. catarrhalis", "Thailand", "CP002005.1",    beta_sign = -1)
 
-hinf_pool_cov <- parse_cov_run("rerun_cov/Hinf_pooled_cov_annotated.txt",   "Metagenomic", "H. influenzae",  "Pooled",   "NZ_CP085952.1", beta_sign = -1)
-hinf_cam_cov  <- parse_cov_run("rerun_cov/Hinf_Cambodia_cov_annotated.txt", "Metagenomic", "H. influenzae",  "Cambodia", "NZ_CP085952.1", beta_sign = -1)
-hinf_tha_cov  <- parse_cov_run("rerun_cov/Hinf_Thailand_cov_annotated.txt", "Metagenomic", "H. influenzae",  "Thailand", "NZ_CP085952.1", beta_sign = -1)
+hinf_pool_cov <- parse_cov_run("GWAS_analysis/rerun_cov/Hinf_pooled_cov_annotated.txt",   "Metagenomic", "H. influenzae",  "Pooled",   "NZ_CP085952.1", beta_sign = -1)
+hinf_cam_cov  <- parse_cov_run("GWAS_analysis/rerun_cov/Hinf_Cambodia_cov_annotated.txt", "Metagenomic", "H. influenzae",  "Cambodia", "NZ_CP085952.1", beta_sign = -1)
+hinf_tha_cov  <- parse_cov_run("GWAS_analysis/rerun_cov/Hinf_Thailand_cov_annotated.txt", "Metagenomic", "H. influenzae",  "Thailand", "NZ_CP085952.1", beta_sign = -1)
 
 # 4. Parse Kraken2-Cleaned Single-Colony SR vs. SS GWAS runs (beta_sign = +1: + = SR, - = SS)
-sdir <- "mcat_single_SR_SS_gwas/clean_results"
+sdir <- "GWAS_analysis/mcat_single_SR_SS_gwas/clean_results"
 single_bal_cov  <- parse_cov_run(file.path(sdir, "Clean_Mcat_single_SR_SS_Balanced1to1_cov_annotated.txt"), "Single-Colony SR vs. SS", "M. catarrhalis", "Balanced1to1", "CP002005.1", beta_sign = 1)
 single_pool_cov <- parse_cov_run(file.path(sdir, "Clean_Mcat_single_SR_SS_Pooled_cov_annotated.txt"),       "Single-Colony SR vs. SS", "M. catarrhalis", "Pooled",       "CP002005.1", beta_sign = 1)
 single_cam_cov  <- parse_cov_run(file.path(sdir, "Clean_Mcat_single_SR_SS_Cambodia_cov_annotated.txt"),     "Single-Colony SR vs. SS", "M. catarrhalis", "Cambodia",     "CP002005.1", beta_sign = 1)
@@ -6916,7 +6915,7 @@ pA_sized <- ggplot(prop_check_df, aes(x = Group, y = Target_Prop)) +
 # ==============================================================================
 # 2. Panels B-G: Depth-adjusted Manhattan plots with pan-genome thresholds
 # ==============================================================================
-gwas_thresh_tbl <- readr::read_tsv("GWAS_PanGenome_Significance_Thresholds.tsv", show_col_types = FALSE)
+gwas_thresh_tbl <- readr::read_tsv("GWAS_analysis/GWAS_PanGenome_Significance_Thresholds.tsv", show_col_types = FALSE)
 thr <- setNames(gwas_thresh_tbl[["Pattern_GW_Log10"]], gwas_thresh_tbl[["Cohort"]])
 
 y_max_mcat <- max(c(mcat_pool_cov[["logp"]], mcat_cam_cov[["logp"]], mcat_tha_cov[["logp"]], thr[c("Mcat_Pooled", "Mcat_Cambodia", "Mcat_Thailand")] + 0.8), na.rm = TRUE) * 1.06
@@ -7010,12 +7009,12 @@ library(cowplot)
 
 # Load genome-wide significance thresholds for BOTH Metagenomic and Single-Colony GWAS
 meta_thresh_tbl <- readr::read_tsv(
-  "GWAS_PanGenome_Significance_Thresholds.tsv",
+  "GWAS_analysis/GWAS_PanGenome_Significance_Thresholds.tsv",
   show_col_types = FALSE
 )
 
 single_thresh_tbl <- readr::read_tsv(
-  "mcat_single_SR_SS_gwas/clean_results/Clean_Mcat_single_SR_SS_PanGenome_Significance_Thresholds.tsv",
+  "GWAS_analysis/mcat_single_SR_SS_gwas/clean_results/Clean_Mcat_single_SR_SS_PanGenome_Significance_Thresholds.tsv",
   show_col_types = FALSE
 )
 
@@ -7146,7 +7145,7 @@ fig4_combined <- cowplot::plot_grid(
 )
 print(fig4_combined)
 
-ggplot2::ggsave("Papers/Mcat_Hflu_paper/Figures/Figure4_Mcat_SingleColony_and_Metagenomic_GWAS.tiff", fig4_combined, width = 12.4, height = 8.8, dpi = 300, compression = "lzw")
+ggplot2::ggsave("Papers/Mcat_Hflu_paper/Figures/Figure4_Mcat_SingleColony_and_Metagenomic_GWAS.png", fig4_combined, width = 12.4, height = 8.8, dpi = 300, bg = "white")
 ```
 
 
@@ -7234,7 +7233,7 @@ figS2_qq <- cowplot::plot_grid(
 )
 print(figS2_qq)
 
-ggplot2::ggsave("Papers/Mcat_Hflu_paper/Figures/Figure_Supp2_GWAS_QQ_and_Lambda_All10.tiff", figS2_qq, width = 12.4, height = 8.4, dpi = 300, compression = "lzw")
+ggplot2::ggsave("Papers/Mcat_Hflu_paper/Figures/Figure_Supp2_GWAS_QQ_and_Lambda_All10.png", figS2_qq, width = 12.4, height = 8.4, dpi = 300, bg = "white")
 ```
 
 ```{r figS3_remaining_gwas_manhattans, message=FALSE, warning=FALSE, fig.width=12.2, fig.height=9.8}
@@ -7247,12 +7246,12 @@ library(cowplot)
 # ==============================================================================
 # WITH THIS:
 meta_thresh_tbl <- readr::read_tsv(
-  "GWAS_PanGenome_Significance_Thresholds.tsv",
+  "GWAS_analysis/GWAS_PanGenome_Significance_Thresholds.tsv",
   show_col_types = FALSE
 )
 
 single_thresh_tbl <- readr::read_tsv(
-  "mcat_single_SR_SS_gwas/clean_results/Clean_Mcat_single_SR_SS_PanGenome_Significance_Thresholds.tsv",
+  "GWAS_analysis/mcat_single_SR_SS_gwas/clean_results/Clean_Mcat_single_SR_SS_PanGenome_Significance_Thresholds.tsv",
   show_col_types = FALSE
 )
 
@@ -7490,7 +7489,7 @@ nrow = 1, rel_widths = c(0.95, 1.45)
 )
 figS3_remaining <- cowplot::plot_grid(row1_s3, row2_s3, ncol = 1, rel_heights = c(0.62, 1.0))
 print(figS3_remaining)
-ggplot2::ggsave("Papers/Mcat_Hflu_paper/Figures/Figure_Supp3_Balanced_SingleColony_and_Hinf_GWAS.tiff", figS3_remaining, width = 12.2, height = 9.8, dpi = 300, compression = "lzw")
+ggplot2::ggsave("Papers/Mcat_Hflu_paper/Figures/Figure_Supp3_Balanced_SingleColony_and_Hinf_GWAS.png", figS3_remaining, width = 12.2, height = 9.8, dpi = 300, bg = "white")
 ```
 
 
@@ -7933,8 +7932,8 @@ rel_widths     = c(0.95, 1.15),
 rel_heights    = c(0.92, 1.08)
 )
 print(fig5_pub)
-out_tiff <- file.path("Papers/Mcat_Hflu_paper/Figures/", "Figure5_GWAS_and_Recombination_Enrichment_ABCD.tiff")
-ggplot2::ggsave(out_tiff, fig5_pub, width = 12.4, height = 9.8, dpi = 300, compression = "lzw")
+out_png <- file.path("Papers/Mcat_Hflu_paper/Figures/", "Figure5_GWAS_and_Recombination_Enrichment_ABCD.png")
+ggplot2::ggsave(out_png, fig5_pub, width = 12.4, height = 9.8, dpi = 300, bg = "white")
 ```
 
 ```{r supp_part1_helpers, message=FALSE, warning=FALSE}
@@ -8122,7 +8121,7 @@ for (cl in disk_clusters) {
   p_cl <- tryCatch(render_croucher_supp(cl, format_cluster_title(cl)), error = function(e) { message("Skipped ", cl, ": ", conditionMessage(e)); NULL })
   if (!is.null(p_cl)) {
     supp_plots[[cl]] <- p_cl
-    ggplot2::ggsave(file.path(supp_dir, paste0("Supp_Gubbins_", cl, ".tiff")), p_cl, width = 11.5, height = 6.8)
+    ggplot2::ggsave(file.path(supp_dir, paste0("Supp_Gubbins_", cl, ".png")), p_cl, width = 11.5, height = 6.8, bg = "white")
   }
 }
 
@@ -8137,7 +8136,7 @@ message("Saved ", length(supp_plots), " cluster plots -> ", normalizePath(combin
 ```{r fig_defense_panelA, message=FALSE, warning=FALSE, fig.width=3.6, fig.height=3.6}
 
 def_contrib_raw <- readr::read_tsv(
-  "Non_londitidinal_isolates/NonLongitudinal49_Defense_Repertoire_Contribution_By_Species.tsv",
+  "RM_systems/Non_longitudinal_isolates/NonLongitudinal49_Defense_Repertoire_Contribution_By_Species.tsv",
   show_col_types = FALSE
 )
 
@@ -8208,7 +8207,7 @@ print(pA_defense)
 ```{r fig_defense_panelB, message=FALSE, warning=FALSE, fig.width=3.6, fig.height=3.6}
 
 def_long_raw <- readr::read_tsv(
-  "Non_londitidinal_isolates/NonLongitudinal49_DefenseFinder_Systems_Long.tsv",
+  "RM_systems/Non_longitudinal_isolates/NonLongitudinal49_DefenseFinder_Systems_Long.tsv",
   show_col_types = FALSE
 )
 
@@ -8285,20 +8284,20 @@ print(pB_rm_subtypes)
 
 ## Load sample metadata
 ```{r Long read data sample_metadata}
-Run1 = fread("sample_list_run1.txt",header = F)
-Run2 = fread("sample_list_run2.txt",header = F)
+Run1 = fread("methylation_analysis/sample_list_run1.txt",header = F)
+Run2 = fread("methylation_analysis/sample_list_run2.txt",header = F)
 colnames(Run1) = colnames(Run2) = c("Assembly","Bam","Sample","Species")
 Long_read_sample_df = bind_rows(Run1,Run2) %>%select(Sample,Species)
 ```
 
 ## Import methylation motif files
 ```{r import_methylation}
-files <- list.files(path = "methylation_out/", pattern = "_motifs.tsv$")
+files <- list.files(path = "methylation_analysis/methylation_out/", pattern = "_motifs.tsv$")
 
 all <- list()
 
 for (f in files) {
-  df <- fread(paste0("methylation_out/", f))
+  df <- fread(paste0("methylation_analysis/methylation_out/", f))
   Sample <- substr(f, 1, nchar(f) - 11)
   df <- df %>% dplyr::select(-V1, -index)
   df[["Sample"]] <- Sample
@@ -8386,7 +8385,7 @@ min_isolates <- 2  # Show motifs present (Full >=90%) in >=2 isolates of at leas
 
 # 1. Load the 49 selected isolates + Species lookup
 samples49_df <- readr::read_tsv(
-  "Non_londitidinal_isolates/NonLongitudinal49_DefenseFinder_PresenceAbsence_Matrix.tsv",
+  "RM_systems/Non_longitudinal_isolates/NonLongitudinal49_DefenseFinder_PresenceAbsence_Matrix.tsv",
   show_col_types = FALSE
 ) %>%
   dplyr::transmute(
@@ -8525,8 +8524,8 @@ print(pC_meth_heatmap)
 ```{r fig_synteny_panelD_complete, message=FALSE, warning=FALSE, fig.width=20, fig.height=7.5}
 inner_join <- dplyr::inner_join
 
-base_path <- "GCGC_methylation_study/defensefinder/defensefinder_updated/New_extraction/phase_variation_islands/Phase_variation_Type_I_Islands/NC_Script_Implementation"
-syn_dir   <- "DpnI_vs_DpnII/synteny_data"
+base_path <- "R"
+syn_dir   <- "RM_systems/DpnI_vs_DpnII/synteny_data"
 
 source(file.path(base_path, "comparison_plotting_highlight_sequences.R"))
 
@@ -8783,13 +8782,13 @@ print(pD_synteny)
 ```{r assemble_Figure4_two_rows_A_to_F, message=FALSE, warning=FALSE, fig.width=19, fig.height=11.5}
 
 inner_join <- dplyr::inner_join
-base_path <- "GCGC_methylation_study/defensefinder/defensefinder_updated/New_extraction/phase_variation_islands/Phase_variation_Type_I_Islands/NC_Script_Implementation"
+base_path <- "R"
 source(file.path(base_path, "comparison_plotting_highlight_sequences.R"))
 
 # ==============================================================================
 # 1. PANEL F: GROUP SIMILAR FLANKING LOCI TOGETHER (C6, C7, C0 | C1, C2 | C3, C4, C5)
 # ==============================================================================
-dir_5mc <- "Mcat_RM_Type_II_Loci/synteny_5mC"
+dir_5mc <- "RM_systems/Mcat_RM_Type_II_Loci/synteny_5mC"
 
 # Order tracks so homologous flanking loci sit directly adjacent to each other:
 # 1) anmK hotspot: C6, C7, C0
@@ -8990,12 +8989,12 @@ figure4_two_rows <- (row_1_ABC / row_2_DEF) +
 print(figure4_two_rows)
 
 ggplot2::ggsave(
-  filename    = "Papers/Mcat_Hflu_paper/Figures/Figure6_TwoRows_Panels_A_to_F.tiff",
-  plot        = figure4_two_rows,
-  width       = 19,
-  height      = 11.5,
-  dpi         = 300,
-  compression = "lzw"
+  filename = "Papers/Mcat_Hflu_paper/Figures/Figure6_TwoRows_Panels_A_to_F.png",
+  plot     = figure4_two_rows,
+  width    = 19,
+  height   = 11.5,
+  dpi      = 300,
+  bg       = "white"
 )
 
 ```
