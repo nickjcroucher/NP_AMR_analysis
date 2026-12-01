@@ -5016,7 +5016,7 @@ panel_A <- ggplot2::ggplot(
 # ==============================================================================
 # 2. PANEL B: EXACT 23-CLUSTER PLASMID AMR HEATMAP (tmp_amr_df_NJC.csv)
 # ==============================================================================
-ab_res_df <- readr::read_csv("tmp_amr_df_NJC.csv", show_col_types = FALSE) %>%
+ab_res_df <- amr_df %>%
   dplyr::select(npg_run_id, AB_resistance) %>%
   dplyr::filter(!is.na(AB_resistance), AB_resistance != "") %>%
   tidyr::separate_rows(AB_resistance, sep = ",") %>%
