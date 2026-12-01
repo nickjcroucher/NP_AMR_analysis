@@ -9857,3 +9857,346 @@ or_plot_df <- abx_cluster_or_df %>%
 
 ```
 
+### Joint analysis of microbiota clusters by infant age and antibiotic exposure (Maela/Thailand)
+
+Because nasopharyngeal colonisation undergoes rapid ecological succession across the first two years of life (with neonatal *S. aureus* giving way to *S. pneumoniae*, *M. catarrhalis*, and *H. influenzae*) and older infants accumulate more antibiotic courses, infant age and antibiotic exposure must be modelled jointly. Below, we evaluate **microbiota cluster membership as a joint function of non-linear infant age (`splines::ns(age_months, df = 3)`)**, **recent antibiotic exposure (`1–28 d` post-treatment)**, **cumulative prior antibiotic/amoxicillin courses (`specdate > date_start`)**, and an **Age × Recent-treatment interaction**, alongside the symmetric **pre-treatment / cumulative future-treatment negative controls** (`specdate < date_start`).
+
+``` {r Maela joint age and antibiotic cluster analysis}
+
+# Compute cumulative prior (specdate > date_start) and future negative-control
+# (specdate < date_start) treatment course counts per specimen
+count_abx_courses <- function(swabs_df, tx_df, suffix) {
+  prior_df <- swabs_df %>%
+    dplyr::inner_join(tx_df, by = "codenum", relationship = "many-to-many") %>%
+    dplyr::filter(specdate > date_start) %>%
+    dplyr::count(specnum, name = paste0("n_prior_", suffix))
+
+  future_df <- swabs_df %>%
+    dplyr::inner_join(tx_df, by = "codenum", relationship = "many-to-many") %>%
+    dplyr::filter(specdate < date_start) %>%
+    dplyr::count(specnum, name = paste0("n_future_", suffix))
+
+  list(prior = prior_df, future = future_df)
+}
+
+cum_any_courses  <- count_abx_courses(infant_swabs_df, treatment_df, "any_abx")
+cum_amox_courses <- count_abx_courses(infant_swabs_df, treatment_df %>% dplyr::filter(is_amox), "amox")
+
+abx_age_df <- abx_cluster_df %>%
+  dplyr::left_join(cum_any_courses$prior,  by = "specnum") %>%
+  dplyr::left_join(cum_any_courses$future, by = "specnum") %>%
+  dplyr::left_join(cum_amox_courses$prior,  by = "specnum") %>%
+  dplyr::left_join(cum_amox_courses$future, by = "specnum") %>%
+  dplyr::mutate(
+    dplyr::across(
+      c(n_prior_any_abx, n_future_any_abx, n_prior_amox, n_future_amox),
+      ~ tidyr::replace_na(.x, 0L)
+    ),
+    age_months = age_days / 30.4375,
+    age_band   = factor(
+      dplyr::case_when(
+        is.na(age_days) | age_days < 0 ~ NA_character_,
+        age_days <= 90                 ~ "0-3 mo",
+        age_days <= 180                ~ "3-6 mo",
+        age_days <= 365                ~ "6-12 mo",
+        TRUE                           ~ ">12 mo"
+      ),
+      levels = c("0-3 mo", "3-6 mo", "6-12 mo", ">12 mo")
+    ),
+    post_any_28  = as.integer(!is.na(days_since_any_abx) & days_since_any_abx >= 1 & days_since_any_abx <= 28),
+    post_amox_28 = as.integer(!is.na(days_since_amox)    & days_since_amox >= 1    & days_since_amox <= 28),
+    pre_any_28   = as.integer(!is.na(days_before_any_abx) & days_before_any_abx >= 1 & days_before_any_abx <= 28),
+    pre_amox_28  = as.integer(!is.na(days_before_amox)    & days_before_amox >= 1    & days_before_amox <= 28)
+  ) %>%
+  dplyr::filter(!is.na(age_days), age_days >= 0)
+
+# Global contingency test: infant age band x microbiota cluster
+set.seed(42)
+age_cluster_fisher_p <- stats::fisher.test(
+  table(abx_age_df$age_band, abx_age_df$Cluster),
+  simulate.p.value = TRUE,
+  B = 20000
+)$p.value
+
+# Fit joint logistic models per cluster for Any antibiotic and Amoxicillin:
+# (1) non-linear age spline + recent 1-28d exposure (+ linear age x recent interaction LRT)
+# (2) non-linear age spline + cumulative prior courses vs. cumulative future courses (negative control)
+joint_specs <- tibble::tribble(
+  ~abx_group,       ~post_col,      ~prior_col,        ~future_col,
+  "Any antibiotic", "post_any_28",  "n_prior_any_abx", "n_future_any_abx",
+  "Amoxicillin",    "post_amox_28", "n_prior_amox",    "n_future_amox"
+)
+
+abx_age_joint_tbl <- purrr::pmap_dfr(joint_specs, function(abx_group, post_col, prior_col, future_col) {
+  purrr::map_dfr(levels(abx_age_df$Cluster), function(cl) {
+    dd <- abx_age_df %>% dplyr::mutate(y = as.integer(Cluster == cl))
+
+    m_tx    <- stats::glm(stats::as.formula(paste("y ~", post_col)), data = dd, family = stats::binomial())
+    m_age   <- stats::glm(y ~ splines::ns(age_months, df = 3), data = dd, family = stats::binomial())
+    m_joint <- stats::glm(stats::as.formula(paste("y ~ splines::ns(age_months, df = 3) +", post_col)), data = dd, family = stats::binomial())
+    m_int   <- stats::glm(stats::as.formula(paste("y ~ splines::ns(age_months, df = 3) +", post_col, "+ age_months:", post_col)), data = dd, family = stats::binomial())
+
+    m_prior  <- stats::glm(stats::as.formula(paste("y ~ splines::ns(age_months, df = 3) +", prior_col)), data = dd, family = stats::binomial())
+    m_future <- stats::glm(stats::as.formula(paste("y ~ splines::ns(age_months, df = 3) +", future_col)), data = dd, family = stats::binomial())
+
+    p_age   <- stats::anova(m_tx,    m_joint, test = "Chisq")[2, "Pr(>Chi)"]
+    p_post  <- stats::anova(m_age,   m_joint, test = "Chisq")[2, "Pr(>Chi)"]
+    p_int   <- stats::anova(m_joint, m_int,   test = "Chisq")[2, "Pr(>Chi)"]
+    p_prior <- stats::anova(m_age,   m_prior, test = "Chisq")[2, "Pr(>Chi)"]
+    p_fut   <- stats::anova(m_age,   m_future, test = "Chisq")[2, "Pr(>Chi)"]
+
+    ci_post  <- suppressMessages(stats::confint.default(m_joint)[post_col, ])
+    ci_prior <- suppressMessages(stats::confint.default(m_prior)[prior_col, ])
+    ci_fut   <- suppressMessages(stats::confint.default(m_future)[future_col, ])
+
+    tibble::tibble(
+      Antibiotic      = abx_group,
+      Cluster         = cl,
+      Cluster_Label   = factor(abx_cluster_labels[[cl]], levels = unname(abx_cluster_labels)),
+      Age_LRT_p       = p_age,
+      Post28_OR       = exp(stats::coef(m_joint)[post_col]),
+      Post28_CI_low   = exp(ci_post[1]),
+      Post28_CI_high  = exp(ci_post[2]),
+      Post28_LRT_p    = p_post,
+      Age_x_Post28_p  = p_int,
+      Prior_OR        = exp(stats::coef(m_prior)[prior_col]),
+      Prior_CI_low    = exp(ci_prior[1]),
+      Prior_CI_high   = exp(ci_prior[2]),
+      Prior_LRT_p     = p_prior,
+      Future_OR       = exp(stats::coef(m_future)[future_col]),
+      Future_CI_low   = exp(ci_fut[1]),
+      Future_CI_high  = exp(ci_fut[2]),
+      Future_LRT_p    = p_fut
+    )
+  }) %>%
+    dplyr::mutate(
+      Age_FDR    = stats::p.adjust(Age_LRT_p,   method = "BH"),
+      Post28_FDR = stats::p.adjust(Post28_LRT_p, method = "BH"),
+      Prior_FDR  = stats::p.adjust(Prior_LRT_p, method = "BH"),
+      Future_FDR = stats::p.adjust(Future_LRT_p, method = "BH")
+    )
+})
+
+knitr::kable(
+  abx_age_joint_tbl %>%
+    dplyr::transmute(
+      Antibiotic,
+      Cluster = as.character(Cluster_Label),
+      `Age spline LRT p (FDR)` = sprintf("%.2e (%.2e)", Age_LRT_p, Age_FDR),
+      `Recent 1-28d OR (LRT p)` = sprintf("%.2f (p=%.3f)", Post28_OR, Post28_LRT_p),
+      `Age x Recent int. p` = signif(Age_x_Post28_p, 3),
+      `Cumulative prior OR/course (FDR)` = sprintf("%.2f (%.3f)", Prior_OR, Prior_FDR),
+      `Cumulative future OR/course (FDR)` = sprintf("%.2f (%.3f)", Future_OR, Future_FDR)
+    ),
+  caption = sprintf(
+    "Joint non-linear infant age (natural spline, df = 3) and antibiotic exposure models across the 6 Maela microbiota clusters (n = %d; global age-band x cluster Fisher p = %.2e).",
+    nrow(abx_age_df), age_cluster_fisher_p
+  )
+)
+
+```
+
+``` {r Plot joint infant age and antibiotic exposure across clusters, fig.width=12, fig.height=9.5}
+
+# Panel A: Cluster composition across age bands stratified by recent 1-28d antibiotic / amoxicillin exposure
+age_abx_bars <- dplyr::bind_rows(
+  abx_age_df %>%
+    dplyr::transmute(
+      Antibiotic = factor("Any antibiotic", levels = c("Any antibiotic", "Amoxicillin")),
+      Exposure   = factor(
+        dplyr::if_else(post_any_28 == 1L, "Recent treatment (1-28 d after)", "No recent treatment (>28 d / none)"),
+        levels = c("No recent treatment (>28 d / none)", "Recent treatment (1-28 d after)")
+      ),
+      age_band,
+      Cluster_Label
+    ),
+  abx_age_df %>%
+    dplyr::transmute(
+      Antibiotic = factor("Amoxicillin", levels = c("Any antibiotic", "Amoxicillin")),
+      Exposure   = factor(
+        dplyr::if_else(post_amox_28 == 1L, "Recent treatment (1-28 d after)", "No recent treatment (>28 d / none)"),
+        levels = c("No recent treatment (>28 d / none)", "Recent treatment (1-28 d after)")
+      ),
+      age_band,
+      Cluster_Label
+    )
+) %>%
+  dplyr::count(Antibiotic, Exposure, age_band, Cluster_Label, name = "n") %>%
+  dplyr::group_by(Antibiotic, Exposure, age_band) %>%
+  dplyr::mutate(total = sum(n), prop = n / total) %>%
+  dplyr::ungroup()
+
+age_abx_totals <- age_abx_bars %>%
+  dplyr::distinct(Antibiotic, Exposure, age_band, total)
+
+p_age_bars <- ggplot2::ggplot(age_abx_bars, ggplot2::aes(x = age_band, y = prop, fill = Cluster_Label)) +
+  ggplot2::geom_col(width = 0.76, colour = "white", linewidth = 0.25) +
+  ggplot2::geom_text(
+    data = age_abx_totals,
+    ggplot2::aes(x = age_band, y = 1.03, label = paste0("n=", total)),
+    inherit.aes = FALSE,
+    size = 2.7,
+    colour = "grey20"
+  ) +
+  ggplot2::facet_grid(Antibiotic ~ Exposure) +
+  ggplot2::scale_fill_manual(values = abx_cluster_palette, name = "Microbiota cluster") +
+  ggplot2::scale_y_continuous(labels = scales::percent_format(accuracy = 1), limits = c(0, 1.11), expand = c(0, 0)) +
+  ggplot2::labs(
+    title = sprintf("A. Cluster proportions by infant age band and recent antibiotic exposure (Maela, n = %d; age Fisher p = %.1e)", nrow(abx_age_df), age_cluster_fisher_p),
+    x     = "Infant age band",
+    y     = "Proportion of samples"
+  ) +
+  ggplot2::theme_bw(base_size = 9.5) +
+  ggplot2::theme(
+    strip.background   = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.text         = ggplot2::element_text(face = "bold", size = 9),
+    panel.grid.major.x = ggplot2::element_blank(),
+    legend.position    = "bottom",
+    legend.title       = ggplot2::element_text(face = "bold", size = 9)
+  ) +
+  ggplot2::guides(fill = ggplot2::guide_legend(nrow = 2))
+
+# Panel B: Predicted cluster probability trajectories across infant age (0-24 mo)
+# from joint spline + recent amoxicillin logistic models
+age_grid <- seq(min(abx_age_df$age_months), max(abx_age_df$age_months), length.out = 100L)
+
+pred_age_df <- purrr::map_dfr(levels(abx_age_df$Cluster), function(cl) {
+  dd <- abx_age_df %>% dplyr::mutate(y = as.integer(Cluster == cl))
+  fit <- stats::glm(y ~ splines::ns(age_months, df = 3) + post_amox_28, data = dd, family = stats::binomial())
+  nd <- tidyr::expand_grid(age_months = age_grid, post_amox_28 = c(0L, 1L))
+  pr <- stats::predict(fit, newdata = nd, type = "link", se.fit = TRUE)
+  nd %>%
+    dplyr::mutate(
+      Cluster_Label = factor(abx_cluster_labels[[cl]], levels = unname(abx_cluster_labels)),
+      prob          = stats::plogis(pr$fit),
+      prob_low      = stats::plogis(pr$fit - 1.96 * pr$se.fit),
+      prob_high     = stats::plogis(pr$fit + 1.96 * pr$se.fit),
+      Exposure      = factor(
+        dplyr::if_else(post_amox_28 == 1L, "1-28 d post-amoxicillin", "No recent amoxicillin"),
+        levels = c("No recent amoxicillin", "1-28 d post-amoxicillin")
+      )
+    )
+})
+
+p_age_curves <- ggplot2::ggplot(
+  pred_age_df,
+  ggplot2::aes(x = age_months, y = prob, colour = Exposure, fill = Exposure, linetype = Exposure)
+) +
+  ggplot2::geom_ribbon(ggplot2::aes(ymin = prob_low, ymax = prob_high), alpha = 0.16, colour = NA) +
+  ggplot2::geom_line(linewidth = 0.85) +
+  ggplot2::facet_wrap(~ Cluster_Label, ncol = 3, scales = "free_y") +
+  ggplot2::scale_colour_manual(
+    values = c("No recent amoxicillin" = "#386CB0", "1-28 d post-amoxicillin" = "#D95F02"),
+    name   = NULL
+  ) +
+  ggplot2::scale_fill_manual(
+    values = c("No recent amoxicillin" = "#386CB0", "1-28 d post-amoxicillin" = "#D95F02"),
+    name   = NULL
+  ) +
+  ggplot2::scale_linetype_manual(
+    values = c("No recent amoxicillin" = "dashed", "1-28 d post-amoxicillin" = "solid"),
+    name   = NULL
+  ) +
+  ggplot2::scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
+  ggplot2::scale_x_continuous(breaks = seq(0, 24, by = 6)) +
+  ggplot2::labs(
+    title = "B. Age-stratified cluster probability trajectories (joint natural-spline + recent amoxicillin model)",
+    x     = "Infant age (months)",
+    y     = "Predicted probability"
+  ) +
+  ggplot2::theme_bw(base_size = 9.5) +
+  ggplot2::theme(
+    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.text       = ggplot2::element_text(face = "bold", size = 8.5),
+    legend.position  = "bottom",
+    panel.grid.minor = ggplot2::element_blank()
+  )
+
+(abx_age_cluster_plot <- cowplot::plot_grid(
+  p_age_bars,
+  p_age_curves,
+  ncol = 1,
+  rel_heights = c(1.05, 1.0)
+))
+
+```
+
+``` {r Plot cumulative prior vs future antibiotic courses adjusted for age, fig.width=10, fig.height=4.8}
+
+cum_or_plot_df <- dplyr::bind_rows(
+  abx_age_joint_tbl %>%
+    dplyr::transmute(
+      Antibiotic    = factor(Antibiotic, levels = c("Any antibiotic", "Amoxicillin")),
+      Cluster_Label = factor(Cluster_Label, levels = rev(unname(abx_cluster_labels))),
+      Direction     = "Cumulative prior courses (after exposure)",
+      OR            = Prior_OR,
+      CI_low        = Prior_CI_low,
+      CI_high       = Prior_CI_high,
+      FDR           = Prior_FDR
+    ),
+  abx_age_joint_tbl %>%
+    dplyr::transmute(
+      Antibiotic    = factor(Antibiotic, levels = c("Any antibiotic", "Amoxicillin")),
+      Cluster_Label = factor(Cluster_Label, levels = rev(unname(abx_cluster_labels))),
+      Direction     = "Cumulative future courses (negative control)",
+      OR            = Future_OR,
+      CI_low        = Future_CI_low,
+      CI_high       = Future_CI_high,
+      FDR           = Future_FDR
+    )
+) %>%
+  dplyr::mutate(
+    Direction = factor(Direction, levels = c(
+      "Cumulative prior courses (after exposure)",
+      "Cumulative future courses (negative control)"
+    ))
+  )
+
+(abx_cum_or_plot <- ggplot2::ggplot(
+  cum_or_plot_df,
+  ggplot2::aes(x = OR, y = Cluster_Label, colour = Direction, shape = Direction)
+) +
+  ggplot2::geom_vline(xintercept = 1, linetype = "dashed", colour = "grey45") +
+  ggplot2::geom_errorbar(
+    ggplot2::aes(xmin = CI_low, xmax = CI_high),
+    width = 0.22,
+    orientation = "y",
+    position = ggplot2::position_dodge(width = 0.45),
+    linewidth = 0.65
+  ) +
+  ggplot2::geom_point(
+    size = 2.6,
+    position = ggplot2::position_dodge(width = 0.45)
+  ) +
+  ggplot2::facet_wrap(~ Antibiotic, ncol = 2) +
+  ggplot2::scale_x_log10(breaks = c(0.7, 0.85, 1.0, 1.2, 1.4, 1.6)) +
+  ggplot2::scale_colour_manual(
+    values = c(
+      "Cumulative prior courses (after exposure)"    = "#D95F02",
+      "Cumulative future courses (negative control)" = "#386CB0"
+    ),
+    name = "Per antibiotic course (adjusted for non-linear age)"
+  ) +
+  ggplot2::scale_shape_manual(
+    values = c(
+      "Cumulative prior courses (after exposure)"    = 16,
+      "Cumulative future courses (negative control)" = 17
+    ),
+    name = "Per antibiotic course (adjusted for non-linear age)"
+  ) +
+  ggplot2::labs(
+    title    = "Effect of cumulative prior vs. future antibiotic courses on cluster membership (Maela, Thailand)",
+    subtitle = "Odds ratios per course adjusted for non-linear infant age (spline df = 3);\nC5 increases with prior exposure (FDR <= 0.003) but not with future exposure (negative control)",
+    x        = "Age-adjusted odds ratio per course (log10 scale)",
+    y        = NULL
+  ) +
+  ggplot2::theme_bw(base_size = 10) +
+  ggplot2::theme(
+    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.text       = ggplot2::element_text(face = "bold", size = 10),
+    legend.position  = "bottom",
+    panel.grid.minor = ggplot2::element_blank()
+  ))
+
+```
+
