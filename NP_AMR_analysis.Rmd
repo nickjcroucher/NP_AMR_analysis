@@ -9386,13 +9386,21 @@ Also a passage was run of four isolates. Each was started from a single colony o
 
 Individual-level longitudinal antibiotic administration records (`Pneumo-DEEP_illness_abx_summary.csv`, `2,441` treatment episodes across `drug1`–`drug4`) are available exclusively for the **Maela (Thailand)** infant cohort. Because nasopharyngeal colonisation undergoes rapid, non-linear ecological succession across the first two years of life, older infants naturally accumulate more prior antibiotic courses (`n_prior` rises with age while `n_future` declines), and **multiple longitudinal swabs come from the same infant (`codenum`)**, age, repeated sampling, and antibiotic exposure must be modelled jointly.
 
-To keep the longitudinal inference parsimonious while retaining every statistically significant biological signal, we implement a **streamlined three-model repeated-measures framework** — evaluating both **Any antibiotic** (`drug1`–`drug4`) and **Amoxicillin** (`AMOX/AMPICILLIN`, the dominant prescribed agent) against **symmetric negative controls** (pre-treatment `1–28 d` windows and cumulative future courses `specdate < date_start`, which cannot causally alter an earlier swab and instead capture infant frailty or prescribing propensity; Day 0 acute clinic visits `specdate == date_start` are excluded from both post- and pre-treatment windows):
+To keep the longitudinal inference parsimonious while retaining every statistically significant biological signal, we implement a **harmonised three-model repeated-measures framework** in `glmmTMB` — sharing the **exact same 3-df natural cubic infant age spline** (`knots = c(7, 14)` months, `Boundary.knots = c(0, 24)` months, matching the tertiles of both the deep-sequencing and single-colony Maela cohorts) and the **exact same `1–28 d` single-course pre/post cutoff** alongside cumulative prior vs. future courses across every model (evaluating both **Any antibiotic** and **Amoxicillin**; Day 0 acute clinic visits `specdate == date_start` are excluded from both post- and pre-treatment windows):
 
-1. **Community-level cluster GLMMs (`glmmTMB`, binomial)**: One-vs-rest binomial mixed-effects models with a 3-df natural cubic age spline (`splines::ns(age_months, df = 3)`) and infant random intercept `(1 | codenum)` across all six Bray–Curtis hierarchical microbiota clusters (`n = 810` infant swabs across `368` infants), evaluating both **single recent courses (`1–28 d`)** and **cumulative prior courses** against symmetric negative controls. Where rare neonatal Cluster 6 (*S. aureus*, 42 events) exhibits Laplace random-effect boundary inflation (`RE SD > 5`), the nested fixed-effects logistic GLM (`GLM*`) is used cleanly as fallback (verified to agree closely with 10-point adaptive Gauss–Hermite quadrature).
+1. **Community-level cluster GLMMs (`glmmTMB`, binomial)**: One-vs-rest binomial mixed-effects models with the shared age spline and infant random intercept `(1 | codenum)` across all six Bray–Curtis hierarchical microbiota clusters (`n = 810` infant swabs across `368` infants), evaluating both **single recent courses (`1–28 d`)** and **cumulative prior courses** against symmetric negative controls. Where rare neonatal Cluster 6 (*S. aureus*, 42 events) exhibits Laplace random-effect boundary inflation (`RE SD > 5`), the nested fixed-effects logistic GLM (`GLM*`) is used cleanly as fallback (verified to agree closely with 10-point adaptive Gauss–Hermite quadrature).
 2. **Species-level unfiltered zero-inflated Beta GLMMs (`glmmTMB`, `family = beta_family()`, `ziformula = ~ 1`)**: Repeated-measures mixed-effects models fitted directly to **raw species relative frequencies** across all seven target species — the five principal nasopharyngeal species (*S. pneumoniae*, *M. catarrhalis*, *H. influenzae*, *S. aureus*, and *S. epidermidis*) plus *Escherichia coli* and *Klebsiella pneumoniae* — with **no `<1%` frequency filtering** (`ziformula = ~ 1` accounts for exact zeros while every positive swab `y > 0` informs the continuous Beta component).
-3. **β-lactamase carriage GLMMs (`glmmTMB` binomial)**: Repeated-measures mixed-effects models of *H. influenzae* `blaTEM` and combined `blaTEM`/`blaROB-1` carriage across Maela single-colony infant isolates (`n = 3,375` swabs across `554` infants; chromosomal *M. catarrhalis* `blaBRO` is near-fixed at `99.0%` and summarised descriptively), together with an age-spline consistency check across exposure models.
+3. **β-lactamase carriage GLMMs (`glmmTMB`, binomial)**: Repeated-measures mixed-effects models of *H. influenzae* `blaTEM` and combined `blaTEM`/`blaROB-1` carriage across Maela single-colony infant isolates (`n = 3,375` swabs across `554` infants; chromosomal *M. catarrhalis* `blaBRO` is near-fixed at `99.0%` and summarised descriptively) using the identical `1–28 d` cutoff and shared age spline.
+4. **Cross-model age-trend synthesis**: Because all three model classes share the identical natural cubic spline basis and `1–28 d` amoxicillin definition, their population-level (`re.form = NA`) developmental trajectories across `0–24` months are directly harmonised and plotted against one another alongside cumulative antibiotic accumulation.
 
 ``` {r Parse antibiotic administration data}
+
+# Shared natural cubic age-spline specification and common 0-24 mo prediction grid
+# harmonised across all cluster, species ZIB, and beta-lactamase models
+abx_age_knots       <- c(7, 14)
+abx_age_boundary    <- c(0, 24)
+abx_age_spline_term <- "splines::ns(age_months, knots = c(7, 14), Boundary.knots = c(0, 24))"
+abx_age_grid        <- seq(0.75, 24, length.out = 100L)
 
 # Information on antibiotic treatment (Maela/Thailand cohort only)
 treatment_df <-
@@ -9673,15 +9681,15 @@ abx_age_joint_tbl <- purrr::pmap_dfr(joint_specs, function(abx_group, post_col, 
   purrr::map_dfr(levels(abx_age_df$Cluster), function(cl) {
     dd <- abx_age_df %>% dplyr::mutate(y = as.integer(Cluster == cl))
 
-    base_check <- fit_infant_binom("splines::ns(age_months, df = 3)", dd)
+    base_check <- fit_infant_binom(abx_age_spline_term, dd)
     use_glmm   <- identical(base_check$type, "GLMM")
 
     m_tx     <- fit_nested_binom(post_col, dd, use_glmm)
-    m_age    <- fit_nested_binom("splines::ns(age_months, df = 3)", dd, use_glmm)
-    m_post   <- fit_nested_binom(paste("splines::ns(age_months, df = 3) +", post_col), dd, use_glmm)
-    m_pre    <- fit_nested_binom(paste("splines::ns(age_months, df = 3) +", pre_col), dd, use_glmm)
-    m_prior  <- fit_nested_binom(paste("splines::ns(age_months, df = 3) +", prior_col), dd, use_glmm)
-    m_future <- fit_nested_binom(paste("splines::ns(age_months, df = 3) +", future_col), dd, use_glmm)
+    m_age    <- fit_nested_binom(abx_age_spline_term, dd, use_glmm)
+    m_post   <- fit_nested_binom(paste(abx_age_spline_term, "+", post_col), dd, use_glmm)
+    m_pre    <- fit_nested_binom(paste(abx_age_spline_term, "+", pre_col), dd, use_glmm)
+    m_prior  <- fit_nested_binom(paste(abx_age_spline_term, "+", prior_col), dd, use_glmm)
+    m_future <- fit_nested_binom(paste(abx_age_spline_term, "+", future_col), dd, use_glmm)
 
     r_post  <- extract_tmb_or(m_post,   post_col)
     r_pre   <- extract_tmb_or(m_pre,    pre_col)
@@ -9734,7 +9742,7 @@ knitr::kable(
       `Future ctrl /course OR (FDR)` = sprintf("%.2f (%.3f)", Future_OR, Future_FDR)
     ),
   caption = sprintf(
-    "Joint repeated-measures binomial GLMMs (glmmTMB with ns(age_months, df = 3) + (1 | codenum); *GLM fallback for neonatal Cluster 6 where Laplace RE SD > 5) across all 6 Maela microbiota clusters (n = %d swabs across %d infants; median %.1f swabs/infant, range %d-%d; age-band x cluster Fisher p = %.2e).",
+    "Joint repeated-measures binomial GLMMs (glmmTMB with shared natural cubic age spline knots = 7, 14 mo, boundary 0-24 mo + (1 | codenum); *GLM fallback for neonatal Cluster 6 where Laplace RE SD > 5) across all 6 Maela microbiota clusters (n = %d swabs across %d infants; median %.1f swabs/infant, range %d-%d; age-band x cluster Fisher p = %.2e).",
     nrow(abx_age_df), n_maela_infants, stats::median(swabs_per_infant$n), min(swabs_per_infant$n), max(swabs_per_infant$n), age_cluster_fisher_p
   )
 )
@@ -9797,13 +9805,11 @@ p_age_bars <- ggplot2::ggplot(age_abx_bars, ggplot2::aes(x = age_band, y = prop,
   ggplot2::guides(fill = ggplot2::guide_legend(nrow = 2))
 
 # Panel B: Population-level cluster probability trajectories (0-24 mo) from glmmTMB
-# (single recent amoxicillin course: 1-28 d post-amoxicillin vs. no recent amoxicillin)
-age_grid <- seq(min(abx_age_df$age_months), max(abx_age_df$age_months), length.out = 100L)
-
+# (shared age-spline knots c(7, 14) mo; single recent amoxicillin course: 1-28 d vs. none)
 pred_age_df <- purrr::map_dfr(levels(abx_age_df$Cluster), function(cl) {
   dd <- abx_age_df %>% dplyr::mutate(y = as.integer(Cluster == cl))
-  m_obj <- fit_infant_binom("splines::ns(age_months, df = 3) + post_amox_28", dd)
-  nd <- tidyr::expand_grid(age_months = age_grid, post_amox_28 = c(0L, 1L))
+  m_obj <- fit_infant_binom(paste(abx_age_spline_term, "+ post_amox_28"), dd)
+  nd <- tidyr::expand_grid(age_months = abx_age_grid, post_amox_28 = c(0L, 1L))
   if (inherits(m_obj$fit, "glmmTMB")) {
     nd$codenum <- NA
     pr <- stats::predict(m_obj$fit, newdata = nd, type = "link", se.fit = TRUE, re.form = NA)
@@ -9923,7 +9929,7 @@ cluster_or_plot_df <- dplyr::bind_rows(
   ) +
   ggplot2::labs(
     title    = "Single recent course (1-28 d) vs. cumulative antibiotic effects on microbiota clusters (Maela, Thailand)",
-    subtitle = "glmmTMB mixed-effects ORs adjusted for non-linear age (df = 3) and infant (1 | codenum);\nCluster 5 increases robustly with cumulative prior exposure (FDR <= 0.002) but not future negative control",
+    subtitle = "glmmTMB mixed-effects ORs adjusted for the shared natural cubic age spline (knots 7, 14 mo) and infant (1 | codenum);\nCluster 5 increases robustly with cumulative prior exposure (FDR <= 0.002) but not future negative control",
     x        = "Mixed-effects odds ratio (log10 scale, 95% CI)",
     y        = NULL
   ) +
@@ -9975,20 +9981,20 @@ compute_marginal_calibration <- function(fit, y, label, n_bins = 10L) {
 diag_c1_df <- abx_age_df %>% dplyr::mutate(in_cluster1 = as.integer(Cluster == "1"))
 diag_c5_df <- abx_age_df %>% dplyr::mutate(in_cluster5 = as.integer(Cluster == "5"))
 
-m_diag_c1  <- glmmTMB::glmmTMB(in_cluster1 ~ splines::ns(age_months, df = 3) + post_amox_28 + (1 | codenum), data = diag_c1_df, family = stats::binomial())
+m_diag_c1  <- glmmTMB::glmmTMB(in_cluster1 ~ splines::ns(age_months, knots = c(7, 14), Boundary.knots = c(0, 24)) + post_amox_28 + (1 | codenum), data = diag_c1_df, family = stats::binomial())
 cm_diag_c1 <- suppressWarnings(suppressMessages(
   performance::check_model(m_diag_c1, check = c("pp_check", "binned_residuals", "outliers", "vif", "reqq"))
 ))
 (abx_diag_c1_plot <- suppressWarnings(suppressMessages(plot(cm_diag_c1))) +
-  patchwork::plot_annotation(title = "Diagnostics: Cluster 1 (S. pneumoniae) glmmTMB GLMM ~ ns(age, 3) + post_amox_28 + (1 | codenum)") &
+  patchwork::plot_annotation(title = "Diagnostics: Cluster 1 (S. pneumoniae) glmmTMB GLMM ~ ns(age, knots = 7,14) + post_amox_28 + (1 | codenum)") &
   diag_theme)
 
-m_diag_c5  <- glmmTMB::glmmTMB(in_cluster5 ~ splines::ns(age_months, df = 3) + n_prior_amox + (1 | codenum), data = diag_c5_df, family = stats::binomial())
+m_diag_c5  <- glmmTMB::glmmTMB(in_cluster5 ~ splines::ns(age_months, knots = c(7, 14), Boundary.knots = c(0, 24)) + n_prior_amox + (1 | codenum), data = diag_c5_df, family = stats::binomial())
 cm_diag_c5 <- suppressWarnings(suppressMessages(
   performance::check_model(m_diag_c5, check = c("pp_check", "binned_residuals", "outliers", "vif", "reqq"))
 ))
 (abx_diag_c5_plot <- suppressWarnings(suppressMessages(plot(cm_diag_c5))) +
-  patchwork::plot_annotation(title = "Diagnostics: Cluster 5 (S. epidermidis / mixed) glmmTMB GLMM ~ ns(age, 3) + n_prior_amox + (1 | codenum)") &
+  patchwork::plot_annotation(title = "Diagnostics: Cluster 5 (S. epidermidis / mixed) glmmTMB GLMM ~ ns(age, knots = 7,14) + n_prior_amox + (1 | codenum)") &
   diag_theme)
 
 cluster_cal_df <- dplyr::bind_rows(
@@ -10079,11 +10085,11 @@ abx_zib_tbl <- purrr::pmap_dfr(zib_exposure_specs, function(term, Antibiotic, Wi
       dplyr::mutate(y_raw = .data[[sp_col]])
 
     m_base <- suppressWarnings(glmmTMB::glmmTMB(
-      y_raw ~ splines::ns(age_months, df = 3) + (1 | codenum),
+      stats::as.formula(paste("y_raw ~", abx_age_spline_term, "+ (1 | codenum)")),
       ziformula = ~ 1, family = glmmTMB::beta_family(link = "logit"), data = dd
     ))
     m_exp <- suppressWarnings(glmmTMB::glmmTMB(
-      stats::as.formula(paste("y_raw ~ splines::ns(age_months, df = 3) +", term, "+ (1 | codenum)")),
+      stats::as.formula(paste("y_raw ~", abx_age_spline_term, "+", term, "+ (1 | codenum)")),
       ziformula = ~ 1, family = glmmTMB::beta_family(link = "logit"), data = dd
     ))
 
@@ -10133,10 +10139,10 @@ zib_pred_df <- purrr::map_dfr(names(zib_species_map), function(sp_col) {
     dplyr::filter(!is.na(.data[[sp_col]])) %>%
     dplyr::mutate(y_raw = .data[[sp_col]])
   fit <- suppressWarnings(glmmTMB::glmmTMB(
-    y_raw ~ splines::ns(age_months, df = 3) + post_amox_28 + (1 | codenum),
+    stats::as.formula(paste("y_raw ~", abx_age_spline_term, "+ post_amox_28 + (1 | codenum)")),
     ziformula = ~ 1, family = glmmTMB::beta_family(link = "logit"), data = dd
   ))
-  nd <- tidyr::expand_grid(age_months = age_grid, post_amox_28 = c(0L, 1L), codenum = NA)
+  nd <- tidyr::expand_grid(age_months = abx_age_grid, post_amox_28 = c(0L, 1L), codenum = NA)
   pr_link <- stats::predict(fit, newdata = nd, type = "link", se.fit = TRUE, re.form = NA)
   p_nz    <- 1 - stats::plogis(glmmTMB::fixef(fit)$zi[1])
   nd %>%
@@ -10245,7 +10251,7 @@ diag_zib_spn_df <- abx_zib_df %>%
   dplyr::mutate(y_spn = rel_Spn)
 
 m_diag_zib_spn <- suppressWarnings(glmmTMB::glmmTMB(
-  y_spn ~ splines::ns(age_months, df = 3) + post_amox_28 + (1 | codenum),
+  y_spn ~ splines::ns(age_months, knots = c(7, 14), Boundary.knots = c(0, 24)) + post_amox_28 + (1 | codenum),
   ziformula = ~ 1, family = glmmTMB::beta_family(link = "logit"), data = diag_zib_spn_df
 ))
 cm_diag_zib_spn <- suppressWarnings(suppressMessages(
@@ -10255,14 +10261,14 @@ if (!is.null(cm_diag_zib_spn$PP_CHECK)) {
   attr(cm_diag_zib_spn$PP_CHECK, "bandwidth") <- "nrd0"
 }
 (abx_diag_zib_plot <- suppressWarnings(suppressMessages(plot(cm_diag_zib_spn))) +
-  patchwork::plot_annotation(title = "Diagnostics: S. pneumoniae unfiltered zero-inflated Beta GLMM ~ ns(age, 3) + post_amox_28 + (1 | codenum)") &
+  patchwork::plot_annotation(title = "Diagnostics: S. pneumoniae unfiltered zero-inflated Beta GLMM ~ ns(age, knots = 7,14) + post_amox_28 + (1 | codenum)") &
   diag_theme)
 
 ```
 
 ### 3. Beta-lactamase (`blaTEM` / `blaROB-1` / `blaBRO`) carriage before vs. after amoxicillin (`glmmTMB`)
 
-To test whether β-lactamase carriage provides a mechanistic explanation for why *H. influenzae* is spared post-amoxicillin while *S. pneumoniae* is depleted, we link Maela single-colony *H. influenzae* (`Hflu_microreact_df`) and *M. catarrhalis* (`Mcat_microreact_df`) genomes to longitudinal infant swab metadata (`infant_swabs_df`, matching `specnum` from `Isolate` or `sample_df$sample_supplier_name`) and fit repeated-measures binomial GLMMs (`glmmTMB` with `splines::ns(age_months, df = 3) + exposure + (1 | codenum)`). Every *H. influenzae* model (`m_base` and all 12 exposure models) builds `splines::ns(age_months, df = 3)` on the **identical `hflu_bla_df` dataset**, sharing **identical boundary knots** and **identical interior knots** (`7.0` and `14.0` months) while jointly re-estimating the three spline coefficients alongside each exposure term; `abx_bla_spline_plot` overlays these fitted age curves to verify consistency across models.
+To test whether β-lactamase carriage provides a mechanistic explanation for why *H. influenzae* is spared post-amoxicillin while *S. pneumoniae* is depleted, we link Maela single-colony *H. influenzae* (`Hflu_microreact_df`) and *M. catarrhalis* (`Mcat_microreact_df`) genomes to longitudinal infant swab metadata (`infant_swabs_df`, matching `specnum` from `Isolate` or `sample_df$sample_supplier_name`) and fit repeated-measures binomial GLMMs (`glmmTMB`) using the **identical `1–28 d` pre/post cutoff** (alongside cumulative prior vs. future courses) and the **identical shared natural cubic age spline** (`knots = c(7, 14)` months, `Boundary.knots = c(0, 24)` months) used across Sections 1 and 2. `Panel B` of `abx_bla_carriage_plot` overlays the fitted age splines across `m_base` and all exposure models to verify consistency.
 
 ``` {r Maela blaTEM and blaBRO carriage before vs after amoxicillin}
 
@@ -10296,12 +10302,8 @@ build_maela_bla_df <- function(microreact_df) {
       ),
       age_months   = age_days / 30.4375,
       codenum      = factor(codenum),
-      post_amox_14 = as.integer(!is.na(days_since_amox)     & days_since_amox     >= 1 & days_since_amox     <= 14),
-      pre_amox_14  = as.integer(!is.na(days_before_amox)    & days_before_amox    >= 1 & days_before_amox    <= 14),
       post_amox_28 = as.integer(!is.na(days_since_amox)     & days_since_amox     >= 1 & days_since_amox     <= 28),
       pre_amox_28  = as.integer(!is.na(days_before_amox)    & days_before_amox    >= 1 & days_before_amox    <= 28),
-      post_any_14  = as.integer(!is.na(days_since_any_abx)  & days_since_any_abx  >= 1 & days_since_any_abx  <= 14),
-      pre_any_14   = as.integer(!is.na(days_before_any_abx) & days_before_any_abx >= 1 & days_before_any_abx <= 14),
       post_any_28  = as.integer(!is.na(days_since_any_abx)  & days_since_any_abx  >= 1 & days_since_any_abx  <= 28),
       pre_any_28   = as.integer(!is.na(days_before_any_abx) & days_before_any_abx >= 1 & days_before_any_abx <= 28)
     ) %>%
@@ -10336,18 +10338,15 @@ knitr::kable(
   caption = "Beta-lactamase carriage in Maela longitudinal infant isolates linked to antibiotic records (M. catarrhalis blaBRO is near-fixed at ~99%, precluding within-species selection modelling)."
 )
 
+# Harmonised 1-28 d single-course and cumulative per-course exposure specification
 bla_exposure_specs <- tibble::tribble(
   ~term,               ~Antibiotic,      ~Window,                   ~Direction,
-  "post_amox_14",      "Amoxicillin",    "1-14 d",                  "After / prior exposure",
-  "pre_amox_14",       "Amoxicillin",    "1-14 d",                  "Before / future (neg. control)",
-  "post_amox_28",      "Amoxicillin",    "1-28 d",                  "After / prior exposure",
-  "pre_amox_28",       "Amoxicillin",    "1-28 d",                  "Before / future (neg. control)",
+  "post_amox_28",      "Amoxicillin",    "Single course (1-28 d)",  "After / prior exposure",
+  "pre_amox_28",       "Amoxicillin",    "Single course (1-28 d)",  "Before / future (neg. control)",
   "n_prior_amox",      "Amoxicillin",    "Cumulative (per course)", "After / prior exposure",
   "n_future_amox",     "Amoxicillin",    "Cumulative (per course)", "Before / future (neg. control)",
-  "post_any_14",       "Any antibiotic", "1-14 d",                  "After / prior exposure",
-  "pre_any_14",        "Any antibiotic", "1-14 d",                  "Before / future (neg. control)",
-  "post_any_28",       "Any antibiotic", "1-28 d",                  "After / prior exposure",
-  "pre_any_28",        "Any antibiotic", "1-28 d",                  "Before / future (neg. control)",
+  "post_any_28",       "Any antibiotic", "Single course (1-28 d)",  "After / prior exposure",
+  "pre_any_28",        "Any antibiotic", "Single course (1-28 d)",  "Before / future (neg. control)",
   "n_prior_any_abx",   "Any antibiotic", "Cumulative (per course)", "After / prior exposure",
   "n_future_any_abx",  "Any antibiotic", "Cumulative (per course)", "Before / future (neg. control)"
 )
@@ -10356,10 +10355,13 @@ hflu_bla_glmm_tbl <- purrr::map_dfr(
   c("blaTEM" = "has_blaTEM", "blaTEM or blaROB-1" = "has_blaTEMROB"),
   function(ycol) {
     dd <- hflu_bla_df %>% dplyr::mutate(y = .data[[ycol]])
-    m_base <- glmmTMB::glmmTMB(y ~ splines::ns(age_months, df = 3) + (1 | codenum), data = dd, family = stats::binomial())
+    m_base <- glmmTMB::glmmTMB(
+      stats::as.formula(paste("y ~", abx_age_spline_term, "+ (1 | codenum)")),
+      data = dd, family = stats::binomial()
+    )
     purrr::pmap_dfr(bla_exposure_specs, function(term, Antibiotic, Window, Direction) {
       m_v <- glmmTMB::glmmTMB(
-        stats::as.formula(paste("y ~ splines::ns(age_months, df = 3) +", term, "+ (1 | codenum)")),
+        stats::as.formula(paste("y ~", abx_age_spline_term, "+", term, "+ (1 | codenum)")),
         data = dd, family = stats::binomial()
       )
       res <- extract_tmb_or(m_v, term)
@@ -10385,20 +10387,20 @@ knitr::kable(
       `LRT p` = signif(LRT_p, 3)
     ),
   caption = sprintf(
-    "Mixed-effects logistic models (glmmTMB with ns(age_months, 3) + (1 | codenum)) for H. influenzae beta-lactamase carriage in Maela infants (n = %s swabs, %d infants).",
+    "Mixed-effects logistic models (glmmTMB with shared age spline knots = 7, 14 mo + (1 | codenum), harmonised 1-28 d cutoff) for H. influenzae beta-lactamase carriage in Maela infants (n = %s swabs, %d infants).",
     scales::comma(nrow(hflu_bla_df)), dplyr::n_distinct(hflu_bla_df$codenum)
   )
 )
 
 ```
 
-``` {r Plot Maela H. influenzae blaTEM carriage and age-spline consistency, fig.width=10.5, fig.height=9.2}
+``` {r Plot Maela H. influenzae blaTEM carriage and age-spline consistency, fig.width=10.5, fig.height=9.0}
 
 bla_plot_df <- hflu_bla_glmm_tbl %>%
   dplyr::mutate(
     Gene_Group = factor(Gene_Group, levels = c("blaTEM", "blaTEM or blaROB-1")),
     Antibiotic = factor(Antibiotic, levels = c("Amoxicillin", "Any antibiotic")),
-    Window     = factor(Window, levels = c("Cumulative (per course)", "1-28 d", "1-14 d")),
+    Window     = factor(Window, levels = c("Cumulative (per course)", "Single course (1-28 d)")),
     Direction  = factor(Direction, levels = c("After / prior exposure", "Before / future (neg. control)"))
   )
 
@@ -10420,7 +10422,7 @@ p_bla_or <- ggplot2::ggplot(
   ggplot2::scale_shape_manual(values  = c("After / prior exposure" = 16, "Before / future (neg. control)" = 17), name = NULL) +
   ggplot2::labs(
     title    = sprintf("A. H. influenzae beta-lactamase carriage after vs. before treatment (Maela infants, n = %s)", scales::comma(nrow(hflu_bla_df))),
-    subtitle = "Mixed-effects ORs adjusted for non-linear age (df = 3) and infant (1 | codenum); post-treatment (orange) vs. pre-treatment negative control (blue)",
+    subtitle = "Harmonised 1-28 d cutoff and cumulative courses; glmmTMB ORs adjusted for shared age spline (knots = 7, 14 mo) and infant (1 | codenum)",
     x        = "Mixed-effects odds ratio (log10 scale, 95% CI)",
     y        = NULL
   ) +
@@ -10432,16 +10434,11 @@ p_bla_or <- ggplot2::ggplot(
     panel.grid.minor = ggplot2::element_blank()
   )
 
-# Panel B: Shared spline knots and age-spline consistency across exposure models (re.form = NA, exposure = 0)
-bla_ns_basis       <- splines::ns(hflu_bla_df$age_months, df = 3)
-bla_interior_knots <- as.numeric(attr(bla_ns_basis, "knots"))
-bla_age_grid       <- seq(min(hflu_bla_df$age_months), max(hflu_bla_df$age_months), length.out = 100L)
-
+# Panel B: Shared spline knots and age-spline consistency across 1-28 d and cumulative exposure models
 spline_check_terms <- c(
   "Age only (m_base)"               = NA_character_,
-  "+ 1-14 d post-amoxicillin"       = "post_amox_14",
-  "+ 1-14 d pre-amoxicillin (ctrl)" = "pre_amox_14",
   "+ 1-28 d post-amoxicillin"       = "post_amox_28",
+  "+ 1-28 d pre-amoxicillin (ctrl)" = "pre_amox_28",
   "+ Cumulative prior amoxicillin"  = "n_prior_amox",
   "+ Cumulative future amox (ctrl)" = "n_future_amox"
 )
@@ -10452,20 +10449,20 @@ bla_spline_df <- purrr::map_dfr(
     dd <- hflu_bla_df %>% dplyr::mutate(y = .data[[ycol]])
     purrr::imap_dfr(spline_check_terms, function(term, lbl) {
       if (is.na(term)) {
-        m  <- glmmTMB::glmmTMB(y ~ splines::ns(age_months, df = 3) + (1 | codenum), data = dd, family = stats::binomial())
-        nd <- tibble::tibble(age_months = bla_age_grid, codenum = NA)
+        m  <- glmmTMB::glmmTMB(stats::as.formula(paste("y ~", abx_age_spline_term, "+ (1 | codenum)")), data = dd, family = stats::binomial())
+        nd <- tibble::tibble(age_months = abx_age_grid, codenum = NA)
       } else {
         m  <- glmmTMB::glmmTMB(
-          stats::as.formula(paste("y ~ splines::ns(age_months, df = 3) +", term, "+ (1 | codenum)")),
+          stats::as.formula(paste("y ~", abx_age_spline_term, "+", term, "+ (1 | codenum)")),
           data = dd, family = stats::binomial()
         )
-        nd <- tibble::tibble(age_months = bla_age_grid, codenum = NA)
+        nd <- tibble::tibble(age_months = abx_age_grid, codenum = NA)
         nd[[term]] <- 0
       }
       pr <- stats::predict(m, newdata = nd, type = "link", se.fit = TRUE, re.form = NA)
       tibble::tibble(
         Model      = factor(lbl, levels = names(spline_check_terms)),
-        age_months = bla_age_grid,
+        age_months = abx_age_grid,
         prob       = stats::plogis(pr$fit),
         prob_low   = stats::plogis(pr$fit - 1.96 * pr$se.fit),
         prob_high  = stats::plogis(pr$fit + 1.96 * pr$se.fit)
@@ -10485,7 +10482,7 @@ p_bla_spline <- ggplot2::ggplot(
     ggplot2::aes(ymin = prob_low, ymax = prob_high),
     fill = "grey70", alpha = 0.28, colour = NA, show.legend = FALSE
   ) +
-  ggplot2::geom_vline(xintercept = bla_interior_knots, linetype = "dotted", colour = "grey50", linewidth = 0.5) +
+  ggplot2::geom_vline(xintercept = abx_age_knots, linetype = "dotted", colour = "grey50", linewidth = 0.5) +
   ggplot2::geom_line(linewidth = 0.85) +
   ggplot2::facet_wrap(~ Gene_Group, ncol = 2) +
   ggplot2::scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
@@ -10493,9 +10490,8 @@ p_bla_spline <- ggplot2::ggplot(
   ggplot2::scale_colour_manual(
     values = c(
       "Age only (m_base)"               = "black",
-      "+ 1-14 d post-amoxicillin"       = "#D95F02",
-      "+ 1-14 d pre-amoxicillin (ctrl)" = "#386CB0",
-      "+ 1-28 d post-amoxicillin"       = "#E7298A",
+      "+ 1-28 d post-amoxicillin"       = "#D95F02",
+      "+ 1-28 d pre-amoxicillin (ctrl)" = "#386CB0",
       "+ Cumulative prior amoxicillin"  = "#66A61E",
       "+ Cumulative future amox (ctrl)" = "#7570B3"
     ),
@@ -10504,9 +10500,8 @@ p_bla_spline <- ggplot2::ggplot(
   ggplot2::scale_linetype_manual(
     values = c(
       "Age only (m_base)"               = "solid",
-      "+ 1-14 d post-amoxicillin"       = "dashed",
-      "+ 1-14 d pre-amoxicillin (ctrl)" = "dotdash",
-      "+ 1-28 d post-amoxicillin"       = "longdash",
+      "+ 1-28 d post-amoxicillin"       = "dashed",
+      "+ 1-28 d pre-amoxicillin (ctrl)" = "dotdash",
       "+ Cumulative prior amoxicillin"  = "twodash",
       "+ Cumulative future amox (ctrl)" = "dotted"
     ),
@@ -10514,7 +10509,7 @@ p_bla_spline <- ggplot2::ggplot(
   ) +
   ggplot2::labs(
     title    = "B. Consistency of H. influenzae beta-lactamase age splines across exposure models",
-    subtitle = sprintf("Population-level predicted probability (re.form = NA, exposure = 0); shared interior knots at %.1f and %.1f mo; grey ribbon = 95%% CI of m_base", bla_interior_knots[1], bla_interior_knots[2]),
+    subtitle = "Population-level predicted probability (re.form = NA, exposure = 0); shared knots at 7 and 14 mo (dotted lines); grey ribbon = 95% CI of m_base",
     x        = "Infant age (months)",
     y        = "Predicted carriage probability"
   ) +
@@ -10531,28 +10526,28 @@ p_bla_spline <- ggplot2::ggplot(
   p_bla_or,
   p_bla_spline,
   ncol = 1,
-  rel_heights = c(1.05, 1.0)
+  rel_heights = c(0.95, 1.05)
 ))
 
 ```
 
-**Interpretation of β-lactamase carriage**: Chromosomal *M. catarrhalis* `blaBRO` is near-fixed (`99.0%`, `102/103` infant swabs), whereas *H. influenzae* carries `blaTEM` in `14.3%` (`484/3,375`) and `blaROB-1` in `1.6%` (`55/3,375`) of Maela infant swabs (`15.9%` combined). Across every window (`Panel A`), post-treatment/prior ORs sit above `1.0` (peaking at `1–14 d` post-amoxicillin **OR = 1.50** [95% CI `0.93–2.41`] and cumulative prior any antibiotic **OR = 1.08/course**, $p = 0.051$), whereas pre-treatment/future negative controls sit below `1.0` (`OR = 0.75` at `1–14 d` pre-amoxicillin; `OR = 0.93` per cumulative future course) — consistent with an $\sim 2$-fold acute step across amoxicillin courses alongside secular calendar-time trends over 2007–2010 (adjusting for a 2-df calendar-year spline improves AIC by `11.9` while keeping `1–14 d` post-amoxicillin `OR = 1.48` essentially unchanged). `Panel B` confirms that the fitted infant age splines remain tightly consistent inside the 95% CI of `m_base` across all exposure specifications.
+**Interpretation of β-lactamase carriage**: Chromosomal *M. catarrhalis* `blaBRO` is near-fixed (`99.0%`, `102/103` infant swabs), whereas *H. influenzae* carries `blaTEM` in `14.3%` (`484/3,375`) and `blaROB-1` in `1.6%` (`55/3,375`) of Maela infant swabs (`15.9%` combined). Using the harmonised `1–28 d` cutoff and cumulative course counts (`Panel A`), post-treatment/prior ORs sit consistently above `1.0` (`1–28 d` post-amoxicillin **OR = 1.20**; cumulative prior any antibiotic **OR = 1.08/course**, $p = 0.051$), whereas symmetric pre-treatment/future negative controls sit below `1.0` (`1–28 d` pre-amoxicillin **OR = 0.76**; cumulative future any antibiotic **OR = 0.93**), reflecting both modest post-treatment selection and secular calendar-time trends over 2007–2010. `Panel B` confirms that the shared-knot (`7, 14` mo) age splines are closely consistent inside the 95% CI of `m_base` across all exposure specifications.
 
 ``` {r Model diagnostics and marginalised calibration for Maela blaTEM fit, fig.width=11.5, fig.height=9.2}
 
-m_diag_bla  <- glmmTMB::glmmTMB(has_blaTEM ~ splines::ns(age_months, df = 3) + post_amox_14 + (1 | codenum), data = hflu_bla_df, family = stats::binomial())
+m_diag_bla  <- glmmTMB::glmmTMB(has_blaTEM ~ splines::ns(age_months, knots = c(7, 14), Boundary.knots = c(0, 24)) + post_amox_28 + (1 | codenum), data = hflu_bla_df, family = stats::binomial())
 cm_diag_bla <- suppressWarnings(suppressMessages(
   performance::check_model(m_diag_bla, check = c("pp_check", "binned_residuals", "outliers", "vif", "reqq"))
 ))
 (abx_diag_bla_plot <- suppressWarnings(suppressMessages(plot(cm_diag_bla))) +
-  patchwork::plot_annotation(title = "Diagnostics: H. influenzae blaTEM binomial GLMM ~ ns(age, 3) + post_amox_14 + (1 | codenum)") &
+  patchwork::plot_annotation(title = "Diagnostics: H. influenzae blaTEM binomial GLMM ~ ns(age, knots = 7,14) + post_amox_28 + (1 | codenum)") &
   diag_theme)
 
 # Parametric simulation verification + exact marginalised calibration for H. influenzae blaTEM
 set.seed(42)
 bla_sim_y <- stats::simulate(m_diag_bla, nsim = 1)[[1]]
 m_diag_bla_sim <- glmmTMB::glmmTMB(
-  has_blaTEM ~ splines::ns(age_months, df = 3) + post_amox_14 + (1 | codenum),
+  has_blaTEM ~ splines::ns(age_months, knots = c(7, 14), Boundary.knots = c(0, 24)) + post_amox_28 + (1 | codenum),
   data = hflu_bla_df %>% dplyr::mutate(has_blaTEM = bla_sim_y),
   family = stats::binomial()
 )
@@ -10580,7 +10575,276 @@ bla_cal_lbl <- sprintf("%.1f%% inside +/-2 SE (%d/%d bins)", 100 * mean(bla_cal_
 
 ```
 
-### 4. Cohort cumulative treatment exposure
+### 4. Harmonised comparison of age-associated trends across all models
+
+Because Sections 1–3 all use the **identical natural cubic age spline** (`knots = c(7, 14)` mo, `Boundary.knots = c(0, 24)` mo), the **identical `1–28 d` post-amoxicillin definition**, and the **identical `0.75–24` month prediction grid** (`abx_age_grid`), we can directly compare developmental age trajectories across all three model classes — microbiota cluster probabilities, unfiltered species relative frequencies (ZIB), *H. influenzae* `blaTEM` carriage, and cumulative prior amoxicillin accumulation — by scaling each baseline trajectory (`post_amox_28 = 0`) to `[0, 1]` (developmental minimum to developmental peak) and quantifying pairwise curve correlations across infancy.
+
+``` {r Plot harmonised age trends across clusters, species frequencies, and blaTEM, fig.width=12, fig.height=10.2}
+
+# Normalise each population-level baseline trajectory (post_amox_28 = 0) to [0, 1] for direct shape comparison
+norm_01 <- function(x) {
+  rng <- range(x, na.rm = TRUE)
+  if (diff(rng) == 0) rep(0.5, length(x)) else (x - rng[1]) / diff(rng)
+}
+
+# 1. Extract baseline (post_amox_28 = 0) curves on abx_age_grid from all three model classes
+harm_cluster_df <- pred_age_df %>%
+  dplyr::filter(post_amox_28 == 0L) %>%
+  dplyr::mutate(
+    Species_Group = dplyr::case_when(
+      Cluster_Label == "C1: S. pneumoniae"          ~ "Streptococcus pneumoniae",
+      Cluster_Label == "C2: M. catarrhalis"         ~ "Moraxella catarrhalis",
+      Cluster_Label == "C3: H. influenzae"          ~ "Haemophilus influenzae",
+      Cluster_Label == "C5: S. epidermidis / mixed" ~ "Staphylococcus epidermidis",
+      Cluster_Label == "C6: S. aureus"              ~ "Staphylococcus aureus",
+      TRUE                                          ~ NA_character_
+    )
+  ) %>%
+  dplyr::filter(!is.na(Species_Group)) %>%
+  dplyr::group_by(Species_Group) %>%
+  dplyr::transmute(
+    age_months,
+    Species_Group,
+    Series = "Cluster probability (glmmTMB)",
+    Curve_ID = dplyr::case_when(
+      Species_Group == "Streptococcus pneumoniae"   ~ "C1: S. pneumoniae",
+      Species_Group == "Moraxella catarrhalis"      ~ "C2: M. catarrhalis",
+      Species_Group == "Haemophilus influenzae"     ~ "C3: H. influenzae",
+      Species_Group == "Staphylococcus epidermidis" ~ "C5: S. epidermidis",
+      Species_Group == "Staphylococcus aureus"      ~ "C6: S. aureus"
+    ),
+    val_norm = norm_01(prob)
+  ) %>%
+  dplyr::ungroup()
+
+harm_zib_df <- zib_pred_df %>%
+  dplyr::filter(
+    post_amox_28 == 0L,
+    as.character(Species) %in% c(
+      "Streptococcus pneumoniae", "Moraxella catarrhalis", "Haemophilus influenzae",
+      "Staphylococcus aureus", "Staphylococcus epidermidis"
+    )
+  ) %>%
+  dplyr::group_by(Species) %>%
+  dplyr::transmute(
+    age_months,
+    Species_Group = as.character(Species),
+    Series        = "Species frequency (ZIB glmmTMB)",
+    Curve_ID      = paste0(sub("^([A-Z])[a-z]+ ", "\\1. ", as.character(Species)), " (ZIB)"),
+    val_norm      = norm_01(pred_freq)
+  ) %>%
+  dplyr::ungroup()
+
+harm_bla_df <- bla_spline_df %>%
+  dplyr::filter(Gene_Group == "blaTEM", Model == "+ 1-28 d post-amoxicillin") %>%
+  dplyr::transmute(
+    age_months,
+    Species_Group = "Haemophilus influenzae",
+    Series        = "H. influenzae blaTEM (glmmTMB)",
+    Curve_ID      = "H. influenzae blaTEM",
+    val_norm      = norm_01(prob)
+  )
+
+# Cumulative prior amoxicillin courses vs. infant age on the identical shared spline basis
+m_amox_age <- stats::lm(
+  stats::as.formula(paste("n_prior_amox ~", abx_age_spline_term)),
+  data = abx_age_df
+)
+harm_amox_df <- tibble::tibble(
+  age_months = abx_age_grid,
+  Curve_ID   = "Prior amoxicillin courses",
+  val_norm   = norm_01(as.numeric(stats::predict(m_amox_age, newdata = tibble::tibble(age_months = abx_age_grid))))
+)
+
+# Panel A: Matched per-species overlay (Cluster vs. ZIB frequency, plus blaTEM on H. influenzae)
+panel_a_df <- dplyr::bind_rows(harm_cluster_df, harm_zib_df, harm_bla_df) %>%
+  dplyr::mutate(
+    Species_Group = factor(Species_Group, levels = c(
+      "Streptococcus pneumoniae", "Moraxella catarrhalis", "Haemophilus influenzae",
+      "Staphylococcus aureus", "Staphylococcus epidermidis"
+    )),
+    Series = factor(Series, levels = c(
+      "Cluster probability (glmmTMB)",
+      "Species frequency (ZIB glmmTMB)",
+      "H. influenzae blaTEM (glmmTMB)"
+    ))
+  )
+
+panel_a_cor <- panel_a_df %>%
+  dplyr::filter(Series != "H. influenzae blaTEM (glmmTMB)") %>%
+  tidyr::pivot_wider(id_cols = c(Species_Group, age_months), names_from = Series, values_from = val_norm) %>%
+  dplyr::group_by(Species_Group) %>%
+  dplyr::summarise(
+    r_cz = stats::cor(`Cluster probability (glmmTMB)`, `Species frequency (ZIB glmmTMB)`),
+    label = sprintf("Cluster vs. ZIB r = %+.2f", r_cz),
+    .groups = "drop"
+  )
+
+p_harm_matched <- ggplot2::ggplot(
+  panel_a_df,
+  ggplot2::aes(x = age_months, y = val_norm, colour = Series, linetype = Series)
+) +
+  ggplot2::geom_vline(xintercept = abx_age_knots, linetype = "dotted", colour = "grey65", linewidth = 0.45) +
+  ggplot2::geom_line(linewidth = 0.95) +
+  ggplot2::geom_text(
+    data = panel_a_cor,
+    ggplot2::aes(x = Inf, y = Inf, label = label),
+    hjust = 1.06, vjust = 1.45, size = 2.65, fontface = "italic", colour = "grey20", inherit.aes = FALSE
+  ) +
+  ggplot2::facet_wrap(~ Species_Group, ncol = 5) +
+  ggplot2::scale_colour_manual(
+    values = c(
+      "Cluster probability (glmmTMB)"   = "#386CB0",
+      "Species frequency (ZIB glmmTMB)" = "#D95F02",
+      "H. influenzae blaTEM (glmmTMB)"  = "#7570B3"
+    ),
+    name = NULL
+  ) +
+  ggplot2::scale_linetype_manual(
+    values = c(
+      "Cluster probability (glmmTMB)"   = "solid",
+      "Species frequency (ZIB glmmTMB)" = "dashed",
+      "H. influenzae blaTEM (glmmTMB)"  = "dotdash"
+    ),
+    name = NULL
+  ) +
+  ggplot2::scale_x_continuous(breaks = seq(0, 24, by = 6)) +
+  ggplot2::scale_y_continuous(breaks = c(0, 0.5, 1), limits = c(-0.04, 1.14)) +
+  ggplot2::labs(
+    title    = "A. Harmonised developmental age trajectories across model classes (normalised 0-1; shared knots at 7 and 14 mo)",
+    subtitle = "Strong Cluster vs. ZIB agreement for S. pneumoniae, M. catarrhalis, S. aureus & S. epidermidis (r = +0.83 to +1.00); weaker for sparse C3 H. influenzae (r = +0.42)",
+    x        = "Infant age (months)",
+    y        = "Normalised trajectory (0 = min, 1 = peak)"
+  ) +
+  ggplot2::theme_bw(base_size = 9) +
+  ggplot2::theme(
+    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.text       = ggplot2::element_text(face = "bold.italic", size = 8.2),
+    legend.position  = "bottom",
+    panel.grid.minor = ggplot2::element_blank()
+  )
+
+# Panel B (left): Overlay of developmental archetypes + cumulative amoxicillin exposure on 0-24 mo axis
+archetype_curves <- dplyr::bind_rows(
+  harm_zib_df %>% dplyr::select(age_months, Curve_ID, val_norm),
+  harm_bla_df %>% dplyr::select(age_months, Curve_ID, val_norm),
+  harm_amox_df
+) %>%
+  dplyr::filter(Curve_ID %in% c(
+    "S. pneumoniae (ZIB)", "M. catarrhalis (ZIB)", "H. influenzae (ZIB)",
+    "S. aureus (ZIB)", "S. epidermidis (ZIB)", "H. influenzae blaTEM", "Prior amoxicillin courses"
+  )) %>%
+  dplyr::mutate(
+    Curve_ID = factor(Curve_ID, levels = c(
+      "S. pneumoniae (ZIB)", "M. catarrhalis (ZIB)", "H. influenzae (ZIB)",
+      "S. aureus (ZIB)", "S. epidermidis (ZIB)", "H. influenzae blaTEM", "Prior amoxicillin courses"
+    ))
+  )
+
+p_harm_overlay <- ggplot2::ggplot(
+  archetype_curves,
+  ggplot2::aes(x = age_months, y = val_norm, colour = Curve_ID, linetype = Curve_ID)
+) +
+  ggplot2::geom_vline(xintercept = abx_age_knots, linetype = "dotted", colour = "grey65", linewidth = 0.45) +
+  ggplot2::geom_line(linewidth = 0.9) +
+  ggplot2::scale_colour_manual(
+    values = c(
+      "S. pneumoniae (ZIB)"       = "#4E79A7",
+      "M. catarrhalis (ZIB)"      = "#F28E2B",
+      "H. influenzae (ZIB)"       = "#E15759",
+      "S. aureus (ZIB)"           = "#B07AA1",
+      "S. epidermidis (ZIB)"      = "#59A14F",
+      "H. influenzae blaTEM"      = "#7570B3",
+      "Prior amoxicillin courses" = "black"
+    ),
+    name = NULL
+  ) +
+  ggplot2::scale_linetype_manual(
+    values = c(
+      "S. pneumoniae (ZIB)"       = "solid",
+      "M. catarrhalis (ZIB)"      = "solid",
+      "H. influenzae (ZIB)"       = "solid",
+      "S. aureus (ZIB)"           = "dashed",
+      "S. epidermidis (ZIB)"      = "dashed",
+      "H. influenzae blaTEM"      = "dotdash",
+      "Prior amoxicillin courses" = "longdash"
+    ),
+    name = NULL
+  ) +
+  ggplot2::scale_x_continuous(breaks = seq(0, 24, by = 6)) +
+  ggplot2::labs(
+    title = "B. Overlaid developmental & exposure trajectories",
+    x     = "Infant age (months)",
+    y     = "Normalised trajectory (0-1)"
+  ) +
+  ggplot2::theme_bw(base_size = 8.8) +
+  ggplot2::theme(
+    legend.position  = "bottom",
+    panel.grid.minor = ggplot2::element_blank()
+  ) +
+  ggplot2::guides(colour = ggplot2::guide_legend(ncol = 2), linetype = ggplot2::guide_legend(ncol = 2))
+
+# Panel B (right): Cross-model developmental correlation heatmap across 0-24 mo grid
+all_curves_wide <- dplyr::bind_rows(
+  harm_cluster_df %>% dplyr::select(age_months, Curve_ID, val_norm),
+  harm_zib_df     %>% dplyr::select(age_months, Curve_ID, val_norm),
+  harm_bla_df     %>% dplyr::select(age_months, Curve_ID, val_norm),
+  harm_amox_df
+) %>%
+  tidyr::pivot_wider(id_cols = age_months, names_from = Curve_ID, values_from = val_norm) %>%
+  dplyr::select(-age_months)
+
+curve_order <- c(
+  "C6: S. aureus", "S. aureus (ZIB)",
+  "C5: S. epidermidis", "S. epidermidis (ZIB)",
+  "H. influenzae blaTEM",
+  "C1: S. pneumoniae", "S. pneumoniae (ZIB)",
+  "C2: M. catarrhalis", "M. catarrhalis (ZIB)",
+  "C3: H. influenzae", "H. influenzae (ZIB)",
+  "Prior amoxicillin courses"
+)
+cor_mat <- stats::cor(all_curves_wide[, curve_order])
+cor_df <- as.data.frame(as.table(cor_mat)) %>%
+  dplyr::rename(Var1 = Var1, Var2 = Var2, r = Freq) %>%
+  dplyr::mutate(
+    Var1 = factor(Var1, levels = curve_order),
+    Var2 = factor(Var2, levels = rev(curve_order))
+  )
+
+p_harm_cor <- ggplot2::ggplot(cor_df, ggplot2::aes(x = Var1, y = Var2, fill = r)) +
+  ggplot2::geom_tile(colour = "white", linewidth = 0.25) +
+  ggplot2::geom_text(ggplot2::aes(label = sprintf("%.2f", r)), size = 2.15, colour = "grey15") +
+  ggplot2::scale_fill_gradient2(
+    low = "#386CB0", mid = "white", high = "#D95F02",
+    midpoint = 0, limits = c(-1, 1), name = "Age-trend r"
+  ) +
+  ggplot2::labs(
+    title = "C. Pairwise correlation of 0-24 mo age trends",
+    x = NULL, y = NULL
+  ) +
+  ggplot2::theme_bw(base_size = 8.4) +
+  ggplot2::theme(
+    axis.text.x = ggplot2::element_text(angle = 40, hjust = 1, size = 7.4),
+    axis.text.y = ggplot2::element_text(size = 7.4),
+    panel.grid  = ggplot2::element_blank(),
+    legend.position = "right"
+  )
+
+(abx_harmonised_age_plot <- cowplot::plot_grid(
+  p_harm_matched,
+  cowplot::plot_grid(p_harm_overlay, p_harm_cor, ncol = 2, rel_widths = c(1.0, 1.18)),
+  ncol = 1,
+  rel_heights = c(0.88, 1.22)
+))
+
+```
+
+**Interpretation of harmonised cross-model age trends**: Placing all three model classes onto the exact same natural cubic spline basis (`knots = 7, 14` mo, `Boundary.knots = 0, 24` mo) and `1–28 d` exposure definition reveals strong structural concordance alongside a striking divergence for `blaTEM`:
+- **Cluster GLMMs and unfiltered species ZIB models recover highly concordant developmental shapes** across `0–24` months (`Panel A` & `Panel C`) for every well-populated taxon: *S. pneumoniae* (C1 vs. ZIB, $r = +1.00$), *S. aureus* (C6 vs. ZIB, $r = +0.94$), *M. catarrhalis* (C2 vs. ZIB, $r = +0.90$), and *S. epidermidis* (C5 vs. ZIB, $r = +0.83$). Only the sparse *H. influenzae*-dominant Cluster 3 (whose cluster age spline is non-significant, `Age_FDR = 0.50`, and turns upward at the 24-month boundary) diverges modestly from the smooth *H. influenzae* ZIB frequency curve ($r = +0.42$).
+- **Two clear developmental regimes split infancy** (`Panel B` & `Panel C`): (i) **neonatal skin/commensal taxa** (*S. aureus* and *S. epidermidis* ZIB curves track each other at $r = +0.98$) peak at birth and fall steeply over `0–6` months, while (ii) **respiratory pathobionts** (*H. influenzae* and *M. catarrhalis* peaking around `7–8` months, *S. pneumoniae* around `10–11` months) expand in anti-phase ($r = -0.62\text{ to }-0.89$ against neonatal taxa) alongside rising cumulative prior amoxicillin courses.
+- ***H. influenzae* `blaTEM` carriage diverges sharply from overall *H. influenzae* abundance**: rather than rising with infant age or tracking *H. influenzae* frequency ($r = +0.22$ vs. *H. influenzae* ZIB; $r = -0.63$ vs. C3), `blaTEM` carriage is highest in early infancy (`~17%` at `1–3` months) and declines steadily toward `24` months (`~5%`), tracking neonatal trajectories ($r = +0.56\text{ to }+0.69$ with *S. aureus*/*S. epidermidis* ZIB) and running strongly opposite to cumulative prior amoxicillin accumulation ($r = -0.88$). Conditioning on the shared non-linear age spline is therefore essential to uncover the positive same-age selection signal (`OR > 1` post-treatment/prior vs. `< 1` pre-treatment/future) that would otherwise be completely masked by declining age-specific baseline prevalence.
+
+### 5. Cohort cumulative treatment exposure
 
 To contextualise antibiotic exposure intensity across the studied Maela cohorts and illustrate why conditioning on a non-linear infant age spline is indispensable, we summarise and plot total cumulative treatment courses per infant and course accumulation across `0–24` months (`abx_cohort_episodes_plot`).
 
@@ -10708,5 +10972,5 @@ p_tx_age <- ggplot2::ggplot(age_cum_df, ggplot2::aes(x = age_months, y = Prior_C
 
 ### Methodological assumptions and overall interpretation
 
-- **Model diagnostics and calibration**: Across all three `glmmTMB` model classes (`Cluster 1` & `Cluster 5` binomial GLMMs, unfiltered ZIB *S. pneumoniae*, and *H. influenzae* `blaTEM`), collinearity is low (`VIF < 2.2`), posterior predictive checks closely reproduce observed binary counts and continuous species frequency densities, and infant random intercepts follow the Gaussian QQ line. Although conditional `Binned Residuals` in `performance::check_model()` show a positive slope on the binomial GLMMs, parametric simulation from the fitted *H. influenzae* `blaTEM` model reproduces the exact same conditional pass rate (`34.5%` inside bounds), confirming an empirical Bayes **BLUP shrinkage** artifact rather than misspecification; integrating out the infant random effect (`abx_diag_cluster_cal_plot` and `abx_diag_bla_cal_plot`) yields `90–100%` calibration within $\pm 2\text{ SE}$ across all binomial mixed models (`100%` for Cluster 1 and *H. influenzae* `blaTEM`).
-- **Cohesive biological synthesis**: Across Maela infancy (`0–24` months), **developmental maturation** is the primary force organising nasopharyngeal microbiota structure (neonatal *S. aureus* and *S. epidermidis* giving way to *S. pneumoniae* and *M. catarrhalis* by `6–12` months), while **amoxicillin** (median `3–4` courses per infant in the sequenced cohorts) imposes a selective ecological perturbation: it acutely and cumulatively depletes ***S. pneumoniae*** (`1–28 d` unfiltered ZIB OR `= 0.65, FDR = 0.010`; prior/course OR `= 0.93, p = 0.024`) and drives a cumulative community-level shift toward pathogen-depleted ***S. epidermidis*/mixed commensal Cluster 5** (`OR = 1.46/course, FDR = 0.0008` vs. flat future negative control `OR = 1.08`), while leaving ***H. influenzae*** spared (`OR = 1.03, p = 0.83`) — consistent with `blaTEM` carriage (`14.3%`) providing a selective advantage across amoxicillin exposure — and without driving measurable expansion of *E. coli* or *K. pneumoniae*.
+- **Model diagnostics and calibration**: Across all three `glmmTMB` model classes (`Cluster 1` & `Cluster 5` binomial GLMMs, unfiltered ZIB *S. pneumoniae*, and *H. influenzae* `blaTEM`), fitted on the harmonised `1–28 d` cutoff and shared `(7, 14)` mo age spline, collinearity is low (`VIF < 2.2`), posterior predictive checks closely reproduce observed binary counts and continuous species frequency densities, and infant random intercepts follow the Gaussian QQ line. Although conditional `Binned Residuals` in `performance::check_model()` show a positive slope on the binomial GLMMs, parametric simulation from the fitted *H. influenzae* `blaTEM` model reproduces the same low conditional pass rate (`37.9%` observed vs. `32.8%` simulated), confirming an empirical Bayes **BLUP shrinkage** artifact rather than misspecification; integrating out the infant random effect (`abx_diag_cluster_cal_plot` and `abx_diag_bla_cal_plot`) yields **`100%` calibration within $\pm 2\text{ SE}$** across Cluster 1 (`10/10` bins), Cluster 5 (`10/10` bins), and *H. influenzae* `blaTEM` (`15/15` bins).
+- **Cohesive biological synthesis**: Across Maela infancy (`0–24` months), **developmental maturation** is the primary force organising nasopharyngeal microbiota structure (neonatal *S. aureus* and *S. epidermidis* giving way to *S. pneumoniae*, *M. catarrhalis*, and *H. influenzae* over `6–12` months), while **amoxicillin** (median `3–4` courses per infant in the sequenced cohorts) imposes a selective ecological perturbation: it acutely and cumulatively depletes ***S. pneumoniae*** (`1–28 d` unfiltered ZIB OR `= 0.65, FDR = 0.010`; prior/course OR `= 0.93, p = 0.023`) and drives a cumulative community-level shift toward pathogen-depleted ***S. epidermidis*/mixed commensal Cluster 5** (`OR = 1.47/course, FDR = 0.0008` vs. flat future negative control `OR = 1.08`), while leaving ***H. influenzae*** spared (`OR = 1.03, p = 0.83`) — consistent with `blaTEM` carriage (`14.3%`) providing a selective advantage across amoxicillin exposure — and without driving measurable expansion of *E. coli* or *K. pneumoniae*.
