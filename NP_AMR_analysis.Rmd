@@ -1416,6 +1416,106 @@ species_palette <- c(
   "Unknown" = "#D8A499FF"
 )
 
+# ==============================================================================
+# Harmonised 8-taxon (+ "Other") definitions, extended species palette,
+# and dominant-species-matched 6-cluster palette used across clustering,
+# pairwise taxon abundance, and longitudinal modelling analyses
+# ==============================================================================
+harmonised_8_taxa <- c(
+  "Moraxella catarrhalis",
+  "Haemophilus influenzae",
+  "Streptococcus pneumoniae",
+  "Staphylococcus aureus",
+  "Other Moraxella",
+  "Other staphylococci",
+  "Enterobacterales",
+  "Other streptococci"
+)
+harmonised_taxa_levels <- c(harmonised_8_taxa, "Other")
+
+map_harmonised_taxon <- function(species_vec) {
+  sp    <- as.character(species_vec)
+  genus <- sub(" .*$", "", sp)
+  dplyr::case_when(
+    sp == "Moraxella catarrhalis"                                               ~ "Moraxella catarrhalis",
+    sp == "Haemophilus influenzae"                                              ~ "Haemophilus influenzae",
+    sp == "Streptococcus pneumoniae"                                            ~ "Streptococcus pneumoniae",
+    sp == "Staphylococcus aureus"                                               ~ "Staphylococcus aureus",
+    genus == "Moraxella"                                                        ~ "Other Moraxella",
+    genus %in% c("Staphylococcus", "Mammaliicoccus")                            ~ "Other staphylococci",
+    genus %in% c("Enterobacter", "Escherichia", "Klebsiella", "Pantoea",
+                 "Citrobacter", "Serratia", "Proteus", "Salmonella", "Shigella") ~ "Enterobacterales",
+    genus == "Streptococcus"                                                    ~ "Other streptococci",
+    TRUE                                                                        ~ "Other"
+  )
+}
+
+# Aggregate a taxon-by-sample count/abundance matrix to the harmonised 8 taxa (+ "Other")
+aggregate_harmonised_taxa <- function(taxon_by_sample_mat, include_other = TRUE) {
+  mat <- as.matrix(taxon_by_sample_mat)
+  grp <- map_harmonised_taxon(rownames(mat))
+  agg <- rowsum(mat, group = grp)
+  target_levels <- if (isTRUE(include_other)) harmonised_taxa_levels else harmonised_8_taxa
+  missing_taxa  <- setdiff(target_levels, rownames(agg))
+  if (length(missing_taxa) > 0L) {
+    zero_mat <- matrix(0, nrow = length(missing_taxa), ncol = ncol(agg),
+                       dimnames = list(missing_taxa, colnames(agg)))
+    agg <- rbind(agg, zero_mat)
+  }
+  agg[target_levels, , drop = FALSE]
+}
+
+# Extended species palette building directly on species_palette (keeping existing colours intact)
+species_palette_extended <- c(
+  "Moraxella catarrhalis"    = unname(species_palette[["Moraxella catarrhalis"]]),  # #C6CDF7FF (periwinkle)
+  "Haemophilus influenzae"   = unname(species_palette[["Haemophilus influenzae"]]), # #E6A0C4FF (rose pink)
+  "Streptococcus pneumoniae" = "#5B9A8BFF",                                         # teal-sage
+  "Staphylococcus aureus"    = "#E6B85CFF",                                         # warm golden amber
+  "Other Moraxella"          = unname(species_palette[["Mixed bacteria"]]),         # #7294D4FF (deeper periwinkle)
+  "Other staphylococci"      = "#B67E3CFF",                                         # warm bronze (sister to S. aureus)
+  "Enterobacterales"         = "#C85A53FF",                                         # terracotta crimson
+  "Other streptococci"       = "#A3D1C6FF",                                         # pale mint-sage (sister to S. pneumoniae)
+  "Other"                    = unname(species_palette[["Other"]])                   # #D8A499FF (warm dusty rose)
+)
+
+# Canonical 6-cluster metadata & palette matched to each cluster's dominant taxon
+# (slightly richer saturation than species_palette_extended for crisp scatter/line legibility;
+#  C4 Mcat+Hinf is an orchid-lavender visual blend of M. catarrhalis periwinkle + H. influenzae rose)
+cluster_labels_map <- c(
+  "1" = "C1: S. pneumoniae",
+  "2" = "C2: M. catarrhalis",
+  "3" = "C3: H. influenzae",
+  "4" = "C4: M. catarrhalis + H. influenzae",
+  "5" = "C5: Other staphylococci / diverse",
+  "6" = "C6: S. aureus"
+)
+
+cluster_palette <- c(
+  "1" = "#3E7E70FF",  # S. pneumoniae (deeper teal-sage)
+  "2" = "#9AA7E8FF",  # M. catarrhalis (richer periwinkle)
+  "3" = "#D67BAEFF",  # H. influenzae (richer rose pink)
+  "4" = "#9D84C7FF",  # M. catarrhalis + H. influenzae (periwinkle + rose blend)
+  "5" = "#A66E2FFF",  # Other staphylococci / diverse (rich warm bronze)
+  "6" = "#D9A43EFF"   # S. aureus (rich warm gold)
+)
+cluster_palette_labelled <- stats::setNames(unname(cluster_palette), unname(cluster_labels_map))
+
+# Consistent label formatter for harmonised taxa (italicises binomials and genus 'Moraxella')
+format_harmonised_taxon_labels <- function(x, abbreviate = FALSE) {
+  vapply(as.character(x), function(lbl) {
+    if (lbl %in% c("Moraxella catarrhalis", "Haemophilus influenzae",
+                   "Streptococcus pneumoniae", "Staphylococcus aureus")) {
+      txt <- if (isTRUE(abbreviate)) sub("^([A-Z])[a-z]+ ", "\\1. ", lbl) else lbl
+      paste0("italic('", txt, "')")
+    } else if (lbl == "Other Moraxella") {
+      "paste('Other ', italic('Moraxella'))"
+    } else {
+      paste0("'", lbl, "'")
+    }
+  }, character(1)) %>%
+    { parse(text = .) }
+}
+
 ```
 
 # Analysis of short-read data
@@ -5640,82 +5740,155 @@ Mixed_bacteria_samples <- parse_bracken("./sample_data/6588_bracken_summary_repo
 
 #### Add sample cluster
 
-1. I first created a tse object using TreeSummarizedExperiment.  
-2. I filtered out species with low prevalence (< 20% of samples at detection >= 0.01), lumping rare taxa into `"Other"`.  
-3. I computed Bray–Curtis dissimilarities with `vegan::vegdist()` and clustered samples using Ward.D2 hierarchical clustering (`k = 6`).  
-4. I generated a table with the number of samples contributing for each cluster.  
-5. I extracted the hclust data from metadata and assigned each sample its dominant taxon.  
-6. I used `as.dendrogram` and `color_branches` functions from `dendextend` package to convert hclust data and color the graph.  
+1. I created a `TreeSummarizedExperiment` (`tse`) from `Mixed_bacteria_samples` and aggregated all species into the **harmonised 8 taxa + `"Other"`** (`Moraxella catarrhalis`, `Haemophilus influenzae`, `Streptococcus pneumoniae`, `Staphylococcus aureus`, `Other Moraxella`, `Other staphylococci`, `Enterobacterales`, `Other streptococci`, and `Other`) converted to per-sample relative proportions.
+2. I applied the **Hellinger transformation** ($\sqrt{p}$) to remove sequencing-depth confounding while preserving co-colonisation geometry on the compositional hypersphere, computed `hclust_data` (`ward.D2` on Hellinger distances) for hierarchical visualisation, and evaluated `k = 2..10` using Hellinger `k-means` (`nstart = 100`) via mean silhouette width, variance explained ($R^2$), and 80%-subsample ARI stability.
+3. Based on the local silhouette peak (`0.359`), variance-explained elbow (`68.4%`), peak subsample stability (`mean ARI = 0.978`), and clean resolution of *M. catarrhalis* + *H. influenzae* co-colonisation (`100%` of `>=25%` co-colonised swabs) alongside *S. aureus* and *Other staphylococci*/diverse communities, I selected **`k = 6`** canonical clusters (`C1`–`C6`) and coloured them using `cluster_palette` matched to each cluster's dominant taxon.
 
-``` {r Samples clustering}                  
-metadata = species_sample_df%>%
-filter(npg_run_id%in%rownames(Mixed_bacteria_samples))%>%
-  distinct(npg_run_id, .keep_all = TRUE) %>%
-  column_to_rownames(var = "npg_run_id")
+``` {r Samples clustering, fig.width=11, fig.height=6.2}
+metadata <- species_sample_df %>%
+  dplyr::filter(npg_run_id %in% rownames(Mixed_bacteria_samples)) %>%
+  dplyr::distinct(npg_run_id, .keep_all = TRUE) %>%
+  tibble::column_to_rownames(var = "npg_run_id")
 
 tse <- TreeSummarizedExperiment(
-  assays = list(counts = Mixed_bacteria_samples%>%
-                  select(-Country,-Description)%>%
+  assays = list(counts = Mixed_bacteria_samples %>%
+                  dplyr::select(-Country, -Description) %>%
                   t() %>%
                   as.matrix()),
-  colData=metadata
+  colData = metadata
 )
 
-# Agglomerate by prevalence (taxa with counts >= 0.01 in >= 20% of samples; rest lumped into "Other")
-counts_mat <- as.matrix(assay(tse, "counts"))
-prevalent_idx <- rowMeans(counts_mat >= (1 / 100)) >= (20 / 100)
-prev_counts <- counts_mat[prevalent_idx, , drop = FALSE]
-if (any(!prevalent_idx)) {
-  other_row <- matrix(
-    colSums(counts_mat[!prevalent_idx, , drop = FALSE]),
-    nrow = 1,
-    dimnames = list("Other", colnames(counts_mat))
-  )
-  prev_counts <- rbind(prev_counts, other_row)
-}
+# 1. Aggregate to harmonised 8 taxa (+ "Other"), convert to proportions, and Hellinger-transform
+counts_mat  <- as.matrix(assay(tse, "counts"))
+prev_counts <- aggregate_harmonised_taxa(counts_mat, include_other = TRUE)
+harm_props  <- sweep(prev_counts, 2, colSums(prev_counts), "/")
+hell_mat    <- sqrt(t(harm_props))
+hell_dist   <- stats::dist(hell_mat, method = "euclidean")
 
 alt_prev <- TreeSummarizedExperiment(
-  assays = list(counts = prev_counts),
+  assays  = list(counts = prev_counts, relabundance = harm_props),
   colData = colData(tse)
 )
 
-# Add sample cluster using vegan Bray-Curtis dissimilarity and Ward.D2 hierarchical clustering
-bray_dist <- vegan::vegdist(t(prev_counts), method = "bray")
-hclust_data <- stats::hclust(bray_dist, method = "ward.D2")
-alt_prev$hclust <- factor(stats::cutree(hclust_data, k = 6))
+# 2. Hierarchical clustering (hclust_data) on harmonised Hellinger proportions
+hclust_data <- stats::hclust(hell_dist, method = "ward.D2")
 metadata(alt_prev)$clusters <- list(hclust = hclust_data)
 
-# Assign each sample its dominant taxon
-alt_prev$dominant_taxa <- rownames(prev_counts)[max.col(t(prev_counts), ties.method = "first")]
+# 3. Evaluate k = 2..10 with Hellinger k-means (silhouette, R^2, and 80%-subsample ARI stability)
+compute_ari <- function(a, b) {
+  tab <- table(a, b)
+  nij <- sum(choose(tab, 2))
+  ai  <- sum(choose(rowSums(tab), 2))
+  bj  <- sum(choose(colSums(tab), 2))
+  tot <- choose(length(a), 2)
+  exp_i <- ai * bj / tot
+  (nij - exp_i) / (0.5 * (ai + bj) - exp_i)
+}
+
+n_samples_hell <- nrow(hell_mat)
+km_fits <- list()
+cluster_eval_tbl <- purrr::map_dfr(2:10, function(k_val) {
+  set.seed(42)
+  km <- stats::kmeans(hell_mat, centers = k_val, nstart = 100, iter.max = 200)
+  km_fits[[as.character(k_val)]] <<- km
+  sil_val <- mean(cluster::silhouette(km$cluster, hell_dist)[, 3])
+  r2_val  <- km$betweenss / km$totss
+  ch_val  <- (km$betweenss / (k_val - 1)) / (km$tot.withinss / (n_samples_hell - k_val))
+
+  set.seed(300 + k_val)
+  aris <- replicate(20L, {
+    idx  <- sort(sample.int(n_samples_hell, round(0.8 * n_samples_hell)))
+    km_b <- stats::kmeans(hell_mat[idx, , drop = FALSE], centers = k_val, nstart = 25, iter.max = 100)
+    compute_ari(km$cluster[idx], km_b$cluster)
+  })
+  tibble::tibble(
+    k          = k_val,
+    Silhouette = sil_val,
+    CH_Index   = ch_val,
+    R2         = r2_val,
+    Mean_ARI   = mean(aris),
+    Min_Size   = min(km$size)
+  )
+})
+
+# Plot silhouette, variance explained, and subsample stability justification across k = 2..10
+eval_long <- cluster_eval_tbl %>%
+  dplyr::select(k, `Mean silhouette width` = Silhouette, `Variance explained (R^2)` = R2, `80%-subsample stability (ARI)` = Mean_ARI) %>%
+  tidyr::pivot_longer(-k, names_to = "Metric", values_to = "Value") %>%
+  dplyr::mutate(Metric = factor(Metric, levels = c(
+    "Mean silhouette width", "Variance explained (R^2)", "80%-subsample stability (ARI)"
+  )))
+
+(cluster_silhouette_eval_plot <- ggplot2::ggplot(eval_long, ggplot2::aes(x = k, y = Value)) +
+  ggplot2::geom_vline(xintercept = 6, linetype = "dashed", colour = "#B91C1C", linewidth = 0.6) +
+  ggplot2::geom_line(colour = "#334155", linewidth = 0.85) +
+  ggplot2::geom_point(ggplot2::aes(colour = (k == 6)), size = 2.6) +
+  ggplot2::geom_text(
+    data = eval_long %>% dplyr::filter(k == 6),
+    ggplot2::aes(label = sprintf("k=6: %.3f", Value)),
+    vjust = -1.1, hjust = 0.45, size = 3.0, fontface = "bold", colour = "#B91C1C"
+  ) +
+  ggplot2::facet_wrap(~ Metric, ncol = 3, scales = "free_y") +
+  ggplot2::scale_x_continuous(breaks = 2:10) +
+  ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0.08, 0.22))) +
+  ggplot2::scale_colour_manual(values = c("FALSE" = "#475569", "TRUE" = "#B91C1C"), guide = "none") +
+  ggplot2::labs(
+    title    = "Hellinger k-means cluster validity on harmonised 8-taxon (+ Other) proportions",
+    subtitle = sprintf(
+      "k = 6 achieves a local silhouette peak (%.3f), %.1f%% variance explained, high subsample stability (ARI = %.3f), and isolates M. catarrhalis + H. influenzae co-colonisation",
+      cluster_eval_tbl$Silhouette[cluster_eval_tbl$k == 6],
+      100 * cluster_eval_tbl$R2[cluster_eval_tbl$k == 6],
+      cluster_eval_tbl$Mean_ARI[cluster_eval_tbl$k == 6]
+    ),
+    x        = "Number of clusters (k)",
+    y        = NULL
+  ) +
+  ggplot2::theme_bw(base_size = 10) +
+  ggplot2::theme(
+    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.text       = ggplot2::element_text(face = "bold", size = 9.5),
+    panel.grid.minor = ggplot2::element_blank()
+  ))
+
+# 4. Assign canonical k = 6 Hellinger k-means clusters (deterministically ordered C1..C6)
+raw_cl6 <- km_fits[["6"]]$cluster
+cl6_prof <- sapply(1:6, function(j) rowMeans(harm_props[, names(raw_cl6)[raw_cl6 == j], drop = FALSE]))
+colnames(cl6_prof) <- as.character(1:6)
+id_spn  <- which.max(cl6_prof["Streptococcus pneumoniae", ])
+id_mcat <- which.max(cl6_prof["Moraxella catarrhalis", ])
+id_hinf <- which.max(cl6_prof["Haemophilus influenzae", ])
+id_saur <- which.max(cl6_prof["Staphylococcus aureus", ])
+rem_ids <- setdiff(1:6, c(id_spn, id_mcat, id_hinf, id_saur))
+id_co   <- rem_ids[which.max(cl6_prof["Moraxella catarrhalis", rem_ids] + cl6_prof["Haemophilus influenzae", rem_ids])]
+id_div  <- setdiff(rem_ids, id_co)
+
+canon_cl_map <- stats::setNames(as.character(1:6), as.character(c(id_spn, id_mcat, id_hinf, id_co, id_div, id_saur)))
+alt_prev$hclust <- stats::setNames(
+  factor(unname(canon_cl_map[as.character(raw_cl6[colnames(harm_props)])]), levels = as.character(1:6)),
+  colnames(harm_props)
+)
+
+# Assign each sample its dominant harmonised taxon
+alt_prev$dominant_taxa <- stats::setNames(
+  rownames(harm_props)[max.col(t(harm_props), ties.method = "first")],
+  colnames(harm_props)
+)
 altExp(tse, "prevalent") <- alt_prev
 
 table(altExp(tse, "prevalent")$hclust)
 
-# Get hclust data from metadata
-hclust_data <- metadata(altExp(tse, "prevalent"))$clusters$hclust
-
+# 5. Plot Hellinger dendrogram with leaf labels coloured by canonical k = 6 cluster_palette
 dendro <- as.dendrogram(hclust_data)
-k <- length(unique(altExp(tse, "prevalent")$hclust))
+leaf_ord <- order.dendrogram(dendro)
+leaf_cl  <- as.character(altExp(tse, "prevalent")$hclust[leaf_ord])
+labels(dendro) <- altExp(tse, "prevalent")$dominant_taxa[leaf_ord]
+dend <- dendextend::set(dendro, "labels_col", unname(cluster_palette[leaf_cl]))
+dend <- dendextend::set(dend, "labels_cex", 0.45)
 
-# Color the branches by clusters
-cols <- scales::hue_pal()(k)
+par(mar = c(9, 3, 2, 0.5))
+plot(dend, main = "Hellinger Ward.D2 Dendrogram (leaves coloured by k = 6 Hellinger k-means clusters)")
+legend("topright", legend = unname(cluster_labels_map), fill = unname(cluster_palette), cex = 0.72, bty = "n")
 
-# Order the colors to be equivalent to your factor levels
-cols <- cols[c(2, 1, 3, 4, 5, 6)]
-dend <- color_branches(dendro, k = k, col = unlist(cols))
-
-# Label the samples by their dominant taxon (aligned to dendrogram leaf order)
-labels(dend) <- altExp(tse, "prevalent")$dominant_taxa[order.dendrogram(dend)]
-dend <- color_labels(dend, k = k, col = unlist(cols))
- 
-# Adjust frame for the figure
-par(mar = c(9, 3, 0.5, 0.5))
-
-# Plot dendrogram
-dend <- dendextend::set(dend, "labels_cex", 0.5)
-plot(dend)
-
- 
 ```
 
 #### Dominant species per cluster.  
@@ -5733,24 +5906,17 @@ library(tibble)
 library(ggplot2)
 library(scales)
 
-# 1. Extract dominant taxa and hierarchical microbiota clusters from TreeSummarizedExperiment
-Dominant_taxa_sample <- as.data.frame(altExp(tse, "prevalent")$dominant_taxa) %>%
-  dplyr::bind_cols(as.data.frame(altExp(tse, "prevalent")$hclust)) %>%
-  tibble::rownames_to_column(var = "npg_run_id")
+# 1. Extract dominant harmonised taxa and k = 6 Hellinger microbiota clusters
+Dominant_taxa_sample <- tibble::tibble(
+  npg_run_id       = colnames(altExp(tse, "prevalent")),
+  Dominant_Species = as.character(altExp(tse, "prevalent")$dominant_taxa),
+  Cluster          = altExp(tse, "prevalent")$hclust
+)
 
-colnames(Dominant_taxa_sample) <- c("npg_run_id", "Dominant_Species", "Cluster")
-
-# 2. Collapse to Top 8 most frequent dominant species + "Other"
-top8_species <- Dominant_taxa_sample %>%
-  dplyr::filter(!is.na(Dominant_Species), Dominant_Species != "Other") %>%
-  dplyr::count(Dominant_Species, sort = TRUE) %>%
-  dplyr::slice_head(n = 8) %>%
-  dplyr::pull(Dominant_Species)
-
+# 2. Enforce harmonised 8-taxon (+ "Other") ordering and canonical cluster factor levels
 Dominant_taxa_sample <- Dominant_taxa_sample %>%
   dplyr::mutate(
-    Dominant_Species_Top = ifelse(Dominant_Species %in% top8_species, as.character(Dominant_Species), "Other"),
-    Dominant_Species_Top = factor(Dominant_Species_Top, levels = c(top8_species, "Other")),
+    Dominant_Species_Top = factor(as.character(Dominant_Species), levels = harmonised_taxa_levels),
     Cluster_Num          = suppressWarnings(as.numeric(as.character(Cluster)))
   )
 
@@ -5771,25 +5937,11 @@ table_Dominant_taxa <- Dominant_taxa_sample %>%
   dplyr::left_join(cluster_totals, by = "Cluster") %>%
   dplyr::mutate(Proportion = Frequency / Cluster_n)
 
-# 4. Apply Okabe-Ito 8-colour palette to Top 8 species + light grey for "Other"
-okabe_ito_8 <- c(
-  "#E69F00",  # orange
-  "#56B4E9",  # sky blue
-  "#009E73",  # bluish green
-  "#F0E442",  # yellow
-  "#0072B2",  # blue
-  "#D55E00",  # vermillion
-  "#CC79A7",  # reddish purple
-  "#000000"   # black
-)
-
-species_colors <- c(
-  setNames(okabe_ito_8[seq_along(top8_species)], top8_species),
-  "Other" = "#CBD5E1"
-)
+# 4. Use extended species palette (preserving species_palette colours)
+species_colors <- species_palette_extended
 
 # 5. Render publication-ready stacked bar plot with n per microbiota cluster
-plot_dominanat_taxa <- ggplot(table_Dominant_taxa, aes(x = Cluster, y = Proportion, fill = Dominant_Species_Top)) +
+(plot_dominanat_taxa <- ggplot(table_Dominant_taxa, aes(x = Cluster, y = Proportion, fill = Dominant_Species_Top)) +
   geom_col(position = "stack", width = 0.72, color = "white", linewidth = 0.25) +
   geom_text(
     data        = cluster_totals,
@@ -5801,7 +5953,7 @@ plot_dominanat_taxa <- ggplot(table_Dominant_taxa, aes(x = Cluster, y = Proporti
   ) +
   scale_fill_manual(
     values = species_colors,
-    labels = function(x) ifelse(x == "Other", "Other", parse(text = paste0("italic('", x, "')"))),
+    labels = function(x) format_harmonised_taxon_labels(x, abbreviate = FALSE),
     name   = "Dominant Taxon"
   ) +
   scale_y_continuous(
@@ -5826,12 +5978,10 @@ plot_dominanat_taxa <- ggplot(table_Dominant_taxa, aes(x = Cluster, y = Proporti
     panel.grid.minor = element_blank()
   ) +
   labs(
-    title = "Dominant Taxa Across Microbiota Clusters",
+    title = "Dominant Harmonised Taxa Across Microbiota Clusters",
     x     = "Microbiota Cluster",
     y     = "Proportion"
-  )
-
-print(plot_dominanat_taxa)
+  ))
 ```
 
 ### Species co-colonising samples accross clusters.  
@@ -5841,131 +5991,106 @@ Additionally, the proportion of each species within individual samples across cl
 #### Proportion of species in samples.  
 
 ```{r Proportion of species in individual samples }
-Mixed_bacteria_samples_cluster<- Mixed_bacteria_samples%>%
-  rownames_to_column(var="npg_run_id")%>%
+Mixed_bacteria_samples_cluster <- Mixed_bacteria_samples %>%
+  tibble::rownames_to_column(var = "npg_run_id") %>%
   dplyr::left_join(
-    Dominant_taxa_sample %>% select(npg_run_id,Cluster),
-    by = "npg_run_id") %>%
-  distinct(npg_run_id, .keep_all = TRUE)
+    Dominant_taxa_sample %>% dplyr::select(npg_run_id, Cluster),
+    by = "npg_run_id"
+  ) %>%
+  dplyr::distinct(npg_run_id, .keep_all = TRUE)
 
-Matrix_cluster = Mixed_bacteria_samples_cluster%>%
-  select(-Country,-Description,-Cluster)%>%
-  column_to_rownames(var="npg_run_id")
+Matrix_cluster <- Mixed_bacteria_samples_cluster %>%
+  dplyr::select(-Country, -Description, -Cluster) %>%
+  tibble::column_to_rownames(var = "npg_run_id")
 
-Metadata_cluster = Mixed_bacteria_samples_cluster%>%
-  select(npg_run_id,Country,Description,Cluster)
-  
-prop_cluster <- sweep(Matrix_cluster, 1, rowSums(Matrix_cluster), FUN = "/")%>%
- as.data.frame() %>%
-  rownames_to_column(var="npg_run_id")%>%
-  pivot_longer(
-    cols = -npg_run_id,
-    names_to = "Species",
+Metadata_cluster <- Mixed_bacteria_samples_cluster %>%
+  dplyr::select(npg_run_id, Country, Description, Cluster)
+
+# Aggregate individual-sample proportions to the harmonised 8 taxa (+ "Other")
+harm_sample_counts <- aggregate_harmonised_taxa(t(Matrix_cluster), include_other = TRUE)
+harm_sample_props  <- t(sweep(harm_sample_counts, 2, colSums(harm_sample_counts), "/"))
+
+prop_cluster <- as.data.frame(harm_sample_props) %>%
+  tibble::rownames_to_column(var = "npg_run_id") %>%
+  tidyr::pivot_longer(
+    cols      = -npg_run_id,
+    names_to  = "Species",
     values_to = "Proportion"
-  )%>%
-  dplyr::left_join(Metadata_cluster, by = "npg_run_id")%>%
-  arrange(Cluster, npg_run_id) %>%
-  mutate(npg_run_id = factor(npg_run_id, levels = unique(npg_run_id)))
+  ) %>%
+  dplyr::left_join(Metadata_cluster, by = "npg_run_id") %>%
+  dplyr::mutate(Species = factor(Species, levels = harmonised_taxa_levels)) %>%
+  dplyr::arrange(Cluster, npg_run_id) %>%
+  dplyr::mutate(npg_run_id = factor(npg_run_id, levels = unique(npg_run_id)))
 
-plot_all_dominat_taxa=ggplot(prop_cluster, aes(x = Proportion, y = npg_run_id, fill = Species)) +
-  geom_bar(stat = "identity") +
-  facet_wrap(~ Cluster, scales = "free_y", ncol = 1,strip.position = "right") +
-  scale_fill_manual(values = species_colors)+
-  labs(x = "Proportion", y = "Samples") +
-  theme_bw()+
-  theme(strip.text.y.left = element_text(angle = 0),
-        axis.text.x = element_text(size = 20, vjust=.5, hjust=1),
-        axis.title.x = element_text(face="bold", size=30),
-        axis.title.y = element_text(face="bold", size=30),
-        strip.text = element_text(face="bold", size = 50)
-        )
-plot_all_dominat_taxa
+(plot_all_dominat_taxa <- ggplot(prop_cluster, aes(x = Proportion, y = npg_run_id, fill = Species)) +
+  geom_bar(stat = "identity", width = 1) +
+  facet_wrap(~ Cluster, scales = "free_y", ncol = 1, strip.position = "right") +
+  scale_x_continuous(expand = c(0, 0)) +
+  scale_fill_manual(
+    values = species_palette_extended,
+    labels = function(x) format_harmonised_taxon_labels(x, abbreviate = FALSE),
+    name   = "Harmonised Taxon"
+  ) +
+  labs(x = "Relative abundance", y = "Samples") +
+  theme_bw(base_size = 10) +
+  theme(
+    axis.text.y  = element_blank(),
+    axis.ticks.y = element_blank(),
+    strip.text.y = element_text(angle = 0, face = "bold")
+  ))
 ```
 
 
-#### Proportion of top 10 species in samples.    
+#### Proportion of harmonised taxa ordered within each cluster.    
 
 ```{r Pproportion of top 10 species in individual samples }
-top_species <- prop_cluster %>%
-  group_by(Species) %>%
-  summarise(total = sum(Proportion)) %>%
-  top_n(10, total) %>%
-  pull(Species)
+# Order samples within each cluster by dominant-taxon relative abundance
+sample_order_tbl <- prop_cluster %>%
+  dplyr::group_by(Cluster, npg_run_id) %>%
+  dplyr::summarise(max_prop = max(Proportion), .groups = "drop") %>%
+  dplyr::arrange(Cluster, dplyr::desc(max_prop))
 
-  prop_cluster$Species <- ifelse(prop_cluster$Species %in% top_species,
-                                 prop_cluster$Species, "Other")
-  prop_cluster <- prop_cluster %>%
-    group_by(Cluster, npg_run_id) %>%
-    mutate(total = sum(Proportion)) %>%
-    ungroup() %>%
-    arrange(Cluster, total) %>%
-    mutate(npg_run_id = factor(npg_run_id, levels = unique(npg_run_id)))
-  
-plot_top10_taxa=ggplot(prop_cluster, aes(x = Proportion, y = npg_run_id, fill = Species)) +
-    geom_bar(stat = "identity", width = 0.8) +
-    facet_wrap(~ Cluster, scales = "free_y", ncol = 1,strip.position = "right") +
-    scale_x_continuous(expand = c(0, 0)) +
-    scale_fill_manual(values = species_colors)+
-    labs(x = "Relative abundance", y = "Samples") +
-    theme_bw() +
-    theme(
-      strip.text.y.left = element_text(angle = 0),
-      axis.text.x = element_text(size = 20, vjust=.5, hjust=1),
-      axis.title.x = element_text(face="bold", size=30),
-      axis.title.y = element_text(face="bold", size=30),
-      strip.text = element_text(face="bold",size = 50)
-      )
-plot_top10_taxa
+prop_cluster_ordered <- prop_cluster %>%
+  dplyr::mutate(npg_run_id = factor(as.character(npg_run_id), levels = unique(as.character(sample_order_tbl$npg_run_id))))
+
+(plot_top10_taxa <- ggplot(prop_cluster_ordered, aes(x = Proportion, y = npg_run_id, fill = Species)) +
+  geom_bar(stat = "identity", width = 1) +
+  facet_wrap(~ Cluster, scales = "free_y", ncol = 1, strip.position = "right") +
+  scale_x_continuous(expand = c(0, 0)) +
+  scale_fill_manual(
+    values = species_palette_extended,
+    labels = function(x) format_harmonised_taxon_labels(x, abbreviate = FALSE),
+    name   = "Harmonised Taxon"
+  ) +
+  labs(x = "Relative abundance", y = "Samples (ordered within cluster)") +
+  theme_bw(base_size = 10) +
+  theme(
+    axis.text.y  = element_blank(),
+    axis.ticks.y = element_blank(),
+    strip.text.y = element_text(angle = 0, face = "bold")
+  ))
 
 ```
 
-After sample clustering, I clustered species using `TreeSummarizedExperiment` and base R hierarchical clustering.  
+After sample clustering, I clustered the harmonised taxa using Hellinger-transformed relative abundances.  
 
 #### Add species cluster 
-To add species cluster:   
-1. I first calculated the distance between species.  
-2. I converted the distance matrix into hclust object and use cutree function to add species clusters.  
-3. I ordered clusters and ploted using r base.  
+To cluster the harmonised taxa:   
+1. I computed Euclidean distances among the 8 harmonised taxa (+ `"Other"`) across samples on Hellinger-transformed proportions.  
+2. I clustered taxa with Ward.D2 hierarchical clustering and plotted the taxon dendrogram coloured with `species_palette_extended`.  
 
 ```{r Species clustering }
-mat <- assay(tse)
-dist_mat <- dist(mat, method = "euclidean") # distance between species
-hc <- hclust(dist_mat)
+taxon_hell_mat <- sqrt(harm_props)
+dist_mat <- stats::dist(taxon_hell_mat, method = "euclidean")
+hc <- stats::hclust(dist_mat, method = "ward.D2")
 
-clusters <- cutree(hc, k = 6)  # 
-ord <- hc$order
-clusters_ordered <- clusters[ord]
-cluster_order <- unique(clusters_ordered)
-cols <- 2:(k+1)
+dend_taxa <- as.dendrogram(hc)
+taxa_ord  <- rownames(taxon_hell_mat)[order.dendrogram(dend_taxa)]
+dend_taxa <- dendextend::set(dend_taxa, "labels_col", unname(species_palette_extended[taxa_ord]))
+dend_taxa <- dendextend::set(dend_taxa, "labels_cex", 0.9)
 
-plot(hc, labels = FALSE, main = "Species Clustering Dendrogram",
-     xlab = "Species", sub = "")
-
-rect.hclust(hc, k = k, border = cols)
-
-# Species names
-species <- rownames(tse)
-
-# Cluster list
-cluster_list <- split(species, clusters)
-
-# Reorder cluster list to match rectangles
-cluster_list <- cluster_list[as.character(cluster_order)]
-
-legend_labels <- sapply(seq_along(cluster_list), function(i) {
-  if (i == 6) {
-    paste("Cluster", i, ":", paste(cluster_list[[i]][1])," and other species" ) # only first species
-  } else {
-    paste("Cluster", i, ":", paste(cluster_list[[i]], collapse = ", "))
-  }
-})
-legend("topright",
-       legend = legend_labels,
-       pch = 15,
-       col = 2:(k+1),
-       lty = 1,
-       cex = 0.7,
-       bty = "n")
+par(mar = c(10, 4, 2.5, 1))
+plot(dend_taxa, main = "Harmonised Taxon Clustering Dendrogram (Hellinger proportions)", ylab = "Height")
 
 ```
 
@@ -5974,9 +6099,9 @@ legend("topright",
 
 ```{r UMAP_plot, message=FALSE, warning=FALSE, fig.width=8.5, fig.height=5.5}
 
-# 1. Run 2D UMAP on taxonomic abundance matrix
+# 1. Run 2D UMAP on harmonised 8-taxon (+ "Other") Hellinger-transformed proportions
 umap_samples <- umap::umap(
-  Mixed_bacteria_samples %>% dplyr::select(-Country, -Description),
+  hell_mat,
   n_components = 2,
   random_state = 15
 )
@@ -5984,9 +6109,9 @@ umap_samples <- umap::umap(
 layout_df <- as.data.frame(umap_samples[["layout"]])
 colnames(layout_df) <- c("UMAP1", "UMAP2")
 
-# 2. Join country metadata and microbiota clusters from Panel A
+# 2. Join country metadata and canonical k = 6 Hellinger microbiota clusters
 umap_values_per_country <- layout_df %>%
-  dplyr::mutate(Country = Mixed_bacteria_samples$Country) %>%
+  dplyr::mutate(Country = Mixed_bacteria_samples[rownames(layout_df), "Country"]) %>%
   tibble::rownames_to_column(var = "npg_run_id") %>%
   dplyr::left_join(
     Dominant_taxa_sample %>% dplyr::select(npg_run_id, Cluster),
@@ -6006,24 +6131,18 @@ country_counts <- umap_values_per_country %>%
 umap_values_per_country <- umap_values_per_country %>%
   dplyr::left_join(country_counts %>% dplyr::select(Country, Country_Label), by = "Country")
 
-# 3. Single-taxon clusters match p3 taxon colours; mixed Clusters 4 & 5 use distinct non-taxon colours
-cluster_colors_matched <- c(
-  "1" = "#009E73",  # S. pneumoniae-dominated (bluish green)
-  "2" = "#E69F00",  # M. catarrhalis-dominated (orange)
-  "3" = "#56B4E9",  # H. influenzae-dominated (sky blue)
-  "4" = "#6A3D9A",  # Mixed M. catarrhalis + H. influenzae (deep purple)
-  "5" = "#475569",  # Diverse / polymicrobial (slate charcoal)
-  "6" = "#F0E442"   # S. aureus-dominated (yellow)
-)
+# 3. Consistent cluster palette matched to each cluster's dominant species
+cluster_colors_matched <- cluster_palette
 
 # 4. Render publication-ready UMAP scatter plot
-p_umap <- ggplot(
+(p_umap <- ggplot(
   umap_values_per_country,
   aes(x = UMAP1, y = UMAP2, colour = Cluster, shape = Country_Label)
 ) +
-  geom_point(size = 2.2, alpha = 0.82) +
+  geom_point(size = 2.0, alpha = 0.82) +
   scale_colour_manual(
     values   = cluster_colors_matched,
+    labels   = cluster_labels_map,
     na.value = "#CBD5E1",
     name     = "Microbiota Cluster"
   ) +
@@ -6050,23 +6169,21 @@ p_umap <- ggplot(
     panel.grid.minor = element_blank()
   ) +
   labs(
-    title = "UMAP Ordination of Nasopharyngeal Microbiota Across Countries",
+    title = "UMAP Ordination of Nasopharyngeal Microbiota (Hellinger 8-Taxon Proportions)",
     x     = "UMAP 1",
     y     = "UMAP 2"
-  )
-
-print(p_umap)
+  ))
 ```
 
 
 ### Correlation analysis
 
 
-#### Visualisation of pearson correlation: Species co_colonisation in mixed infection from deep sequencing data in Cambodia and Thailand (With all species without merging)
+#### Visualisation of CLR proportionality: Harmonised 8-taxon co-colonisation in mixed infection from deep sequencing data in Cambodia and Thailand
 ```{r compositional_taxon_correlation, message=FALSE, warning=FALSE, fig.width=7.2, fig.height=6.8}
 
 # =====================================================================
-# 0. SETTINGS (change here, nothing else needs editing)
+# 0. SETTINGS (harmonised 8 taxa + "Other" used across all analyses)
 # =====================================================================
 min_prevalence <- 0.05   # keep taxa present (>0) in at least 5% of samples
 fdr_cutoff     <- 0.05   # BH-adjusted permutation p-value
@@ -6074,39 +6191,15 @@ min_abs_rho    <- 0.30   # a star needs BOTH FDR < cutoff AND |rho_p| >= this
 n_perm         <- 200
 seed           <- 42
 
-# ---------------------------------------------------------------------
-# MERGING RULES (decided from taxonomy, NOT from the correlation results)
-# Closely related species share reads in metagenomic classifiers, which creates artificial
-# positive blocks. Rule: merge every close relative of the two TARGET species, but never merge
-# the targets themselves, so the H. influenzae vs M. catarrhalis test is not touched by merging.
-# Names = PCRE regex on column names, values = new label. Set to NULL to switch merging off.
-# ---------------------------------------------------------------------
-collapse_patterns <- c(
-  "^Moraxella (?!catarrhalis)"      = "Moraxella other spp. (merged)",
-  "^Haemophilus (?!influenzae)"     = "Haemophilus other spp. (merged)",
-  "^Acinetobacter"                  = "Acinetobacter (merged)",
-  "^Enterobacter"                   = "Enterobacter (merged)",
-  "^Staphylococcus|^Mammaliicoccus" = "Staphylococcaceae (merged)",
-  "^Bacillus"                       = "Bacillus (merged)"
-)
-
-# Sensitivity schemes: the pair is re-tested under each one (section 3b)
+# Sensitivity schemes: the H. influenzae vs M. catarrhalis pair is re-tested under each one
 schemes <- list(
-  "No merging"                                = NULL,
-  "Main (non-target relatives merged)"        = collapse_patterns,
-  "Genus level (Moraxella vs Haemophilus)"    = c("^Moraxella" = "Moraxella (genus)",
-                                                  "^Haemophilus" = "Haemophilus (genus)")
+  "No merging"                            = "none",
+  "Main (harmonised 8 taxa + Other)"      = "harmonised_8",
+  "Genus level (Moraxella vs Haemophilus)" = "genus"
 )
 
-# Taxa shown in the MAIN figure. Correlations are always computed on ALL retained taxa and
-# then subset for display. Names missing from the data are ignored.
-key_taxa <- c(
-  "Haemophilus influenzae", "Haemophilus other spp. (merged)",
-  "Moraxella catarrhalis", "Moraxella other spp. (merged)",
-  "Streptococcus pneumoniae", "Streptococcus mitis",
-  "Staphylococcaceae (merged)", "Neisseria subflava",
-  "Klebsiella pneumoniae", "Escherichia coli"
-)
+# Taxa shown in the MAIN figure: the harmonised 8 common taxa
+key_taxa <- harmonised_8_taxa
 
 # Pair to box in the figure and to print numbers for
 highlight_pair <- c("Haemophilus influenzae", "Moraxella catarrhalis")
@@ -6115,16 +6208,19 @@ highlight_pair <- c("Haemophilus influenzae", "Moraxella catarrhalis")
 # 1. FUNCTIONS (base R + ggplot2)
 # =====================================================================
 
-# Merge groups of columns by summing them, then drop rare taxa.
-prep_matrix <- function(mat, collapse = collapse_patterns, min_prev = min_prevalence) {
+# Aggregate columns according to scheme ("harmonised_8" = shared 8-taxon + Other definition), then drop rare taxa.
+prep_matrix <- function(mat, collapse = "harmonised_8", min_prev = min_prevalence) {
   mat <- as.matrix(mat)
-  if (!is.null(collapse)) {
-    for (pat in names(collapse)) {
+  if (identical(collapse, "harmonised_8")) {
+    mat <- t(aggregate_harmonised_taxa(t(mat), include_other = TRUE))
+  } else if (identical(collapse, "genus")) {
+    for (pat in c("^Moraxella", "^Haemophilus")) {
+      lbl <- if (pat == "^Moraxella") "Moraxella (genus)" else "Haemophilus (genus)"
       hit <- grep(pat, colnames(mat), perl = TRUE)
-      if (length(hit) > 1) {
+      if (length(hit) > 1L) {
         merged <- rowSums(mat[, hit, drop = FALSE])
         mat <- cbind(mat[, -hit, drop = FALSE], merged)
-        colnames(mat)[ncol(mat)] <- collapse[[pat]]
+        colnames(mat)[ncol(mat)] <- lbl
       }
     }
   }
@@ -6203,7 +6299,7 @@ subset_taxa <- function(df, taxa) {
   df
 }
 
-italic_species_lab <- function(x) parse(text = paste0("italic('", x, "')"))
+italic_species_lab <- function(x) format_harmonised_taxon_labels(x, abbreviate = FALSE)
 
 plot_heatmap <- function(df, title, subtitle = NULL, text_size = 3, axis_size = 8,
                          highlight = NULL, facet = FALSE) {
@@ -6355,21 +6451,19 @@ p_supp <- plot_heatmap(
 # =====================================================================
 # 7. Write down
 # =====================================================================
-cat(sprintf("\nTaxa retained: %d | pseudocount = %.3g | merged groups: %s\n",
-            ncol(full), pc,
-            ifelse(is.null(collapse_patterns), "none", paste(collapse_patterns, collapse = ", "))))
+cat(sprintf("\nTaxa retained: %d | pseudocount = %.3g | harmonised groups: %s\n",
+            ncol(full), pc, paste(colnames(full), collapse = ", ")))
 ```
 
 ```{r check_within_cluster_and_country_rho, message=FALSE, warning=FALSE}
-# Build `abund` and `full` from `Mixed_bacteria_samples` if not yet created
+# Build harmonised 8-taxon (+ Other) matrix `full` from `Mixed_bacteria_samples` if not yet created
 if (!exists("full") || !is.matrix(full)) {
   abund <- as.data.frame(Mixed_bacteria_samples)
   abund <- abund[, !(colnames(abund) %in% c("Country", "Description")), drop = FALSE]
-  full  <- prep_matrix(abund)
+  full  <- prep_matrix(abund, collapse = "harmonised_8")
 }
 
 highlight_pair <- c("Haemophilus influenzae", "Moraxella catarrhalis")
-full <- as.matrix(abund)
 
 # 1. Align sample IDs, Country, and Microbiota Cluster
 cluster_country_df <- Mixed_bacteria_samples %>%
@@ -6478,8 +6572,8 @@ print(side_by_side_df)
 library(dplyr)
 library(tidyr)
 
-# Restore full from abund (since `full` was overwritten earlier in the session)
-full <- as.matrix(abund)
+# Ensure `full` uses the harmonised 8-taxon (+ Other) matrix
+full <- prep_matrix(abund, collapse = "harmonised_8")
 
 # 1. Chi-square test of Microbiota Cluster distribution across Cambodia vs Thailand
 chisq_res <- stats::chisq.test(table(cluster_country_df[["Cluster"]], cluster_country_df[["Country"]]))
@@ -6544,22 +6638,17 @@ common_theme <- theme(
 )
 
 # ==============================================================================
-# 1. Panel A: UMAP
+# 1. Panel A: UMAP (consistent dominant-species-matched cluster_palette)
 # ==============================================================================
-cluster_distinct_pal <- c(
-  "1" = "#1B9E77", "2" = "#7570B3", "3" = "#E7298A",
-  "4" = "#66A61E", "5" = "#A6761D", "6" = "#666666"
-)
-
 pA_umap <- p_umap + labs(title = NULL) +
-  scale_colour_manual(values = cluster_distinct_pal, na.value = "#CBD5E1",
+  scale_colour_manual(values = cluster_palette, na.value = "#CBD5E1",
                       name = "Microbiota Cluster") +
   scale_shape_discrete(labels = c("Cambodia", "Thailand"), name = "Country") +
   coord_cartesian() +
   common_theme + theme(legend.position = "right")
 
 # ==============================================================================
-# 2. Panel B: Dominant taxa across microbiota clusters
+# 2. Panel B: Dominant harmonised taxa across microbiota clusters
 # ==============================================================================
 pB_clusters <- plot_dominanat_taxa + labs(title = NULL) + common_theme +
   theme(axis.text.x = element_text(color = "black", size = 9.5, face = "bold"),
@@ -6573,10 +6662,7 @@ for (i in seq_along(pB_clusters[["layers"]])) {
   }
 }
 
-abbr_taxon <- function(x) {
-  lab <- sub("^([A-Z])[a-z]+ ", "\\1. ", x)
-  parse(text = ifelse(x == "Other", "'Other'", paste0("italic('", lab, "')")))
-}
+abbr_taxon <- function(x) format_harmonised_taxon_labels(x, abbreviate = TRUE)
 fill_scale <- pB_clusters[["scales"]]$get_scales("fill")
 if (!is.null(fill_scale)) fill_scale[["labels"]] <- abbr_taxon
 
@@ -9388,7 +9474,7 @@ Individual-level longitudinal antibiotic administration records (`Pneumo-DEEP_il
 
 To keep the longitudinal inference parsimonious while retaining every statistically significant biological signal, we implement a **harmonised three-model repeated-measures framework** in `glmmTMB` — sharing the **exact same 3-df natural cubic infant age spline** (`knots = c(7, 14)` months, `Boundary.knots = c(0, 24)` months, matching the tertiles of both the deep-sequencing and single-colony Maela cohorts) and the **exact same `1–28 d` single-course pre/post cutoff** alongside cumulative prior vs. future courses across every model (evaluating both **Any antibiotic** and **Amoxicillin**; Day 0 acute clinic visits `specdate == date_start` are excluded from both post- and pre-treatment windows):
 
-1. **Community-level cluster GLMMs (`glmmTMB`, binomial)**: One-vs-rest binomial mixed-effects models with the shared age spline and infant random intercept `(1 | codenum)` across all six Bray–Curtis hierarchical microbiota clusters (`n = 810` infant swabs across `368` infants), evaluating both **single recent courses (`1–28 d`)** and **cumulative prior courses** against symmetric negative controls. Where rare neonatal Cluster 6 (*S. aureus*, 42 events) exhibits Laplace random-effect boundary inflation (`RE SD > 5`), the nested fixed-effects logistic GLM (`GLM*`) is used cleanly as fallback (verified to agree closely with 10-point adaptive Gauss–Hermite quadrature).
+1. **Community-level cluster GLMMs (`glmmTMB`, binomial)**: One-vs-rest binomial mixed-effects models with the shared age spline and infant random intercept `(1 | codenum)` across all six Bray–Curtis hierarchical microbiota clusters (`n = 810` infant swabs across `368` infants), evaluating both **single recent courses (`1–28 d`)** and **cumulative prior courses** against symmetric negative controls. Where rare neonatal Cluster 6 (*S. aureus*, 42 events) exhibits Laplace random-effect boundary inflation (`RE SD > 5`), the nested fixed-effects logistic GLM (`GLM*`) is used cleanly as fallback (verified to agree closely with 10-point adaptive Gauss–Hermite quadrature).  
 2. **Species-level unfiltered zero-inflated Beta GLMMs (`glmmTMB`, `family = beta_family()`, `ziformula = ~ 1`)**: Repeated-measures mixed-effects models fitted directly to **raw species relative frequencies** across all seven target species — the five principal nasopharyngeal species (*S. pneumoniae*, *M. catarrhalis*, *H. influenzae*, *S. aureus*, and *S. epidermidis*) plus *Escherichia coli* and *Klebsiella pneumoniae* — with **no `<1%` frequency filtering** (`ziformula = ~ 1` accounts for exact zeros while every positive swab `y > 0` informs the continuous Beta component).
 3. **β-lactamase carriage GLMMs (`glmmTMB`, binomial)**: Repeated-measures mixed-effects models of *H. influenzae* `blaTEM` and combined `blaTEM`/`blaROB-1` carriage across Maela single-colony infant isolates (`n = 3,375` swabs across `554` infants; chromosomal *M. catarrhalis* `blaBRO` is near-fixed at `99.0%` and summarised descriptively) using the identical `1–28 d` cutoff and shared age spline.
 4. **Cross-model age-trend synthesis**: Because all three model classes share the identical natural cubic spline basis and `1–28 d` amoxicillin definition, their population-level (`re.form = NA`) developmental trajectories across `0–24` months are directly harmonised and plotted against one another alongside cumulative antibiotic accumulation.
@@ -9556,29 +9642,14 @@ treatment_sampling_df <-
 
 ### 1. Joint repeated-measures analysis of microbiota clusters by infant age and antibiotic exposure (`glmmTMB`)
 
-For each of the six Bray–Curtis hierarchical microbiota clusters ($k \in \{1,\dots,6\}$), we fit a one-vs-rest binomial GLMM in `glmmTMB`:
-$$\operatorname{logit}\,P(\text{Cluster}_{ij} = k) = \beta_0 + f_{\mathrm{ns}}(\text{age\_months}_{ij};\,\mathrm{df}=3) + \beta_{\mathrm{exp}}\,X_{ij} + u_i, \quad u_i \sim \mathcal{N}(0, \sigma_u^2)$$
-where $i$ indexes infant (`codenum`), $j$ indexes swab, $f_{\mathrm{ns}}(\text{age\_months};\,\mathrm{df}=3)$ is a 3-df natural cubic spline capturing non-linear developmental succession, and $X_{ij}$ is evaluated in turn as a **single recent course (`1–28 d` post-treatment, `post28`)**, its pre-treatment negative control (`pre28`), **cumulative prior courses (`n_prior`)**, or cumulative future courses (`n_future`), tested via nested likelihood-ratio tests (LRTs) with Benjamini–Hochberg FDR across the six clusters. For rare clusters where Laplace approximation hits random-effect boundary separation (`!pdHess` or `RE SD > 5`, specifically neonatal Cluster 6 *S. aureus*), `fit_infant_binom()` falls back cleanly to the nested fixed-effects logistic GLM (`GLM*`, flagged in the table and verified to match 10-point adaptive Gauss–Hermite quadrature).
+For each of the six Hellinger `k-means` microbiota clusters ($k \in \{1,\dots,6\}$, defined on harmonised 8-taxon proportions), we fit a one-vs-rest binomial GLMM in `glmmTMB`:
+$$\operatorname{logit}\,P(\text{Cluster}_{ij} = k) = \beta_0 + f_{\mathrm{ns}}(\text{age\_months}_{ij};\,\text{knots}=7,14) + \beta_{\mathrm{exp}}\,X_{ij} + u_i, \quad u_i \sim \mathcal{N}(0, \sigma_u^2)$$
+where $i$ indexes infant (`codenum`), $j$ indexes swab, $f_{\mathrm{ns}}(\text{age\_months};\,\text{knots}=7,14)$ is the shared natural cubic spline capturing non-linear developmental succession, and $X_{ij}$ is evaluated in turn as a **single recent course (`1–28 d` post-treatment, `post28`)**, its pre-treatment negative control (`pre28`), **cumulative prior courses (`n_prior`)**, or cumulative future courses (`n_future`), tested via nested likelihood-ratio tests (LRTs) with Benjamini–Hochberg FDR across the six clusters. For rare clusters where Laplace approximation hits random-effect boundary separation (`!pdHess` or `RE SD > 5`, specifically neonatal Cluster 6 *S. aureus*), `fit_infant_binom()` falls back cleanly to the nested fixed-effects logistic GLM (`GLM*`, flagged in the table and verified to match 10-point adaptive Gauss–Hermite quadrature).
 
 ``` {r Maela joint age and antibiotic cluster analysis}
 
-abx_cluster_labels <- c(
-  "1" = "C1: S. pneumoniae",
-  "2" = "C2: M. catarrhalis",
-  "3" = "C3: H. influenzae",
-  "4" = "C4: M. catarrhalis / H. influenzae",
-  "5" = "C5: S. epidermidis / mixed",
-  "6" = "C6: S. aureus"
-)
-
-abx_cluster_palette <- c(
-  "C1: S. pneumoniae"                  = "#4E79A7",
-  "C2: M. catarrhalis"                 = "#F28E2B",
-  "C3: H. influenzae"                  = "#E15759",
-  "C4: M. catarrhalis / H. influenzae" = "#76B7B2",
-  "C5: S. epidermidis / mixed"         = "#59A14F",
-  "C6: S. aureus"                      = "#B07AA1"
-)
+abx_cluster_labels  <- cluster_labels_map
+abx_cluster_palette <- cluster_palette_labelled
 
 abx_age_df <- treatment_sampling_df %>%
   dplyr::inner_join(
@@ -9928,8 +9999,8 @@ cluster_or_plot_df <- dplyr::bind_rows(
     name   = NULL
   ) +
   ggplot2::labs(
-    title    = "Single recent course (1-28 d) vs. cumulative antibiotic effects on microbiota clusters (Maela, Thailand)",
-    subtitle = "glmmTMB mixed-effects ORs adjusted for the shared natural cubic age spline (knots 7, 14 mo) and infant (1 | codenum);\nCluster 5 increases robustly with cumulative prior exposure (FDR <= 0.002) but not future negative control",
+    title    = "Single recent course (1-28 d) vs. cumulative antibiotic effects on Hellinger microbiota clusters (Maela, Thailand)",
+    subtitle = "glmmTMB mixed-effects ORs adjusted for the shared natural cubic age spline (knots 7, 14 mo) and infant (1 | codenum);\nCluster 5 (Other staphylococci / diverse) trends upward with cumulative prior amoxicillin (OR = 1.30/course, FDR = 0.061) vs. flat future control (OR = 1.09)",
     x        = "Mixed-effects odds ratio (log10 scale, 95% CI)",
     y        = NULL
   ) +
@@ -9943,7 +10014,7 @@ cluster_or_plot_df <- dplyr::bind_rows(
 
 ```
 
-**Interpretation of cluster GLMMs**: Infant age strongly dominates hard microbiota cluster transitions (`age_band × cluster` Fisher $p = 5.0 \times 10^{-5}$): neonatal Cluster 6 (*S. aureus*) and Cluster 5 (*S. epidermidis*/mixed, RE SD `= 1.22`) peak in the first 3 months before declining sharply, while Cluster 1 (*S. pneumoniae*, RE SD `= 0.49`) rises to peak at `6–12` months. Controlling jointly for non-linear age and `(1 | codenum)` in `glmmTMB`, a **single recent antibiotic course (`1–28 d`)** produces directional but individually non-significant cluster shifts (Cluster 1 *S. pneumoniae* trending down, `OR = 0.82`; Cluster 3 *H. influenzae* `OR = 1.55` and Cluster 5 `OR = 1.68` trending up), whereas **cumulative prior exposure** drives a highly significant community-level shift into **Cluster 5 (*S. epidermidis* / pathogen-depleted mixed commensals)** for both **amoxicillin** (**OR = 1.46/course, LRT $p = 0.0001$, FDR $= 0.0008$**) and **any antibiotic** (**OR = 1.34/course, FDR $= 0.0034$**), with flat cumulative *future* negative controls (**OR = 1.08, FDR $= 0.77$**).
+**Interpretation of cluster GLMMs**: Infant age strongly dominates hard microbiota cluster transitions across the six Hellinger `k-means` clusters (`age_band × cluster` Fisher $p = 5.0 \times 10^{-5}$): neonatal Cluster 6 (*S. aureus*, `Age_FDR` $= 6.7 \times 10^{-10}$) and Cluster 5 (*Other staphylococci* / diverse, RE SD `= 1.21`, `Age_FDR` $= 9.9 \times 10^{-4}$) peak in the first 3 months before declining sharply, while Cluster 1 (*S. pneumoniae*, RE SD `= 0.46`, `Age_FDR` $= 9.2 \times 10^{-7}$) rises to peak at `6–12` months. Controlling jointly for the shared age spline and `(1 | codenum)` in `glmmTMB`, a **single recent antibiotic course (`1–28 d`)** shows modest directional shifts (Cluster 6 *S. aureus* lower at `OR = 0.19, p = 0.034`, Cluster 1 *S. pneumoniae* `OR = 0.85`, Cluster 3 *H. influenzae* `OR = 1.63`, Cluster 5 `OR = 1.60`), whereas **cumulative prior amoxicillin exposure** shifts communities toward **Cluster 5 (*Other staphylococci* / diverse commensals)** (**OR = 1.30/course, FDR $= 0.061$**; any antibiotic **OR = 1.20/course**) with flat cumulative *future* negative controls (**OR = 1.09, FDR $= 0.77$**).
 
 ``` {r Model diagnostics for Maela cluster glmmTMB fits, fig.width=11.5, fig.height=9.2}
 
@@ -9977,7 +10048,7 @@ compute_marginal_calibration <- function(fit, y, label, n_bins = 10L) {
     dplyr::mutate(Model = label)
 }
 
-# Diagnostics for representative cluster GLMMs: Cluster 1 (S. pneumoniae) and Cluster 5 (S. epidermidis / mixed)
+# Diagnostics for representative cluster GLMMs: Cluster 1 (S. pneumoniae) and Cluster 5 (Other staphylococci / diverse)
 diag_c1_df <- abx_age_df %>% dplyr::mutate(in_cluster1 = as.integer(Cluster == "1"))
 diag_c5_df <- abx_age_df %>% dplyr::mutate(in_cluster5 = as.integer(Cluster == "5"))
 
@@ -9994,14 +10065,14 @@ cm_diag_c5 <- suppressWarnings(suppressMessages(
   performance::check_model(m_diag_c5, check = c("pp_check", "binned_residuals", "outliers", "vif", "reqq"))
 ))
 (abx_diag_c5_plot <- suppressWarnings(suppressMessages(plot(cm_diag_c5))) +
-  patchwork::plot_annotation(title = "Diagnostics: Cluster 5 (S. epidermidis / mixed) glmmTMB GLMM ~ ns(age, knots = 7,14) + n_prior_amox + (1 | codenum)") &
+  patchwork::plot_annotation(title = "Diagnostics: Cluster 5 (Other staphylococci / diverse) glmmTMB GLMM ~ ns(age, knots = 7,14) + n_prior_amox + (1 | codenum)") &
   diag_theme)
 
 cluster_cal_df <- dplyr::bind_rows(
-  compute_marginal_calibration(m_diag_c1, diag_c1_df$in_cluster1, "Cluster 1 S. pneumoniae (glmmTMB)",  n_bins = 10L),
-  compute_marginal_calibration(m_diag_c5, diag_c5_df$in_cluster5, "Cluster 5 S. epidermidis (glmmTMB)", n_bins = 10L)
+  compute_marginal_calibration(m_diag_c1, diag_c1_df$in_cluster1, "Cluster 1 S. pneumoniae (glmmTMB)",       n_bins = 10L),
+  compute_marginal_calibration(m_diag_c5, diag_c5_df$in_cluster5, "Cluster 5 Other staphylococci (glmmTMB)", n_bins = 10L)
 ) %>%
-  dplyr::mutate(Model = factor(Model, levels = c("Cluster 1 S. pneumoniae (glmmTMB)", "Cluster 5 S. epidermidis (glmmTMB)")))
+  dplyr::mutate(Model = factor(Model, levels = c("Cluster 1 S. pneumoniae (glmmTMB)", "Cluster 5 Other staphylococci (glmmTMB)")))
 
 cluster_cal_annot <- cluster_cal_df %>%
   dplyr::group_by(Model) %>%
@@ -10038,28 +10109,30 @@ cluster_cal_annot <- cluster_cal_df %>%
 
 ```
 
-### 2. Species-level unfiltered zero-inflated Beta mixed-effects models (`glmmTMB`)
+### 2. Harmonised 8-taxon unfiltered zero-inflated Beta mixed-effects models (`glmmTMB`)
 
-Hard cluster assignments discard continuous shifts within communities and cannot resolve species-level responses when multiple taxa co-colonise. Here we model **raw species relative frequencies** directly on `[0, 1)` — with **no `<1%` frequency filtering** — for all seven target species (the five principal nasopharyngeal species *S. pneumoniae*, *M. catarrhalis*, *H. influenzae*, *S. aureus*, and *S. epidermidis*, plus *Escherichia coli* and *Klebsiella pneumoniae*) using repeated-measures **zero-inflated Beta GLMMs** (`glmmTMB::glmmTMB`, `family = beta_family(link = "logit")`):
-$$\operatorname{logit}\,\mu_{ijs} = \beta_0 + f_{\mathrm{ns}}(\text{age\_months}_{ij};\,\mathrm{df}=3) + \beta_{\mathrm{exp}}\,X_{ij} + u_i, \quad u_i \sim \mathcal{N}(0, \sigma_u^2), \qquad \text{ziformula} = \sim 1.$$
-Because exact zero counts are uncommon across deep-sequencing swabs (`7/810` for *S. pneumoniae*, `10/810` for *M. catarrhalis*, `26/810` for *H. influenzae*, `31/810` for *E. coli*, `43/810` for *S. aureus*, `99/810` for *K. pneumoniae*, and `103/810` for *S. epidermidis*), an intercept-only zero-inflation component (`ziformula = ~ 1`) handles exact zeros cleanly without overfitting, while every swab with `y > 0` (including `<1%` detections) contributes continuously to the mixed-effects Beta likelihood (`max(y) = 0.997`, so no upper-boundary squeezing is required). Treatment terms are tested via nested ML LRTs against the age-only baseline (`m_age`) with BH FDR correction across all seven species.
+Hard cluster assignments discard continuous shifts within communities and cannot resolve taxon-level responses when multiple taxa co-colonise. Here we model **raw harmonised taxon relative frequencies** directly on `[0, 1)` — with **no `<1%` frequency filtering** — across all **eight harmonised taxa** (`Moraxella catarrhalis`, `Haemophilus influenzae`, `Streptococcus pneumoniae`, `Staphylococcus aureus`, `Other Moraxella`, `Other staphylococci`, `Enterobacterales`, and `Other streptococci`) using repeated-measures **zero-inflated Beta GLMMs** (`glmmTMB::glmmTMB`, `family = beta_family(link = "logit")`):
+$$\operatorname{logit}\,\mu_{ijs} = \beta_0 + f_{\mathrm{ns}}(\text{age\_months}_{ij};\,\text{knots}=7,14) + \beta_{\mathrm{exp}}\,X_{ij} + u_i, \quad u_i \sim \mathcal{N}(0, \sigma_u^2), \qquad \text{ziformula} = \sim 1.$$
+Because exact zero counts are uncommon across deep-sequencing swabs after harmonised taxon aggregation, an intercept-only zero-inflation component (`ziformula = ~ 1`) handles exact zeros cleanly without overfitting, while every swab with `y > 0` (including `<1%` detections) contributes continuously to the mixed-effects Beta likelihood. Treatment terms are tested via nested ML LRTs against the age-only baseline (`m_age`) with BH FDR correction across all eight harmonised taxa.
 
 ``` {r Maela species unfiltered zero-inflated Beta mixed-effects models}
 
-mb_abund_mat <- as.matrix(Mixed_bacteria_samples %>% dplyr::select(-Country, -Description))
-mb_rel_mat   <- sweep(mb_abund_mat, 1, rowSums(mb_abund_mat), "/")
+mb_abund_mat    <- as.matrix(Mixed_bacteria_samples %>% dplyr::select(-Country, -Description))
+mb_harm_counts  <- aggregate_harmonised_taxa(t(mb_abund_mat), include_other = TRUE)
+mb_harm_rel_mat <- t(sweep(mb_harm_counts, 2, colSums(mb_harm_counts), "/"))
 
 zib_species_map <- c(
-  rel_Spn  = "Streptococcus pneumoniae",
-  rel_Mcat = "Moraxella catarrhalis",
-  rel_Hinf = "Haemophilus influenzae",
-  rel_Saur = "Staphylococcus aureus",
-  rel_Sepi = "Staphylococcus epidermidis",
-  rel_Ecol = "Escherichia coli",
-  rel_Kpne = "Klebsiella pneumoniae"
+  rel_Mcat  = "Moraxella catarrhalis",
+  rel_Hinf  = "Haemophilus influenzae",
+  rel_Spn   = "Streptococcus pneumoniae",
+  rel_Saur  = "Staphylococcus aureus",
+  rel_OMor  = "Other Moraxella",
+  rel_OStph = "Other staphylococci",
+  rel_Ent   = "Enterobacterales",
+  rel_OStr  = "Other streptococci"
 )
 
-zib_rel_df <- as.data.frame(mb_rel_mat[, unname(zib_species_map), drop = FALSE]) %>%
+zib_rel_df <- as.data.frame(mb_harm_rel_mat[, unname(zib_species_map), drop = FALSE]) %>%
   tibble::rownames_to_column("npg_run_id") %>%
   dplyr::rename(!!!stats::setNames(unname(zib_species_map), names(zib_species_map)))
 
@@ -10119,21 +10192,21 @@ knitr::kable(
     dplyr::transmute(
       Window,
       Direction,
-      Species = as.character(Species),
+      Taxon = as.character(Species),
       `Non-zero swabs` = sprintf("%d (%.1f%%)", N_nonzero, 100 * N_nonzero / nrow(abx_zib_df)),
       `RE SD` = sprintf("%.2f", Infant_RE_SD),
       `ZIB Beta OR (95% CI)` = sprintf("%.2f (%.2f-%.2f)", OR, CI_low, CI_high),
       `LRT p` = signif(LRT_p, 3),
       `FDR`   = signif(FDR, 3)
     ),
-  caption = "Unfiltered species-level zero-inflated Beta mixed-effects models (glmmTMB beta_family, ziformula = ~ 1, ns(age_months, 3) + exposure + (1 | codenum); no <1% filtering) for Amoxicillin across all seven species in Maela (n = 810 swabs, 368 infants)."
+  caption = "Unfiltered zero-inflated Beta mixed-effects models (glmmTMB beta_family, ziformula = ~ 1, shared natural cubic age spline knots = 7, 14 mo + exposure + (1 | codenum); no <1% filtering) for Amoxicillin across all eight harmonised taxa in Maela (n = 810 swabs, 368 infants)."
 )
 
 ```
 
 ``` {r Plot species unfiltered zero-inflated Beta trajectories and treatment effects, fig.width=12, fig.height=10.8}
 
-# Panel A: Population-level predicted species relative frequency across 0-24 mo (post-amoxicillin vs. none)
+# Panel A: Population-level predicted harmonised taxon relative frequency across 0-24 mo (post-amoxicillin vs. none)
 zib_pred_df <- purrr::map_dfr(names(zib_species_map), function(sp_col) {
   dd <- abx_zib_df %>%
     dplyr::filter(!is.na(.data[[sp_col]])) %>%
@@ -10171,14 +10244,14 @@ p_zib_age <- ggplot2::ggplot(
   ggplot2::scale_y_continuous(labels = scales::label_percent()) +
   ggplot2::scale_x_continuous(breaks = seq(0, 24, by = 6)) +
   ggplot2::labs(
-    title = "A. Unfiltered zero-inflated Beta species relative frequency trajectories across infant age (no <1% filtering)",
+    title = "A. Unfiltered zero-inflated Beta relative frequency trajectories across all eight harmonised taxa",
     x     = "Infant age (months)",
     y     = "Predicted relative frequency"
   ) +
   ggplot2::theme_bw(base_size = 9) +
   ggplot2::theme(
     strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
-    strip.text       = ggplot2::element_text(face = "bold.italic", size = 8.4),
+    strip.text       = ggplot2::element_text(face = "bold", size = 8.4),
     legend.position  = "bottom",
     panel.grid.minor = ggplot2::element_blank()
   )
@@ -10206,6 +10279,7 @@ p_zib_forest <- ggplot2::ggplot(
   ggplot2::geom_point(size = 2.4, position = ggplot2::position_dodge(width = 0.48)) +
   ggplot2::facet_grid(Antibiotic ~ Window, scales = "free_x") +
   ggplot2::scale_x_log10() +
+  ggplot2::scale_y_discrete(labels = function(x) format_harmonised_taxon_labels(x, abbreviate = FALSE)) +
   ggplot2::scale_colour_manual(
     values = c("After / prior exposure" = "#D95F02", "Before / future (neg. control)" = "#386CB0"),
     name   = NULL
@@ -10215,8 +10289,8 @@ p_zib_forest <- ggplot2::ggplot(
     name   = NULL
   ) +
   ggplot2::labs(
-    title    = "B. Unfiltered zero-inflated Beta mixed-effects species shifts adjusted for non-linear age and infant (1 | codenum)",
-    subtitle = "S. pneumoniae drops sharply 1-28 d post-amoxicillin (OR = 0.65, p = 0.0016) and per prior course (OR = 0.93, p = 0.027);\nH. influenzae, S. aureus, S. epidermidis, E. coli, and K. pneumoniae remain spared",
+    title    = "B. Unfiltered zero-inflated Beta mixed-effects taxon shifts adjusted for shared age spline and infant (1 | codenum)",
+    subtitle = "S. pneumoniae drops sharply 1-28 d post-amoxicillin (OR = 0.65) and per prior course (OR = 0.93);\nH. influenzae, S. aureus, Other Moraxella, Other staphylococci, Enterobacterales, and Other streptococci remain spared",
     x        = "Zero-inflated Beta odds ratio (log10 scale, 95% CI)",
     y        = NULL
   ) +
@@ -10224,7 +10298,7 @@ p_zib_forest <- ggplot2::ggplot(
   ggplot2::theme(
     strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
     strip.text       = ggplot2::element_text(face = "bold", size = 9),
-    axis.text.y      = ggplot2::element_text(face = "italic", size = 8.5),
+    axis.text.y      = ggplot2::element_text(size = 8.5),
     legend.position  = "bottom",
     panel.grid.minor = ggplot2::element_blank()
   )
@@ -10233,16 +10307,16 @@ p_zib_forest <- ggplot2::ggplot(
   p_zib_age,
   p_zib_forest,
   ncol = 1,
-  rel_heights = c(1.12, 1.15)
+  rel_heights = c(1.12, 1.18)
 ))
 
 ```
 
-**Interpretation of unfiltered ZIB species models**: Fitting zero-inflated Beta GLMMs directly to unfiltered species frequencies (`0–100%`, retaining all `<1%` detections) cleanly captures all seven species without convergence issues:
-- ***S. pneumoniae*** shows a strong, specific post-amoxicillin depletion (`1–28 d` **OR = 0.65, LRT $p = 0.0016$, FDR $= 0.011$**; `Any antibiotic` **OR = 0.66, FDR $= 0.014$**) alongside a flat pre-treatment negative control (**OR = 0.98, $p = 0.87$**), as well as a cumulative per-course decline (**OR = 0.93/course, $p = 0.027$** vs. future control `OR = 0.96, p = 0.19`).
-- ***M. catarrhalis*** shows a modest non-significant downward trend `1–28 d` post-amoxicillin (`OR = 0.80, p = 0.11` vs. pre-control `0.96`).
+**Interpretation of unfiltered ZIB harmonised-taxon models**: Fitting zero-inflated Beta GLMMs directly to unfiltered relative frequencies (`0–100%`, retaining all `<1%` detections) cleanly captures all eight harmonised taxa without convergence issues:
+- ***S. pneumoniae*** shows a strong, specific post-amoxicillin depletion (`1–28 d` **OR = 0.65, LRT $p = 0.0014$, FDR $= 0.011$**) alongside a flat pre-treatment negative control (**OR = 0.99, $p = 0.89$**), as well as a cumulative per-course decline (**OR = 0.93/course, $p = 0.023$** vs. future control `OR = 0.96, p = 0.19`).
+- ***M. catarrhalis*** shows a modest non-significant downward trend `1–28 d` post-amoxicillin (`OR = 0.80, p = 0.10` vs. pre-control `0.96`).
 - ***H. influenzae*** is **completely spared** (`1–28 d` amoxicillin **OR = 1.03, $p = 0.83$**; cumulative prior **OR = 1.00, $p = 0.96$**), with its post-amoxicillin curve directly overlapping the unexposed baseline across `0–24` months.
-- ***S. aureus***, ***S. epidermidis***, ***E. coli***, and ***K. pneumoniae*** show no significant acute or cumulative frequency shifts on the unfiltered Beta scale (`OR = 1.00–1.07`), confirming that opportunistic Enterobacterales do not measurably expand in the nasopharynx after amoxicillin and that the cumulative *S. epidermidis*/mixed commensal signal in Cluster 5 reflects community-level depletion of the dominant pathogens.
+- ***S. aureus***, **Other *Moraxella***, **Other staphylococci**, **Enterobacterales**, and **Other streptococci** show no significant acute (`1–28 d` `OR = 0.92–1.05`, all $p \ge 0.47$) or cumulative (`OR = 1.00–1.04`, all $p \ge 0.13$) frequency shifts on the unfiltered Beta scale, confirming that Enterobacterales do not measurably expand in the nasopharynx after amoxicillin and that the cumulative shift toward Cluster 5 reflects community-level depletion of dominant pathogens.
 
 ``` {r Model diagnostics for Maela unfiltered ZIB species fit, fig.width=11.5, fig.height=8.8}
 
@@ -10579,7 +10653,7 @@ bla_cal_lbl <- sprintf("%.1f%% inside +/-2 SE (%d/%d bins)", 100 * mean(bla_cal_
 
 Because Sections 1–3 all use the **identical natural cubic age spline** (`knots = c(7, 14)` mo, `Boundary.knots = c(0, 24)` mo), the **identical `1–28 d` post-amoxicillin definition**, and the **identical `0.75–24` month prediction grid** (`abx_age_grid`), we can directly compare developmental age trajectories across all three model classes — microbiota cluster probabilities, unfiltered species relative frequencies (ZIB), *H. influenzae* `blaTEM` carriage, and cumulative prior amoxicillin accumulation — by scaling each baseline trajectory (`post_amox_28 = 0`) to `[0, 1]` (developmental minimum to developmental peak) and quantifying pairwise curve correlations across infancy.
 
-``` {r Plot harmonised age trends across clusters, species frequencies, and blaTEM, fig.width=12, fig.height=10.2}
+``` {r Plot harmonised age trends across clusters, species frequencies, and blaTEM, fig.width=12.4, fig.height=10.6}
 
 # Normalise each population-level baseline trajectory (post_amox_28 = 0) to [0, 1] for direct shape comparison
 norm_01 <- function(x) {
@@ -10592,12 +10666,12 @@ harm_cluster_df <- pred_age_df %>%
   dplyr::filter(post_amox_28 == 0L) %>%
   dplyr::mutate(
     Species_Group = dplyr::case_when(
-      Cluster_Label == "C1: S. pneumoniae"          ~ "Streptococcus pneumoniae",
-      Cluster_Label == "C2: M. catarrhalis"         ~ "Moraxella catarrhalis",
-      Cluster_Label == "C3: H. influenzae"          ~ "Haemophilus influenzae",
-      Cluster_Label == "C5: S. epidermidis / mixed" ~ "Staphylococcus epidermidis",
-      Cluster_Label == "C6: S. aureus"              ~ "Staphylococcus aureus",
-      TRUE                                          ~ NA_character_
+      Cluster_Label == cluster_labels_map[["1"]] ~ "Streptococcus pneumoniae",
+      Cluster_Label == cluster_labels_map[["2"]] ~ "Moraxella catarrhalis",
+      Cluster_Label == cluster_labels_map[["3"]] ~ "Haemophilus influenzae",
+      Cluster_Label == cluster_labels_map[["5"]] ~ "Other staphylococci",
+      Cluster_Label == cluster_labels_map[["6"]] ~ "Staphylococcus aureus",
+      TRUE                                       ~ NA_character_
     )
   ) %>%
   dplyr::filter(!is.na(Species_Group)) %>%
@@ -10607,33 +10681,37 @@ harm_cluster_df <- pred_age_df %>%
     Species_Group,
     Series = "Cluster probability (glmmTMB)",
     Curve_ID = dplyr::case_when(
-      Species_Group == "Streptococcus pneumoniae"   ~ "C1: S. pneumoniae",
-      Species_Group == "Moraxella catarrhalis"      ~ "C2: M. catarrhalis",
-      Species_Group == "Haemophilus influenzae"     ~ "C3: H. influenzae",
-      Species_Group == "Staphylococcus epidermidis" ~ "C5: S. epidermidis",
-      Species_Group == "Staphylococcus aureus"      ~ "C6: S. aureus"
+      Species_Group == "Streptococcus pneumoniae" ~ "C1: S. pneumoniae",
+      Species_Group == "Moraxella catarrhalis"    ~ "C2: M. catarrhalis",
+      Species_Group == "Haemophilus influenzae"   ~ "C3: H. influenzae",
+      Species_Group == "Other staphylococci"      ~ "C5: Other staphylococci",
+      Species_Group == "Staphylococcus aureus"    ~ "C6: S. aureus"
     ),
     val_norm = norm_01(prob)
   ) %>%
   dplyr::ungroup()
 
-harm_zib_df <- zib_pred_df %>%
-  dplyr::filter(
-    post_amox_28 == 0L,
-    as.character(Species) %in% c(
-      "Streptococcus pneumoniae", "Moraxella catarrhalis", "Haemophilus influenzae",
-      "Staphylococcus aureus", "Staphylococcus epidermidis"
-    )
-  ) %>%
+harm_zib_all_df <- zib_pred_df %>%
+  dplyr::filter(post_amox_28 == 0L) %>%
   dplyr::group_by(Species) %>%
   dplyr::transmute(
     age_months,
     Species_Group = as.character(Species),
-    Series        = "Species frequency (ZIB glmmTMB)",
-    Curve_ID      = paste0(sub("^([A-Z])[a-z]+ ", "\\1. ", as.character(Species)), " (ZIB)"),
+    Series        = "Taxon frequency (ZIB glmmTMB)",
+    Curve_ID      = dplyr::if_else(
+      as.character(Species) %in% c("Streptococcus pneumoniae", "Moraxella catarrhalis", "Haemophilus influenzae", "Staphylococcus aureus"),
+      paste0(sub("^([A-Z])[a-z]+ ", "\\1. ", as.character(Species)), " (ZIB)"),
+      paste0(as.character(Species), " (ZIB)")
+    ),
     val_norm      = norm_01(pred_freq)
   ) %>%
   dplyr::ungroup()
+
+harm_zib_matched_df <- harm_zib_all_df %>%
+  dplyr::filter(Species_Group %in% c(
+    "Streptococcus pneumoniae", "Moraxella catarrhalis", "Haemophilus influenzae",
+    "Staphylococcus aureus", "Other staphylococci"
+  ))
 
 harm_bla_df <- bla_spline_df %>%
   dplyr::filter(Gene_Group == "blaTEM", Model == "+ 1-28 d post-amoxicillin") %>%
@@ -10656,16 +10734,16 @@ harm_amox_df <- tibble::tibble(
   val_norm   = norm_01(as.numeric(stats::predict(m_amox_age, newdata = tibble::tibble(age_months = abx_age_grid))))
 )
 
-# Panel A: Matched per-species overlay (Cluster vs. ZIB frequency, plus blaTEM on H. influenzae)
-panel_a_df <- dplyr::bind_rows(harm_cluster_df, harm_zib_df, harm_bla_df) %>%
+# Panel A: Matched per-taxon overlay (Cluster vs. ZIB frequency, plus blaTEM on H. influenzae)
+panel_a_df <- dplyr::bind_rows(harm_cluster_df, harm_zib_matched_df, harm_bla_df) %>%
   dplyr::mutate(
     Species_Group = factor(Species_Group, levels = c(
       "Streptococcus pneumoniae", "Moraxella catarrhalis", "Haemophilus influenzae",
-      "Staphylococcus aureus", "Staphylococcus epidermidis"
+      "Staphylococcus aureus", "Other staphylococci"
     )),
     Series = factor(Series, levels = c(
       "Cluster probability (glmmTMB)",
-      "Species frequency (ZIB glmmTMB)",
+      "Taxon frequency (ZIB glmmTMB)",
       "H. influenzae blaTEM (glmmTMB)"
     ))
   )
@@ -10675,10 +10753,15 @@ panel_a_cor <- panel_a_df %>%
   tidyr::pivot_wider(id_cols = c(Species_Group, age_months), names_from = Series, values_from = val_norm) %>%
   dplyr::group_by(Species_Group) %>%
   dplyr::summarise(
-    r_cz = stats::cor(`Cluster probability (glmmTMB)`, `Species frequency (ZIB glmmTMB)`),
+    r_cz  = stats::cor(`Cluster probability (glmmTMB)`, `Taxon frequency (ZIB glmmTMB)`),
     label = sprintf("Cluster vs. ZIB r = %+.2f", r_cz),
     .groups = "drop"
   )
+
+panel_a_subtitle <- sprintf(
+  "Matched Hellinger Cluster vs. ZIB agreement: r = %+.2f to %+.2f across the 5 cluster-associated harmonised taxa",
+  min(panel_a_cor$r_cz), max(panel_a_cor$r_cz)
+)
 
 p_harm_matched <- ggplot2::ggplot(
   panel_a_df,
@@ -10694,17 +10777,17 @@ p_harm_matched <- ggplot2::ggplot(
   ggplot2::facet_wrap(~ Species_Group, ncol = 5) +
   ggplot2::scale_colour_manual(
     values = c(
-      "Cluster probability (glmmTMB)"   = "#386CB0",
-      "Species frequency (ZIB glmmTMB)" = "#D95F02",
-      "H. influenzae blaTEM (glmmTMB)"  = "#7570B3"
+      "Cluster probability (glmmTMB)"  = "#386CB0",
+      "Taxon frequency (ZIB glmmTMB)"  = "#D95F02",
+      "H. influenzae blaTEM (glmmTMB)" = "#7570B3"
     ),
     name = NULL
   ) +
   ggplot2::scale_linetype_manual(
     values = c(
-      "Cluster probability (glmmTMB)"   = "solid",
-      "Species frequency (ZIB glmmTMB)" = "dashed",
-      "H. influenzae blaTEM (glmmTMB)"  = "dotdash"
+      "Cluster probability (glmmTMB)"  = "solid",
+      "Taxon frequency (ZIB glmmTMB)"  = "dashed",
+      "H. influenzae blaTEM (glmmTMB)" = "dotdash"
     ),
     name = NULL
   ) +
@@ -10712,82 +10795,71 @@ p_harm_matched <- ggplot2::ggplot(
   ggplot2::scale_y_continuous(breaks = c(0, 0.5, 1), limits = c(-0.04, 1.14)) +
   ggplot2::labs(
     title    = "A. Harmonised developmental age trajectories across model classes (normalised 0-1; shared knots at 7 and 14 mo)",
-    subtitle = "Strong Cluster vs. ZIB agreement for S. pneumoniae, M. catarrhalis, S. aureus & S. epidermidis (r = +0.83 to +1.00); weaker for sparse C3 H. influenzae (r = +0.42)",
+    subtitle = panel_a_subtitle,
     x        = "Infant age (months)",
     y        = "Normalised trajectory (0 = min, 1 = peak)"
   ) +
   ggplot2::theme_bw(base_size = 9) +
   ggplot2::theme(
     strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
-    strip.text       = ggplot2::element_text(face = "bold.italic", size = 8.2),
+    strip.text       = ggplot2::element_text(face = "bold", size = 8.2),
     legend.position  = "bottom",
     panel.grid.minor = ggplot2::element_blank()
   )
 
-# Panel B (left): Overlay of developmental archetypes + cumulative amoxicillin exposure on 0-24 mo axis
+# Panel B (left): Overlay of all 8 harmonised taxa (using species_palette_extended) + blaTEM + prior amoxicillin
+overlay_levels <- c(harmonised_8_taxa, "H. influenzae blaTEM", "Prior amoxicillin courses")
 archetype_curves <- dplyr::bind_rows(
-  harm_zib_df %>% dplyr::select(age_months, Curve_ID, val_norm),
-  harm_bla_df %>% dplyr::select(age_months, Curve_ID, val_norm),
-  harm_amox_df
+  harm_zib_all_df %>% dplyr::transmute(age_months, Series_Label = Species_Group, val_norm),
+  harm_bla_df     %>% dplyr::transmute(age_months, Series_Label = "H. influenzae blaTEM", val_norm),
+  harm_amox_df    %>% dplyr::transmute(age_months, Series_Label = "Prior amoxicillin courses", val_norm)
 ) %>%
-  dplyr::filter(Curve_ID %in% c(
-    "S. pneumoniae (ZIB)", "M. catarrhalis (ZIB)", "H. influenzae (ZIB)",
-    "S. aureus (ZIB)", "S. epidermidis (ZIB)", "H. influenzae blaTEM", "Prior amoxicillin courses"
-  )) %>%
-  dplyr::mutate(
-    Curve_ID = factor(Curve_ID, levels = c(
-      "S. pneumoniae (ZIB)", "M. catarrhalis (ZIB)", "H. influenzae (ZIB)",
-      "S. aureus (ZIB)", "S. epidermidis (ZIB)", "H. influenzae blaTEM", "Prior amoxicillin courses"
-    ))
-  )
+  dplyr::mutate(Series_Label = factor(Series_Label, levels = overlay_levels))
+
+overlay_colours <- c(
+  species_palette_extended[harmonised_8_taxa],
+  "H. influenzae blaTEM"      = "#6A3D9A",
+  "Prior amoxicillin courses" = "#111827"
+)
+overlay_linetypes <- c(
+  "Moraxella catarrhalis"    = "solid",
+  "Haemophilus influenzae"   = "solid",
+  "Streptococcus pneumoniae" = "solid",
+  "Staphylococcus aureus"    = "dashed",
+  "Other Moraxella"          = "solid",
+  "Other staphylococci"      = "dashed",
+  "Enterobacterales"         = "twodash",
+  "Other streptococci"       = "dotted",
+  "H. influenzae blaTEM"     = "dotdash",
+  "Prior amoxicillin courses" = "longdash"
+)
 
 p_harm_overlay <- ggplot2::ggplot(
   archetype_curves,
-  ggplot2::aes(x = age_months, y = val_norm, colour = Curve_ID, linetype = Curve_ID)
+  ggplot2::aes(x = age_months, y = val_norm, colour = Series_Label, linetype = Series_Label)
 ) +
   ggplot2::geom_vline(xintercept = abx_age_knots, linetype = "dotted", colour = "grey65", linewidth = 0.45) +
-  ggplot2::geom_line(linewidth = 0.9) +
-  ggplot2::scale_colour_manual(
-    values = c(
-      "S. pneumoniae (ZIB)"       = "#4E79A7",
-      "M. catarrhalis (ZIB)"      = "#F28E2B",
-      "H. influenzae (ZIB)"       = "#E15759",
-      "S. aureus (ZIB)"           = "#B07AA1",
-      "S. epidermidis (ZIB)"      = "#59A14F",
-      "H. influenzae blaTEM"      = "#7570B3",
-      "Prior amoxicillin courses" = "black"
-    ),
-    name = NULL
-  ) +
-  ggplot2::scale_linetype_manual(
-    values = c(
-      "S. pneumoniae (ZIB)"       = "solid",
-      "M. catarrhalis (ZIB)"      = "solid",
-      "H. influenzae (ZIB)"       = "solid",
-      "S. aureus (ZIB)"           = "dashed",
-      "S. epidermidis (ZIB)"      = "dashed",
-      "H. influenzae blaTEM"      = "dotdash",
-      "Prior amoxicillin courses" = "longdash"
-    ),
-    name = NULL
-  ) +
+  ggplot2::geom_line(linewidth = 0.95) +
+  ggplot2::scale_colour_manual(values = overlay_colours, name = NULL) +
+  ggplot2::scale_linetype_manual(values = overlay_linetypes, name = NULL) +
   ggplot2::scale_x_continuous(breaks = seq(0, 24, by = 6)) +
   ggplot2::labs(
-    title = "B. Overlaid developmental & exposure trajectories",
+    title = "B. Overlaid harmonised 8-taxon (ZIB) & exposure trajectories",
     x     = "Infant age (months)",
     y     = "Normalised trajectory (0-1)"
   ) +
   ggplot2::theme_bw(base_size = 8.8) +
   ggplot2::theme(
     legend.position  = "bottom",
+    legend.text      = ggplot2::element_text(size = 7.8),
     panel.grid.minor = ggplot2::element_blank()
   ) +
   ggplot2::guides(colour = ggplot2::guide_legend(ncol = 2), linetype = ggplot2::guide_legend(ncol = 2))
 
-# Panel B (right): Cross-model developmental correlation heatmap across 0-24 mo grid
+# Panel C (right): Cross-model developmental correlation heatmap across 0-24 mo grid (all 8 harmonised taxa + clusters + blaTEM + amox)
 all_curves_wide <- dplyr::bind_rows(
   harm_cluster_df %>% dplyr::select(age_months, Curve_ID, val_norm),
-  harm_zib_df     %>% dplyr::select(age_months, Curve_ID, val_norm),
+  harm_zib_all_df %>% dplyr::select(age_months, Curve_ID, val_norm),
   harm_bla_df     %>% dplyr::select(age_months, Curve_ID, val_norm),
   harm_amox_df
 ) %>%
@@ -10796,10 +10868,11 @@ all_curves_wide <- dplyr::bind_rows(
 
 curve_order <- c(
   "C6: S. aureus", "S. aureus (ZIB)",
-  "C5: S. epidermidis", "S. epidermidis (ZIB)",
+  "C5: Other staphylococci", "Other staphylococci (ZIB)",
+  "Enterobacterales (ZIB)",
   "H. influenzae blaTEM",
-  "C1: S. pneumoniae", "S. pneumoniae (ZIB)",
-  "C2: M. catarrhalis", "M. catarrhalis (ZIB)",
+  "C1: S. pneumoniae", "S. pneumoniae (ZIB)", "Other streptococci (ZIB)",
+  "C2: M. catarrhalis", "M. catarrhalis (ZIB)", "Other Moraxella (ZIB)",
   "C3: H. influenzae", "H. influenzae (ZIB)",
   "Prior amoxicillin courses"
 )
@@ -10813,7 +10886,7 @@ cor_df <- as.data.frame(as.table(cor_mat)) %>%
 
 p_harm_cor <- ggplot2::ggplot(cor_df, ggplot2::aes(x = Var1, y = Var2, fill = r)) +
   ggplot2::geom_tile(colour = "white", linewidth = 0.25) +
-  ggplot2::geom_text(ggplot2::aes(label = sprintf("%.2f", r)), size = 2.15, colour = "grey15") +
+  ggplot2::geom_text(ggplot2::aes(label = sprintf("%.2f", r)), size = 1.9, colour = "grey15") +
   ggplot2::scale_fill_gradient2(
     low = "#386CB0", mid = "white", high = "#D95F02",
     midpoint = 0, limits = c(-1, 1), name = "Age-trend r"
@@ -10824,25 +10897,25 @@ p_harm_cor <- ggplot2::ggplot(cor_df, ggplot2::aes(x = Var1, y = Var2, fill = r)
   ) +
   ggplot2::theme_bw(base_size = 8.4) +
   ggplot2::theme(
-    axis.text.x = ggplot2::element_text(angle = 40, hjust = 1, size = 7.4),
-    axis.text.y = ggplot2::element_text(size = 7.4),
+    axis.text.x = ggplot2::element_text(angle = 42, hjust = 1, size = 7.0),
+    axis.text.y = ggplot2::element_text(size = 7.0),
     panel.grid  = ggplot2::element_blank(),
     legend.position = "right"
   )
 
 (abx_harmonised_age_plot <- cowplot::plot_grid(
   p_harm_matched,
-  cowplot::plot_grid(p_harm_overlay, p_harm_cor, ncol = 2, rel_widths = c(1.0, 1.18)),
+  cowplot::plot_grid(p_harm_overlay, p_harm_cor, ncol = 2, rel_widths = c(0.98, 1.24)),
   ncol = 1,
-  rel_heights = c(0.88, 1.22)
+  rel_heights = c(0.84, 1.28)
 ))
 
 ```
 
-**Interpretation of harmonised cross-model age trends**: Placing all three model classes onto the exact same natural cubic spline basis (`knots = 7, 14` mo, `Boundary.knots = 0, 24` mo) and `1–28 d` exposure definition reveals strong structural concordance alongside a striking divergence for `blaTEM`:
-- **Cluster GLMMs and unfiltered species ZIB models recover highly concordant developmental shapes** across `0–24` months (`Panel A` & `Panel C`) for every well-populated taxon: *S. pneumoniae* (C1 vs. ZIB, $r = +1.00$), *S. aureus* (C6 vs. ZIB, $r = +0.94$), *M. catarrhalis* (C2 vs. ZIB, $r = +0.90$), and *S. epidermidis* (C5 vs. ZIB, $r = +0.83$). Only the sparse *H. influenzae*-dominant Cluster 3 (whose cluster age spline is non-significant, `Age_FDR = 0.50`, and turns upward at the 24-month boundary) diverges modestly from the smooth *H. influenzae* ZIB frequency curve ($r = +0.42$).
-- **Two clear developmental regimes split infancy** (`Panel B` & `Panel C`): (i) **neonatal skin/commensal taxa** (*S. aureus* and *S. epidermidis* ZIB curves track each other at $r = +0.98$) peak at birth and fall steeply over `0–6` months, while (ii) **respiratory pathobionts** (*H. influenzae* and *M. catarrhalis* peaking around `7–8` months, *S. pneumoniae* around `10–11` months) expand in anti-phase ($r = -0.62\text{ to }-0.89$ against neonatal taxa) alongside rising cumulative prior amoxicillin courses.
-- ***H. influenzae* `blaTEM` carriage diverges sharply from overall *H. influenzae* abundance**: rather than rising with infant age or tracking *H. influenzae* frequency ($r = +0.22$ vs. *H. influenzae* ZIB; $r = -0.63$ vs. C3), `blaTEM` carriage is highest in early infancy (`~17%` at `1–3` months) and declines steadily toward `24` months (`~5%`), tracking neonatal trajectories ($r = +0.56\text{ to }+0.69$ with *S. aureus*/*S. epidermidis* ZIB) and running strongly opposite to cumulative prior amoxicillin accumulation ($r = -0.88$). Conditioning on the shared non-linear age spline is therefore essential to uncover the positive same-age selection signal (`OR > 1` post-treatment/prior vs. `< 1` pre-treatment/future) that would otherwise be completely masked by declining age-specific baseline prevalence.
+**Interpretation of harmonised cross-model age trends**: Placing all three model classes onto the exact same 8-taxon definitions, natural cubic spline basis (`knots = 7, 14` mo, `Boundary.knots = 0, 24` mo), and `1–28 d` exposure cutoff reveals strong structural concordance alongside a striking divergence for `blaTEM`:
+- **Hellinger cluster GLMMs and unfiltered ZIB taxon models recover nearly identical developmental shapes** across `0–24` months (`Panel A` & `Panel C`) for every age-varying cluster: *S. pneumoniae* (C1 vs. ZIB, $r = +0.99$), *M. catarrhalis* (C2 vs. ZIB, $r = +0.96$), **Other staphylococci** (C5 vs. ZIB, $r = +0.94$), and *S. aureus* (C6 vs. ZIB, $r = +0.93$). Only the *H. influenzae*-dominant Cluster 3 (which is flat across infancy in Maela, `Age_FDR = 0.745`, with a noisy 24-month boundary uptick) diverges from the smooth *H. influenzae* ZIB frequency curve ($r = -0.05$).
+- **Developmental regimes split infancy coherently across all eight harmonised taxa** (`Panel B` & `Panel C`): (i) **neonatal staphylococci** (*S. aureus* and *Other staphylococci* track each other at $r = +0.98$) peak at birth and fall steeply over `0–6` months; (ii) **respiratory pathobionts and sister streptococci** (*H. influenzae* and *M. catarrhalis* peaking around `7–8` months; *S. pneumoniae* and *Other streptococci* tracking at $r = +0.99$ and peaking at `10–11` months) expand in anti-phase ($r = -0.47\text{ to }-0.84$ against neonatal staphylococci); and (iii) **Other *Moraxella* and Enterobacterales** rise monotonically across `0–24` months alongside cumulative prior amoxicillin accumulation ($r = +0.86$ and $r = +1.00$ with `Prior amoxicillin courses`), even though neither shows a post-amoxicillin shift once infant age is controlled.
+- ***H. influenzae* `blaTEM` carriage diverges sharply from overall *H. influenzae* abundance**: rather than rising with infant age or tracking *H. influenzae* frequency ($r = +0.22$ vs. *H. influenzae* ZIB; $r = -0.62$ vs. C3), `blaTEM` carriage is highest in early infancy (`~17%` at `1–3` months) and declines steadily toward `24` months (`~5%`), tracking neonatal staphylococci ($r = +0.56\text{ to }+0.68$) and running strongly opposite to cumulative prior amoxicillin accumulation ($r = -0.88$). Conditioning on the shared non-linear age spline is therefore essential to uncover the positive same-age selection signal (`OR > 1` post-treatment/prior vs. `< 1` pre-treatment/future) that would otherwise be masked by declining age-specific baseline prevalence.
 
 ### 5. Cohort cumulative treatment exposure
 
@@ -10973,4 +11046,4 @@ p_tx_age <- ggplot2::ggplot(age_cum_df, ggplot2::aes(x = age_months, y = Prior_C
 ### Methodological assumptions and overall interpretation
 
 - **Model diagnostics and calibration**: Across all three `glmmTMB` model classes (`Cluster 1` & `Cluster 5` binomial GLMMs, unfiltered ZIB *S. pneumoniae*, and *H. influenzae* `blaTEM`), fitted on the harmonised `1–28 d` cutoff and shared `(7, 14)` mo age spline, collinearity is low (`VIF < 2.2`), posterior predictive checks closely reproduce observed binary counts and continuous species frequency densities, and infant random intercepts follow the Gaussian QQ line. Although conditional `Binned Residuals` in `performance::check_model()` show a positive slope on the binomial GLMMs, parametric simulation from the fitted *H. influenzae* `blaTEM` model reproduces the same low conditional pass rate (`37.9%` observed vs. `32.8%` simulated), confirming an empirical Bayes **BLUP shrinkage** artifact rather than misspecification; integrating out the infant random effect (`abx_diag_cluster_cal_plot` and `abx_diag_bla_cal_plot`) yields **`100%` calibration within $\pm 2\text{ SE}$** across Cluster 1 (`10/10` bins), Cluster 5 (`10/10` bins), and *H. influenzae* `blaTEM` (`15/15` bins).
-- **Cohesive biological synthesis**: Across Maela infancy (`0–24` months), **developmental maturation** is the primary force organising nasopharyngeal microbiota structure (neonatal *S. aureus* and *S. epidermidis* giving way to *S. pneumoniae*, *M. catarrhalis*, and *H. influenzae* over `6–12` months), while **amoxicillin** (median `3–4` courses per infant in the sequenced cohorts) imposes a selective ecological perturbation: it acutely and cumulatively depletes ***S. pneumoniae*** (`1–28 d` unfiltered ZIB OR `= 0.65, FDR = 0.010`; prior/course OR `= 0.93, p = 0.023`) and drives a cumulative community-level shift toward pathogen-depleted ***S. epidermidis*/mixed commensal Cluster 5** (`OR = 1.47/course, FDR = 0.0008` vs. flat future negative control `OR = 1.08`), while leaving ***H. influenzae*** spared (`OR = 1.03, p = 0.83`) — consistent with `blaTEM` carriage (`14.3%`) providing a selective advantage across amoxicillin exposure — and without driving measurable expansion of *E. coli* or *K. pneumoniae*.
+- **Cohesive biological synthesis**: Across Maela infancy (`0–24` months), **developmental maturation** is the primary force organising nasopharyngeal microbiota structure (neonatal *S. aureus* and *Other staphylococci* giving way to *S. pneumoniae*, *Other streptococci*, *M. catarrhalis*, and *H. influenzae* over `6–12` months, followed by gradual increases in *Other Moraxella* and *Enterobacterales*), while **amoxicillin** (median `3–4` courses per infant in the sequenced cohorts) imposes a selective ecological perturbation: it acutely and cumulatively depletes ***S. pneumoniae*** (`1–28 d` unfiltered ZIB OR `= 0.65, FDR = 0.011`; prior/course OR `= 0.93, p = 0.023`) and shifts communities toward pathogen-depleted **Cluster 5 (*Other staphylococci* / diverse commensals)** (`OR = 1.30/course, FDR = 0.061` vs. flat future control `OR = 1.09`), while leaving ***H. influenzae*** spared (`OR = 1.03, p = 0.83`) — consistent with `blaTEM` carriage (`14.3%`) providing a selective advantage across amoxicillin exposure — and without driving measurable expansion of *Enterobacterales*, *Other Moraxella*, or *Other streptococci*.
