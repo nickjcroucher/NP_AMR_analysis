@@ -3,7 +3,8 @@ title: "NP AMR analyses"
 author: "Sekou Sissoko, Sunheng Kaing, Nicholas Croucher"
 date: "`r Sys.Date()`"
 output:
-  html_document: default
+  html_document:
+    code_folding: hide
 ---
 
 ```{r setup, include=FALSE}
@@ -2189,11 +2190,22 @@ mean(hmrM_dists)
 
 ### Diversity of *ftsI* in *M. catarrhalis*
 
+```{bash Get Mcat FtsI,eval=FALSE}
 
+python get_panaroo_proteins.py # Using Mcat_FtsI_presence_absence.csv and Mcat_gene_data.csv
+mafft Mcat_FtsI_proteins.fasta > Mcat_FtsI_proteins.aln
+
+# On farm22
+module load fastgear/2016-12-16-c2 
+cd data/pam/team377/nc3/scratch/NP_AMR/data/fastGEAR_runs
+bsub -o Mcat_FtsI_fg.o -e Mcat_FtsI_fg.e -M 16000 -R 'select[mem>16000] rusage[mem=16000]' run_fastGEAR.sh ./Mcat_FtsI_proteins.aln ./Mcat_FtsI_proteins.mat ./fG_input_specs.txt 
+
+```
 
 ### Diversity of *ftsI* in *H. influenzae*
 
 ```{bash Get Hflu FtsI,eval=FALSE}
+
 python get_resistance_loci.py --gene-data ../../panaroo/Hflu_gene_data.csv.tar.gz --presence ../panaroo_output/Hflu_gene_presence_absence.tar.gz --query Hflu_ftsI.aa --output Hflu_ftsI.csv
 
 ```
@@ -9903,19 +9915,23 @@ or_plot_df <- abx_cluster_or_df %>%
 
 ```
 
+**Interpretation of global and acute (`1–28 d`) cluster timing results**: Across the unadjusted binned time windows, infants with no prior antibiotic treatment are heavily enriched for neonatal Cluster 6 (*S. aureus*) because they are markedly younger on average. Once non-linear infant age (`splines::ns(age_months, df = 3)`) and infant-level repeated sampling (`(1 | codenum)`) are jointly controlled, no single hard microbiota cluster reaches FDR significance in the acute `1–28 d` post-treatment window alone (`abx_cluster_or_plot`), although directional shifts already emerge: Cluster 1 (*S. pneumoniae*) and Cluster 6 (*S. aureus*) trend downward post-amoxicillin (`OR = 0.82` and `0.26`), whereas Cluster 3 (*H. influenzae*, `OR = 1.55`) and Cluster 5 (*S. epidermidis*/mixed, `OR = 1.68`) trend upward, with none of these shifts mirrored in the pre-treatment negative control (`OR` centred near `1.0`).
+
 ### Joint repeated-measures analysis of microbiota clusters by infant age and antibiotic exposure (Maela/Thailand)
 
-Because nasopharyngeal colonisation undergoes rapid, non-linear ecological succession across the first two years of life (e.g. neonatal *S. aureus* Cluster 6 declining sharply after 3 months while *S. pneumoniae* Cluster 1 peaks at 6–12 months), older infants naturally accumulate more prior antibiotic courses, and **multiple longitudinal swabs come from the same infant (`codenum`)**, age and antibiotic exposure are strongly entangled. To separate developmental age effects from acute and cumulative antibiotic effects, we fit a matched hierarchy of nested repeated-measures binomial models (`glmmTMB` with infant random intercept `(1 | codenum)` via `fit_nested_binom()`, holding the model class — `GLMM` vs. `GLM*` fallback for neonatal Cluster 6 — fixed per cluster so likelihood-ratio tests are strictly valid):
+Because nasopharyngeal colonisation undergoes rapid, non-linear ecological succession across the first two years of life (e.g. neonatal *S. aureus* Cluster 6 declining sharply after 3 months while *S. pneumoniae* Cluster 1 peaks at 6–12 months), older infants naturally accumulate more prior antibiotic courses (`n_prior` rises with age) and have fewer future courses remaining (`n_future` falls with age), and **multiple longitudinal swabs come from the same infant (`codenum`)**, age and antibiotic exposure are strongly entangled. To separate developmental age effects from acute and cumulative antibiotic effects, we fit a matched hierarchy of nested repeated-measures binomial models (`glmmTMB` with infant random intercept `(1 | codenum)` via `fit_nested_binom()`, holding the model class — `GLMM` for Clusters 1–5 vs. `GLM*` fallback for neonatal Cluster 6 — fixed per cluster so likelihood-ratio tests are strictly valid):
 
-- **Baseline models**:
-  - `m_tx`: $\operatorname{logit}\,P(\text{Cluster}_{ij}=k) = \beta_0 + \beta_{\mathrm{post}}\,\text{post28}_{ij} + u_i$ (recent `1–28 d` exposure only)
-  - `m_age`: $\operatorname{logit}\,P(\text{Cluster}_{ij}=k) = \beta_0 + f_{\mathrm{ns}}(\text{age\_months}_{ij};\,\mathrm{df}=3) + u_i$ (non-linear age spline only)
-- **Joint additive model (`m_joint`)**: $\text{ns}(\text{age\_months}, \mathrm{df}=3) + \text{post28} + (1 \mid \text{codenum})$
-  - LRT(`m_tx` vs. `m_joint`) tests the **non-linear infant age effect** adjusted for recent treatment.
-  - LRT(`m_age` vs. `m_joint`) tests the **recent `1–28 d` treatment effect** adjusted for non-linear age.
-- **Age × treatment interaction (`m_int`)**: adds `age_months:post28` to `m_joint`; LRT(`m_joint` vs. `m_int`) tests whether the magnitude of the post-treatment shift changes with infant age.
-- **Cumulative exposure vs. negative control (`m_prior` and `m_future`)**: counts all strictly prior courses (`specdate > date_start`, `n_prior`) and strictly future courses (`specdate < date_start`, `n_future`) per swab and tests each against `m_age` via LRT (reported as odds ratio per course with BH FDR across clusters). Because `n_prior` increases with age while `n_future` decreases with age, conditioning simultaneously on the 3-df natural age spline and `(1 | codenum)` isolates cumulative antibiotic perturbation from both chronological age and unmeasured infant-level susceptibility.
-- **Age-stratified trajectory curves (`abx_age_cluster_plot`, Panel B)**: Population-level predicted probabilities across `0–24` months (`no recent amoxicillin` vs. `1–28 d post-amoxicillin`) are computed from `m_joint` on the link scale setting random effects to zero (`re.form = NA`, `codenum = NA`) and back-transformed with $\operatorname{logit}^{-1}(\hat{\eta} \pm 1.96\,\mathrm{SE})$.
+| Model | Linear predictor (plus `(1 \| codenum)` for GLMM) | Nested LRT comparison | Hypothesis tested |
+| :--- | :--- | :--- | :--- |
+| `m_tx` | `post28` | — | Recent `1–28 d` exposure alone |
+| `m_age` | `ns(age_months, df = 3)` | — | Non-linear developmental age trajectory alone |
+| `m_joint` | `ns(age_months, df = 3) + post28` | vs. `m_tx` / vs. `m_age` | **Age effect** adjusted for recent treatment / **Recent `1–28 d` effect** adjusted for non-linear age |
+| `m_int` | `ns(age_months, df = 3) + post28 + age_months:post28` | vs. `m_joint` | **Age × treatment interaction** (whether the post-treatment shift changes across infant age) |
+| `m_prior` | `ns(age_months, df = 3) + n_prior` | vs. `m_age` | **Cumulative prior dose–response** (OR per prior course adjusted for age & infant) |
+| `m_future` | `ns(age_months, df = 3) + n_future` | vs. `m_age` | **Negative-control dose–response** (OR per future course adjusted for age & infant) |
+
+- **Age-stratified trajectory curves (`abx_age_cluster_plot`, Panel B)**: Population-level predicted probabilities across `0–24` months (`no recent amoxicillin` vs. `1–28 d post-amoxicillin`) are computed from `m_joint` on the logit link scale with random effects set to zero (`re.form = NA`, `codenum = NA`) and back-transformed via $\operatorname{logit}^{-1}(\hat{\eta} \pm 1.96\,\mathrm{SE})$.
+- **Robustness check across all 6 clusters (`abx_glmm_robustness_tbl`)**: Because Laplace approximation in `glmmTMB` can inflate the random-effect variance on sparse, age-concentrated binary outcomes (causing neonatal Cluster 6 *S. aureus* to hit `RE SD > 5` and fall back to fixed-effects `GLM*`), we also fit a mixed-effects model to **all six clusters** using 10-point **adaptive Gauss–Hermite quadrature** (`lme4::glmer(..., family = binomial(), nAGQ = 10)`), which integrates the single random intercept accurately even for sparse clusters, and compare the resulting ORs, 95% CIs, LRT $p$-values, and random-intercept SDs directly against both the primary `glmmTMB`/`GLM*` specification and fixed-effects `glm()`.
 
 ``` {r Maela joint age and antibiotic cluster analysis}
 
@@ -10068,6 +10084,59 @@ knitr::kable(
     "Joint repeated-measures mixed-effects models (non-linear age spline df = 3 + (1 | codenum)) across the 6 Maela microbiota clusters (n = %d swabs across %d infants; median %.1f swabs/infant, range %d-%d; age-band x cluster Fisher p = %.2e).",
     nrow(abx_age_df), n_maela_infants, stats::median(swabs_per_infant$n), min(swabs_per_infant$n), max(swabs_per_infant$n), age_cluster_fisher_p
   )
+)
+
+# Robustness check: fit a mixed-effects model to ALL 6 clusters via 10-point adaptive
+# Gauss-Hermite quadrature (lme4::glmer, nAGQ = 10) vs. primary glmmTMB/GLM* and fixed-effects GLM
+extract_glmer_or <- function(m, term) {
+  est <- unname(lme4::fixef(m)[term])
+  se  <- sqrt(stats::vcov(m)[term, term])
+  c(or = exp(est), lo = exp(est - 1.96 * se), hi = exp(est + 1.96 * se))
+}
+
+abx_glmm_robustness_tbl <- purrr::map_dfr(levels(abx_age_df$Cluster), function(cl) {
+  dd <- abx_age_df %>% dplyr::mutate(y = as.integer(Cluster == cl))
+
+  # Primary specification row (Amoxicillin)
+  prim <- abx_age_joint_tbl %>% dplyr::filter(Antibiotic == "Amoxicillin", Cluster == cl)
+
+  # Forced all-cluster mixed-effects via adaptive Gauss-Hermite quadrature (nAGQ = 10)
+  m_age_agq   <- suppressWarnings(lme4::glmer(y ~ splines::ns(age_months, df = 3) + (1 | codenum), data = dd, family = stats::binomial(), nAGQ = 10))
+  m_post_agq  <- suppressWarnings(lme4::glmer(y ~ splines::ns(age_months, df = 3) + post_amox_28 + (1 | codenum), data = dd, family = stats::binomial(), nAGQ = 10))
+  m_prior_agq <- suppressWarnings(lme4::glmer(y ~ splines::ns(age_months, df = 3) + n_prior_amox + (1 | codenum), data = dd, family = stats::binomial(), nAGQ = 10))
+
+  r_post_agq  <- extract_glmer_or(m_post_agq,  "post_amox_28")
+  r_prior_agq <- extract_glmer_or(m_prior_agq, "n_prior_amox")
+  re_agq      <- as.numeric(attr(lme4::VarCorr(m_age_agq)$codenum, "stddev"))
+
+  # Fixed-effects GLM across all 6 clusters
+  m_age_glm   <- stats::glm(y ~ splines::ns(age_months, df = 3), data = dd, family = stats::binomial())
+  m_post_glm  <- stats::glm(y ~ splines::ns(age_months, df = 3) + post_amox_28, data = dd, family = stats::binomial())
+  m_prior_glm <- stats::glm(y ~ splines::ns(age_months, df = 3) + n_prior_amox, data = dd, family = stats::binomial())
+  r_post_glm  <- extract_term_or(list(fit = m_post_glm),  "post_amox_28")
+  r_prior_glm <- extract_term_or(list(fit = m_prior_glm), "n_prior_amox")
+
+  tibble::tibble(
+    Cluster             = abx_cluster_labels[[cl]],
+    Primary_Model       = dplyr::if_else(prim$Model_Type == "GLMM", sprintf("glmmTMB (RE=%.2f)", prim$Infant_RE_SD), "GLM* fallback"),
+    AGQ_RE_SD           = round(re_agq, 2),
+    Post28_Primary_OR   = sprintf("%.2f (p=%.3f)", prim$Post28_OR, prim$Post28_LRT_p),
+    Post28_AGQ_OR       = sprintf("%.2f (p=%.3f)", r_post_agq["or"], lrt_p(m_age_agq, m_post_agq)),
+    Post28_GLM_OR       = sprintf("%.2f (p=%.3f)", r_post_glm["or"], lrt_p(m_age_glm, m_post_glm)),
+    Prior_Primary_OR    = sprintf("%.2f (p=%.4f)", prim$Prior_OR, prim$Prior_LRT_p),
+    Prior_AGQ_OR        = sprintf("%.2f (p=%.4f)", r_prior_agq["or"], lrt_p(m_age_agq, m_prior_agq)),
+    Prior_GLM_OR        = sprintf("%.2f (p=%.4f)", r_prior_glm["or"], lrt_p(m_age_glm, m_prior_glm))
+  )
+})
+
+knitr::kable(
+  abx_glmm_robustness_tbl,
+  col.names = c(
+    "Cluster", "Primary model", "glmer AGQ RE SD",
+    "Recent 1-28d: Primary", "Recent 1-28d: glmer (nAGQ=10)", "Recent 1-28d: GLM",
+    "Prior/course: Primary", "Prior/course: glmer (nAGQ=10)", "Prior/course: GLM"
+  ),
+  caption = "Robustness check comparing primary glmmTMB/GLM* estimates against forced all-cluster mixed-effects models fitted with 10-point adaptive Gauss-Hermite quadrature (lme4::glmer, nAGQ = 10) and fixed-effects GLM across all 6 clusters (Amoxicillin exposures)."
 )
 
 ```
@@ -10281,24 +10350,23 @@ cum_or_plot_df <- dplyr::bind_rows(
 
 ```
 
+**Interpretation of joint age, antibiotic, and robustness models**: Infant developmental age is the dominant driver of hard microbiota cluster structure (`age_band × cluster` Fisher $p = 5.0 \times 10^{-5}$), with Cluster 6 (*S. aureus*, LRT FDR $= 1.4 \times 10^{-12}$) and Cluster 5 (*S. epidermidis*/mixed, FDR $= 0.008$) peaking in early infancy before declining rapidly, while Cluster 1 (*S. pneumoniae*, FDR $= 1.8 \times 10^{-9}$) rises to peak at `6–12` months. Accounting for substantial within-infant clustering (`RE SD = 0.45–1.47` across C1–C5) reveals a clear cumulative dose–response: **Cluster 5 (*S. epidermidis*/mixed commensal)** becomes significantly more probable with each prior **amoxicillin** course (**OR = 1.46/course, FDR = 0.0006**) and **any antibiotic** course (**OR = 1.33/course, FDR = 0.002**), whereas cumulative *future* antibiotic courses show no association (**OR = 1.08, FDR = 0.72**), ruling out confounding by infant frailty or prescribing propensity. None of the `age_months × recent exposure` interaction terms are significant, indicating that antibiotic effects act additively across infancy. Crucially, the all-cluster robustness table (`abx_glmm_robustness_tbl`) confirms that when mixed-effects models are fitted to **all 6 clusters** using 10-point adaptive Gauss–Hermite quadrature (`lme4::glmer(..., nAGQ = 10)`), neonatal Cluster 6 converges cleanly without Laplace variance blow-up (`RE SD = 1.58`) and yields nearly identical estimates to the `GLM*` fallback (`post_amox_28` OR `= 0.19` vs. `0.26`; `n_prior_amox` OR `= 0.89` vs. `0.88`), while Cluster 5 cumulative enrichment remains strongly significant across all three estimation methods (`glmmTMB` OR `= 1.46`, `glmer` AGQ OR `= 1.39`, `glm` OR `= 1.32`).
+
 ## Species-level CLR abundance mixed-effects models and within-infant paired amoxicillin transitions
 
-Hard cluster assignments discard continuous within-community compositional shifts and reduce statistical power when a species declines without surrendering cluster dominance. Conversely, modelling raw species relative abundances directly is biased by compositional closure (percentages summing to 100%). To overcome both limitations while controlling for repeated infant sampling (`(1 | codenum)`), we complement the cluster GLMMs with two higher-resolution analyses:
+Hard cluster assignments discard continuous within-community compositional shifts and reduce statistical power when a species declines without surrendering cluster dominance. Conversely, **why is the centred log-ratio (CLR) transformation required before fitting Gaussian linear mixed-effects models?** Metagenomic species abundances are compositional data constrained to a simplex ($\sum_{s=1}^S p_{ijs} = 1$): a real drop in one dominant species (e.g. *S. pneumoniae*) mechanically inflates the relative percentages of all remaining species, inducing spurious negative correlations, bounded `[0, 1]` response scales, and strongly right-skewed residuals that violate Gaussian LMM assumptions. Transforming read counts across all `S = 40` filtered bacterial species (`Mixed_bacteria_samples`) with a `0.5` pseudocount,
+$$\text{CLR}_{ijs} = \log(x_{ijs} + 0.5) - \frac{1}{S}\sum_{s'=1}^{S}\log(x_{ijs'} + 0.5),$$
+maps each species' abundance relative to the sample's geometric mean into unconstrained Euclidean real space ($\mathbb{R}^S$), removing the constant-sum constraint and yielding approximately symmetric continuous responses where a regression coefficient of $\beta = \pm 1$ CLR unit corresponds to an $e^1 \approx 2.72$-fold shift relative to the community geometric mean.
 
-1. **Centred log-ratio (CLR) linear mixed-effects models (`abx_clr_lmm_tbl`, `abx_clr_species_plot`)**:
-   - Across all `S = 40` filtered bacterial species in `Mixed_bacteria_samples`, abundances are transformed using a `0.5` pseudocount:
-     $$\text{CLR}_{ijs} = \log(x_{ijs} + 0.5) - \frac{1}{S}\sum_{s'=1}^{S}\log(x_{ijs'} + 0.5)$$
-   - For each of the five principal nasopharyngeal taxa (*S. pneumoniae*, *M. catarrhalis*, *H. influenzae*, *S. aureus*, and *S. epidermidis*), we fit maximum-likelihood Gaussian linear mixed-effects models (`glmmTMB`, identity link):
-     $$\text{CLR}_{ijs} = \beta_0 + f_{\mathrm{ns}}(\text{age\_months}_{ij};\,\mathrm{df}=3) + \beta_{\mathrm{exp}}\,X_{ij} + u_i + \varepsilon_{ij}, \quad u_i \sim \mathcal{N}(0, \sigma_u^2),\;\varepsilon_{ij} \sim \mathcal{N}(0, \sigma^2)$$
-   - Using ML estimation enables exact nested likelihood-ratio tests (`m_noage` vs. `m_age` for developmental age; `m_age` vs. `m_post`, `m_pre`, `m_prior`, and `m_future` for recent `1–28 d` and cumulative per-course shifts against their symmetric negative controls), with BH FDR applied across the five species. Population-level CLR age trajectories (`Panel A`) are generated with `re.form = NA`.
+Importantly, the CLR linear mixed-effects models below are fitted to **individual species-level abundances (not microbiota clusters)** — specifically the **five principal nasopharyngeal species** (*S. pneumoniae*, *M. catarrhalis*, *H. influenzae*, *S. aureus*, and *S. epidermidis*) together with the **two opportunistic Enterobacterales species** (*Escherichia coli* and *Klebsiella pneumoniae*, both present in the 40 filtered deep-sequencing species; `96.2%` and `87.8%` nonzero across Maela infant swabs, median `130` and `101` reads).
 
-2. **Within-infant paired amoxicillin transitions (`paired_clr_summary`, `paired_cluster_summary`)**:
+### **Within-infant paired amoxicillin transitions (`paired_clr_summary`, `paired_cluster_summary`)**:
    - As a design-based sensitivity analysis that eliminates all time-invariant infant and household confounding without relying on parametric random-effect assumptions, we identify every distinct amoxicillin course (`codenum`, `date_start`) that has both an immediately preceding swab within `[-45, -1]` days and a post-treatment swab within `[+1, +28]` days from the **same infant** (taking the single swab closest to `date_start` on each side).
    - Paired species shifts ($\Delta\text{CLR} = \text{CLR}_{\mathrm{post}} - \text{CLR}_{\mathrm{pre}}$) are tested via two-sided Wilcoxon signed-rank tests (and summarised with paired $t$-distribution 95% CIs), while paired binary cluster transitions (`0 -> 1` gained vs. `1 -> 0` lost) are evaluated with exact two-sided McNemar binomial tests on discordant pairs.
 
 ``` {r Maela species CLR mixed-effects and paired transitions}
 
-# 1. Compute CLR abundances from Mixed_bacteria_samples (pseudocount = 0.5)
+# 1. Compute species-level CLR abundances from Mixed_bacteria_samples (pseudocount = 0.5)
 mb_abund_mat <- as.matrix(Mixed_bacteria_samples %>% dplyr::select(-Country, -Description))
 mb_log_mat   <- log(mb_abund_mat + 0.5)
 mb_clr_mat   <- sweep(mb_log_mat, 1, rowMeans(mb_log_mat), "-")
@@ -10308,7 +10376,9 @@ clr_species_map <- c(
   clr_Mcat = "Moraxella catarrhalis",
   clr_Hinf = "Haemophilus influenzae",
   clr_Saur = "Staphylococcus aureus",
-  clr_Sepi = "Staphylococcus epidermidis"
+  clr_Sepi = "Staphylococcus epidermidis",
+  clr_Ecol = "Escherichia coli",
+  clr_Kpne = "Klebsiella pneumoniae"
 )
 
 clr_species_df <- as.data.frame(mb_clr_mat[, unname(clr_species_map), drop = FALSE]) %>%
@@ -10383,7 +10453,7 @@ knitr::kable(
       `Prior /course beta (FDR)`  = sprintf("%+.2f (%.3f)", Prior_beta,  Prior_FDR),
       `Future /course beta (FDR)` = sprintf("%+.2f (%.3f)", Future_beta, Future_FDR)
     ),
-  caption = "Linear mixed-effects models (CLR abundance ~ ns(age_months, 3) + exposure + (1 | codenum)) across the five major nasopharyngeal species in Maela (n = 810 swabs, 368 infants)."
+  caption = "Species-level linear mixed-effects models (CLR abundance ~ ns(age_months, 3) + exposure + (1 | codenum)) across the five principal nasopharyngeal species plus E. coli and K. pneumoniae in Maela (n = 810 swabs, 368 infants)."
 )
 
 # 3. Within-infant paired before [-45..-1 d] vs. after [+1..+28 d] amoxicillin episodes
@@ -10441,7 +10511,7 @@ knitr::kable(
       `Median Delta CLR` = sprintf("%+.2f", Median_Delta),
       `Wilcoxon p` = signif(Wilcoxon_p, 3)
     ),
-  caption = "Within-infant paired species CLR shifts immediately before (-45 to -1 d) vs. after (+1 to +28 d) an amoxicillin course in Maela."
+  caption = "Within-infant paired species-level CLR shifts immediately before (-45 to -1 d) vs. after (+1 to +28 d) an amoxicillin course in Maela."
 )
 
 # Within-infant paired microbiota cluster transitions before vs. after amoxicillin
@@ -10469,9 +10539,16 @@ knitr::kable(
 
 ```
 
-``` {r Plot species CLR mixed-effects and paired amoxicillin shifts, fig.width=12, fig.height=9.2}
+This provides no evidence for amoxicillin having an effect on bacterial carriage, but is limited by the sampling requiring both pre- and post-treatment deep-sequencing swabs within a narrow window (`n = 30` paired episodes across `28` infants, yielding wide confidence intervals).
 
-# Panel A: Population-level CLR age trajectories (0-24 mo) post-amoxicillin vs. no recent amoxicillin
+### **Species-level centred log-ratio (CLR) linear mixed-effects models (`abx_clr_lmm_tbl`, `abx_clr_species_plot`)**:
+   - Fitted to **individual species-level CLR abundances** (not clusters) for the five principal nasopharyngeal species (*S. pneumoniae*, *M. catarrhalis*, *H. influenzae*, *S. aureus*, and *S. epidermidis*) plus *Escherichia coli* and *Klebsiella pneumoniae* using maximum-likelihood Gaussian linear mixed-effects models (`glmmTMB`, identity link):
+     $$\text{CLR}_{ijs} = \beta_0 + f_{\mathrm{ns}}(\text{age\_months}_{ij};\,\mathrm{df}=3) + \beta_{\mathrm{exp}}\,X_{ij} + u_i + \varepsilon_{ij}, \quad u_i \sim \mathcal{N}(0, \sigma_u^2),\;\varepsilon_{ij} \sim \mathcal{N}(0, \sigma^2)$$
+   - Using ML estimation enables exact nested likelihood-ratio tests (`m_noage` vs. `m_age` for developmental age; `m_age` vs. `m_post`, `m_pre`, `m_prior`, and `m_future` for recent `1–28 d` and cumulative per-course shifts against their symmetric negative controls), with BH FDR applied across all seven species. Population-level CLR age trajectories (`Panel A`) are generated with `re.form = NA`.
+
+``` {r Plot species CLR mixed-effects and paired amoxicillin shifts, fig.width=12, fig.height=10.8}
+
+# Panel A: Population-level species CLR age trajectories (0-24 mo) post-amoxicillin vs. no recent amoxicillin
 clr_pred_df <- purrr::map_dfr(names(clr_species_map), function(sp_col) {
   dd <- abx_clr_df %>% dplyr::filter(!is.na(.data[[sp_col]]))
   fit <- glmmTMB::glmmTMB(
@@ -10499,25 +10576,25 @@ p_clr_age <- ggplot2::ggplot(
 ) +
   ggplot2::geom_ribbon(ggplot2::aes(ymin = clr_low, ymax = clr_high), alpha = 0.16, colour = NA) +
   ggplot2::geom_line(linewidth = 0.85) +
-  ggplot2::facet_wrap(~ Species, ncol = 5, scales = "free_y") +
+  ggplot2::facet_wrap(~ Species, ncol = 4, scales = "free_y") +
   ggplot2::scale_colour_manual(values = c("No recent amoxicillin" = "#386CB0", "1-28 d post-amoxicillin" = "#D95F02"), name = NULL) +
   ggplot2::scale_fill_manual(values   = c("No recent amoxicillin" = "#386CB0", "1-28 d post-amoxicillin" = "#D95F02"), name = NULL) +
   ggplot2::scale_linetype_manual(values = c("No recent amoxicillin" = "dashed", "1-28 d post-amoxicillin" = "solid"), name = NULL) +
   ggplot2::scale_x_continuous(breaks = seq(0, 24, by = 6)) +
   ggplot2::labs(
-    title = "A. Mixed-effects species CLR trajectories across infant age (post-amoxicillin vs. no recent amoxicillin)",
+    title = "A. Mixed-effects species-level CLR trajectories across infant age (post-amoxicillin vs. no recent amoxicillin)",
     x     = "Infant age (months)",
     y     = "Predicted CLR abundance"
   ) +
   ggplot2::theme_bw(base_size = 9) +
   ggplot2::theme(
     strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
-    strip.text       = ggplot2::element_text(face = "bold.italic", size = 8.2),
+    strip.text       = ggplot2::element_text(face = "bold.italic", size = 8.4),
     legend.position  = "bottom",
     panel.grid.minor = ggplot2::element_blank()
   )
 
-# Panel B: Mixed-effects CLR effect sizes (Recent 1-28d After vs. Before, and Cumulative Prior vs. Future)
+# Panel B: Mixed-effects species CLR effect sizes (Recent 1-28d After vs. Before, and Cumulative Prior vs. Future)
 clr_forest_df <- dplyr::bind_rows(
   abx_clr_lmm_tbl %>%
     dplyr::transmute(Antibiotic, Species, Metric = "Recent 1-28 d", Direction = "After / prior exposure",
@@ -10561,8 +10638,8 @@ p_clr_forest <- ggplot2::ggplot(
     name   = NULL
   ) +
   ggplot2::labs(
-    title    = "B. Mixed-effects species CLR shifts adjusted for non-linear age and infant (1 | codenum)",
-    subtitle = "S. pneumoniae declines (-1.15 CLR, p=0.0012) and S. epidermidis rises (+0.71 CLR, p=0.030) 1-28 d post-amoxicillin; H. influenzae is spared (+0.04, p=0.94)",
+    title    = "B. Mixed-effects species-level CLR shifts adjusted for non-linear age and infant (1 | codenum)",
+    subtitle = "S. pneumoniae drops (-1.15 CLR, p=0.0012) and S. epidermidis rises (+0.71 CLR, p=0.030) post-amoxicillin;\nH. influenzae (+0.04), E. coli (+0.26), and K. pneumoniae (+0.09) show no significant post-amoxicillin shift",
     x        = "Mixed-effects beta (CLR units, 95% CI)",
     y        = NULL
   ) +
@@ -10579,10 +10656,17 @@ p_clr_forest <- ggplot2::ggplot(
   p_clr_age,
   p_clr_forest,
   ncol = 1,
-  rel_heights = c(0.88, 1.15)
+  rel_heights = c(1.12, 1.15)
 ))
 
 ```
+
+**Interpretation of species-level CLR models**: Modelling continuous species-level CLR abundances across all `n = 810` swabs (`368` infants) substantially increases statistical power relative to hard cluster labels and reveals clear, biologically coherent selectivity following amoxicillin exposure:
+- ***S. pneumoniae*** experiences an acute post-amoxicillin depletion (`1–28 d` $\beta = -1.15$ CLR, LRT $p = 0.0012$, FDR $= 0.009$, corresponding to an $\sim 3.2$-fold decline relative to the community geometric mean) and a cumulative decline ($\beta = -0.25$/course, $p = 0.0034$), with completely flat pre-amoxicillin ($\beta = +0.06$) and future negative controls.
+- ***S. epidermidis*** reciprocally increases both `1–28 d` post-amoxicillin ($\beta = +0.71$ CLR, $p = 0.030$) and per cumulative prior course ($\beta = +0.17$/course, $p = 0.025$), directly mirroring the Cluster 5 cumulative enrichment.
+- ***M. catarrhalis*** shows a borderline acute dip (`1–28 d` $\beta = -0.72, p = 0.056$) and a significant cumulative decline with prior amoxicillin ($\beta = -0.26$/course, $p = 0.0052$; future control $p = 0.52$).
+- ***H. influenzae*** is **completely spared** post-amoxicillin (`1–28 d` $\beta = +0.04, p = 0.94$; cumulative prior $\beta = -0.04, p = 0.72$), with its post-amoxicillin trajectory directly overlapping the unexposed baseline across `0–24` months.
+- ***Escherichia coli*** and ***Klebsiella pneumoniae*** are detected at low median abundance (`130` and `101` reads vs. `>1,000,000` for *S. pneumoniae* and *M. catarrhalis*, though occasionally reaching `>2M–7.8M` reads in individual swabs) and show **no statistically significant acute or cumulative expansion** following amoxicillin or any antibiotic (*E. coli* `1–28 d` amoxicillin $\beta = +0.26, p = 0.27$, cumulative prior $\beta = -0.04, p = 0.48$; *K. pneumoniae* `1–28 d` amoxicillin $\beta = +0.09, p = 0.72$, cumulative prior $\beta = -0.01, p = 0.90$), nor strong infant age trends ($p = 0.066$ and $p = 0.21$).
 
 ### Beta-lactamase (`blaTEM` / `blaROB` / `blaBRO`) carriage before vs. after amoxicillin in Maela infants
 
@@ -10590,6 +10674,7 @@ To test directly whether β-lactamase carriage provides a mechanistic explanatio
 
 - **Specimen linkage and gene calls**: Maela specimen identifiers (`[0-9]{2}[A-Z][0-9]{4,5}`) are extracted from `Isolate` or, where needed (e.g. `HINTVAC` *H. influenzae* isolates), from `sample_df$sample_supplier_name`, restricting to infant swabs with valid `age_days >= 0` and `codenum`. Presence indicators (`has_blaTEM`, `has_blaROB`, `has_blaTEMROB`, and `has_blaBRO`) test explicitly for `"Present"` calls across the corresponding resistance columns (`bla_overview_tbl`). Because chromosomal *M. catarrhalis* `blaBRO` is near-fixed (~99% carriage), selection modelling focuses on polymorphic *H. influenzae* `blaTEM` and combined `blaTEM`/`blaROB-1`.
 - **Mixed-effects β-lactamase selection models (`hflu_bla_glmm_tbl`, `abx_bla_carriage_plot`)**: Using the same repeated-measures binomial GLMM framework (`glmmTMB` with `splines::ns(age_months, df = 3) + (1 | codenum)`), we evaluate acute post-treatment windows (`1–14 d` and `1–28 d`) and cumulative prior courses against their symmetric pre-treatment (`1–14 d`, `1–28 d`) and cumulative-future negative controls via nested LRTs against the age-only random-intercept baseline (`m_base`).
+- **How the age splines are shared across `blaTEM` / `blaROB-1` models (`abx_bla_spline_plot`)**: Because every model (`m_base` and all 12 exposure models `m_v`) constructs `splines::ns(age_months, df = 3)` on the **identical `hflu_bla_df` dataset**, the natural cubic spline basis functions share **identical boundary knots** (`min`/`max` of `age_months`) and **identical interior knots** (the 33.3rd and 66.7th percentiles of `age_months`) across all models. Rather than freezing spline weights from `m_base`, the three spline coefficients are **freely re-estimated jointly** with each exposure term so age confounding is adjusted optimally in every model; `abx_bla_spline_plot` overlays the resulting population-level (`re.form = NA`, `exposure = 0`) age curves across models to confirm that the estimated developmental trajectory is consistent and not distorted by collinearity with antibiotic exposure.
 - **Within-infant paired β-lactamase transitions (`hflu_paired_summary`)**: For every amoxicillin course with a paired pre-treatment (`[-45, -1]` d) and post-treatment (`[+1, +28]` d) *H. influenzae* isolate from the same infant, discordant gains (`0 -> 1`) vs. losses (`1 -> 0`) are tested with exact McNemar binomial tests.
 
 ``` {r Maela blaTEM and blaBRO carriage before vs after amoxicillin}
@@ -10823,4 +10908,305 @@ bla_plot_df <- hflu_bla_glmm_tbl %>%
   ))
 
 ```
+
+``` {r Plot H. influenzae blaTEM age-spline consistency across models, fig.width=10.5, fig.height=4.8}
+
+# Inspect shared spline knots and overlay population-level age-spline curves (re.form = NA,
+# exposure = 0) across m_base and key exposure models to verify consistency across models
+bla_ns_basis <- splines::ns(hflu_bla_df$age_months, df = 3)
+bla_interior_knots <- as.numeric(attr(bla_ns_basis, "knots"))
+bla_age_grid <- seq(min(hflu_bla_df$age_months), max(hflu_bla_df$age_months), length.out = 100L)
+
+spline_check_terms <- c(
+  "Age only (m_base)"                  = NA_character_,
+  "+ 1-14 d post-amoxicillin"          = "post_amox_14",
+  "+ 1-14 d pre-amoxicillin (ctrl)"    = "pre_amox_14",
+  "+ 1-28 d post-amoxicillin"          = "post_amox_28",
+  "+ Cumulative prior amoxicillin"     = "n_prior_amox",
+  "+ Cumulative future amox (ctrl)"    = "n_future_amox"
+)
+
+bla_spline_df <- purrr::map_dfr(
+  c("blaTEM" = "has_blaTEM", "blaTEM or blaROB-1" = "has_blaTEMROB"),
+  function(ycol) {
+    dd <- hflu_bla_df %>% dplyr::mutate(y = .data[[ycol]])
+    purrr::imap_dfr(spline_check_terms, function(term, lbl) {
+      if (is.na(term)) {
+        m <- glmmTMB::glmmTMB(y ~ splines::ns(age_months, df = 3) + (1 | codenum), data = dd, family = stats::binomial())
+        nd <- tibble::tibble(age_months = bla_age_grid, codenum = NA)
+      } else {
+        m <- glmmTMB::glmmTMB(
+          stats::as.formula(paste("y ~ splines::ns(age_months, df = 3) +", term, "+ (1 | codenum)")),
+          data = dd, family = stats::binomial()
+        )
+        nd <- tibble::tibble(age_months = bla_age_grid, codenum = NA)
+        nd[[term]] <- 0
+      }
+      pr <- stats::predict(m, newdata = nd, type = "link", se.fit = TRUE, re.form = NA)
+      tibble::tibble(
+        Model      = factor(lbl, levels = names(spline_check_terms)),
+        age_months = bla_age_grid,
+        prob       = stats::plogis(pr$fit),
+        prob_low   = stats::plogis(pr$fit - 1.96 * pr$se.fit),
+        prob_high  = stats::plogis(pr$fit + 1.96 * pr$se.fit)
+      )
+    })
+  },
+  .id = "Gene_Group"
+) %>%
+  dplyr::mutate(Gene_Group = factor(Gene_Group, levels = c("blaTEM", "blaTEM or blaROB-1")))
+
+(abx_bla_spline_plot <- ggplot2::ggplot(
+  bla_spline_df,
+  ggplot2::aes(x = age_months, y = prob, colour = Model, linetype = Model)
+) +
+  ggplot2::geom_ribbon(
+    data = bla_spline_df %>% dplyr::filter(Model == "Age only (m_base)"),
+    ggplot2::aes(ymin = prob_low, ymax = prob_high),
+    fill = "grey70", alpha = 0.28, colour = NA, show.legend = FALSE
+  ) +
+  ggplot2::geom_vline(xintercept = bla_interior_knots, linetype = "dotted", colour = "grey50", linewidth = 0.5) +
+  ggplot2::geom_line(linewidth = 0.85) +
+  ggplot2::facet_wrap(~ Gene_Group, ncol = 2) +
+  ggplot2::scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
+  ggplot2::scale_x_continuous(breaks = seq(0, 24, by = 6)) +
+  ggplot2::scale_colour_manual(
+    values = c(
+      "Age only (m_base)"               = "black",
+      "+ 1-14 d post-amoxicillin"       = "#D95F02",
+      "+ 1-14 d pre-amoxicillin (ctrl)" = "#386CB0",
+      "+ 1-28 d post-amoxicillin"       = "#E7298A",
+      "+ Cumulative prior amoxicillin"  = "#66A61E",
+      "+ Cumulative future amox (ctrl)" = "#7570B3"
+    ),
+    name = "Model specification"
+  ) +
+  ggplot2::scale_linetype_manual(
+    values = c(
+      "Age only (m_base)"               = "solid",
+      "+ 1-14 d post-amoxicillin"       = "dashed",
+      "+ 1-14 d pre-amoxicillin (ctrl)" = "dotdash",
+      "+ 1-28 d post-amoxicillin"       = "longdash",
+      "+ Cumulative prior amoxicillin"  = "twodash",
+      "+ Cumulative future amox (ctrl)" = "dotted"
+    ),
+    name = "Model specification"
+  ) +
+  ggplot2::labs(
+    title    = "Consistency of H. influenzae beta-lactamase age splines across exposure models",
+    subtitle = sprintf(
+      "Population-level predicted probability (re.form = NA, exposure = 0); shared interior knots at %.1f and %.1f mo (vertical dotted lines); grey ribbon = 95%% CI of m_base",
+      bla_interior_knots[1], bla_interior_knots[2]
+    ),
+    x        = "Infant age (months)",
+    y        = "Predicted carriage probability"
+  ) +
+  ggplot2::theme_bw(base_size = 9.5) +
+  ggplot2::theme(
+    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.text       = ggplot2::element_text(face = "bold", size = 9.5),
+    legend.position  = "bottom",
+    panel.grid.minor = ggplot2::element_blank()
+  ) +
+  ggplot2::guides(colour = ggplot2::guide_legend(nrow = 2), linetype = ggplot2::guide_legend(nrow = 2)))
+
+```
+
+**Interpretation of β-lactamase carriage and spline consistency**: Chromosomal *M. catarrhalis* `blaBRO` is essentially fixed (`99.0%`, `102/103` infant swabs), leaving no standing within-species polymorphism to select on, whereas *H. influenzae* carries `blaTEM` in `14.3%` (`484/3,375`) and `blaROB-1` in `1.6%` (`55/3,375`) of Maela infant swabs (`15.9%` combined). Across all windows in `abx_bla_carriage_plot`, post-exposure odds ratios sit consistently above `1.0` — peaking at `1–14 d` post-amoxicillin (**OR = 1.50**, 95% CI `0.93–2.41`) and cumulative prior any antibiotic (**OR = 1.08/course**, $p = 0.051$) — while symmetric pre-treatment and future negative controls sit below `1.0` (`OR = 0.75` at `1–14 d` pre-amoxicillin; `OR = 0.93` per cumulative future course), yielding an approximately 2-fold relative step immediately across an amoxicillin episode (`1.50 / 0.75`) and a consistent directional gain in within-infant paired episodes (`15.8% -> 18.7%` across `209` paired courses, `27` gained vs. `21` lost). As shown in `abx_bla_spline_plot`, the fitted age splines are tightly consistent across `m_base` and all acute exposure models (all remaining well inside the 95% CI of `m_base`), with only a modest, expected baseline shift in the cumulative `n_prior_amox` / `n_future_amox` models because `exposure = 0` corresponds to infants with zero prior (younger/lower-risk) or zero future (older) courses.
+
+### Cumulative antibiotic treatment episodes per individual across studied Maela cohorts
+
+To contextualise exposure intensity and verify why joint age-spline adjustment is essential, we summarise and plot the total number of antibiotic and amoxicillin courses recorded per infant across the studied Maela cohorts (`Deep sequencing`, `H. influenzae` single-colony, `M. catarrhalis` single-colony, and all Maela infants with swab records), together with the accumulation of prior courses across `0–24` months of infant age.
+
+``` {r Plot cumulative treatment episodes per individual in Maela cohorts, fig.width=11.5, fig.height=8.2}
+
+tx_per_infant <- treatment_df %>%
+  dplyr::group_by(codenum) %>%
+  dplyr::summarise(
+    `Any antibiotic` = dplyr::n(),
+    Amoxicillin      = sum(is_amox),
+    .groups          = "drop"
+  ) %>%
+  dplyr::mutate(codenum = as.character(codenum))
+
+cohort_id_list <- list(
+  "Deep sequencing"          = unique(as.character(abx_age_df$codenum)),
+  "H. influenzae isolates"   = unique(as.character(hflu_bla_df$codenum)),
+  "M. catarrhalis isolates"  = unique(as.character(mcat_bla_df$codenum)),
+  "All Maela infant swabs"   = unique(as.character(infant_swabs_df$codenum[infant_swabs_df$category == "Infant" & !is.na(infant_swabs_df$codenum)]))
+)
+
+cohort_tx_df <- purrr::imap_dfr(cohort_id_list, function(ids, cname) {
+  tibble::tibble(Cohort = cname, codenum = ids) %>%
+    dplyr::left_join(tx_per_infant, by = "codenum") %>%
+    dplyr::mutate(
+      `Any antibiotic` = tidyr::replace_na(`Any antibiotic`, 0L),
+      Amoxicillin      = tidyr::replace_na(Amoxicillin, 0L)
+    )
+}) %>%
+  tidyr::pivot_longer(
+    cols      = c(`Any antibiotic`, Amoxicillin),
+    names_to  = "Antibiotic",
+    values_to = "Total_Courses"
+  ) %>%
+  dplyr::mutate(
+    Cohort     = factor(Cohort, levels = names(cohort_id_list)),
+    Antibiotic = factor(Antibiotic, levels = c("Any antibiotic", "Amoxicillin"))
+  )
+
+cohort_tx_summary_tbl <- cohort_tx_df %>%
+  dplyr::group_by(Cohort, Antibiotic) %>%
+  dplyr::summarise(
+    N_Infants     = dplyr::n(),
+    Pct_Ge1       = sprintf("%.1f%%", 100 * mean(Total_Courses >= 1L)),
+    Median_IQR    = sprintf("%.1f (%.0f-%.0f)", stats::median(Total_Courses), stats::quantile(Total_Courses, 0.25), stats::quantile(Total_Courses, 0.75)),
+    Mean_SD       = sprintf("%.2f (%.2f)", mean(Total_Courses), stats::sd(Total_Courses)),
+    Max_Courses   = max(Total_Courses),
+    .groups       = "drop"
+  )
+
+knitr::kable(
+  cohort_tx_summary_tbl,
+  col.names = c("Maela cohort", "Antibiotic", "Infants (N)", ">=1 course", "Median (IQR)", "Mean (SD)", "Max"),
+  caption = "Total cumulative antibiotic and amoxicillin treatment episodes per infant across the studied Maela cohorts."
+)
+
+cohort_medians <- cohort_tx_df %>%
+  dplyr::group_by(Cohort, Antibiotic) %>%
+  dplyr::summarise(
+    med = stats::median(Total_Courses),
+    n   = dplyr::n(),
+    lbl = sprintf("n=%d; med=%.0f", n, med),
+    .groups = "drop"
+  )
+
+p_tx_dist <- ggplot2::ggplot(cohort_tx_df, ggplot2::aes(x = Total_Courses, y = ggplot2::after_stat(density), fill = Antibiotic)) +
+  ggplot2::geom_histogram(binwidth = 1, boundary = -0.5, colour = "white", linewidth = 0.25, alpha = 0.85) +
+  ggplot2::geom_vline(
+    data = cohort_medians,
+    ggplot2::aes(xintercept = med),
+    linetype = "dashed", colour = "grey15", linewidth = 0.55
+  ) +
+  ggplot2::geom_text(
+    data = cohort_medians,
+    ggplot2::aes(x = Inf, y = Inf, label = lbl),
+    hjust = 1.08, vjust = 1.45, size = 2.75, fontface = "italic", colour = "grey20",
+    inherit.aes = FALSE
+  ) +
+  ggplot2::facet_grid(Antibiotic ~ Cohort) +
+  ggplot2::scale_fill_manual(values = c("Any antibiotic" = "#386CB0", "Amoxicillin" = "#D95F02"), guide = "none") +
+  ggplot2::scale_x_continuous(breaks = seq(0, 16, by = 4)) +
+  ggplot2::scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
+  ggplot2::labs(
+    title = "A. Total cumulative treatment episodes per infant across studied Maela cohorts",
+    x     = "Total recorded treatment courses per infant",
+    y     = "Proportion of infants"
+  ) +
+  ggplot2::theme_bw(base_size = 9.2) +
+  ggplot2::theme(
+    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.text       = ggplot2::element_text(face = "bold", size = 8.6),
+    panel.grid.minor = ggplot2::element_blank()
+  )
+
+# Panel B: Accumulation of cumulative prior courses across infant age (0-24 mo) in sequenced cohorts
+age_cum_df <- dplyr::bind_rows(
+  abx_age_df %>% dplyr::transmute(Cohort = "Deep sequencing",        age_months, `Any antibiotic` = n_prior_any_abx, Amoxicillin = n_prior_amox),
+  hflu_bla_df %>% dplyr::transmute(Cohort = "H. influenzae isolates", age_months, `Any antibiotic` = n_prior_any_abx, Amoxicillin = n_prior_amox),
+  mcat_bla_df %>% dplyr::transmute(Cohort = "M. catarrhalis isolates", age_months, `Any antibiotic` = n_prior_any_abx, Amoxicillin = n_prior_amox)
+) %>%
+  tidyr::pivot_longer(
+    cols      = c(`Any antibiotic`, Amoxicillin),
+    names_to  = "Antibiotic",
+    values_to = "Prior_Courses"
+  ) %>%
+  dplyr::mutate(
+    Cohort     = factor(Cohort, levels = c("Deep sequencing", "H. influenzae isolates", "M. catarrhalis isolates")),
+    Antibiotic = factor(Antibiotic, levels = c("Any antibiotic", "Amoxicillin"))
+  )
+
+p_tx_age <- ggplot2::ggplot(age_cum_df, ggplot2::aes(x = age_months, y = Prior_Courses, colour = Antibiotic, fill = Antibiotic)) +
+  ggplot2::geom_point(alpha = 0.08, size = 0.7, position = ggplot2::position_jitter(width = 0, height = 0.15)) +
+  ggplot2::geom_smooth(method = "gam", formula = y ~ s(x, bs = "cs", k = 5), linewidth = 0.9, alpha = 0.22) +
+  ggplot2::facet_wrap(~ Cohort, ncol = 3) +
+  ggplot2::scale_colour_manual(values = c("Any antibiotic" = "#386CB0", "Amoxicillin" = "#D95F02"), name = NULL) +
+  ggplot2::scale_fill_manual(values   = c("Any antibiotic" = "#386CB0", "Amoxicillin" = "#D95F02"), name = NULL) +
+  ggplot2::scale_x_continuous(breaks = seq(0, 24, by = 6)) +
+  ggplot2::coord_cartesian(ylim = c(0, 10)) +
+  ggplot2::labs(
+    title = "B. Cumulative prior treatment courses accumulated by infant age across sequenced cohorts",
+    x     = "Infant age at swab collection (months)",
+    y     = "Cumulative prior courses"
+  ) +
+  ggplot2::theme_bw(base_size = 9.2) +
+  ggplot2::theme(
+    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.text       = ggplot2::element_text(face = "bold", size = 8.8),
+    legend.position  = "bottom",
+    panel.grid.minor = ggplot2::element_blank()
+  )
+
+(abx_cohort_episodes_plot <- cowplot::plot_grid(
+  p_tx_dist,
+  p_tx_age,
+  ncol = 1,
+  rel_heights = c(1.15, 0.95)
+))
+
+```
+
+**Interpretation of cohort antibiotic exposure**: Antibiotic exposure in Maela infants is remarkably high and dominated by amoxicillin (`75–85%` of all courses): infants in the deep-sequencing cohort (`n = 368`) received a median of `4` antibiotic courses (`3` amoxicillin; `98.9%` exposed at least once, up to `16` courses), and infants in the *H. influenzae* (`n = 554`, median `3` courses) and *M. catarrhalis* (`n = 99`, median `4` courses) isolate cohorts show similarly intense exposure. Panel B demonstrates a steep, nearly linear accumulation of prior courses across `0–24` months (rising from `~0` courses at birth to `~3–4` prior courses by 24 months), illustrating visually why conditioning on a non-linear age spline is indispensable to avoid attributing normal developmental succession to cumulative antibiotic exposure.
+
+### Model diagnostics (`performance::check_model`) for `glmmTMB` fits
+
+To verify that the mixed-effects models meet their distributional, collinearity, leverage, and random-effect assumptions, we run `performance::check_model()` on representative `glmmTMB` models from each of the three modelling families: (1) the Cluster 5 cumulative-amoxicillin binomial GLMM, (2) the *S. pneumoniae* post-amoxicillin Gaussian CLR LMM, and (3) the *H. influenzae* `blaTEM` `1–14 d` post-amoxicillin binomial GLMM.
+
+``` {r Model diagnostics for Maela glmmTMB fits, fig.width=11.5, fig.height=10.2}
+
+diag_theme <- ggplot2::theme(
+  axis.title.y  = ggplot2::element_text(size = 7.4),
+  axis.title.x  = ggplot2::element_text(size = 8.0),
+  plot.title    = ggplot2::element_text(size = 9.5, face = "bold"),
+  plot.subtitle = ggplot2::element_text(size = 8.0, margin = ggplot2::margin(b = 6))
+)
+
+# 1. Binomial cluster GLMM (use explicit 0/1 response column for accurate PP-check)
+diag_c5_df <- abx_age_df %>% dplyr::mutate(in_cluster5 = as.integer(Cluster == "5"))
+m_diag_c5  <- glmmTMB::glmmTMB(in_cluster5 ~ splines::ns(age_months, df = 3) + n_prior_amox + (1 | codenum), data = diag_c5_df, family = stats::binomial())
+cm_diag_c5 <- suppressWarnings(suppressMessages(
+  performance::check_model(m_diag_c5, check = c("pp_check", "binned_residuals", "outliers", "vif", "reqq"))
+))
+(abx_diag_cluster_plot <- suppressWarnings(suppressMessages(plot(cm_diag_c5))) +
+  patchwork::plot_annotation(title = "Diagnostics: Cluster 5 (S. epidermidis / mixed) binomial GLMM ~ ns(age, 3) + n_prior_amox + (1 | codenum)") &
+  diag_theme)
+
+# 2. Gaussian species-level CLR LMM
+m_diag_spn  <- glmmTMB::glmmTMB(clr_Spn ~ splines::ns(age_months, df = 3) + post_amox_28 + (1 | codenum), data = abx_clr_df)
+cm_diag_spn <- suppressWarnings(suppressMessages(
+  performance::check_model(m_diag_spn, check = c("pp_check", "linearity", "homogeneity", "outliers", "vif", "qq", "reqq"))
+))
+(abx_diag_clr_plot <- suppressWarnings(suppressMessages(plot(cm_diag_spn))) +
+  patchwork::plot_annotation(title = "Diagnostics: S. pneumoniae species CLR Gaussian LMM ~ ns(age, 3) + post_amox_28 + (1 | codenum)") &
+  diag_theme)
+
+# 3. Binomial H. influenzae blaTEM GLMM
+m_diag_bla  <- glmmTMB::glmmTMB(has_blaTEM ~ splines::ns(age_months, df = 3) + post_amox_14 + (1 | codenum), data = hflu_bla_df, family = stats::binomial())
+cm_diag_bla <- suppressWarnings(suppressMessages(
+  performance::check_model(m_diag_bla, check = c("pp_check", "binned_residuals", "outliers", "vif", "reqq"))
+))
+(abx_diag_bla_plot <- suppressWarnings(suppressMessages(plot(cm_diag_bla))) +
+  patchwork::plot_annotation(title = "Diagnostics: H. influenzae blaTEM binomial GLMM ~ ns(age, 3) + post_amox_14 + (1 | codenum)") &
+  diag_theme)
+
+```
+
+### Methodological assumptions and overall interpretation
+
+- **Model diagnostic assessment (`performance::check_model`)**: Across all three `glmmTMB` families, collinearity is low (`VIF < 2.2` even between `n_prior_amox` and the 3-df age spline, and `VIF ~ 1.0` for acute post-amoxicillin indicators), posterior predictive checks closely reproduce observed binary counts (Clusters and `blaTEM`) and the continuous CLR density (*S. pneumoniae*, with minor left-tail mass reflecting the small subset of low-abundance swabs), observations remain well inside Cook's distance contours, and infant random intercepts (`codenum`) follow the Gaussian QQ line closely. In the mixed-effects logistic models (`Cluster 5` and `blaTEM`), the slight positive tilt across conditional binned-residual bins is the expected signature of empirical Bayes shrinkage of infant random intercepts $u_i$ toward zero rather than misspecification of the fixed effects.
+- **Statistical assumptions and scope**:
+  - Fitting six one-vs-rest binomial GLMMs allows cluster-specific infant random-effect variances $\sigma_u^2$ and transparent robustness checking via 10-point adaptive Gauss–Hermite quadrature (`lme4::glmer`, `nAGQ = 10`), though the six predicted curves in `abx_age_cluster_plot` Panel B are not constrained to sum strictly to `100%`.
+  - Reported mixed-effects odds ratios ($\exp(\hat{\beta})$) are subject-specific (conditional on infant $u_i$), whereas population-level trajectory curves (`re.form = NA`) represent a typical infant ($u_i = 0$).
+  - Interaction tests (`m_int`) parameterise a linear modulation `age_months:post28` rather than interacting recent exposure with all three spline basis terms, preserving statistical power given `~97` recent post-amoxicillin deep-sequencing swabs.
+  - In the single-colony *H. influenzae* `blaTEM` cohort (`n = 3,375`), the modest `<1` pre-treatment/future negative-control ORs (`0.75–0.93`) alongside `>1` post-treatment/prior ORs (`1.08–1.50`) likely reflect both genuine short-term post-amoxicillin selection (`1–14 d` step) and secular/calendar-time trends in `blaTEM` prevalence over the 2007–2010 Maela sampling period.
+- **Cohesive biological synthesis**: Taken together, the Maela longitudinal models show that **chronological infant maturation** is the primary force structuring nasopharyngeal community states over the first two years of life (neonatal *S. aureus* and *S. epidermidis* transitioning into *S. pneumoniae*- and *M. catarrhalis*-dominated communities by `6–12` months), but **amoxicillin exerts a selective, species-specific ecological perturbation** superimposed on this succession. Each amoxicillin course transiently depletes penicillin-susceptible/intermediately resistant ***S. pneumoniae*** (`-1.15` CLR within `1–28 d`, and cumulative decline per course) and gradually erodes ***M. catarrhalis*** over repeated courses, opening niche space for commensal ***S. epidermidis*** (`+0.71` CLR acutely; Cluster 5 OR `= 1.46/course`), while leaving ***H. influenzae*** spared (`+0.04` CLR) — consistent with `blaTEM` β-lactamase carriage (`14.3%`) conferring a selective advantage across amoxicillin courses — and without driving measurable nasopharyngeal expansion of opportunistic Enterobacterales (*E. coli* or *K. pneumoniae*).
 
