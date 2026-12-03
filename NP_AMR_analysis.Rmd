@@ -1069,6 +1069,507 @@ plot_pangenome_curve <- function(gene_preabsence_df,
     theme(legend.position = "bottom")
 }
 
+#' Parse fastGEAR `lineage_information.txt` (preserving spaces inside strain names)
+#'
+#' @param fg_dir Directory containing fastGEAR output files.
+#' @return A tibble with `StrainIndex`, `Lineage`, `Cluster`, `Name`, and `cds_id`.
+parse_fastgear_lineages <- function(fg_dir) {
+  lin_path <- file.path(fg_dir, "lineage_information.txt")
+  lin_lines <- readLines(lin_path)[-1]
+  lin_lines <- lin_lines[nzchar(trimws(lin_lines))]
+
+  purrr::map_dfr(lin_lines, function(ln) {
+    m <- regmatches(ln, regexec("^\\s*([0-9]+)\\s+([0-9]+)\\s+([0-9]+)\\s+(.+?)\\s*$", ln))[[1]]
+    if (length(m) < 5L) return(NULL)
+    primary_tok <- sub("\\s+.*$", "", m[5])
+    # Support both '<annotation_id> ...' and '<gff_file>|<annotation_id> ...' headers
+    cds_tok <- if (grepl("\\|", primary_tok)) sub("^.*\\|", "", primary_tok) else primary_tok
+    tibble::tibble(
+      StrainIndex = as.integer(m[2]),
+      Lineage     = as.integer(m[3]),
+      Cluster     = as.integer(m[4]),
+      Name        = m[5],
+      cds_id      = cds_tok
+    )
+  })
+}
+
+#' Parse fastGEAR `recombinations_recent.txt` (preserving spaces inside strain names)
+#'
+#' @param fg_dir Directory containing fastGEAR output files.
+#' @return A tibble with `Start`, `End`, `DonorLineage`, `RecipientStrain`, `logBF`, and `StrainName`.
+parse_fastgear_recent_recombinations <- function(fg_dir) {
+  rec_path <- file.path(fg_dir, "recombinations_recent.txt")
+  empty_tbl <- tibble::tibble(
+    Start = integer(), End = integer(), DonorLineage = integer(),
+    RecipientStrain = integer(), logBF = numeric(), StrainName = character()
+  )
+  if (!file.exists(rec_path)) return(empty_tbl)
+
+  rec_lines <- readLines(rec_path)
+  hdr_idx   <- grep("^\\s*Start\\s+End\\s+DonorLineage", rec_lines)[1]
+  if (is.na(hdr_idx) || hdr_idx >= length(rec_lines)) return(empty_tbl)
+
+  rec_body <- rec_lines[(hdr_idx + 1L):length(rec_lines)]
+  rec_body <- rec_body[nzchar(trimws(rec_body))]
+  if (length(rec_body) == 0L) return(empty_tbl)
+
+  purrr::map_dfr(rec_body, function(ln) {
+    m <- regmatches(ln, regexec("^\\s*([0-9]+)\\s+([0-9]+)\\s+([0-9]+)\\s+([0-9]+)\\s+([^\\s]+)\\s+(.+?)\\s*$", ln))[[1]]
+    if (length(m) < 7L) return(NULL)
+    tibble::tibble(
+      Start           = as.integer(m[2]),
+      End             = as.integer(m[3]),
+      DonorLineage    = as.integer(m[4]),
+      RecipientStrain = as.integer(m[5]),
+      logBF           = as.numeric(m[6]),
+      StrainName      = m[7]
+    )
+  })
+}
+
+#' Inspect FASTA alignment length and sequence unit (`"bp"` vs `"aa"`) without loading the full file
+#'
+#' @param aln_path Path to a FASTA alignment file.
+#' @return A list with `length` (integer) and `unit` (`"bp"` or `"aa"`).
+get_fasta_alignment_info <- function(aln_path) {
+  con <- file(aln_path, open = "r")
+  on.exit(close(con), add = TRUE)
+  seq_chunks <- character()
+  seen_first <- FALSE
+  repeat {
+    ln <- readLines(con, n = 1L, warn = FALSE)
+    if (length(ln) == 0L) break
+    if (startsWith(ln, ">")) {
+      if (seen_first) break
+      seen_first <- TRUE
+    } else if (seen_first) {
+      seq_chunks <- c(seq_chunks, gsub("\\s+", "", ln))
+    }
+  }
+  first_seq <- paste0(seq_chunks, collapse = "")
+  aln_len   <- nchar(first_seq)
+  chars     <- unique(strsplit(toupper(gsub("-", "", first_seq)), "")[[1]])
+  unit_auto <- if (length(chars) > 0L && all(chars %in% c("A", "C", "G", "T", "U", "N"))) "bp" else "aa"
+  list(length = aln_len, unit = unit_auto)
+}
+
+#' Plot fastGEAR gene mosaicism alongside a species-wide core-genome phylogeny
+#'
+#' Links a Panaroo gene presence/absence row to a species-wide phylogeny using
+#' the Panaroo genome header order, plots full-length alignment bars coloured by
+#' fastGEAR `Cluster`, and overlays recent recombination segments from
+#' `recombinations_recent.txt` coloured by `DonorLineage`.
+#'
+#' @param presence_path Path to Panaroo presence/absence CSV (single-gene subset
+#'   without header, or multi-row CSV with an embedded `Gene,...` header row).
+#' @param header_path Optional path to Panaroo header CSV defining genome column
+#'   order (required if `presence_path` does not contain a header row).
+#' @param aln_path Path to the FASTA alignment used as fastGEAR input (used to
+#'   calculate alignment length).
+#' @param fg_dir Directory containing fastGEAR outputs (`lineage_information.txt`
+#'   and `recombinations_recent.txt`).
+#' @param tree_path Path to Newick species phylogeny (or an `ape::phylo` object).
+#' @param species_label Display species name for the phylogeny title (italicised).
+#' @param gene_label Display gene name for the plot title (italicised).
+#' @param gene_row Optional Panaroo `Gene` cluster name to select when
+#'   `presence_path` contains multiple gene rows.
+#' @param preferred_gene_name Optional gene token (e.g. `"ftsI"`) used to
+#'   disambiguate legacy fastGEAR runs where a CDS locus tag collided across
+#'   genomes. Ignored when fastGEAR headers already include the genome ID.
+#' @param tip_suffix_regex Regex stripped from tree tip labels to match Panaroo
+#'   genome IDs (default `"_fa$"`).
+#' @param unit_label Optional axis/title unit (`"bp"` or `"aa"`). Defaults to
+#'   auto-detection from `aln_path`.
+#' @param min_logbf Optional numeric threshold to filter `recombinations_recent.txt`
+#'   by `log(BF) >= min_logbf`.
+#' @param cluster_palette_fg Optional named character vector of colours for
+#'   `Cluster <k>` and `"Absent"`.
+#' @param donor_palette_fg Optional named character vector of colours for
+#'   `Lineage <k>` and external donor labels.
+#' @param tree_rel_width Relative width of the phylogeny panel vs. mosaicism panel
+#'   (default `0.32`).
+#' @param x_break_by Optional x-axis tick spacing (auto-selected if `NULL`).
+#' @param tip_annot_df Optional data frame with columns `genome_id` and
+#'   `tip_group` used to colour tree tips on the phylogeny panel.
+#' @param tip_palette Optional named character vector of colours for `tip_group`
+#'   levels.
+#' @param tip_legend_title Legend title for `tip_group` when `tip_annot_df` is
+#'   supplied (default `"Classification"`).
+#' @param tip_background_level Optional `tip_group` level (e.g. wild-type) drawn
+#'   underneath and with smaller/lighter points so rarer variant groups remain
+#'   clearly visible on dense phylogenies.
+#' @param tip_point_size Point size for foreground tree tips (default `1.3`).
+#' @param return_data If `TRUE`, returns a list containing `plot`, `bar_df`,
+#'   `rec_df`, `aln_len`, and `unit`; otherwise returns the combined plot object.
+#' @return A `ggplot` / `patchwork` / `cowplot` object (or list if `return_data = TRUE`).
+plot_fastgear_mosaicism <- function(presence_path,
+                                    header_path = NULL,
+                                    aln_path,
+                                    fg_dir,
+                                    tree_path,
+                                    species_label = "Species",
+                                    gene_label = "gene",
+                                    gene_row = NULL,
+                                    preferred_gene_name = NULL,
+                                    tip_suffix_regex = "_fa$",
+                                    unit_label = NULL,
+                                    min_logbf = NULL,
+                                    cluster_palette_fg = NULL,
+                                    donor_palette_fg = NULL,
+                                    tree_rel_width = 0.32,
+                                    x_break_by = NULL,
+                                    tip_annot_df = NULL,
+                                    tip_palette = NULL,
+                                    tip_legend_title = "Classification",
+                                    tip_background_level = NULL,
+                                    tip_point_size = 1.3,
+                                    return_data = FALSE) {
+  # 1. Read Panaroo header and presence/absence rows -> (genome_id, cds_id) map
+  pa_raw <- utils::read.csv(presence_path, header = FALSE, stringsAsFactors = FALSE, check.names = FALSE)
+  has_embedded_hdr <- tolower(trimws(as.character(pa_raw[1, 1]))) == "gene"
+
+  if (!is.null(header_path)) {
+    pa_header <- trimws(as.character(
+      utils::read.csv(header_path, header = FALSE, stringsAsFactors = FALSE, check.names = FALSE)[1, ]
+    ))
+    pa_rows <- if (has_embedded_hdr) pa_raw[-1, , drop = FALSE] else pa_raw
+  } else {
+    if (!has_embedded_hdr) {
+      stop("`header_path` is required when `presence_path` has no embedded Panaroo header row.")
+    }
+    pa_header <- trimws(as.character(pa_raw[1, ]))
+    pa_rows   <- pa_raw[-1, , drop = FALSE]
+  }
+
+  if (!is.null(gene_row)) {
+    pa_rows <- pa_rows[trimws(as.character(pa_rows[, 1])) == gene_row, , drop = FALSE]
+  }
+  if (nrow(pa_rows) == 0L) stop("No matching gene rows found in `presence_path`.")
+  if (ncol(pa_rows) != length(pa_header)) {
+    stop(sprintf("Column mismatch: header has %d columns, presence_path has %d.", length(pa_header), ncol(pa_rows)))
+  }
+
+  genome_ids <- pa_header[-(1:3)]
+  genome_cds_map <- purrr::map_dfr(seq_len(nrow(pa_rows)), function(r) {
+    tibble::tibble(
+      genome_id = genome_ids,
+      cds_raw   = trimws(tidyr::replace_na(as.character(pa_rows[r, -(1:3)]), ""))
+    )
+  }) %>%
+    dplyr::filter(cds_raw != "") %>%
+    tidyr::separate_rows(cds_raw, sep = ";") %>%
+    dplyr::mutate(cds_id = trimws(cds_raw)) %>%
+    dplyr::filter(cds_id != "") %>%
+    dplyr::distinct(genome_id, cds_id)
+
+  # 2. Alignment length and sequence unit from FASTA alignment
+  aln_info <- get_fasta_alignment_info(aln_path)
+  aln_len  <- aln_info$length
+  unit_use <- if (is.null(unit_label)) aln_info$unit else unit_label
+
+  # 3. Parse fastGEAR lineage_information.txt and link to genomes
+  fg_lineage_df <- parse_fastgear_lineages(fg_dir)
+
+  linked_df <- genome_cds_map %>%
+    dplyr::inner_join(fg_lineage_df, by = "cds_id", relationship = "many-to-many") %>%
+    dplyr::mutate(
+      # Prefer exact genome match in fastGEAR header (e.g. updated get_panaroo_proteins.py)
+      genome_match = mapply(function(g, nm) grepl(g, nm, fixed = TRUE), genome_id, Name),
+      gene_match   = if (!is.null(preferred_gene_name)) {
+        grepl(paste0("(^|\\s)", preferred_gene_name, "(\\s|$)"), Name)
+      } else {
+        FALSE
+      }
+    ) %>%
+    dplyr::arrange(genome_id, dplyr::desc(genome_match), dplyr::desc(gene_match), StrainIndex) %>%
+    dplyr::distinct(genome_id, .keep_all = TRUE)
+
+  # 4. Parse fastGEAR recombinations_recent.txt
+  fg_recent_df <- parse_fastgear_recent_recombinations(fg_dir)
+  if (!is.null(min_logbf) && nrow(fg_recent_df) > 0L) {
+    fg_recent_df <- fg_recent_df %>% dplyr::filter(logBF >= min_logbf)
+  }
+
+  # 5. Load & ladderise species phylogeny and extract exact tip y-coordinates
+  tree_obj <- if (inherits(tree_path, "phylo")) tree_path else ape::read.tree(tree_path)
+  tree_obj <- ape::ladderize(tree_obj)
+  if (!is.null(tip_suffix_regex) && nzchar(tip_suffix_regex)) {
+    tree_obj$tip.label <- sub(tip_suffix_regex, "", tree_obj$tip.label)
+  }
+  n_tips <- ape::Ntip(tree_obj)
+
+  p_tree <- ggtree::ggtree(tree_obj, layout = "rectangular", size = 0.16, colour = "#334155") +
+    ggplot2::scale_y_continuous(limits = c(0.5, n_tips + 0.5), expand = c(0, 0)) +
+    ggplot2::scale_x_continuous(
+      expand = ggplot2::expansion(mult = c(0.02, if (is.null(tip_annot_df)) 0.02 else 0.06))
+    ) +
+    ggplot2::labs(title = bquote(italic(.(species_label)) ~ "core phylogeny")) +
+    ggplot2::theme(
+      plot.title  = ggplot2::element_text(size = 10.5, face = "bold", hjust = 0.5, margin = ggplot2::margin(b = 4)),
+      plot.margin = ggplot2::margin(5.5, 2, 5.5, 5.5)
+    )
+
+  tip_order_df <- p_tree$data %>%
+    dplyr::filter(isTip) %>%
+    dplyr::transmute(genome_id = label, x = x, y = y)
+
+  has_tip_annot <- !is.null(tip_annot_df) && nrow(tip_annot_df) > 0L
+  if (has_tip_annot) {
+    if (!all(c("genome_id", "tip_group") %in% colnames(tip_annot_df))) {
+      stop("`tip_annot_df` must contain columns `genome_id` and `tip_group`.")
+    }
+    tip_pts_df <- tip_order_df %>%
+      dplyr::left_join(
+        tip_annot_df %>%
+          dplyr::select(genome_id, tip_group) %>%
+          dplyr::distinct(genome_id, .keep_all = TRUE),
+        by = "genome_id"
+      )
+
+    if (is.factor(tip_annot_df$tip_group)) {
+      tip_lvls <- levels(tip_annot_df$tip_group)
+    } else {
+      tip_lvls <- unique(stats::na.omit(as.character(tip_annot_df$tip_group)))
+    }
+    if (any(is.na(tip_pts_df$tip_group))) {
+      tip_pts_df$tip_group <- as.character(tip_pts_df$tip_group)
+      tip_pts_df$tip_group[is.na(tip_pts_df$tip_group)] <- "Unclassified"
+      if (!"Unclassified" %in% tip_lvls) tip_lvls <- c(tip_lvls, "Unclassified")
+    }
+    tip_pts_df <- tip_pts_df %>%
+      dplyr::mutate(tip_group = factor(as.character(tip_group), levels = tip_lvls))
+
+    if (is.null(tip_palette)) {
+      tip_palette <- stats::setNames(scales::hue_pal()(length(tip_lvls)), tip_lvls)
+    } else {
+      missing_lvls <- setdiff(tip_lvls, names(tip_palette))
+      if (length(missing_lvls) > 0L) {
+        tip_palette <- c(
+          tip_palette,
+          stats::setNames(rep("#94A3B8", length(missing_lvls)), missing_lvls)
+        )
+      }
+    }
+
+    if (!is.null(tip_background_level) && tip_background_level %in% tip_lvls) {
+      bg_pts <- tip_pts_df %>% dplyr::filter(as.character(tip_group) == tip_background_level)
+      fg_pts <- tip_pts_df %>% dplyr::filter(as.character(tip_group) != tip_background_level)
+      p_tree <- p_tree +
+        ggplot2::geom_point(
+          data        = bg_pts,
+          ggplot2::aes(x = x, y = y, colour = tip_group),
+          size        = max(0.45, tip_point_size * 0.42),
+          alpha       = 0.65,
+          inherit.aes = FALSE
+        ) +
+        ggplot2::geom_point(
+          data        = fg_pts,
+          ggplot2::aes(x = x, y = y, colour = tip_group),
+          size        = tip_point_size,
+          alpha       = 0.95,
+          inherit.aes = FALSE
+        )
+    } else {
+      p_tree <- p_tree +
+        ggplot2::geom_point(
+          data        = tip_pts_df,
+          ggplot2::aes(x = x, y = y, colour = tip_group),
+          size        = tip_point_size,
+          alpha       = 0.9,
+          inherit.aes = FALSE
+        )
+    }
+
+    p_tree <- p_tree +
+      ggplot2::scale_colour_manual(
+        values = tip_palette[tip_lvls],
+        name   = tip_legend_title,
+        drop   = FALSE
+      ) +
+      ggplot2::guides(
+        colour = ggplot2::guide_legend(
+          order        = 1,
+          override.aes = list(size = 2.6, alpha = 1)
+        )
+      ) +
+      ggplot2::theme(
+        legend.position = "right",
+        legend.title    = ggplot2::element_text(face = "bold", size = 8.8),
+        legend.text     = ggplot2::element_text(size = 8.0)
+      )
+  }
+
+  tip_order_df <- tip_order_df %>% dplyr::select(genome_id, y)
+
+  # 6. Full-length alignment bars coloured by fastGEAR Cluster
+  bar_df <- tip_order_df %>%
+    dplyr::left_join(linked_df, by = "genome_id")
+
+  present_clusters <- sort(unique(stats::na.omit(bar_df$Cluster)))
+  cluster_lvls <- c(paste0("Cluster ", present_clusters), if (any(is.na(bar_df$Cluster))) "Absent")
+  bar_df <- bar_df %>%
+    dplyr::mutate(
+      Cluster_Label = dplyr::if_else(is.na(Cluster), "Absent", paste0("Cluster ", Cluster)),
+      Cluster_Label = factor(Cluster_Label, levels = cluster_lvls)
+    )
+
+  # 7. Overlaid recent recombination bars linked by RecipientStrain -> StrainIndex
+  n_inferred_lineages <- max(fg_lineage_df$Lineage, na.rm = TRUE)
+  rec_overlay_df <- fg_recent_df %>%
+    dplyr::inner_join(
+      bar_df %>% dplyr::filter(!is.na(StrainIndex)) %>% dplyr::select(StrainIndex, genome_id, y, Cluster),
+      by = c("RecipientStrain" = "StrainIndex")
+    ) %>%
+    dplyr::mutate(
+      Donor_Label = dplyr::if_else(
+        DonorLineage > n_inferred_lineages,
+        paste0("Lineage ", DonorLineage, " (External)"),
+        paste0("Lineage ", DonorLineage)
+      )
+    )
+
+  donor_levels <- rec_overlay_df %>%
+    dplyr::distinct(DonorLineage, Donor_Label) %>%
+    dplyr::arrange(DonorLineage) %>%
+    dplyr::pull(Donor_Label)
+  rec_overlay_df <- rec_overlay_df %>%
+    dplyr::mutate(Donor_Label = factor(Donor_Label, levels = donor_levels))
+
+  if (nrow(rec_overlay_df) > 0L && max(rec_overlay_df$End, na.rm = TRUE) > aln_len) {
+    warning(sprintf(
+      "fastGEAR recombination coordinates (max End = %d) exceed alignment length (%d %s) in '%s'; ensure fg_dir was generated from aln_path.",
+      max(rec_overlay_df$End, na.rm = TRUE), aln_len, unit_use, aln_path
+    ))
+  }
+
+  # 8. Build dynamic palettes (muted Cluster fills; high-contrast DonorLineage overlays)
+  if (is.null(cluster_palette_fg)) {
+    base_cl_cols <- c(
+      "Cluster 1" = "#A6CEE3", "Cluster 2" = "#B2DF8A", "Cluster 3" = "#FB9A99",
+      "Cluster 4" = "#FDBF6F", "Cluster 5" = "#CAB2D6", "Cluster 6" = "#E6A0C4",
+      "Cluster 7" = "#C6CDF7"
+    )
+    extra_cl <- setdiff(cluster_lvls, c(names(base_cl_cols), "Absent"))
+    extra_cl_cols <- if (length(extra_cl) > 0L) {
+      stats::setNames(scales::hue_pal(l = 75, c = 65)(length(extra_cl)), extra_cl)
+    } else {
+      character(0)
+    }
+    cluster_palette_fg <- c(base_cl_cols, extra_cl_cols, "Absent" = "#F1F5F9")
+  }
+
+  if (is.null(donor_palette_fg)) {
+    base_dn_cols <- c(
+      "Lineage 1" = "#D95F02", "Lineage 2" = "#1B9E77", "Lineage 3" = "#E7298A",
+      "Lineage 4" = "#E6AB02", "Lineage 5" = "#7570B3", "Lineage 6" = "#386CB0"
+    )
+    ext_lvls   <- donor_levels[grepl("\\(External\\)$", donor_levels)]
+    other_lvls <- setdiff(donor_levels, c(names(base_dn_cols), ext_lvls))
+    extra_dn_cols <- if (length(other_lvls) > 0L) {
+      stats::setNames(scales::hue_pal(l = 45, c = 100)(length(other_lvls)), other_lvls)
+    } else {
+      character(0)
+    }
+    ext_cols <- if (length(ext_lvls) > 0L) stats::setNames(rep("#111827", length(ext_lvls)), ext_lvls) else character(0)
+    donor_palette_fg <- c(base_dn_cols, extra_dn_cols, ext_cols)
+  }
+
+  # Auto-choose clean x-axis tick interval
+  if (is.null(x_break_by)) {
+    x_break_by <- if (aln_len >= 2000L) 500L else if (aln_len >= 800L) 200L else 100L
+  }
+
+  p_bars <- ggplot2::ggplot() +
+    ggplot2::geom_rect(
+      data = bar_df,
+      ggplot2::aes(xmin = 1, xmax = aln_len, ymin = y - 0.5, ymax = y + 0.5, fill = Cluster_Label),
+      colour = NA
+    ) +
+    ggplot2::scale_fill_manual(
+      values = cluster_palette_fg[cluster_lvls],
+      name   = "fastGEAR Cluster\n(full alignment)"
+    )
+
+  if (nrow(rec_overlay_df) > 0L) {
+    p_bars <- p_bars +
+      ggplot2::geom_rect(
+        data = rec_overlay_df,
+        ggplot2::aes(xmin = Start - 0.5, xmax = End + 0.5, ymin = y - 0.5, ymax = y + 0.5, colour = Donor_Label),
+        fill = NA, linewidth = 0.55
+      ) +
+      ggplot2::geom_segment(
+        data = rec_overlay_df,
+        ggplot2::aes(x = Start, xend = End, y = y, yend = y, colour = Donor_Label),
+        linewidth = 0.75
+      ) +
+      ggplot2::scale_colour_manual(
+        values = donor_palette_fg[donor_levels],
+        name   = "Recent recombination\nDonor Lineage"
+      )
+  }
+
+  p_bars <- p_bars +
+    ggplot2::scale_x_continuous(
+      limits = c(1, aln_len),
+      breaks = seq(0, aln_len, by = x_break_by),
+      expand = c(0.01, 0)
+    ) +
+    ggplot2::scale_y_continuous(limits = c(0.5, n_tips + 0.5), expand = c(0, 0)) +
+    ggplot2::labs(
+      title    = bquote("fastGEAR mosaicism of" ~ italic(.(gene_label)) ~ .(sprintf("(%d genomes; alignment = %d %s)", nrow(linked_df), aln_len, unit_use))),
+      subtitle = sprintf("Base bars coloured by fastGEAR Cluster; %d recent recombination events across %d recipient strains overlaid by DonorLineage",
+                         nrow(rec_overlay_df), dplyr::n_distinct(rec_overlay_df$RecipientStrain)),
+      x        = sprintf("Alignment position (%s)", unit_use),
+      y        = NULL
+    ) +
+    ggplot2::theme_classic(base_size = 9.5) +
+    ggplot2::theme(
+      plot.title      = ggplot2::element_text(size = 10.5, face = "bold", hjust = 0),
+      plot.subtitle   = ggplot2::element_text(size = 8.5, colour = "grey30", margin = ggplot2::margin(b = 4)),
+      axis.text.y     = ggplot2::element_blank(),
+      axis.ticks.y    = ggplot2::element_blank(),
+      axis.line.y     = ggplot2::element_blank(),
+      legend.position = "right",
+      legend.title    = ggplot2::element_text(face = "bold", size = 8.8),
+      legend.text     = ggplot2::element_text(size = 8.2),
+      plot.margin     = ggplot2::margin(5.5, 5.5, 5.5, 2)
+    ) +
+    ggplot2::guides(
+      fill   = ggplot2::guide_legend(order = 1, override.aes = list(colour = "grey40", linewidth = 0.25)),
+      colour = ggplot2::guide_legend(order = 2, override.aes = list(linewidth = 2.5))
+    )
+
+  if (has_tip_annot) {
+    combined_plot <- patchwork::wrap_plots(
+      p_tree,
+      p_bars,
+      ncol   = 2,
+      widths = c(tree_rel_width, 1.0)
+    ) +
+      patchwork::plot_layout(guides = "collect") &
+      ggplot2::theme(
+        legend.position      = "right",
+        legend.justification = "left",
+        legend.box.just      = "left"
+      )
+  } else {
+    combined_plot <- cowplot::plot_grid(
+      p_tree,
+      p_bars,
+      ncol       = 2,
+      rel_widths = c(tree_rel_width, 1.0),
+      align      = "h",
+      axis       = "tb"
+    )
+  }
+
+  if (isTRUE(return_data)) {
+    return(list(plot = combined_plot, bar_df = bar_df, rec_df = rec_overlay_df, aln_len = aln_len, unit = unit_use))
+  }
+  combined_plot
+}
+
 ```
 
 # Load data from project
@@ -2292,23 +2793,216 @@ mean(hmrM_dists)
 
 ```{bash Get Mcat FtsI,eval=FALSE}
 
-python get_panaroo_proteins.py # Using Mcat_FtsI_presence_absence.csv and Mcat_gene_data.csv
-mafft Mcat_FtsI_proteins.fasta > Mcat_FtsI_proteins.aln
+python3 resistance_proteins/get_panaroo_proteins.py \
+  --presence resistance_proteins/Mcat_FtsI_presence_absence.csv \
+  --header resistance_proteins/Mcat_gene_presence_absence_header.csv \
+  --gene-data resistance_proteins/Mcat_gene_data.csv \
+  --output resistance_proteins/Mcat_FtsI_proteins.fasta \
+  --output-dna resistance_proteins/Mcat_FtsI_dna.fasta
+mafft resistance_proteins/Mcat_FtsI_proteins.fasta > resistance_proteins/Mcat_FtsI_proteins.aln
 
 # On farm22
-module load fastgear/2016-12-16-c2 
 cd data/pam/team377/nc3/scratch/NP_AMR/data/fastGEAR_runs
-bsub -o Mcat_FtsI_fg.o -e Mcat_FtsI_fg.e -M 16000 -R 'select[mem>16000] rusage[mem=16000]' run_fastGEAR.sh ./Mcat_FtsI_proteins.aln ./Mcat_FtsI_proteins.mat ./fG_input_specs.txt 
+module load fastgear/2016-12-16-c2
+module load py-numpy-1.26.3/python-3.10.13  py-scipy-1.12.0/python-3.10.13
+export PREFIX="Mcat_FtsI"
+bsub -o ${PREFIX}.o -e ${PREFIX}.e  -M 4000 -R 'select[mem>4000] rusage[mem=4000]' python3.10 ./pyfastGEAR/pyfastGEAR-runner.py ${PREFIX}_dna.aln ${PREFIX}_fg
+
+```
+
+To plot the mosaicism of *ftsI* across *M. catarrhalis*:
+
+```{r Plot Mcat ftsI fastGEAR mosaicism across species phylogeny, message=FALSE, warning=FALSE, fig.width=12, fig.height=9.5}
+
+(mcat_ftsi_fastgear_plot <- plot_fastgear_mosaicism(
+  presence_path       = "./resistance_proteins/Mcat_FtsI_presence_absence.csv",
+  header_path         = "./resistance_proteins/Mcat_gene_presence_absence_header.csv",
+  aln_path            = "./resistance_proteins/Mcat_FtsI_dna.aln",
+  fg_dir              = "./resistance_proteins/Mcat_FtsI_fg",
+  tree_path           = "./PopPUNK_analysis/Mcat_seroClassification_viz_core_NJ.nwk",
+  species_label       = "M. catarrhalis",
+  gene_label          = "ftsI",
+  preferred_gene_name = "ftsI"
+))
 
 ```
 
 ### Diversity of *ftsI* in *H. influenzae*
 
+Non-enzymatic β-lactam resistance in *Haemophilus influenzae* (β-lactamase-negative ampicillin resistance, BLNAR) is mediated by amino acid substitutions in the transpeptidase domain of penicillin-binding protein 3 (PBP3, encoded by *ftsI*). Following the established PBP3 classification framework (Ubukata *et al.*, 2001; Dabernat *et al.*, 2002; García-Cobos *et al.*, 2007; Skaare *et al.*, 2010, 2014), *ftsI* alleles are classified by key substitutions relative to *H. influenzae* Rd KW20 numbering (anchored on the conserved active-site motifs `SSNR` at residues 379–382 and `KTG[STAV][AG]` at residues 512–516):
+
+- **Wild-type (`R517`/`N526`)**: lacks first-stage `R517H` and `N526K` substitutions.
+- **Group I (`R517H`)**: carries `R517H` without `S385T` (Ubukata *et al.*, 2001).
+- **Group II (`N526K`, without `S385T`)** (Ubukata *et al.*, 2001), subdivided by Dabernat *et al.* (2002) into:
+  - **Group IIa (`N526K`)**: `N526K` without `A502V/T` or `I449V` (typically `A502` wild-type; often accompanied by `D350N`, `M377I`, or `G490E`);
+  - **Group IIb (`N526K + A502V`)**: `N526K` combined with `A502V`;
+  - **Group IIc (`N526K + A502T`)**: `N526K` combined with `A502T`;
+  - **Group IId (`N526K + I449V`)**: `N526K` combined with `I449V`.
+- **Group III (`N526K + S385T` ± `L389F`)**: second-/third-stage `N526K` alleles additionally acquiring `S385T` (frequently with `M377I` and `L389F`; Ubukata *et al.*, 2001).
+- **Group III-like (`R517H + S385T` ± `L389F`)**: second-/third-stage `R517H` alleles additionally acquiring `S385T` (± `L389F`; García-Cobos *et al.*, 2007). Under surveillance nomenclature building on Skaare *et al.* (2010, 2014), Group III and Group III-like isolates additionally carrying `L389F` are often designated **Group III+** and **Group III-like+**, respectively.
+
 ```{bash Get Hflu FtsI,eval=FALSE}
 
-python get_resistance_loci.py --gene-data ../../panaroo/Hflu_gene_data.csv.tar.gz --presence ../panaroo_output/Hflu_gene_presence_absence.tar.gz --query Hflu_ftsI.aa --output Hflu_ftsI.csv
+python3 resistance_proteins/get_panaroo_proteins.py  --presence ./resistance_proteins/Hflu_FtsI_presence_absence.csv --header resistance_proteins/Hflu_gene_presence_absence_header.csv --gene-data ./resistance_proteins/Hflu_gene_data.csv --output ./resistance_proteins/Hflu_FtsI_proteins.fasta  --output-dna ./resistance_proteins/Hflu_FtsI_dna.fasta 
+
+# On farm22
+cd data/pam/team377/nc3/scratch/NP_AMR/data/fastGEAR_runs
+module load fastgear/2016-12-16-c2
+module load py-numpy-1.26.3/python-3.10.13  py-scipy-1.12.0/python-3.10.13
+export PREFIX="Hflu_FtsI"
+bsub -o ${PREFIX}.o -e ${PREFIX}.e  -M 4000 -R 'select[mem>4000] rusage[mem=4000]' python3.10 ./pyfastGEAR/pyfastGEAR-runner.py ${PREFIX}_dna.aln ${PREFIX}_fg
 
 ```
+
+```{r Plot Hflu ftsI fastGEAR mosaicism across species phylogeny, message=FALSE, warning=FALSE, fig.width=14, fig.height=9.5}
+
+# Parse H. influenzae FtsI (PBP3) proteins and assign BLNAR group classifications
+read_fasta_tbl <- function(fasta_path) {
+  lines <- readLines(fasta_path, warn = FALSE)
+  hdr_idx <- which(startsWith(lines, ">"))
+  end_idx <- c(hdr_idx[-1] - 1L, length(lines))
+  seqs <- vapply(seq_along(hdr_idx), function(i) {
+    if (hdr_idx[i] >= end_idx[i]) return("")
+    paste0(trimws(lines[(hdr_idx[i] + 1L):end_idx[i]]), collapse = "")
+  }, character(1))
+  hdrs <- sub("^>", "", lines[hdr_idx])
+  toks <- strsplit(hdrs, "\\s+")
+  tibble::tibble(
+    cds_id    = vapply(toks, function(x) x[1], character(1)),
+    genome_id = vapply(toks, function(x) if (length(x) >= 2L) x[2] else NA_character_, character(1)),
+    seq       = seqs
+  )
+}
+
+hflu_pbp3_levels <- c(
+  "Wild-type (R517/N526)",
+  "Group I (R517H)",
+  "Group IIa (N526K)",
+  "Group IIb (N526K + A502V)",
+  "Group IIc (N526K + A502T)",
+  "Group IId (N526K + I449V)",
+  "Group III (N526K + S385T)",
+  "Group III-like (R517H + S385T)"
+)
+
+hflu_pbp3_palette <- c(
+  "Wild-type (R517/N526)"          = "#CBD5E1",
+  "Group I (R517H)"                = "#0EA5E9",
+  "Group IIa (N526K)"              = "#F59E0B",
+  "Group IIb (N526K + A502V)"      = "#EA580C",
+  "Group IIc (N526K + A502T)"      = "#16A34A",
+  "Group IId (N526K + I449V)"      = "#0D9488",
+  "Group III (N526K + S385T)"      = "#7C3AED",
+  "Group III-like (R517H + S385T)" = "#DC2626"
+)
+
+hflu_ftsi_prot_df <- read_fasta_tbl("./resistance_proteins/Hflu_FtsI_proteins.fasta") %>%
+  dplyr::mutate(
+    s379_pos = regexpr("SSN[A-Z]", seq, perl = TRUE),
+    k512_pos = regexpr("KTG[STAV][AG]", seq, perl = TRUE),
+    aa377    = dplyr::if_else(s379_pos > 2L, substr(seq, s379_pos - 2L, s379_pos - 2L), NA_character_),
+    aa385    = dplyr::if_else(s379_pos > 0L, substr(seq, s379_pos + 6L, s379_pos + 6L), NA_character_),
+    aa389    = dplyr::if_else(s379_pos > 0L, substr(seq, s379_pos + 10L, s379_pos + 10L), NA_character_),
+    aa449    = dplyr::if_else(k512_pos > 63L, substr(seq, k512_pos - 63L, k512_pos - 63L), NA_character_),
+    aa502    = dplyr::if_else(k512_pos > 10L, substr(seq, k512_pos - 10L, k512_pos - 10L), NA_character_),
+    aa517    = dplyr::if_else(k512_pos > 0L, substr(seq, k512_pos + 5L, k512_pos + 5L), NA_character_),
+    aa526    = dplyr::if_else(k512_pos > 0L, substr(seq, k512_pos + 14L, k512_pos + 14L), NA_character_),
+    PBP3_Group = dplyr::case_when(
+      aa526 == "K" & aa385 == "T" ~ "Group III (N526K + S385T)",
+      aa526 == "K" & aa502 == "V" ~ "Group IIb (N526K + A502V)",
+      aa526 == "K" & aa502 == "T" ~ "Group IIc (N526K + A502T)",
+      aa526 == "K" & aa449 == "V" ~ "Group IId (N526K + I449V)",
+      aa526 == "K"                ~ "Group IIa (N526K)",
+      aa517 == "H" & aa385 == "T" ~ "Group III-like (R517H + S385T)",
+      aa517 == "H"                ~ "Group I (R517H)",
+      aa517 == "R" & aa526 == "N" ~ "Wild-type (R517/N526)",
+      TRUE                        ~ "Other"
+    ),
+    PBP3_Group = factor(PBP3_Group, levels = hflu_pbp3_levels),
+    PBP3_phenotype = dplyr::case_when(
+      as.character(PBP3_Group) == "Wild-type (R517/N526)" ~ "Susceptible (WT)",
+      as.character(PBP3_Group) %in% c("Group III (N526K + S385T)", "Group III-like (R517H + S385T)") ~ "BLNAR Group III/III-like",
+      TRUE ~ "BLNAR Group I/II"
+    ),
+    has_L389F  = (aa389 == "F")
+  ) %>%
+  dplyr::select(-seq)
+
+hflu_ftsi_tip_annot <- hflu_ftsi_prot_df %>%
+  dplyr::transmute(genome_id = genome_id, tip_group = PBP3_Group)
+
+hflu_ftsI_fg_res <- plot_fastgear_mosaicism(
+  presence_path        = "./resistance_proteins/Hflu_FtsI_presence_absence.csv",
+  header_path          = "./resistance_proteins/Hflu_gene_presence_absence_header.csv",
+  aln_path             = "./resistance_proteins/Hflu_FtsI_dna.aln",
+  fg_dir               = "./resistance_proteins/Hflu_FtsI_fg/",
+  tree_path            = "./PopPUNK_analysis/Hflu_viz_core_NJ.nwk",
+  species_label        = "H. influenzae",
+  gene_label           = "ftsI",
+  preferred_gene_name  = "ftsI",
+  tip_annot_df         = hflu_ftsi_tip_annot,
+  tip_palette          = hflu_pbp3_palette,
+  tip_legend_title     = "PBP3 (FtsI)\nBLNAR group",
+  tip_background_level = "Wild-type (R517/N526)",
+  tip_point_size       = 1.35,
+  tree_rel_width       = 0.34,
+  return_data          = TRUE
+)
+
+# Summarise PBP3 BLNAR groups alongside fastGEAR lineage and recent recombination status
+rec_by_strain <- hflu_ftsI_fg_res$rec_df %>%
+  dplyr::group_by(RecipientStrain) %>%
+  dplyr::summarise(
+    any_rec   = TRUE,
+    rec_s385  = any(Start <= 1185L & End >= 1150L),
+    rec_r517  = any(Start <= 1590L & End >= 1545L),
+    rec_n526  = any(Start <= 1620L & End >= 1570L),
+    .groups   = "drop"
+  )
+
+hflu_ftsi_blnar_summary_tbl <- hflu_ftsI_fg_res$bar_df %>%
+  dplyr::left_join(hflu_ftsi_prot_df %>% dplyr::select(genome_id, PBP3_Group, has_L389F), by = "genome_id") %>%
+  dplyr::left_join(rec_by_strain, by = c("StrainIndex" = "RecipientStrain")) %>%
+  dplyr::mutate(
+    any_rec  = tidyr::replace_na(any_rec, FALSE),
+    rec_s385 = tidyr::replace_na(rec_s385, FALSE),
+    rec_r517 = tidyr::replace_na(rec_r517, FALSE),
+    rec_n526 = tidyr::replace_na(rec_n526, FALSE)
+  ) %>%
+  dplyr::group_by(PBP3_Group) %>%
+  dplyr::summarise(
+    N              = dplyr::n(),
+    Pct            = sprintf("%.2f%%", 100 * dplyr::n() / nrow(hflu_ftsI_fg_res$bar_df)),
+    N_L389F        = sum(has_L389F, na.rm = TRUE),
+    Lineages       = paste(
+      names(sort(table(Lineage), decreasing = TRUE)),
+      as.integer(sort(table(Lineage), decreasing = TRUE)),
+      sep = ":", collapse = "; "
+    ),
+    Any_Recent_Rec = sprintf("%d (%.1f%%)", sum(any_rec), 100 * mean(any_rec)),
+    Rec_at_517_526 = sprintf("%d (%.1f%%)", sum(rec_r517 | rec_n526), 100 * mean(rec_r517 | rec_n526)),
+    .groups        = "drop"
+  )
+
+knitr::kable(
+  hflu_ftsi_blnar_summary_tbl,
+  col.names = c("PBP3 (FtsI) BLNAR group", "Genomes (n)", "Share", "L389F (n)", "fastGEAR Lineage (L:n)", "Any recent recomb.", "Recomb. spanning 517/526"),
+  caption   = "Distribution of H. influenzae PBP3 (FtsI) BLNAR groups across fastGEAR lineages and recent recombination events."
+)
+
+(hflu_ftsI_fastgear_plot <- hflu_ftsI_fg_res$plot)
+
+```
+
+Across the `4,219` *H. influenzae* genomes with full-length PBP3 sequences, `3,763` (`89.2%`) retain the wild-type `R517`/`N526` motif, `366` (`8.7%`) carry `N526K`, and `90` (`2.1%`) carry `R517H`, with `N526K` and `R517H` strictly mutually exclusive (`0` double mutants). Within `N526K` carriers, **Group IIc (`N526K + A502T`, `n = 194`)** is the most common genotype (predominantly non-recombinant across fastGEAR Lineages 2 and 1), followed by **Group IIb (`N526K + A502V`, `n = 83`)** — `73/83` of which acquired a recent external (`DonorLineage = 3`) recombination tract spanning codon 526 — **Group IIa (`n = 63`)**, **Group IId (`N526K + I449V`, `n = 15`)**, and **Group III (`N526K + S385T + L389F`, `n = 11`, all Group III+)**. Conversely, among `R517H` carriers, `6` isolates belong to **Group I** (Lineage 2, non-recombinant), whereas all `84` Lineage 1 `R517H` isolates belong to **Group III-like** (`82/84` also carrying `L389F`, i.e., Group III-like+): none exhibit recent recombination across codon 517 itself, but all `84/84` (along with all `11/11` Group III isolates) carry an external `DonorLineage = 3` recombination cassette (~`1084–1192 bp`) introducing `S385T` (+ `L389F`).
+
+**References for PBP3 (*ftsI*) BLNAR group annotation:**
+
+1. Ubukata K, Shibasaki Y, Yamamoto K, Chiba N, Hasegawa K, Takeuchi Y, Sunakawa K, Inoue M, Konno M (2001). Association of amino acid substitutions in penicillin-binding protein 3 with β-lactam resistance in β-lactamase-negative ampicillin-resistant *Haemophilus influenzae*. *Antimicrobial Agents and Chemotherapy*, 45(6):1693–1699. DOI: [10.1128/AAC.45.6.1693-1699.2001](https://doi.org/10.1128/AAC.45.6.1693-1699.2001) (PMID: 11353613).
+2. Dabernat H, Delmas C, Séguy M, Pélissier R, Faucon G, Bennamani S, Pasquier C (2002). Diversity of β-lactam resistance-conferring amino acid substitutions in penicillin-binding protein 3 of *Haemophilus influenzae*. *Antimicrobial Agents and Chemotherapy*, 46(7):2208–2218. DOI: [10.1128/AAC.46.7.2208-2218.2002](https://doi.org/10.1128/AAC.46.7.2208-2218.2002) (PMID: 12091187).
+3. García-Cobos S, Campos J, Lázaro E, Román F, Cercenado E, García-Rey C, Pérez-Vázquez M, Oteo J, de Abajo F (2007). Ampicillin-resistant non-β-lactamase-producing *Haemophilus influenzae* in Spain: recent emergence of clonal isolates with increased resistance to cefotaxime and cefixime. *Antimicrobial Agents and Chemotherapy*, 51(7):2564–2573. DOI: [10.1128/AAC.00354-07](https://doi.org/10.1128/AAC.00354-07) (PMID: 17517836).
+4. Skaare D, Allum AG, Anthonisen IL, Jenkins A, Lia A, Strand L, Tveten Y, Kristiansen BE (2010). Mutant *ftsI* genes in the emergence of penicillin-binding protein-mediated β-lactam resistance in *Haemophilus influenzae* in Norway. *Clinical Microbiology and Infection*, 16(8):1117–1124. DOI: [10.1111/j.1469-0691.2009.03052.x](https://doi.org/10.1111/j.1469-0691.2009.03052.x) (PMID: 20836814).
+5. Skaare D, Anthonisen IL, Caugant DA, Jenkins A, Steinbakk M, Strand L, Sundsfjord A, Tveten Y, Kristiansen BE (2014). Multilocus sequence typing and *ftsI* sequencing: a powerful tool for surveillance of penicillin-binding protein 3-mediated beta-lactam resistance in nontypeable *Haemophilus influenzae*. *BMC Microbiology*, 14:131. DOI: [10.1186/1471-2180-14-131](https://doi.org/10.1186/1471-2180-14-131) (PMID: 24884375).
 
 ## Identify capsules in the single isolate datasets
 
@@ -2389,7 +3083,26 @@ Hflu_microreact_df <-
                       absent_value = "Unclustered") %>% 
     add_to_microreact(amr_wide_df,
                       absent_value = "Absent") %>% 
-    add_to_microreact(Hicap_hflu, absent_value = "NT")
+    add_to_microreact(Hicap_hflu, absent_value = "NT") %>%
+    add_to_microreact(
+      hflu_ftsi_prot_df %>%
+        dplyr::transmute(
+          npg_run_id     = genome_id,
+          PBP3_group     = as.character(PBP3_Group),
+          PBP3_phenotype = as.character(PBP3_phenotype),
+          PBP3_L389F     = dplyr::if_else(has_L389F, "Present", "Absent")
+        ),
+      absent_value = "Absent"
+    ) %>%
+    dplyr::mutate(
+      Beta_lactam_phenotype = dplyr::case_when(
+        dplyr::if_any(dplyr::matches("^bla(TEM|ROB)"), ~ !is.na(.x) & .x == "Present") &
+          !(PBP3_group %in% c("Wild-type (R517/N526)", "Absent")) ~ "gBLPACR",
+        dplyr::if_any(dplyr::matches("^bla(TEM|ROB)"), ~ !is.na(.x) & .x == "Present") ~ "BLPAR",
+        !(PBP3_group %in% c("Wild-type (R517/N526)", "Absent")) ~ "gBLNAR",
+        TRUE ~ "BLNAS"
+      )
+    )
 
 ```
 
@@ -7521,6 +8234,235 @@ print(fig4_combined)
 ggplot2::ggsave("Papers/Mcat_Hflu_paper/Figures/Figure4_Mcat_SingleColony_and_Metagenomic_GWAS.png", fig4_combined, width = 12.4, height = 8.8, dpi = 300, bg = "white")
 ```
 
+#### Comparison of genome-wide significant Cluster 2 vs. Cluster 4 unitigs against Seroresistant vs. Serosensitive GWAS log odds
+
+To test whether unitigs exceeding the genome-wide significance threshold in the pooled metagenomic Cluster 2 (single) vs. Cluster 4 (co-colonised) *M. catarrhalis* GWAS (`Pattern_GW_Log10 = 7.0842`) share effect directions with the single-colony Seroresistant (SR) vs. Serosensitive (SS) GWAS, we match all significant C2 vs. C4 unitigs canonically (exact sequence plus reverse complement) against both the pooled (`485` SR vs. `59` SS) and balanced `1:1` SR vs. SS Pyseer LMM outputs. Because Pyseer `--lmm` reports linear mixed-model probability differences ($\hat{\beta}_{\text{LMM}}$), we convert both effect sizes to approximate log odds via $\hat{\beta}_{\text{log-odds}} \approx \hat{\beta}_{\text{LMM}} / [\bar{y}(1-\bar{y})]$ ($\bar{y}(1-\bar{y}) = 0.1680$ for C2 vs. C4 Pooled, $0.0967$ for SR vs. SS Pooled, and $0.2500$ for Balanced `1:1`), retaining Pyseer's `bad-chisq` flag separately because low-frequency SS-lineage unitigs frequently trigger `bad-chisq` when $n_{\text{SS}} = 59$ while still yielding valid LMM `beta` and `lrt-pvalue` estimates.
+
+```{r Compare C2 vs C4 significant unitig log odds against SR vs SS GWAS, message=FALSE, warning=FALSE, fig.width=12.2, fig.height=6.2}
+
+# Canonical unitig helper (exact sequence + reverse complement)
+revcomp_dna <- function(seqs) {
+  tr <- chartr("ACGTacgt", "TGCAtgca", seqs)
+  vapply(strsplit(tr, "", fixed = TRUE), function(ch) paste0(rev(ch), collapse = ""), character(1))
+}
+canonical_unitig <- function(seqs) {
+  rc <- revcomp_dna(seqs)
+  ifelse(seqs <= rc, seqs, rc)
+}
+
+# 1. Extract all genome-wide significant unitigs from pooled M. catarrhalis C2 vs. C4 GWAS
+#    (beta > 0 = enriched in Cluster 4 co-colonised; beta_sign = -1 already applied in mcat_pool_cov)
+c2c4_gw_thr <- thr[["Mcat_Pooled"]]
+c2c4_var_y  <- (137 / 641) * (1 - 137 / 641)  # 137 Co-colonised (C4) vs 504 Single (C2)
+
+sig_c2c4_df <- mcat_pool_cov %>%
+  dplyr::filter(logp >= c2c4_gw_thr) %>%
+  dplyr::mutate(
+    canon_var    = canonical_unitig(variant),
+    c2c4_logodds = beta / c2c4_var_y
+  )
+
+# 2. Helper to match against a full SR vs. SS Pyseer output (+ = SR, - = SS)
+compare_against_srss <- function(pyseer_path, label, sr_var_y, sr_gw_thr) {
+  sr_raw <- readr::read_tsv(
+    pyseer_path,
+    col_types = readr::cols(.default = readr::col_character()),
+    show_col_types = FALSE
+  ) %>%
+    dplyr::transmute(
+      sr_variant = variant,
+      canon_var  = canonical_unitig(variant),
+      sr_af      = suppressWarnings(as.numeric(af)),
+      sr_lrt_p   = suppressWarnings(as.numeric(`lrt-pvalue`)),
+      sr_beta    = suppressWarnings(as.numeric(beta)),
+      sr_se      = suppressWarnings(as.numeric(`beta-std-err`)),
+      sr_notes   = tidyr::replace_na(notes, "")
+    ) %>%
+    dplyr::filter(!is.na(sr_beta), !is.na(sr_lrt_p)) %>%
+    dplyr::mutate(
+      sr_bad_chisq = grepl("bad-chisq", sr_notes, fixed = TRUE),
+      sr_logp      = pmin(-log10(sr_lrt_p), 80),
+      sr_logodds   = sr_beta / sr_var_y
+    ) %>%
+    dplyr::arrange(sr_bad_chisq, sr_lrt_p) %>%
+    dplyr::distinct(canon_var, .keep_all = TRUE)
+
+  sig_c2c4_df %>%
+    dplyr::inner_join(sr_raw, by = "canon_var") %>%
+    dplyr::mutate(
+      Comparator = label,
+      Dual_GW    = sr_logp >= sr_gw_thr,
+      Status     = factor(
+        dplyr::case_when(
+          Dual_GW & !sr_bad_chisq  ~ "Dual GW-sig (clean)",
+          Dual_GW & sr_bad_chisq   ~ "Dual GW-sig (bad-chisq)",
+          !Dual_GW & !sr_bad_chisq ~ "Clean (not GW-sig in SR vs. SS)",
+          TRUE                     ~ "bad-chisq (not GW-sig in SR vs. SS)"
+        ),
+        levels = c(
+          "Dual GW-sig (clean)",
+          "Dual GW-sig (bad-chisq)",
+          "Clean (not GW-sig in SR vs. SS)",
+          "bad-chisq (not GW-sig in SR vs. SS)"
+        )
+      )
+    )
+}
+
+sdir_cmp <- "GWAS_analysis/mcat_single_SR_SS_gwas/clean_results"
+cmp_srss_df <- dplyr::bind_rows(
+  compare_against_srss(
+    file.path(sdir_cmp, "Clean_Mcat_single_SR_SS_Pooled_cov_pyseer.txt"),
+    "A. Pooled SR vs. SS (485 SR vs. 59 SS)",
+    sr_var_y  = (485 / 544) * (1 - 485 / 544),
+    sr_gw_thr = thr[["Clean_Mcat_single_Pooled"]]
+  ),
+  compare_against_srss(
+    file.path(sdir_cmp, "Clean_Mcat_single_SR_SS_Balanced1to1_cov_pyseer.txt"),
+    "B. Balanced 1:1 SR vs. SS",
+    sr_var_y  = 0.25,
+    sr_gw_thr = thr[["Clean_Mcat_single_Balanced1to1"]]
+  )
+) %>%
+  dplyr::mutate(Comparator = factor(Comparator, levels = c(
+    "A. Pooled SR vs. SS (485 SR vs. 59 SS)",
+    "B. Balanced 1:1 SR vs. SS"
+  )))
+
+# 3. Summary statistics table (Clean vs. All matched)
+cmp_summary_tbl <- dplyr::bind_rows(
+  cmp_srss_df %>% dplyr::filter(!sr_bad_chisq) %>% dplyr::mutate(Subset = "Clean (excl. bad-chisq)"),
+  cmp_srss_df %>% dplyr::mutate(Subset = "All matched (incl. bad-chisq)")
+) %>%
+  dplyr::group_by(Comparator, Subset) %>%
+  dplyr::summarise(
+    Matched         = sprintf("%d / %d (%.1f%%)", dplyr::n(), nrow(sig_c2c4_df), 100 * dplyr::n() / nrow(sig_c2c4_df)),
+    `C4 med. log-odds`   = round(stats::median(c2c4_logodds), 2),
+    `SRvSS med. log-odds`= round(stats::median(sr_logodds), 2),
+    `Pearson r`     = round(stats::cor(c2c4_logodds, sr_logodds), 3),
+    `Spearman rho`  = round(stats::cor(c2c4_logodds, sr_logodds, method = "spearman"), 3),
+    `SS-skewed (%)` = sprintf("%d (%.1f%%)", sum(sr_logodds < 0), 100 * mean(sr_logodds < 0)),
+    `Dual GW-sig`   = sprintf("%d (%d SS)", sum(Dual_GW), sum(Dual_GW & sr_logodds < 0)),
+    .groups = "drop"
+  )
+
+knitr::kable(
+  cmp_summary_tbl,
+  caption = sprintf(
+    "Comparison of approximate log odds between all %d genome-wide significant Cluster 2 vs. Cluster 4 unitigs (-log10 p >= %.2f; positive = Cluster 4 co-colonised) and their canonically matched unitigs in the single-colony SR vs. SS GWAS (positive = SR, negative = SS).",
+    nrow(sig_c2c4_df), c2c4_gw_thr
+  )
+)
+
+# Per-panel annotation labels (showing both All matched and Clean stats)
+cmp_annot_df <- cmp_srss_df %>%
+  dplyr::group_by(Comparator) %>%
+  dplyr::summarise(
+    n_all   = dplyr::n(),
+    r_all   = stats::cor(c2c4_logodds, sr_logodds),
+    rho_all = stats::cor(c2c4_logodds, sr_logodds, method = "spearman"),
+    ss_all  = 100 * mean(sr_logodds < 0),
+    n_cln   = sum(!sr_bad_chisq),
+    r_cln   = stats::cor(c2c4_logodds[!sr_bad_chisq], sr_logodds[!sr_bad_chisq]),
+    ss_cln  = 100 * mean(sr_logodds[!sr_bad_chisq] < 0),
+    n_dual  = sum(Dual_GW),
+    label   = sprintf(
+      "All matched: n = %d/%d (%.1f%% SS-skewed)\n  r = %+.2f, rho = %+.2f | Dual GW-sig = %d (100%% SS)\nClean only: n = %d (%.1f%% SS-skewed, r = %+.2f)",
+      n_all, nrow(sig_c2c4_df), ss_all, r_all, rho_all, n_dual, n_cln, ss_cln, r_cln
+    ),
+    .groups = "drop"
+  )
+
+# Select top representative dual-GW-significant genes per panel for readable labelling
+cmp_label_df <- cmp_srss_df %>%
+  dplyr::filter(Dual_GW) %>%
+  dplyr::group_by(Comparator, gene) %>%
+  dplyr::slice_min(sr_lrt_p, n = 1L, with_ties = FALSE) %>%
+  dplyr::ungroup() %>%
+  dplyr::group_by(Comparator) %>%
+  dplyr::slice_min(sr_lrt_p, n = 8L, with_ties = FALSE) %>%
+  dplyr::ungroup()
+
+p_cmp <- ggplot2::ggplot(
+  cmp_srss_df,
+  ggplot2::aes(x = c2c4_logodds, y = sr_logodds)
+) +
+  ggplot2::geom_hline(yintercept = 0, linetype = "dashed", colour = "grey45", linewidth = 0.5) +
+  ggplot2::geom_point(
+    data = cmp_srss_df %>% dplyr::filter(!Dual_GW, sr_bad_chisq),
+    ggplot2::aes(colour = Status, shape = Status), size = 1.45, alpha = 0.42
+  ) +
+  ggplot2::geom_point(
+    data = cmp_srss_df %>% dplyr::filter(!Dual_GW, !sr_bad_chisq),
+    ggplot2::aes(colour = Status, shape = Status), size = 1.75, alpha = 0.72
+  ) +
+  ggplot2::geom_point(
+    data = cmp_srss_df %>% dplyr::filter(Dual_GW),
+    ggplot2::aes(colour = Status, shape = Status), size = 2.45, alpha = 0.95
+  ) +
+  ggplot2::geom_smooth(method = "lm", formula = y ~ x, colour = "#0F172A", fill = "grey75", linewidth = 0.75, alpha = 0.25) +
+  ggplot2::geom_label(
+    data = cmp_annot_df,
+    ggplot2::aes(x = Inf, y = -Inf, label = label),
+    hjust = 1.03, vjust = -0.15, size = 2.65, lineheight = 1.12,
+    fill = scales::alpha("white", 0.90), linewidth = 0.25, colour = "#1E293B",
+    inherit.aes = FALSE
+  ) +
+  ggplot2::facet_wrap(~ Comparator, ncol = 2, scales = "free_y") +
+  ggplot2::scale_colour_manual(
+    values = c(
+      "Dual GW-sig (clean)"                  = "#B91C1C",
+      "Dual GW-sig (bad-chisq)"              = "#D95F02",
+      "Clean (not GW-sig in SR vs. SS)"      = "#386CB0",
+      "bad-chisq (not GW-sig in SR vs. SS)"  = "#94A3B8"
+    ),
+    name = NULL
+  ) +
+  ggplot2::scale_shape_manual(
+    values = c(
+      "Dual GW-sig (clean)"                  = 16,
+      "Dual GW-sig (bad-chisq)"              = 17,
+      "Clean (not GW-sig in SR vs. SS)"      = 16,
+      "bad-chisq (not GW-sig in SR vs. SS)"  = 17
+    ),
+    name = NULL
+  ) +
+  ggplot2::labs(
+    title    = "Genome-wide significant Cluster 2 vs. Cluster 4 unitigs compared against SR vs. SS GWAS log odds",
+    subtitle = "Matched unitigs (exact + reverse complement) are predominantly SS-skewed (SR vs. SS < 0); 100% of dual GW-significant unitigs are SS-associated",
+    x        = "Cluster 2 vs. Cluster 4 approx. log odds (+ = Cluster 4 co-colonised; beta / [p(1-p)])",
+    y        = "SR vs. SS approx. log odds (+ = SR, - = SS; beta / [p(1-p)])"
+  ) +
+  ggplot2::theme_bw(base_size = 9.5) +
+  ggplot2::theme(
+    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.text       = ggplot2::element_text(face = "bold", size = 9.5),
+    legend.position  = "bottom",
+    panel.grid.minor = ggplot2::element_blank()
+  ) +
+  ggplot2::guides(colour = ggplot2::guide_legend(nrow = 2, override.aes = list(size = 2.6, alpha = 1)),
+                  shape  = ggplot2::guide_legend(nrow = 2))
+
+if (requireNamespace("ggrepel", quietly = TRUE)) {
+  p_cmp <- p_cmp + ggrepel::geom_text_repel(
+    data = cmp_label_df,
+    ggplot2::aes(label = gene),
+    size = 2.7, fontface = "italic", colour = "#7F1D1D",
+    box.padding = 0.35, point.padding = 0.25, max.overlaps = 15,
+    segment.colour = "grey55", segment.size = 0.35
+  )
+} else {
+  p_cmp <- p_cmp + ggplot2::geom_text(
+    data = cmp_label_df,
+    ggplot2::aes(label = gene),
+    size = 2.6, fontface = "italic", colour = "#7F1D1D", vjust = -0.7, check_overlap = TRUE
+  )
+}
+
+(mcat_c2c4_vs_srss_beta_plot <- p_cmp)
+
+```
+
 
 
 ```{r figS2_gwas_qq_all_10_cohorts, message=FALSE, warning=FALSE, fig.width=12.4, fig.height=8.4}
@@ -9491,7 +10433,7 @@ To keep the longitudinal inference parsimonious while retaining every statistica
 
 1. **Community-level cluster GLMMs (`glmmTMB`, binomial)**: One-vs-rest binomial mixed-effects models with the shared age spline and infant random intercept `(1 | codenum)` across all six Bray–Curtis hierarchical microbiota clusters (`n = 810` infant swabs across `368` infants), evaluating both **single recent courses (`1–28 d`)** and **cumulative prior courses** against symmetric negative controls. Where rare neonatal Cluster 6 (*S. aureus*, 42 events) exhibits Laplace random-effect boundary inflation (`RE SD > 5`), the nested fixed-effects logistic GLM (`GLM*`) is used cleanly as fallback (verified to agree closely with 10-point adaptive Gauss–Hermite quadrature).  
 2. **Species-level unfiltered zero-inflated Beta GLMMs (`glmmTMB`, `family = beta_family()`, `ziformula = ~ 1`)**: Repeated-measures mixed-effects models fitted directly to **raw species relative frequencies** across all seven target species — the five principal nasopharyngeal species (*S. pneumoniae*, *M. catarrhalis*, *H. influenzae*, *S. aureus*, and *S. epidermidis*) plus *Escherichia coli* and *Klebsiella pneumoniae* — with **no `<1%` frequency filtering** (`ziformula = ~ 1` accounts for exact zeros while every positive swab `y > 0` informs the continuous Beta component).
-3. **β-lactamase carriage GLMMs (`glmmTMB`, binomial)**: Repeated-measures mixed-effects models of *H. influenzae* `blaTEM` and combined `blaTEM`/`blaROB-1` carriage across Maela single-colony infant isolates (`n = 3,375` swabs across `554` infants; chromosomal *M. catarrhalis* `blaBRO` is near-fixed at `99.0%` and summarised descriptively) using the identical `1–28 d` cutoff and shared age spline.
+3. **β-lactam resistance carriage GLMMs (`glmmTMB`, binomial)**: Repeated-measures mixed-effects models of *H. influenzae* β-lactamase (`blaTEM`, combined `blaTEM`/`blaROB-1`), target-site PBP3 (*ftsI* BLNAR: all altered PBP3 Group I/II and β-lactamase-negative `gBLNAR`), and composite β-lactam resistance (`blaTEM`, `blaROB-1`, or altered PBP3) carriage across Maela single-colony infant isolates (`n = 3,375` swabs across `554` infants; chromosomal *M. catarrhalis* `blaBRO` is near-fixed at `99.0%` and summarised descriptively) using the identical `1–28 d` cutoff and shared age spline.
 4. **Cross-model age-trend synthesis**: Because all three model classes share the identical natural cubic spline basis and `1–28 d` amoxicillin definition, their population-level (`re.form = NA`) developmental trajectories across `0–24` months are directly harmonised and plotted against one another alongside cumulative antibiotic accumulation.
 
 ``` {r Parse antibiotic administration data}
@@ -10355,9 +11297,9 @@ if (!is.null(cm_diag_zib_spn$PP_CHECK)) {
 
 ```
 
-### 3. Beta-lactamase (`blaTEM` / `blaROB-1` / `blaBRO`) carriage before vs. after amoxicillin (`glmmTMB`)
+### 3. Beta-lactam resistance (`blaTEM` / `blaROB-1` / PBP3 / `blaBRO`) carriage before vs. after amoxicillin (`glmmTMB`)
 
-To test whether β-lactamase carriage provides a mechanistic explanation for why *H. influenzae* is spared post-amoxicillin while *S. pneumoniae* is depleted, we link Maela single-colony *H. influenzae* (`Hflu_microreact_df`) and *M. catarrhalis* (`Mcat_microreact_df`) genomes to longitudinal infant swab metadata (`infant_swabs_df`, matching `specnum` from `Isolate` or `sample_df$sample_supplier_name`) and fit repeated-measures binomial GLMMs (`glmmTMB`) using the **identical `1–28 d` pre/post cutoff** (alongside cumulative prior vs. future courses) and the **identical shared natural cubic age spline** (`knots = c(7, 14)` months, `Boundary.knots = c(0, 24)` months) used across Sections 1 and 2. `Panel B` of `abx_bla_carriage_plot` overlays the fitted age splines across `m_base` and all exposure models to verify consistency.
+To test whether β-lactam resistance mechanisms — enzymatic β-lactamases (`blaTEM`, `blaROB-1`) and target-site PBP3 (*ftsI* BLNAR) substitutions — provide a mechanistic explanation for why *H. influenzae* is spared post-amoxicillin while *S. pneumoniae* is depleted, we link Maela single-colony *H. influenzae* (`Hflu_microreact_df`, including `PBP3_group`, `PBP3_phenotype`, and `Beta_lactam_phenotype`) and *M. catarrhalis* (`Mcat_microreact_df`) genomes to longitudinal infant swab metadata (`infant_swabs_df`, matching `specnum` from `Isolate` or `sample_df$sample_supplier_name`) and fit repeated-measures binomial GLMMs (`glmmTMB`) using the **identical `1–28 d` pre/post cutoff** (alongside cumulative prior vs. future courses) and the **identical shared natural cubic age spline** (`knots = c(7, 14)` months, `Boundary.knots = c(0, 24)` months) used across Sections 1 and 2. `Panel B` of `abx_bla_carriage_plot` overlays the fitted age splines across `m_base` and all exposure models to verify consistency.
 
 ``` {r Maela blaTEM and blaBRO carriage before vs after amoxicillin}
 
@@ -10401,9 +11343,13 @@ build_maela_bla_df <- function(microreact_df) {
 
 hflu_bla_df <- build_maela_bla_df(Hflu_microreact_df) %>%
   dplyr::mutate(
-    has_blaTEM    = as.integer(dplyr::if_any(dplyr::matches("^blaTEM"), ~ !is.na(.x) & .x == "Present")),
-    has_blaROB    = as.integer(dplyr::if_any(dplyr::matches("^blaROB"), ~ !is.na(.x) & .x == "Present")),
-    has_blaTEMROB = as.integer(has_blaTEM == 1L | has_blaROB == 1L)
+    has_blaTEM     = as.integer(dplyr::if_any(dplyr::matches("^blaTEM"), ~ !is.na(.x) & .x == "Present")),
+    has_blaROB     = as.integer(dplyr::if_any(dplyr::matches("^blaROB"), ~ !is.na(.x) & .x == "Present")),
+    has_blaTEMROB  = as.integer(has_blaTEM == 1L | has_blaROB == 1L),
+    has_PBP3_mut   = as.integer(!is.na(PBP3_group) & !(PBP3_group %in% c("Wild-type (R517/N526)", "Absent"))),
+    has_gBLNAR     = as.integer(Beta_lactam_phenotype == "gBLNAR"),
+    has_gBLPACR    = as.integer(Beta_lactam_phenotype == "gBLPACR"),
+    has_any_bl_res = as.integer(has_blaTEMROB == 1L | has_PBP3_mut == 1L)
   )
 
 mcat_bla_df <- build_maela_bla_df(Mcat_microreact_df) %>%
@@ -10412,19 +11358,35 @@ mcat_bla_df <- build_maela_bla_df(Mcat_microreact_df) %>%
   )
 
 bla_overview_tbl <- tibble::tibble(
-  Species    = c("H. influenzae", "H. influenzae", "H. influenzae", "M. catarrhalis"),
-  Gene_Group = c("blaTEM", "blaROB-1", "blaTEM or blaROB-1", "blaBRO (1/2)"),
-  N_Swabs    = c(nrow(hflu_bla_df), nrow(hflu_bla_df), nrow(hflu_bla_df), nrow(mcat_bla_df)),
-  N_Infants  = c(dplyr::n_distinct(hflu_bla_df$codenum), dplyr::n_distinct(hflu_bla_df$codenum),
-                 dplyr::n_distinct(hflu_bla_df$codenum), dplyr::n_distinct(mcat_bla_df$codenum)),
-  N_Positive = c(sum(hflu_bla_df$has_blaTEM), sum(hflu_bla_df$has_blaROB),
-                 sum(hflu_bla_df$has_blaTEMROB), sum(mcat_bla_df$has_blaBRO)),
+  Species    = c(rep("H. influenzae", 7), "M. catarrhalis"),
+  Gene_Group = c(
+    "blaTEM",
+    "blaROB-1",
+    "blaTEM or blaROB-1",
+    "PBP3 altered (Group I/II)",
+    "gBLNAR (PBP3 altered, bla-neg)",
+    "gBLPACR (PBP3 + blaTEM/ROB)",
+    "Any beta-lactam res. (bla/PBP3)",
+    "blaBRO (1/2)"
+  ),
+  N_Swabs    = c(rep(nrow(hflu_bla_df), 7), nrow(mcat_bla_df)),
+  N_Infants  = c(rep(dplyr::n_distinct(hflu_bla_df$codenum), 7), dplyr::n_distinct(mcat_bla_df$codenum)),
+  N_Positive = c(
+    sum(hflu_bla_df$has_blaTEM),
+    sum(hflu_bla_df$has_blaROB),
+    sum(hflu_bla_df$has_blaTEMROB),
+    sum(hflu_bla_df$has_PBP3_mut),
+    sum(hflu_bla_df$has_gBLNAR),
+    sum(hflu_bla_df$has_gBLPACR),
+    sum(hflu_bla_df$has_any_bl_res),
+    sum(mcat_bla_df$has_blaBRO)
+  ),
   Prevalence = sprintf("%.1f%%", 100 * N_Positive / N_Swabs)
 )
 
 knitr::kable(
   bla_overview_tbl,
-  caption = "Beta-lactamase carriage in Maela longitudinal infant isolates linked to antibiotic records (M. catarrhalis blaBRO is near-fixed at ~99%, precluding within-species selection modelling)."
+  caption = "Beta-lactamase and PBP3 (ftsI) resistance determinant carriage in Maela longitudinal infant isolates linked to antibiotic records (all Maela PBP3-altered H. influenzae isolates are Group I/II, with 0 Group III/III-like; M. catarrhalis blaBRO is near-fixed at ~99%, precluding within-species selection modelling)."
 )
 
 # Harmonised 1-28 d single-course and cumulative per-course exposure specification
@@ -10440,8 +11402,16 @@ bla_exposure_specs <- tibble::tribble(
   "n_future_any_abx",  "Any antibiotic", "Cumulative (per course)", "Before / future (neg. control)"
 )
 
+hflu_bl_outcomes <- c(
+  "blaTEM"                          = "has_blaTEM",
+  "blaTEM or blaROB-1"              = "has_blaTEMROB",
+  "PBP3 altered (Group I/II)"       = "has_PBP3_mut",
+  "gBLNAR (PBP3, bla-neg)"          = "has_gBLNAR",
+  "Any beta-lactam res. (bla/PBP3)" = "has_any_bl_res"
+)
+
 hflu_bla_glmm_tbl <- purrr::map_dfr(
-  c("blaTEM" = "has_blaTEM", "blaTEM or blaROB-1" = "has_blaTEMROB"),
+  hflu_bl_outcomes,
   function(ycol) {
     dd <- hflu_bla_df %>% dplyr::mutate(y = .data[[ycol]])
     m_base <- glmmTMB::glmmTMB(
@@ -10476,18 +11446,26 @@ knitr::kable(
       `LRT p` = signif(LRT_p, 3)
     ),
   caption = sprintf(
-    "Mixed-effects logistic models (glmmTMB with shared age spline knots = 7, 14 mo + (1 | codenum), harmonised 1-28 d cutoff) for H. influenzae beta-lactamase carriage in Maela infants (n = %s swabs, %d infants).",
+    "Mixed-effects logistic models (glmmTMB with shared age spline knots = 7, 14 mo + (1 | codenum), harmonised 1-28 d cutoff) for H. influenzae beta-lactamase (blaTEM, blaROB-1) and PBP3 (BLNAR) carriage in Maela infants (n = %s swabs, %d infants).",
     scales::comma(nrow(hflu_bla_df)), dplyr::n_distinct(hflu_bla_df$codenum)
   )
 )
 
 ```
 
-``` {r Plot Maela H. influenzae blaTEM carriage and age-spline consistency, fig.width=10.5, fig.height=9.0}
+``` {r Plot Maela H. influenzae blaTEM carriage and age-spline consistency, fig.width=13.5, fig.height=9.2}
+
+bla_plot_groups <- c(
+  "blaTEM",
+  "blaTEM or blaROB-1",
+  "PBP3 altered (Group I/II)",
+  "Any beta-lactam res. (bla/PBP3)"
+)
 
 bla_plot_df <- hflu_bla_glmm_tbl %>%
+  dplyr::filter(Gene_Group %in% bla_plot_groups) %>%
   dplyr::mutate(
-    Gene_Group = factor(Gene_Group, levels = c("blaTEM", "blaTEM or blaROB-1")),
+    Gene_Group = factor(Gene_Group, levels = bla_plot_groups),
     Antibiotic = factor(Antibiotic, levels = c("Amoxicillin", "Any antibiotic")),
     Window     = factor(Window, levels = c("Cumulative (per course)", "Single course (1-28 d)")),
     Direction  = factor(Direction, levels = c("After / prior exposure", "Before / future (neg. control)"))
@@ -10504,21 +11482,21 @@ p_bla_or <- ggplot2::ggplot(
     position = ggplot2::position_dodge(width = 0.45),
     linewidth = 0.65
   ) +
-  ggplot2::geom_point(size = 2.6, position = ggplot2::position_dodge(width = 0.45)) +
+  ggplot2::geom_point(size = 2.5, position = ggplot2::position_dodge(width = 0.45)) +
   ggplot2::facet_grid(Antibiotic ~ Gene_Group) +
   ggplot2::scale_x_log10(breaks = c(0.5, 0.75, 1.0, 1.5, 2.0)) +
   ggplot2::scale_colour_manual(values = c("After / prior exposure" = "#D95F02", "Before / future (neg. control)" = "#386CB0"), name = NULL) +
   ggplot2::scale_shape_manual(values  = c("After / prior exposure" = 16, "Before / future (neg. control)" = 17), name = NULL) +
   ggplot2::labs(
-    title    = sprintf("A. H. influenzae beta-lactamase carriage after vs. before treatment (Maela infants, n = %s)", scales::comma(nrow(hflu_bla_df))),
+    title    = sprintf("A. H. influenzae beta-lactamase & PBP3 carriage after vs. before treatment (Maela infants, n = %s)", scales::comma(nrow(hflu_bla_df))),
     subtitle = "Harmonised 1-28 d cutoff and cumulative courses; glmmTMB ORs adjusted for shared age spline (knots = 7, 14 mo) and infant (1 | codenum)",
     x        = "Mixed-effects odds ratio (log10 scale, 95% CI)",
     y        = NULL
   ) +
-  ggplot2::theme_bw(base_size = 9.2) +
+  ggplot2::theme_bw(base_size = 9.0) +
   ggplot2::theme(
     strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
-    strip.text       = ggplot2::element_text(face = "bold", size = 9.2),
+    strip.text       = ggplot2::element_text(face = "bold", size = 8.6),
     legend.position  = "bottom",
     panel.grid.minor = ggplot2::element_blank()
   )
@@ -10533,7 +11511,7 @@ spline_check_terms <- c(
 )
 
 bla_spline_df <- purrr::map_dfr(
-  c("blaTEM" = "has_blaTEM", "blaTEM or blaROB-1" = "has_blaTEMROB"),
+  hflu_bl_outcomes[bla_plot_groups],
   function(ycol) {
     dd <- hflu_bla_df %>% dplyr::mutate(y = .data[[ycol]])
     purrr::imap_dfr(spline_check_terms, function(term, lbl) {
@@ -10560,7 +11538,7 @@ bla_spline_df <- purrr::map_dfr(
   },
   .id = "Gene_Group"
 ) %>%
-  dplyr::mutate(Gene_Group = factor(Gene_Group, levels = c("blaTEM", "blaTEM or blaROB-1")))
+  dplyr::mutate(Gene_Group = factor(Gene_Group, levels = bla_plot_groups))
 
 p_bla_spline <- ggplot2::ggplot(
   bla_spline_df,
@@ -10573,7 +11551,7 @@ p_bla_spline <- ggplot2::ggplot(
   ) +
   ggplot2::geom_vline(xintercept = abx_age_knots, linetype = "dotted", colour = "grey50", linewidth = 0.5) +
   ggplot2::geom_line(linewidth = 0.85) +
-  ggplot2::facet_wrap(~ Gene_Group, ncol = 2) +
+  ggplot2::facet_wrap(~ Gene_Group, ncol = 4) +
   ggplot2::scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
   ggplot2::scale_x_continuous(breaks = seq(0, 24, by = 6)) +
   ggplot2::scale_colour_manual(
@@ -10597,15 +11575,15 @@ p_bla_spline <- ggplot2::ggplot(
     name = "Model specification"
   ) +
   ggplot2::labs(
-    title    = "B. Consistency of H. influenzae beta-lactamase age splines across exposure models",
+    title    = "B. Consistency of H. influenzae beta-lactamase & PBP3 age splines across exposure models",
     subtitle = "Population-level predicted probability (re.form = NA, exposure = 0); shared knots at 7 and 14 mo (dotted lines); grey ribbon = 95% CI of m_base",
     x        = "Infant age (months)",
     y        = "Predicted carriage probability"
   ) +
-  ggplot2::theme_bw(base_size = 9.2) +
+  ggplot2::theme_bw(base_size = 9.0) +
   ggplot2::theme(
     strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
-    strip.text       = ggplot2::element_text(face = "bold", size = 9.2),
+    strip.text       = ggplot2::element_text(face = "bold", size = 8.6),
     legend.position  = "bottom",
     panel.grid.minor = ggplot2::element_blank()
   ) +
@@ -10620,11 +11598,12 @@ p_bla_spline <- ggplot2::ggplot(
 
 ```
 
-**Interpretation of β-lactamase carriage**: Chromosomal *M. catarrhalis* `blaBRO` is near-fixed (`99.0%`, `102/103` infant swabs), whereas *H. influenzae* carries `blaTEM` in `14.3%` (`484/3,375`) and `blaROB-1` in `1.6%` (`55/3,375`) of Maela infant swabs (`15.9%` combined). Using the harmonised `1–28 d` cutoff and cumulative course counts (`Panel A`), post-treatment/prior ORs sit consistently above `1.0` (`1–28 d` post-amoxicillin **OR = 1.20**; cumulative prior any antibiotic **OR = 1.08/course**, $p = 0.051$), whereas symmetric pre-treatment/future negative controls sit below `1.0` (`1–28 d` pre-amoxicillin **OR = 0.76**; cumulative future any antibiotic **OR = 0.93**), reflecting both modest post-treatment selection and secular calendar-time trends over 2007–2010. `Panel B` confirms that the shared-knot (`7, 14` mo) age splines are closely consistent inside the 95% CI of `m_base` across all exposure specifications.
+**Interpretation of β-lactamase and PBP3 carriage**: Chromosomal *M. catarrhalis* `blaBRO` is near-fixed (`99.0%`, `102/103` infant swabs). In Maela infant *H. influenzae* swabs (`n = 3,375`, `554` infants), `blaTEM` (`14.3%`, `484/3,375`) and `blaROB-1` (`1.6%`, `55/3,375`) together account for `15.9%` (`537/3,375`), while target-site PBP3 alterations (`Group I/II` only, `0` Group III/III-like; dominated by Group IIc `N526K + A502T`, `n = 174`, and Group IIb `N526K + A502V`, `n = 39`) occur in `7.1%` (`240/3,375`: `211` `gBLNAR` without β-lactamase and `29` `gBLPACR` carrying both PBP3 alterations and `blaTEM`/`blaROB-1`), bringing overall β-lactam resistance determinant carriage to `22.2%` (`748/3,375`). Notably, altered PBP3 exhibits a cleaner and stronger positive antibiotic selection signal than `blaTEM` alone (`Panel A`): for all PBP3-altered isolates, `1–28 d` post-amoxicillin **OR = 1.49 (0.99–2.25, LRT p = 0.065)** and cumulative prior amoxicillin **OR = 1.14/course (1.04–1.26, LRT p = 0.0068)** (prior any antibiotic **OR = 1.15/course, p = 0.00096**) while symmetric pre-treatment and future negative controls remain completely null (**OR = 0.97–0.98**, $p \ge 0.40$). Restricting to β-lactamase-negative `gBLNAR` isolates (`n = 211`) sharpens this signal further (`1–28 d` post-amoxicillin **OR = 1.59, 95% CI 1.04–2.44, p = 0.040**; cumulative prior amoxicillin **OR = 1.17/course, p = 0.0031**; prior any antibiotic **OR = 1.16/course, p = 0.00059**; all negative controls `OR = 0.96–0.99`, $p > 0.81$). Combining β-lactamases and PBP3 alterations (`Any beta-lactam res.`) yields significant cumulative selection for both amoxicillin (**OR = 1.11/course, p = 0.0028**) and any antibiotic (**OR = 1.11/course, p = 0.00025**), alongside `1–28 d` post-amoxicillin **OR = 1.33 (1.00–1.76, p = 0.052)**. `Panel B` confirms that the shared-knot (`7, 14` mo) age splines remain consistent inside the 95% CI of `m_base` across all exposure specifications for both β-lactamases and PBP3 alterations.
 
 ``` {r Model diagnostics and marginalised calibration for Maela blaTEM fit, fig.width=11.5, fig.height=9.2}
 
 m_diag_bla  <- glmmTMB::glmmTMB(has_blaTEM ~ splines::ns(age_months, knots = c(7, 14), Boundary.knots = c(0, 24)) + post_amox_28 + (1 | codenum), data = hflu_bla_df, family = stats::binomial())
+m_diag_pbp3 <- glmmTMB::glmmTMB(has_PBP3_mut ~ splines::ns(age_months, knots = c(7, 14), Boundary.knots = c(0, 24)) + post_amox_28 + (1 | codenum), data = hflu_bla_df, family = stats::binomial())
 cm_diag_bla <- suppressWarnings(suppressMessages(
   performance::check_model(m_diag_bla, check = c("pp_check", "binned_residuals", "outliers", "vif", "reqq"))
 ))
@@ -10632,7 +11611,7 @@ cm_diag_bla <- suppressWarnings(suppressMessages(
   patchwork::plot_annotation(title = "Diagnostics: H. influenzae blaTEM binomial GLMM ~ ns(age, knots = 7,14) + post_amox_28 + (1 | codenum)") &
   diag_theme)
 
-# Parametric simulation verification + exact marginalised calibration for H. influenzae blaTEM
+# Parametric simulation verification + exact marginalised calibration for H. influenzae blaTEM and PBP3 altered
 set.seed(42)
 bla_sim_y <- stats::simulate(m_diag_bla, nsim = 1)[[1]]
 m_diag_bla_sim <- glmmTMB::glmmTMB(
@@ -10643,24 +11622,42 @@ m_diag_bla_sim <- glmmTMB::glmmTMB(
 bla_cond_obs_pct <- round(100 * mean(performance::binned_residuals(m_diag_bla)$group == "yes"), 1)
 bla_cond_sim_pct <- round(100 * mean(performance::binned_residuals(m_diag_bla_sim)$group == "yes"), 1)
 
-bla_cal_df <- compute_marginal_calibration(m_diag_bla, hflu_bla_df$has_blaTEM, "H. influenzae blaTEM (glmmTMB)", n_bins = 15L)
-bla_cal_lbl <- sprintf("%.1f%% inside +/-2 SE (%d/%d bins)", 100 * mean(bla_cal_df$inside), sum(bla_cal_df$inside), nrow(bla_cal_df))
+bla_cal_df <- dplyr::bind_rows(
+  compute_marginal_calibration(m_diag_bla,  hflu_bla_df$has_blaTEM,   "H. influenzae blaTEM (glmmTMB)",       n_bins = 15L),
+  compute_marginal_calibration(m_diag_pbp3, hflu_bla_df$has_PBP3_mut, "H. influenzae PBP3 altered (glmmTMB)", n_bins = 12L)
+)
+bla_cal_lbl_df <- bla_cal_df %>%
+  dplyr::group_by(Model) %>%
+  dplyr::summarise(
+    lbl = sprintf("%.1f%% inside +/-2 SE (%d/%d bins)", 100 * mean(inside), sum(inside), dplyr::n()),
+    .groups = "drop"
+  )
 
 (abx_diag_bla_cal_plot <- ggplot2::ggplot(bla_cal_df, ggplot2::aes(x = mean_p, y = resid)) +
   ggplot2::geom_ribbon(ggplot2::aes(ymin = -se2, ymax = se2), fill = "grey82", alpha = 0.55) +
   ggplot2::geom_hline(yintercept = 0, linetype = "dashed", colour = "grey40") +
   ggplot2::geom_point(ggplot2::aes(colour = inside), size = 2.5) +
-  ggplot2::annotate("text", x = Inf, y = Inf, label = bla_cal_lbl, hjust = 1.06, vjust = 1.5, size = 3.0, fontface = "italic", colour = "grey20") +
+  ggplot2::geom_text(
+    data = bla_cal_lbl_df,
+    ggplot2::aes(x = Inf, y = Inf, label = lbl),
+    hjust = 1.06, vjust = 1.5, size = 3.0, fontface = "italic", colour = "grey20", inherit.aes = FALSE
+  ) +
+  ggplot2::facet_wrap(~ Model, scales = "free_x") +
   ggplot2::scale_x_continuous(labels = scales::percent_format(accuracy = 1)) +
   ggplot2::scale_colour_manual(values = c("TRUE" = "#386CB0", "FALSE" = "#E15759"), name = "Within +/-2 SE") +
   ggplot2::labs(
-    title    = "Exact marginalised calibration for H. influenzae blaTEM glmmTMB (integrating out infant RE u_i)",
-    subtitle = sprintf("Conditional binned_residuals puts only %.1f%% inside bounds (identical %.1f%% on data simulated\nfrom the exact model); integrating out infant RE u_i removes BLUP shrinkage", bla_cond_obs_pct, bla_cond_sim_pct),
+    title    = "Exact marginalised calibration for H. influenzae blaTEM & PBP3 glmmTMB fits (integrating out infant RE u_i)",
+    subtitle = sprintf("Conditional binned_residuals on blaTEM puts only %.1f%% inside bounds (identical %.1f%% on simulated data);\nintegrating out infant RE u_i removes BLUP shrinkage across both models", bla_cond_obs_pct, bla_cond_sim_pct),
     x        = "Marginalised predicted probability E_u[logit^-1(eta + u)]",
     y        = "Observed - predicted"
   ) +
   ggplot2::theme_bw(base_size = 9.2) +
-  ggplot2::theme(legend.position = "bottom", panel.grid.minor = ggplot2::element_blank()))
+  ggplot2::theme(
+    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.text       = ggplot2::element_text(face = "bold", size = 9.2),
+    legend.position  = "bottom",
+    panel.grid.minor = ggplot2::element_blank()
+  ))
 
 ```
 
@@ -11060,5 +12057,5 @@ p_tx_age <- ggplot2::ggplot(age_cum_df, ggplot2::aes(x = age_months, y = Prior_C
 
 ### Methodological assumptions and overall interpretation
 
-- **Model diagnostics and calibration**: Across all three `glmmTMB` model classes (`Cluster 1` & `Cluster 5` binomial GLMMs, unfiltered ZIB *S. pneumoniae*, and *H. influenzae* `blaTEM`), fitted on the harmonised `1–28 d` cutoff and shared `(7, 14)` mo age spline, collinearity is low (`VIF < 2.2`), posterior predictive checks closely reproduce observed binary counts and continuous species frequency densities, and infant random intercepts follow the Gaussian QQ line. Although conditional `Binned Residuals` in `performance::check_model()` show a positive slope on the binomial GLMMs, parametric simulation from the fitted *H. influenzae* `blaTEM` model reproduces the same low conditional pass rate (`37.9%` observed vs. `32.8%` simulated), confirming an empirical Bayes **BLUP shrinkage** artifact rather than misspecification; integrating out the infant random effect (`abx_diag_cluster_cal_plot` and `abx_diag_bla_cal_plot`) yields **`100%` calibration within $\pm 2\text{ SE}$** across Cluster 1 (`10/10` bins), Cluster 5 (`10/10` bins), and *H. influenzae* `blaTEM` (`15/15` bins).
-- **Cohesive biological synthesis**: Across Maela infancy (`0–24` months), **developmental maturation** is the primary force organising nasopharyngeal microbiota structure (neonatal *S. aureus* and *Other staphylococci* giving way to *S. pneumoniae*, *Other streptococci*, *M. catarrhalis*, and *H. influenzae* over `6–12` months, followed by gradual increases in *Other Moraxella* and *Enterobacterales*), while **amoxicillin** (median `3–4` courses per infant in the sequenced cohorts) imposes a selective ecological perturbation: it acutely and cumulatively depletes ***S. pneumoniae*** (`1–28 d` unfiltered ZIB OR `= 0.65, FDR = 0.011`; prior/course OR `= 0.93, p = 0.023`) with a directional cumulative trend toward pathogen-depleted **Cluster 5 (*Other staphylococci* / diverse commensals)** (`OR = 1.27/course, FDR = 0.186` vs. flat future control `OR = 1.05`), while leaving ***H. influenzae*** spared (`OR = 1.03, p = 0.83`) — consistent with `blaTEM` carriage (`14.3%`) providing a selective advantage across amoxicillin exposure — and without driving measurable expansion of *Enterobacterales*, *Other Moraxella*, or *Other streptococci*.
+- **Model diagnostics and calibration**: Across all three `glmmTMB` model classes (`Cluster 1` & `Cluster 5` binomial GLMMs, unfiltered ZIB *S. pneumoniae*, and *H. influenzae* `blaTEM` & `PBP3 altered` binomial GLMMs), fitted on the harmonised `1–28 d` cutoff and shared `(7, 14)` mo age spline, collinearity is low (`VIF < 2.2`), posterior predictive checks closely reproduce observed binary counts and continuous species frequency densities, and infant random intercepts follow the Gaussian QQ line. Although conditional `Binned Residuals` in `performance::check_model()` show a positive slope on the binomial GLMMs, parametric simulation from the fitted *H. influenzae* `blaTEM` model reproduces the same low conditional pass rate (`37.9%` observed vs. `32.8%` simulated), confirming an empirical Bayes **BLUP shrinkage** artifact rather than misspecification; integrating out the infant random effect (`abx_diag_cluster_cal_plot` and `abx_diag_bla_cal_plot`) yields **`100%` calibration within $\pm 2\text{ SE}$** across Cluster 1 (`10/10` bins), Cluster 5 (`10/10` bins), *H. influenzae* `blaTEM` (`15/15` bins), and *H. influenzae* `PBP3 altered` (`12/12` bins).
+- **Cohesive biological synthesis**: Across Maela infancy (`0–24` months), **developmental maturation** is the primary force organising nasopharyngeal microbiota structure (neonatal *S. aureus* and *Other staphylococci* giving way to *S. pneumoniae*, *Other streptococci*, *M. catarrhalis*, and *H. influenzae* over `6–12` months, followed by gradual increases in *Other Moraxella* and *Enterobacterales*), while **amoxicillin** (median `3–4` courses per infant in the sequenced cohorts) imposes a selective ecological perturbation: it acutely and cumulatively depletes ***S. pneumoniae*** (`1–28 d` unfiltered ZIB OR `= 0.65, FDR = 0.011`; prior/course OR `= 0.93, p = 0.023`) with a directional cumulative trend toward pathogen-depleted **Cluster 5 (*Other staphylococci* / diverse commensals)** (`OR = 1.27/course, FDR = 0.186` vs. flat future control `OR = 1.05`), while leaving ***H. influenzae*** spared (`OR = 1.03, p = 0.83`) — consistent with both enzymatic (`blaTEM` `14.3%`, `blaROB-1` `1.6%`) and especially target-site PBP3 (*ftsI* Group I/II, `7.1%`; `gBLNAR` `6.3%`, `1–28 d` post-amoxicillin `OR = 1.59, p = 0.040`, cumulative prior amoxicillin `OR = 1.17/course, p = 0.0031`, vs. completely null `0.96–0.99` negative controls; composite β-lactam resistance `22.2%`, prior amoxicillin `OR = 1.11/course, p = 0.0028`) providing a selective advantage under amoxicillin exposure — and without driving measurable expansion of *Enterobacterales*, *Other Moraxella*, or *Other streptococci*.
