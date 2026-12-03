@@ -5740,9 +5740,10 @@ Mixed_bacteria_samples <- parse_bracken("./sample_data/6588_bracken_summary_repo
 
 #### Add sample cluster
 
-1. I created a `TreeSummarizedExperiment` (`tse`) from `Mixed_bacteria_samples` and aggregated all species into the **harmonised 8 taxa + `"Other"`** (`Moraxella catarrhalis`, `Haemophilus influenzae`, `Streptococcus pneumoniae`, `Staphylococcus aureus`, `Other Moraxella`, `Other staphylococci`, `Enterobacterales`, `Other streptococci`, and `Other`) converted to per-sample relative proportions.
-2. I applied the **Hellinger transformation** ($\sqrt{p}$) to remove sequencing-depth confounding while preserving co-colonisation geometry on the compositional hypersphere, computed `hclust_data` (`ward.D2` on Hellinger distances) for hierarchical visualisation, and evaluated `k = 2..10` using Hellinger `k-means` (`nstart = 100`) via mean silhouette width, variance explained ($R^2$), and 80%-subsample ARI stability.
-3. Based on the local silhouette peak (`0.359`), variance-explained elbow (`68.4%`), peak subsample stability (`mean ARI = 0.978`), and clean resolution of *M. catarrhalis* + *H. influenzae* co-colonisation (`100%` of `>=25%` co-colonised swabs) alongside *S. aureus* and *Other staphylococci*/diverse communities, I selected **`k = 6`** canonical clusters (`C1`–`C6`) and coloured them using `cluster_palette` matched to each cluster's dominant taxon.
+1. I created a `TreeSummarizedExperiment` (`tse`) from `Mixed_bacteria_samples`, kept the **35 prevalent-taxon rows** (`34` individual species detected in `>= 20%` of samples plus `"Other"`), and normalised each sample to **35-taxon relative proportions**.
+2. I applied the **Hellinger transformation** ($\sqrt{p}$) to the 35-taxon proportions to remove sequencing-depth confounding while preserving co-colonisation geometry on the compositional hypersphere, computed `hclust_data` (`ward.D2` on 35-taxon Hellinger distances) for hierarchical visualisation, and evaluated `k = 2..10` using Hellinger `k-means` (`nstart = 100`) via mean silhouette width, variance explained ($R^2$), and 80%-subsample ARI stability.
+3. Based on the local silhouette peak (`0.340`), variance-explained elbow (`65.2%`), highest subsample stability for `k >= 4` (`mean ARI = 0.986`), and clean resolution of *M. catarrhalis* + *H. influenzae* co-colonisation (`100%` of `>=25%` co-colonised swabs) alongside *S. aureus* and *Other staphylococci*/diverse communities, I selected **`k = 6`** canonical clusters (`C1`–`C6`), coloured using `cluster_palette` matched to each cluster's dominant taxon.
+4. For **all downstream analyses** (cluster taxon summaries, stacked compositions, UMAP, pairwise CLR proportionality, and longitudinal Maela modelling), taxa are aggregated into the **harmonised 8 taxa + `"Other"`** (`Moraxella catarrhalis`, `Haemophilus influenzae`, `Streptococcus pneumoniae`, `Staphylococcus aureus`, `Other Moraxella`, `Other staphylococci`, `Enterobacterales`, `Other streptococci`, and `Other`).
 
 ``` {r Samples clustering, fig.width=11, fig.height=6.2}
 metadata <- species_sample_df %>%
@@ -5758,23 +5759,37 @@ tse <- TreeSummarizedExperiment(
   colData = metadata
 )
 
-# 1. Aggregate to harmonised 8 taxa (+ "Other"), convert to proportions, and Hellinger-transform
-counts_mat  <- as.matrix(assay(tse, "counts"))
+# 1. Build 35 prevalent-taxon proportions (34 species detected in >= 20% of samples + "Other") for clustering
+counts_mat    <- as.matrix(assay(tse, "counts"))
+prevalent_idx <- rowMeans(counts_mat >= (1 / 100)) >= (20 / 100)
+prev_counts_35 <- counts_mat[prevalent_idx, , drop = FALSE]
+if (any(!prevalent_idx)) {
+  other_row <- matrix(
+    colSums(counts_mat[!prevalent_idx, , drop = FALSE]),
+    nrow = 1,
+    dimnames = list("Other", colnames(counts_mat))
+  )
+  prev_counts_35 <- rbind(prev_counts_35, other_row)
+}
+prev_props_35 <- sweep(prev_counts_35, 2, colSums(prev_counts_35), "/")
+hell_mat_35   <- sqrt(t(prev_props_35))
+hell_dist_35  <- stats::dist(hell_mat_35, method = "euclidean")
+
+# Harmonised 8-taxon (+ "Other") proportions & Hellinger matrix for all downstream summaries, UMAP, CLR, and modelling
 prev_counts <- aggregate_harmonised_taxa(counts_mat, include_other = TRUE)
 harm_props  <- sweep(prev_counts, 2, colSums(prev_counts), "/")
 hell_mat    <- sqrt(t(harm_props))
-hell_dist   <- stats::dist(hell_mat, method = "euclidean")
 
 alt_prev <- TreeSummarizedExperiment(
   assays  = list(counts = prev_counts, relabundance = harm_props),
   colData = colData(tse)
 )
 
-# 2. Hierarchical clustering (hclust_data) on harmonised Hellinger proportions
-hclust_data <- stats::hclust(hell_dist, method = "ward.D2")
+# 2. Hierarchical clustering (hclust_data) on 35-taxon Hellinger proportions
+hclust_data <- stats::hclust(hell_dist_35, method = "ward.D2")
 metadata(alt_prev)$clusters <- list(hclust = hclust_data)
 
-# 3. Evaluate k = 2..10 with Hellinger k-means (silhouette, R^2, and 80%-subsample ARI stability)
+# 3. Evaluate k = 2..10 with Hellinger k-means on 35-taxon proportions (silhouette, R^2, and 80%-subsample ARI stability)
 compute_ari <- function(a, b) {
   tab <- table(a, b)
   nij <- sum(choose(tab, 2))
@@ -5785,20 +5800,20 @@ compute_ari <- function(a, b) {
   (nij - exp_i) / (0.5 * (ai + bj) - exp_i)
 }
 
-n_samples_hell <- nrow(hell_mat)
+n_samples_hell <- nrow(hell_mat_35)
 km_fits <- list()
 cluster_eval_tbl <- purrr::map_dfr(2:10, function(k_val) {
   set.seed(42)
-  km <- stats::kmeans(hell_mat, centers = k_val, nstart = 100, iter.max = 200)
+  km <- stats::kmeans(hell_mat_35, centers = k_val, nstart = 100, iter.max = 200)
   km_fits[[as.character(k_val)]] <<- km
-  sil_val <- mean(cluster::silhouette(km$cluster, hell_dist)[, 3])
+  sil_val <- mean(cluster::silhouette(km$cluster, hell_dist_35)[, 3])
   r2_val  <- km$betweenss / km$totss
   ch_val  <- (km$betweenss / (k_val - 1)) / (km$tot.withinss / (n_samples_hell - k_val))
 
   set.seed(300 + k_val)
   aris <- replicate(20L, {
     idx  <- sort(sample.int(n_samples_hell, round(0.8 * n_samples_hell)))
-    km_b <- stats::kmeans(hell_mat[idx, , drop = FALSE], centers = k_val, nstart = 25, iter.max = 100)
+    km_b <- stats::kmeans(hell_mat_35[idx, , drop = FALSE], centers = k_val, nstart = 25, iter.max = 100)
     compute_ari(km$cluster[idx], km_b$cluster)
   })
   tibble::tibble(
@@ -5833,9 +5848,9 @@ eval_long <- cluster_eval_tbl %>%
   ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0.08, 0.22))) +
   ggplot2::scale_colour_manual(values = c("FALSE" = "#475569", "TRUE" = "#B91C1C"), guide = "none") +
   ggplot2::labs(
-    title    = "Hellinger k-means cluster validity on harmonised 8-taxon (+ Other) proportions",
+    title    = "Hellinger k-means cluster validity on 35 prevalent-taxon proportions",
     subtitle = sprintf(
-      "k = 6 achieves a local silhouette peak (%.3f), %.1f%% variance explained, high subsample stability (ARI = %.3f), and isolates M. catarrhalis + H. influenzae co-colonisation",
+      "k = 6 achieves a local silhouette peak (%.3f), %.1f%% variance explained, peak subsample stability (ARI = %.3f), and isolates M. catarrhalis + H. influenzae co-colonisation",
       cluster_eval_tbl$Silhouette[cluster_eval_tbl$k == 6],
       100 * cluster_eval_tbl$R2[cluster_eval_tbl$k == 6],
       cluster_eval_tbl$Mean_ARI[cluster_eval_tbl$k == 6]
@@ -5868,7 +5883,7 @@ alt_prev$hclust <- stats::setNames(
   colnames(harm_props)
 )
 
-# Assign each sample its dominant harmonised taxon
+# Assign each sample its dominant harmonised 8-taxon (+ "Other") category for all downstream analyses
 alt_prev$dominant_taxa <- stats::setNames(
   rownames(harm_props)[max.col(t(harm_props), ties.method = "first")],
   colnames(harm_props)
@@ -5877,7 +5892,7 @@ altExp(tse, "prevalent") <- alt_prev
 
 table(altExp(tse, "prevalent")$hclust)
 
-# 5. Plot Hellinger dendrogram with leaf labels coloured by canonical k = 6 cluster_palette
+# 5. Plot 35-taxon Hellinger dendrogram with leaf labels coloured by canonical k = 6 cluster_palette
 dendro <- as.dendrogram(hclust_data)
 leaf_ord <- order.dendrogram(dendro)
 leaf_cl  <- as.character(altExp(tse, "prevalent")$hclust[leaf_ord])
@@ -5886,7 +5901,7 @@ dend <- dendextend::set(dendro, "labels_col", unname(cluster_palette[leaf_cl]))
 dend <- dendextend::set(dend, "labels_cex", 0.45)
 
 par(mar = c(9, 3, 2, 0.5))
-plot(dend, main = "Hellinger Ward.D2 Dendrogram (leaves coloured by k = 6 Hellinger k-means clusters)")
+plot(dend, main = "35-Taxon Hellinger Ward.D2 Dendrogram (leaves coloured by k = 6 Hellinger k-means clusters)")
 legend("topright", legend = unname(cluster_labels_map), fill = unname(cluster_palette), cex = 0.72, bty = "n")
 
 ```
@@ -9642,7 +9657,7 @@ treatment_sampling_df <-
 
 ### 1. Joint repeated-measures analysis of microbiota clusters by infant age and antibiotic exposure (`glmmTMB`)
 
-For each of the six Hellinger `k-means` microbiota clusters ($k \in \{1,\dots,6\}$, defined on harmonised 8-taxon proportions), we fit a one-vs-rest binomial GLMM in `glmmTMB`:
+For each of the six Hellinger `k-means` microbiota clusters ($k \in \{1,\dots,6\}$, defined on 35 prevalent-taxon proportions), we fit a one-vs-rest binomial GLMM in `glmmTMB`:
 $$\operatorname{logit}\,P(\text{Cluster}_{ij} = k) = \beta_0 + f_{\mathrm{ns}}(\text{age\_months}_{ij};\,\text{knots}=7,14) + \beta_{\mathrm{exp}}\,X_{ij} + u_i, \quad u_i \sim \mathcal{N}(0, \sigma_u^2)$$
 where $i$ indexes infant (`codenum`), $j$ indexes swab, $f_{\mathrm{ns}}(\text{age\_months};\,\text{knots}=7,14)$ is the shared natural cubic spline capturing non-linear developmental succession, and $X_{ij}$ is evaluated in turn as a **single recent course (`1–28 d` post-treatment, `post28`)**, its pre-treatment negative control (`pre28`), **cumulative prior courses (`n_prior`)**, or cumulative future courses (`n_future`), tested via nested likelihood-ratio tests (LRTs) with Benjamini–Hochberg FDR across the six clusters. For rare clusters where Laplace approximation hits random-effect boundary separation (`!pdHess` or `RE SD > 5`, specifically neonatal Cluster 6 *S. aureus*), `fit_infant_binom()` falls back cleanly to the nested fixed-effects logistic GLM (`GLM*`, flagged in the table and verified to match 10-point adaptive Gauss–Hermite quadrature).
 
@@ -10000,7 +10015,7 @@ cluster_or_plot_df <- dplyr::bind_rows(
   ) +
   ggplot2::labs(
     title    = "Single recent course (1-28 d) vs. cumulative antibiotic effects on Hellinger microbiota clusters (Maela, Thailand)",
-    subtitle = "glmmTMB mixed-effects ORs adjusted for the shared natural cubic age spline (knots 7, 14 mo) and infant (1 | codenum);\nCluster 5 (Other staphylococci / diverse) trends upward with cumulative prior amoxicillin (OR = 1.30/course, FDR = 0.061) vs. flat future control (OR = 1.09)",
+    subtitle = "glmmTMB mixed-effects ORs adjusted for the shared natural cubic age spline (knots 7, 14 mo) and infant (1 | codenum);\nCluster 5 (Other staphylococci / diverse) trends upward with cumulative prior amoxicillin (OR = 1.27/course) vs. flat future control (OR = 1.05)",
     x        = "Mixed-effects odds ratio (log10 scale, 95% CI)",
     y        = NULL
   ) +
@@ -10014,7 +10029,7 @@ cluster_or_plot_df <- dplyr::bind_rows(
 
 ```
 
-**Interpretation of cluster GLMMs**: Infant age strongly dominates hard microbiota cluster transitions across the six Hellinger `k-means` clusters (`age_band × cluster` Fisher $p = 5.0 \times 10^{-5}$): neonatal Cluster 6 (*S. aureus*, `Age_FDR` $= 6.7 \times 10^{-10}$) and Cluster 5 (*Other staphylococci* / diverse, RE SD `= 1.21`, `Age_FDR` $= 9.9 \times 10^{-4}$) peak in the first 3 months before declining sharply, while Cluster 1 (*S. pneumoniae*, RE SD `= 0.46`, `Age_FDR` $= 9.2 \times 10^{-7}$) rises to peak at `6–12` months. Controlling jointly for the shared age spline and `(1 | codenum)` in `glmmTMB`, a **single recent antibiotic course (`1–28 d`)** shows modest directional shifts (Cluster 6 *S. aureus* lower at `OR = 0.19, p = 0.034`, Cluster 1 *S. pneumoniae* `OR = 0.85`, Cluster 3 *H. influenzae* `OR = 1.63`, Cluster 5 `OR = 1.60`), whereas **cumulative prior amoxicillin exposure** shifts communities toward **Cluster 5 (*Other staphylococci* / diverse commensals)** (**OR = 1.30/course, FDR $= 0.061$**; any antibiotic **OR = 1.20/course**) with flat cumulative *future* negative controls (**OR = 1.09, FDR $= 0.77$**).
+**Interpretation of cluster GLMMs**: Infant age strongly dominates hard microbiota cluster transitions across the six 35-taxon Hellinger `k-means` clusters (`age_band × cluster` Fisher $p = 5.0 \times 10^{-5}$): neonatal Cluster 6 (*S. aureus*, `Age_FDR` $= 1.7 \times 10^{-11}$) and Cluster 5 (*Other staphylococci* / diverse, RE SD `= 1.24`, `Age_FDR` $= 3.5 \times 10^{-3}$) peak in the first 3 months before declining sharply, while Cluster 1 (*S. pneumoniae*, RE SD `= 0.46`, `Age_FDR` $= 7.6 \times 10^{-7}$) rises to peak at `6–12` months. Controlling jointly for the shared age spline and `(1 | codenum)` in `glmmTMB`, hard cluster shifts after a **single recent antibiotic course (`1–28 d`)** or **cumulative prior exposure** are modest and directional rather than FDR-significant on the discrete cluster scale (Cluster 6 *S. aureus* `1–28 d` amoxicillin `OR = 0.21, p = 0.057`; Cluster 3 *H. influenzae* `OR = 1.58`; Cluster 5 `1–28 d` `OR = 1.47` and cumulative prior amoxicillin **OR = 1.27/course, FDR $= 0.186$** vs. flat cumulative *future* negative control **OR = 1.05, FDR $= 0.97$**), underscoring the higher statistical sensitivity of continuous taxon-level ZIB modelling in Section 2.
 
 ``` {r Model diagnostics for Maela cluster glmmTMB fits, fig.width=11.5, fig.height=9.2}
 
@@ -10913,9 +10928,9 @@ p_harm_cor <- ggplot2::ggplot(cor_df, ggplot2::aes(x = Var1, y = Var2, fill = r)
 ```
 
 **Interpretation of harmonised cross-model age trends**: Placing all three model classes onto the exact same 8-taxon definitions, natural cubic spline basis (`knots = 7, 14` mo, `Boundary.knots = 0, 24` mo), and `1–28 d` exposure cutoff reveals strong structural concordance alongside a striking divergence for `blaTEM`:
-- **Hellinger cluster GLMMs and unfiltered ZIB taxon models recover nearly identical developmental shapes** across `0–24` months (`Panel A` & `Panel C`) for every age-varying cluster: *S. pneumoniae* (C1 vs. ZIB, $r = +0.99$), *M. catarrhalis* (C2 vs. ZIB, $r = +0.96$), **Other staphylococci** (C5 vs. ZIB, $r = +0.94$), and *S. aureus* (C6 vs. ZIB, $r = +0.93$). Only the *H. influenzae*-dominant Cluster 3 (which is flat across infancy in Maela, `Age_FDR = 0.745`, with a noisy 24-month boundary uptick) diverges from the smooth *H. influenzae* ZIB frequency curve ($r = -0.05$).
+- **Hellinger cluster GLMMs and unfiltered ZIB taxon models recover nearly identical developmental shapes** across `0–24` months (`Panel A` & `Panel C`) for every age-varying cluster: *S. pneumoniae* (C1 vs. ZIB, $r = +1.00$), *M. catarrhalis* (C2 vs. ZIB, $r = +0.98$), **Other staphylococci** (C5 vs. ZIB, $r = +0.95$), and *S. aureus* (C6 vs. ZIB, $r = +0.91$). Only the *H. influenzae*-dominant Cluster 3 (which is flat across infancy in Maela, `Age_FDR = 0.786`, with a noisy 24-month boundary uptick) diverges from the smooth *H. influenzae* ZIB frequency curve ($r = -0.07$).
 - **Developmental regimes split infancy coherently across all eight harmonised taxa** (`Panel B` & `Panel C`): (i) **neonatal staphylococci** (*S. aureus* and *Other staphylococci* track each other at $r = +0.98$) peak at birth and fall steeply over `0–6` months; (ii) **respiratory pathobionts and sister streptococci** (*H. influenzae* and *M. catarrhalis* peaking around `7–8` months; *S. pneumoniae* and *Other streptococci* tracking at $r = +0.99$ and peaking at `10–11` months) expand in anti-phase ($r = -0.47\text{ to }-0.84$ against neonatal staphylococci); and (iii) **Other *Moraxella* and Enterobacterales** rise monotonically across `0–24` months alongside cumulative prior amoxicillin accumulation ($r = +0.86$ and $r = +1.00$ with `Prior amoxicillin courses`), even though neither shows a post-amoxicillin shift once infant age is controlled.
-- ***H. influenzae* `blaTEM` carriage diverges sharply from overall *H. influenzae* abundance**: rather than rising with infant age or tracking *H. influenzae* frequency ($r = +0.22$ vs. *H. influenzae* ZIB; $r = -0.62$ vs. C3), `blaTEM` carriage is highest in early infancy (`~17%` at `1–3` months) and declines steadily toward `24` months (`~5%`), tracking neonatal staphylococci ($r = +0.56\text{ to }+0.68$) and running strongly opposite to cumulative prior amoxicillin accumulation ($r = -0.88$). Conditioning on the shared non-linear age spline is therefore essential to uncover the positive same-age selection signal (`OR > 1` post-treatment/prior vs. `< 1` pre-treatment/future) that would otherwise be masked by declining age-specific baseline prevalence.
+- ***H. influenzae* `blaTEM` carriage diverges sharply from overall *H. influenzae* abundance**: rather than rising with infant age or tracking *H. influenzae* frequency ($r = +0.22$ vs. *H. influenzae* ZIB; $r = -0.55$ vs. C3), `blaTEM` carriage is highest in early infancy (`~17%` at `1–3` months) and declines steadily toward `24` months (`~5%`), tracking neonatal staphylococci ($r = +0.56\text{ to }+0.68$) and running strongly opposite to cumulative prior amoxicillin accumulation ($r = -0.88$). Conditioning on the shared non-linear age spline is therefore essential to uncover the positive same-age selection signal (`OR > 1` post-treatment/prior vs. `< 1` pre-treatment/future) that would otherwise be masked by declining age-specific baseline prevalence.
 
 ### 5. Cohort cumulative treatment exposure
 
@@ -11046,4 +11061,4 @@ p_tx_age <- ggplot2::ggplot(age_cum_df, ggplot2::aes(x = age_months, y = Prior_C
 ### Methodological assumptions and overall interpretation
 
 - **Model diagnostics and calibration**: Across all three `glmmTMB` model classes (`Cluster 1` & `Cluster 5` binomial GLMMs, unfiltered ZIB *S. pneumoniae*, and *H. influenzae* `blaTEM`), fitted on the harmonised `1–28 d` cutoff and shared `(7, 14)` mo age spline, collinearity is low (`VIF < 2.2`), posterior predictive checks closely reproduce observed binary counts and continuous species frequency densities, and infant random intercepts follow the Gaussian QQ line. Although conditional `Binned Residuals` in `performance::check_model()` show a positive slope on the binomial GLMMs, parametric simulation from the fitted *H. influenzae* `blaTEM` model reproduces the same low conditional pass rate (`37.9%` observed vs. `32.8%` simulated), confirming an empirical Bayes **BLUP shrinkage** artifact rather than misspecification; integrating out the infant random effect (`abx_diag_cluster_cal_plot` and `abx_diag_bla_cal_plot`) yields **`100%` calibration within $\pm 2\text{ SE}$** across Cluster 1 (`10/10` bins), Cluster 5 (`10/10` bins), and *H. influenzae* `blaTEM` (`15/15` bins).
-- **Cohesive biological synthesis**: Across Maela infancy (`0–24` months), **developmental maturation** is the primary force organising nasopharyngeal microbiota structure (neonatal *S. aureus* and *Other staphylococci* giving way to *S. pneumoniae*, *Other streptococci*, *M. catarrhalis*, and *H. influenzae* over `6–12` months, followed by gradual increases in *Other Moraxella* and *Enterobacterales*), while **amoxicillin** (median `3–4` courses per infant in the sequenced cohorts) imposes a selective ecological perturbation: it acutely and cumulatively depletes ***S. pneumoniae*** (`1–28 d` unfiltered ZIB OR `= 0.65, FDR = 0.011`; prior/course OR `= 0.93, p = 0.023`) and shifts communities toward pathogen-depleted **Cluster 5 (*Other staphylococci* / diverse commensals)** (`OR = 1.30/course, FDR = 0.061` vs. flat future control `OR = 1.09`), while leaving ***H. influenzae*** spared (`OR = 1.03, p = 0.83`) — consistent with `blaTEM` carriage (`14.3%`) providing a selective advantage across amoxicillin exposure — and without driving measurable expansion of *Enterobacterales*, *Other Moraxella*, or *Other streptococci*.
+- **Cohesive biological synthesis**: Across Maela infancy (`0–24` months), **developmental maturation** is the primary force organising nasopharyngeal microbiota structure (neonatal *S. aureus* and *Other staphylococci* giving way to *S. pneumoniae*, *Other streptococci*, *M. catarrhalis*, and *H. influenzae* over `6–12` months, followed by gradual increases in *Other Moraxella* and *Enterobacterales*), while **amoxicillin** (median `3–4` courses per infant in the sequenced cohorts) imposes a selective ecological perturbation: it acutely and cumulatively depletes ***S. pneumoniae*** (`1–28 d` unfiltered ZIB OR `= 0.65, FDR = 0.011`; prior/course OR `= 0.93, p = 0.023`) with a directional cumulative trend toward pathogen-depleted **Cluster 5 (*Other staphylococci* / diverse commensals)** (`OR = 1.27/course, FDR = 0.186` vs. flat future control `OR = 1.05`), while leaving ***H. influenzae*** spared (`OR = 1.03, p = 0.83`) — consistent with `blaTEM` carriage (`14.3%`) providing a selective advantage across amoxicillin exposure — and without driving measurable expansion of *Enterobacterales*, *Other Moraxella*, or *Other streptococci*.
