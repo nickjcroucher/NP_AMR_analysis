@@ -7560,13 +7560,13 @@ load_bbh18_manhattan <- function(tsv_path) {
     )
 }
 
-lr_pool_cov  <- load_longread_manhattan("GWAS_analysis/clean_gwas_export/Meta_Mcat_Pooled_ALL_unitigs_LongRead345_annotated.tsv")
-lr_cam_cov   <- load_longread_manhattan("GWAS_analysis/clean_gwas_export/Meta_Mcat_Cambodia_ALL_unitigs_LongRead345_annotated.tsv")
-lr_tha_cov   <- load_longread_manhattan("GWAS_analysis/clean_gwas_export/Meta_Mcat_Thailand_ALL_unitigs_LongRead345_annotated.tsv")
+lr_pool_cov  <- load_longread_manhattan("GWAS_analysis/clean_gwas_export/Meta_Mcat_Pooled_ALL_unitigs_LongRead345_annotated.tsv.gz")
+lr_cam_cov   <- load_longread_manhattan("GWAS_analysis/clean_gwas_export/Meta_Mcat_Cambodia_ALL_unitigs_LongRead345_annotated.tsv.gz")
+lr_tha_cov   <- load_longread_manhattan("GWAS_analysis/clean_gwas_export/Meta_Mcat_Thailand_ALL_unitigs_LongRead345_annotated.tsv.gz")
 
-mcat_pool_cov <- load_bbh18_manhattan("GWAS_analysis/clean_gwas_export/Meta_Mcat_Pooled_ALL_unitigs_BBH18_annotated.tsv")
-mcat_cam_cov  <- load_bbh18_manhattan("GWAS_analysis/clean_gwas_export/Meta_Mcat_Cambodia_ALL_unitigs_BBH18_annotated.tsv")
-mcat_tha_cov  <- load_bbh18_manhattan("GWAS_analysis/clean_gwas_export/Meta_Mcat_Thailand_ALL_unitigs_BBH18_annotated.tsv")
+mcat_pool_cov <- load_bbh18_manhattan("GWAS_analysis/clean_gwas_export/Meta_Mcat_Pooled_ALL_unitigs_BBH18_annotated.tsv.gz")
+mcat_cam_cov  <- load_bbh18_manhattan("GWAS_analysis/clean_gwas_export/Meta_Mcat_Cambodia_ALL_unitigs_BBH18_annotated.tsv.gz")
+mcat_tha_cov  <- load_bbh18_manhattan("GWAS_analysis/clean_gwas_export/Meta_Mcat_Thailand_ALL_unitigs_BBH18_annotated.tsv.gz")
 
 # ==============================================================================
 # 3. Title & Shared Manhattan Panel Helpers
@@ -7855,9 +7855,9 @@ load_bbh18_manhattan <- function(tsv_path) {
     )
 }
 
-single_pool_cov <- load_bbh18_manhattan("GWAS_analysis/clean_gwas_export/Single_Mcat_Pooled_ALL_unitigs_BBH18_annotated.tsv")
-single_cam_cov  <- load_bbh18_manhattan("GWAS_analysis/clean_gwas_export/Single_Mcat_Cambodia_ALL_unitigs_BBH18_annotated.tsv")
-single_tha_cov  <- load_bbh18_manhattan("GWAS_analysis/clean_gwas_export/Single_Mcat_Thailand_ALL_unitigs_BBH18_annotated.tsv")
+single_pool_cov <- load_bbh18_manhattan("GWAS_analysis/clean_gwas_export/Single_Mcat_Pooled_ALL_unitigs_BBH18_annotated.tsv.gz")
+single_cam_cov  <- load_bbh18_manhattan("GWAS_analysis/clean_gwas_export/Single_Mcat_Cambodia_ALL_unitigs_BBH18_annotated.tsv.gz")
+single_tha_cov  <- load_bbh18_manhattan("GWAS_analysis/clean_gwas_export/Single_Mcat_Thailand_ALL_unitigs_BBH18_annotated.tsv.gz")
 
 # ==============================================================================
 # 3. Title & Manhattan Panel Helpers
@@ -8082,17 +8082,17 @@ plot_qq_row <- function(df_row, ncol_grid, show_x = FALSE) {
 # Row A: Single-Colony M. catarrhalis (4 cohorts)
 qq_row1_df <- bind_rows(
   make_qq_from_obj(single_bal_cov, "Single-colony Mcat", "Balanced"),
-  make_qq_from_tsv("GWAS_analysis/clean_gwas_export/Single_Mcat_Pooled_ALL_unitigs_BBH18_annotated.tsv",   "Single-colony Mcat", "Pooled"),
-  make_qq_from_tsv("GWAS_analysis/clean_gwas_export/Single_Mcat_Cambodia_ALL_unitigs_BBH18_annotated.tsv", "Single-colony Mcat", "Cambodia"),
-  make_qq_from_tsv("GWAS_analysis/clean_gwas_export/Single_Mcat_Thailand_ALL_unitigs_BBH18_annotated.tsv", "Single-colony Mcat", "Thailand")
+  make_qq_from_tsv("GWAS_analysis/clean_gwas_export/Single_Mcat_Pooled_ALL_unitigs_BBH18_annotated.tsv.gz",   "Single-colony Mcat", "Pooled"),
+  make_qq_from_tsv("GWAS_analysis/clean_gwas_export/Single_Mcat_Cambodia_ALL_unitigs_BBH18_annotated.tsv.gz", "Single-colony Mcat", "Cambodia"),
+  make_qq_from_tsv("GWAS_analysis/clean_gwas_export/Single_Mcat_Thailand_ALL_unitigs_BBH18_annotated.tsv.gz", "Single-colony Mcat", "Thailand")
 )
 pQQ_row1 <- plot_qq_row(qq_row1_df, ncol_grid = 4, show_x = FALSE)
 
 # Row B: Metagenomic M. catarrhalis (3 cohorts)
 qq_row2_df <- bind_rows(
-  make_qq_from_tsv("GWAS_analysis/clean_gwas_export/Meta_Mcat_Pooled_ALL_unitigs_BBH18_annotated.tsv",   "Metagenomic Mcat", "Pooled"),
-  make_qq_from_tsv("GWAS_analysis/clean_gwas_export/Meta_Mcat_Cambodia_ALL_unitigs_BBH18_annotated.tsv", "Metagenomic Mcat", "Cambodia"),
-  make_qq_from_tsv("GWAS_analysis/clean_gwas_export/Meta_Mcat_Thailand_ALL_unitigs_BBH18_annotated.tsv", "Metagenomic Mcat", "Thailand")
+  make_qq_from_tsv("GWAS_analysis/clean_gwas_export/Meta_Mcat_Pooled_ALL_unitigs_BBH18_annotated.tsv.gz",   "Metagenomic Mcat", "Pooled"),
+  make_qq_from_tsv("GWAS_analysis/clean_gwas_export/Meta_Mcat_Cambodia_ALL_unitigs_BBH18_annotated.tsv.gz", "Metagenomic Mcat", "Cambodia"),
+  make_qq_from_tsv("GWAS_analysis/clean_gwas_export/Meta_Mcat_Thailand_ALL_unitigs_BBH18_annotated.tsv.gz", "Metagenomic Mcat", "Thailand")
 )
 pQQ_row2 <- plot_qq_row(qq_row2_df, ncol_grid = 3, show_x = FALSE)
 
@@ -8145,7 +8145,7 @@ thr["Single_Mcat_Pooled"] <- bbh18_thresh_tbl$Pattern_GW_Log10[bbh18_thresh_tbl$
 
 # Reload Single_Mcat_Pooled from BBH18 export with variant + SE for Panel A comparison
 single_pool_for_s3 <- read_tsv(
-  "GWAS_analysis/clean_gwas_export/Single_Mcat_Pooled_ALL_unitigs_BBH18_annotated.tsv",
+  "GWAS_analysis/clean_gwas_export/Single_Mcat_Pooled_ALL_unitigs_BBH18_annotated.tsv.gz",
   show_col_types = FALSE
 ) %>%
   filter(clean_no_badchisq == TRUE) %>%
@@ -8928,9 +8928,9 @@ build_croucher_panel <- function(cluster_name, title_expr, n_top = 8) {
 ```{r fig5_four_panel_enrichment_synthesis, message=FALSE, warning=FALSE, fig.width=12.4, fig.height=9.8}
 
 if (!exists("single_pool_cov")) {
-  single_pool_cov <- load_bbh18_manhattan("GWAS_analysis/clean_gwas_export/Single_Mcat_Pooled_ALL_unitigs_BBH18_annotated.tsv")
-  single_cam_cov  <- load_bbh18_manhattan("GWAS_analysis/clean_gwas_export/Single_Mcat_Cambodia_ALL_unitigs_BBH18_annotated.tsv")
-  single_tha_cov  <- load_bbh18_manhattan("GWAS_analysis/clean_gwas_export/Single_Mcat_Thailand_ALL_unitigs_BBH18_annotated.tsv")
+  single_pool_cov <- load_bbh18_manhattan("GWAS_analysis/clean_gwas_export/Single_Mcat_Pooled_ALL_unitigs_BBH18_annotated.tsv.gz")
+  single_cam_cov  <- load_bbh18_manhattan("GWAS_analysis/clean_gwas_export/Single_Mcat_Cambodia_ALL_unitigs_BBH18_annotated.tsv.gz")
+  single_tha_cov  <- load_bbh18_manhattan("GWAS_analysis/clean_gwas_export/Single_Mcat_Thailand_ALL_unitigs_BBH18_annotated.tsv.gz")
 }
 
 add_variant_and_se <- function(df) {
