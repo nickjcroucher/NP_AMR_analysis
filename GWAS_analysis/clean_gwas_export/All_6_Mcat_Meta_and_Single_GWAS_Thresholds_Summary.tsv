@@ -1,0 +1,7 @@
+Dataset	Tested_unitigs	Clean_no_badchisq	Unique_patterns	GW_Bonf_p	Pattern_GW_Log10	Lambda_GC	Clean_GW_Sig_Total	Clean_GW_Sig_BetaNeg	Clean_GW_Sig_BetaPos	Min_Clean_p
+Meta_Mcat_Pooled	860956	742751	780096	6.409468e-08	7.1932	1.04	1507	1504	3	4.050e-15
+Meta_Mcat_Cambodia	566719	425909	440263	1.135685e-07	6.9447	1.30	229	229	0	1.140e-11
+Meta_Mcat_Thailand	774419	454537	616698	8.107696e-08	7.0911	1.12	0	0	0	2.730e-06
+Single_Mcat_Pooled	579647	215129	501672	9.966671e-08	7.0014	7.49	35880	16227	19653	4.000e-45
+Single_Mcat_Cambodia	539897	161316	328331	1.522853e-07	6.8173	7.58	23687	11255	12432	6.690e-32
+Single_Mcat_Thailand	600361	110671	256872	1.946495e-07	6.7107	3.15	0	0	0	2.460e-07
