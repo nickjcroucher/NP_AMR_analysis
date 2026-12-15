@@ -2812,7 +2812,7 @@ bsub -o ${PREFIX}.o -e ${PREFIX}.e  -M 4000 -R 'select[mem>4000] rusage[mem=4000
 
 To plot the mosaicism of *ftsI* across *M. catarrhalis*:
 
-```{r Plot Mcat ftsI fastGEAR mosaicism across species phylogeny, message=FALSE, warning=FALSE, fig.width=12, fig.height=9.5}
+```{r Plot Mcat ftsI fastGEAR mosaicism across species phylogeny, message=FALSE, warning=FALSE, fig.width=12, fig.height=9.5, eval=file.exists("./resistance_proteins/Mcat_gene_presence_absence_header.csv")}
 
 (mcat_ftsi_fastgear_plot <- plot_fastgear_mosaicism(
   presence_path       = "./resistance_proteins/Mcat_FtsI_presence_absence.csv",
@@ -8734,12 +8734,34 @@ canonical_unitig <- function(seqs) {
   ifelse(seqs <= rc, seqs, rc)
 }
 
+# 0. Local threshold vector for this chunk (does not touch the global `thr` used by other chunks).
+#    Names: Mcat_Pooled (C2 vs C4), Clean_Mcat_single_Pooled and Clean_Mcat_single_Balanced1to1 (SR vs SS)
+thr_c2c4_a <- readr::read_tsv(
+  "GWAS_analysis/GWAS_PanGenome_Significance_Thresholds.tsv",
+  show_col_types = FALSE
+)
+thr_c2c4_b <- readr::read_tsv(
+  "GWAS_analysis/mcat_single_SR_SS_gwas/clean_results/Clean_Mcat_single_SR_SS_PanGenome_Significance_Thresholds.tsv",
+  show_col_types = FALSE
+)
+thr_c2c4 <- c(
+  setNames(thr_c2c4_a[["Pattern_GW_Log10"]], thr_c2c4_a[["Cohort"]]),
+  setNames(thr_c2c4_b[["Pattern_GW_Log10"]], thr_c2c4_b[["Cohort"]])
+)
+
 # 1. Extract all genome-wide significant unitigs from pooled M. catarrhalis C2 vs. C4 GWAS
 #    (beta > 0 = enriched in Cluster 4 co-colonised; beta_sign = -1 already applied in mcat_pool_cov)
-c2c4_gw_thr <- thr[["Mcat_Pooled"]]
+c2c4_gw_thr <- thr_c2c4[["Mcat_Pooled"]]
 c2c4_var_y  <- (137 / 641) * (1 - 137 / 641)  # 137 Co-colonised (C4) vs 504 Single (C2)
 
-sig_c2c4_df <- mcat_pool_cov %>%
+# NB: the global `mcat_pool_cov` is re-assigned further up by the updated GWAS section (different table,
+#     column `unitig`, no sign flip), so rebuild the C2 vs. C4 table here exactly as in the original code.
+c2c4_pool_cov <- parse_cov_run(
+  "GWAS_analysis/rerun_cov/Mcat_pooled_cov_annotated.txt",
+  "Metagenomic", "M. catarrhalis", "Pooled", "CP002005.1", beta_sign = -1
+)
+
+sig_c2c4_df <- c2c4_pool_cov %>%
   dplyr::filter(logp >= c2c4_gw_thr) %>%
   dplyr::mutate(
     canon_var    = canonical_unitig(variant),
@@ -8799,13 +8821,13 @@ cmp_srss_df <- dplyr::bind_rows(
     file.path(sdir_cmp, "Clean_Mcat_single_SR_SS_Pooled_cov_pyseer.txt"),
     "A. Pooled SR vs. SS (485 SR vs. 59 SS)",
     sr_var_y  = (485 / 544) * (1 - 485 / 544),
-    sr_gw_thr = thr[["Clean_Mcat_single_Pooled"]]
+    sr_gw_thr = thr_c2c4[["Clean_Mcat_single_Pooled"]]
   ),
   compare_against_srss(
     file.path(sdir_cmp, "Clean_Mcat_single_SR_SS_Balanced1to1_cov_pyseer.txt"),
     "B. Balanced 1:1 SR vs. SS",
     sr_var_y  = 0.25,
-    sr_gw_thr = thr[["Clean_Mcat_single_Balanced1to1"]]
+    sr_gw_thr = thr_c2c4[["Clean_Mcat_single_Balanced1to1"]]
   )
 ) %>%
   dplyr::mutate(Comparator = factor(Comparator, levels = c(
@@ -8946,8 +8968,6 @@ if (requireNamespace("ggrepel", quietly = TRUE)) {
 (mcat_c2c4_vs_srss_beta_plot <- p_cmp)
 
 ```
-
-
 
 ```{r figS2_gwas_qq_all_10_cohorts, message=FALSE, warning=FALSE, fig.width=12.4, fig.height=8.4}
 library(dplyr)
