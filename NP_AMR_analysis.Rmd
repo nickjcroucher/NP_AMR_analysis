@@ -670,7 +670,8 @@ plot_population_correlogram <- function(pairs_plot,
                                         subtitle = NULL) {
   models <- attr(pairs_plot, "models")
   if (is.null(models) || length(models) == 0L) {
-    stop("No fitted Beta GLM models found in attr(pairs_plot, 'models').")
+    message("No fitted Beta GLM models found in attr(pairs_plot, 'models') (e.g. under CI downsampling); skipping correlogram.")
+    return(invisible(NULL))
   }
 
   # Extract species, cohort pair, Beta GLM logit-scale slope (beta1), p-value, and N
