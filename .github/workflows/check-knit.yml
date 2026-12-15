@@ -76,8 +76,11 @@ jobs:
             magick
             pheatmap
             qqplotr
+            ragg
+            RColorBrewer
             reshape2
             scales
+            tidytree
             umap
             bioc::ggtree
             bioc::SummarizedExperiment
