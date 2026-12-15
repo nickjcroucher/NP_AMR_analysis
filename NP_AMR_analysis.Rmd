@@ -6139,8 +6139,18 @@ amr_mge <- readr::read_tsv(
   show_col_types = FALSE
 )
 
-hflu_pa_hdr <- names(readr::read_csv("panaroo_output/Hflu/Hflu_gene_presence_absence.csv", n_max = 0, show_col_types = FALSE))
-mcat_pa_hdr <- names(readr::read_csv("panaroo_output/Mcat/Mcat_gene_presence_absence.csv", n_max = 0, show_col_types = FALSE))
+read_pa_header <- function(csv_path, tarball) {
+  if (file.exists(csv_path)) {
+    return(names(readr::read_csv(csv_path, n_max = 0, show_col_types = FALSE)))
+  }
+  first_line <- readLines(
+    pipe(sprintf("tar -xzOf %s %s | head -n 1", shQuote(tarball), shQuote(basename(csv_path)))),
+    n = 1, warn = FALSE
+  )
+  names(readr::read_csv(I(paste0(first_line, "\n")), show_col_types = FALSE))
+}
+hflu_pa_hdr <- read_pa_header("panaroo_output/Hflu/Hflu_gene_presence_absence.csv", "panaroo_output/Hflu_gene_presence_absence.tar.gz")
+mcat_pa_hdr <- read_pa_header("panaroo_output/Mcat/Mcat_gene_presence_absence.csv", "panaroo_output/Mcat_gene_presence_absence.tar.gz")
 
 mge_hflu_ids <- amr_mge %>%
   dplyr::filter(.data[["Element symbol"]] == "hmrM") %>%
