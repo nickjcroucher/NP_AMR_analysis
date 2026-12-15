@@ -35,6 +35,7 @@ jobs:
         with:
           dependencies: '"hard"'
           extra-packages: |
+            cran::BH@1.90.0-1
             rmarkdown
             knitr
             magrittr
