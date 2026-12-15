@@ -22,7 +22,6 @@ jobs:
       - name: Set up R
         uses: r-lib/actions/setup-r@v2
         with:
-          r-version: '4.5'
           use-public-rspm: true
 
       - name: Install system dependencies (if needed)
@@ -75,8 +74,6 @@ jobs:
             reshape2
             scales
             umap
-            bioc::Biostrings
-            bioc::bluster
             bioc::ggtree
             bioc::SummarizedExperiment
             bioc::TreeSummarizedExperiment
