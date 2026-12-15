@@ -1,0 +1,12 @@
+##gff-version 3
+##sequence-region 2_Hflu_OG2_48373_1_293_hflu_in_og2_group_3767_locus 1 12001
+2_Hflu_OG2_48373_1_293_hflu_in_og2_group_3767_locus	annotation	CDS	339	851	.	+	0	ID=JDEAMH_01480;locus_tag=JDEAMH_01480;gene=pgsA;product=CDP-diacylglycerol--glycerol-3-phosphate 3-phosphatidyltransferase
+2_Hflu_OG2_48373_1_293_hflu_in_og2_group_3767_locus	annotation	CDS	1418	1948	.	-	0	ID=JDEAMH_01484;locus_tag=JDEAMH_01484;gene=ppa;product=Inorganic pyrophosphatase
+2_Hflu_OG2_48373_1_293_hflu_in_og2_group_3767_locus	annotation	CDS	2182	3498	.	+	0	ID=JDEAMH_01485;locus_tag=JDEAMH_01485;gene=nCS2;product=Permease
+2_Hflu_OG2_48373_1_293_hflu_in_og2_group_3767_locus	annotation	CDS	3585	4106	.	-	0	ID=JDEAMH_01486;locus_tag=JDEAMH_01486;product=hypothetical protein
+2_Hflu_OG2_48373_1_293_hflu_in_og2_group_3767_locus	annotation	CDS	4119	5561	.	-	0	ID=JDEAMH_01487;locus_tag=JDEAMH_01487;product=YadA-like family protein
+2_Hflu_OG2_48373_1_293_hflu_in_og2_group_3767_locus	annotation	CDS	6086	7135	.	-	0	ID=JDEAMH_01488;locus_tag=JDEAMH_01488;gene=fbpC;product=ferric ABC transporter ATP-binding protein
+2_Hflu_OG2_48373_1_293_hflu_in_og2_group_3767_locus	annotation	CDS	7159	9216	.	-	0	ID=JDEAMH_01489;locus_tag=JDEAMH_01489;gene=fbpB1;product=Putative ferric transport system permease protein FbpB 1
+2_Hflu_OG2_48373_1_293_hflu_in_og2_group_3767_locus	annotation	CDS	9384	10424	.	-	0	ID=JDEAMH_01490;locus_tag=JDEAMH_01490;gene=afuA;product=Uncharacterized protein HI_0131
+2_Hflu_OG2_48373_1_293_hflu_in_og2_group_3767_locus	annotation	CDS	10590	11231	.	+	0	ID=JDEAMH_01491;locus_tag=JDEAMH_01491;gene=udk;product=uridine kinase
+2_Hflu_OG2_48373_1_293_hflu_in_og2_group_3767_locus	annotation	CDS	11240	11827	.	+	0	ID=JDEAMH_01492;locus_tag=JDEAMH_01492;gene=dcd;product=dCTP deaminase

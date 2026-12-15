@@ -1,0 +1,10 @@
+2_D2_g2245_hflu_yada_taca_srmb_locus	11131	5846	11040	+	1_D1_yadA_hflu_yada_taca_srmb_locus	10603	5318	10393	4911	5198	60	de:f:0.0552
+2_D2_g2245_hflu_yada_taca_srmb_locus	11131	2761	5054	+	1_D1_yadA_hflu_yada_taca_srmb_locus	10603	2741	5054	2188	2314	60	de:f:0.0545
+3_D2_g2244_hflu_yada_taca_srmb_locus	10969	5621	10894	+	2_D2_g2245_hflu_yada_taca_srmb_locus	11131	5720	11061	5191	5344	60	de:f:0.0286
+3_D2_g2244_hflu_yada_taca_srmb_locus	10969	0	5051	+	2_D2_g2245_hflu_yada_taca_srmb_locus	11131	27	5051	4901	5051	60	de:f:0.0296
+4_D1_g2744_hflu_yada_taca_srmb_locus	11608	6336	11608	+	3_D2_g2244_hflu_yada_taca_srmb_locus	10969	5697	10968	4992	5272	60	de:f:0.0531
+4_D1_g2744_hflu_yada_taca_srmb_locus	11608	2001	4113	+	3_D2_g2244_hflu_yada_taca_srmb_locus	10969	2734	4846	2006	2112	60	de:f:0.0502
+5_D1_g2243_hflu_yada_taca_srmb_locus	11029	5757	10915	+	4_D1_g2744_hflu_yada_taca_srmb_locus	11608	6336	11608	5145	5272	60	de:f:0.0240
+5_D1_g2243_hflu_yada_taca_srmb_locus	11029	740	4852	+	4_D1_g2744_hflu_yada_taca_srmb_locus	11608	1	4113	3952	4112	60	de:f:0.0389
+6_D1_Empty_hflu_yada_taca_srmb_locus	8739	0	4835	+	5_D1_g2243_hflu_yada_taca_srmb_locus	11029	4	4840	4675	4836	60	de:f:0.0333
+6_D1_Empty_hflu_yada_taca_srmb_locus	8739	4835	8739	+	5_D1_g2243_hflu_yada_taca_srmb_locus	11029	7121	11023	3774	3904	60	de:f:0.0333

@@ -1,0 +1,36 @@
+12/10/2026 05:53:55 AM    ==== Scoary started ====
+12/10/2026 05:53:55 AM    Command: /Users/nc3/miniconda3/envs/scoary_env/bin/scoary -g /Users/nc3/.gemini/antigravity/brain/23f85e9b-d82c-4136-91e0-5ec6dfe8e38e/scratch/scoary_inputs/Hflu_gene_presence_absence.csv -t /Users/nc3/Documents/NP_colonisation/genomes/NP_AMR_analysis/scoary_analysis/Hflu_population_traits.csv -s 4 --no_pairwise -c I -p 1.0 --no-time --threads 4 -o /Users/nc3/Documents/NP_colonisation/genomes/NP_AMR_analysis/scoary_analysis/Hflu
+12/10/2026 05:53:55 AM    Performing no pairwise comparisons. Ignoring all tree related options (user tree, population aware-correction, permutations).
+12/10/2026 05:53:55 AM    Reading gene presence absence file
+12/10/2026 05:53:58 AM    Ignoring relatedness among input sample and performing only population structure-naive analysis.
+12/10/2026 05:53:58 AM    Reading traits file
+12/10/2026 05:53:58 AM    Finished loading files into memory.
+
+
+12/10/2026 05:53:58 AM    ==== Performing statistics ====
+12/10/2026 05:53:58 AM    -- Filtration options --
+12/10/2026 05:53:58 AM    Individual (Naive):    1.0
+12/10/2026 05:53:58 AM    Collapse genes:    False
+
+
+12/10/2026 05:53:58 AM    Tallying genes and performing statistical analyses
+12/10/2026 05:53:58 AM    Gene-wise counting and Fisher's exact tests for trait: Hflu_ingroup
+12/10/2026 05:54:03 AM    Adding p-values adjusted for testing multiple hypotheses
+12/10/2026 05:54:03 AM    Gene-wise counting and Fisher's exact tests for trait: Hflu_outgroup_1
+12/10/2026 05:54:09 AM    Adding p-values adjusted for testing multiple hypotheses
+12/10/2026 05:54:09 AM    Gene-wise counting and Fisher's exact tests for trait: Hflu_outgroup_2
+12/10/2026 05:54:16 AM    Adding p-values adjusted for testing multiple hypotheses
+12/10/2026 05:54:16 AM    Storing results: Hflu_ingroup
+12/10/2026 05:54:16 AM    Skipping population structure-aware analyses.
+12/10/2026 05:54:16 AM    Storing results to file
+12/10/2026 05:54:16 AM    Storing results: Hflu_outgroup_1
+12/10/2026 05:54:16 AM    Skipping population structure-aware analyses.
+12/10/2026 05:54:16 AM    Storing results to file
+12/10/2026 05:54:16 AM    Storing results: Hflu_outgroup_2
+12/10/2026 05:54:16 AM    Skipping population structure-aware analyses.
+12/10/2026 05:54:16 AM    Storing results to file
+12/10/2026 05:54:16 AM    
+
+12/10/2026 05:54:16 AM    ==== Finished ====
+12/10/2026 05:54:16 AM    Checked a total of 5612 genes for associations to 3 trait(s). Total time used: 21 seconds.
+12/10/2026 05:54:16 AM    No warnings were recorded.

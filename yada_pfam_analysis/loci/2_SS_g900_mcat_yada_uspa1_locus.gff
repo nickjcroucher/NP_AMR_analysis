@@ -1,0 +1,13 @@
+##gff-version 3
+##sequence-region 2_SS_g900_mcat_yada_uspa1_locus 1 13618
+2_SS_g900_mcat_yada_uspa1_locus	annotation	CDS	12422	13513	.	-	0	ID=46321_1_243_gene_00280;locus_tag=46321_1_243_gene_00280;gene=serC;product=Phosphoserine aminotransferase
+2_SS_g900_mcat_yada_uspa1_locus	annotation	CDS	11528	12319	.	-	0	ID=46321_1_243_gene_00281;locus_tag=46321_1_243_gene_00281;gene=gloB;product=Hydroxyacylglutathione hydrolase
+2_SS_g900_mcat_yada_uspa1_locus	annotation	CDS	10887	11363	.	+	0	ID=46321_1_243_gene_00282;locus_tag=46321_1_243_gene_00282;gene=lrp;product=Leucine-responsive regulatory protein
+2_SS_g900_mcat_yada_uspa1_locus	annotation	CDS	8984	10696	.	-	0	ID=46321_1_243_gene_00283;locus_tag=46321_1_243_gene_00283;gene=leuA;product=2-isopropylmalate synthase
+2_SS_g900_mcat_yada_uspa1_locus	annotation	CDS	5001	8618	.	-	0	ID=46321_1_243_gene_00284;locus_tag=46321_1_243_gene_00284;product=hypothetical protein;gene=uspA1V1
+2_SS_g900_mcat_yada_uspa1_locus	annotation	CDS	4391	4852	.	+	0	ID=46321_1_243_gene_00285;locus_tag=46321_1_243_gene_00285;product=hypothetical protein
+2_SS_g900_mcat_yada_uspa1_locus	annotation	CDS	3492	4391	.	+	0	ID=46321_1_243_gene_00286;locus_tag=46321_1_243_gene_00286;gene=yjjP;product=Inner membrane protein YjjP
+2_SS_g900_mcat_yada_uspa1_locus	annotation	CDS	3239	3487	.	+	0	ID=46321_1_243_gene_00287;locus_tag=46321_1_243_gene_00287;gene=argD;product=Acetylornithine/succinyldiaminopimelate aminotransferase
+2_SS_g900_mcat_yada_uspa1_locus	annotation	CDS	1217	2710	.	-	0	ID=46321_1_243_gene_00288;locus_tag=46321_1_243_gene_00288;product=hypothetical protein
+2_SS_g900_mcat_yada_uspa1_locus	annotation	CDS	898	1065	.	-	0	ID=46321_1_243_gene_00289;locus_tag=46321_1_243_gene_00289;product=hypothetical protein
+2_SS_g900_mcat_yada_uspa1_locus	annotation	CDS	107	829	.	-	0	ID=46321_1_243_gene_00290;locus_tag=46321_1_243_gene_00290;gene=mhqN;product=Putative NAD(P)H nitroreductase MhqN

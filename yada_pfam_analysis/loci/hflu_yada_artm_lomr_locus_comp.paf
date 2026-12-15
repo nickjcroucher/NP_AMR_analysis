@@ -1,0 +1,4 @@
+2_D1_g1289_hflu_yada_artm_lomr_locus	10282	5147	10280	+	1_D1_g2662_hflu_yada_artm_lomr_locus	10312	5177	10312	4909	5138	60	de:f:0.0446
+2_D1_g1289_hflu_yada_artm_lomr_locus	10282	0	3425	+	1_D1_g2662_hflu_yada_artm_lomr_locus	10312	1424	4849	3215	3426	60	de:f:0.0616
+3_D2_g1042_hflu_yada_artm_lomr_locus	11953	5402	9673	+	2_D1_g1289_hflu_yada_artm_lomr_locus	10282	3844	7999	4069	4285	60	de:f:0.0503
+3_D2_g1042_hflu_yada_artm_lomr_locus	11953	1067	4489	+	2_D1_g1289_hflu_yada_artm_lomr_locus	10282	0	3421	3259	3422	60	de:f:0.0476

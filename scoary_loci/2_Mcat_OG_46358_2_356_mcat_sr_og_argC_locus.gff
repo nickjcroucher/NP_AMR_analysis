@@ -1,0 +1,14 @@
+##gff-version 3
+##sequence-region 2_Mcat_OG_46358_2_356_mcat_sr_og_argC_locus 1 13701
+2_Mcat_OG_46358_2_356_mcat_sr_og_argC_locus	annotation	CDS	133	1173	.	+	0	ID=JKEAML_00205;locus_tag=JKEAML_00205;gene=mutT;product=8-oxo-dGTP diphosphatase
+2_Mcat_OG_46358_2_356_mcat_sr_og_argC_locus	annotation	CDS	1342	2685	.	+	0	ID=JKEAML_00206;locus_tag=JKEAML_00206;gene=gapA;product=glyceraldehyde-3-phosphate dehydrogenase
+2_Mcat_OG_46358_2_356_mcat_sr_og_argC_locus	annotation	CDS	2836	3357	.	-	0	ID=JKEAML_00207;locus_tag=JKEAML_00207;product=Acetyltransferase
+2_Mcat_OG_46358_2_356_mcat_sr_og_argC_locus	annotation	CDS	3487	4680	.	+	0	ID=JKEAML_00208;locus_tag=JKEAML_00208;product=GTPase Obg
+2_Mcat_OG_46358_2_356_mcat_sr_og_argC_locus	annotation	CDS	5009	6085	.	+	0	ID=JKEAML_00209;locus_tag=JKEAML_00209;gene=hemE;product=uroporphyrinogen decarboxylase
+2_Mcat_OG_46358_2_356_mcat_sr_og_argC_locus	annotation	CDS	6297	7379	.	+	0	ID=JKEAML_00210;locus_tag=JKEAML_00210;product=N-acetyl-gamma-glutamyl-phosphate reductase
+2_Mcat_OG_46358_2_356_mcat_sr_og_argC_locus	annotation	CDS	7569	8870	.	+	0	ID=JKEAML_00211;locus_tag=JKEAML_00211;gene=degS;product=Outer membrane stress sensor protease DegS
+2_Mcat_OG_46358_2_356_mcat_sr_og_argC_locus	annotation	CDS	9024	9776	.	+	0	ID=JKEAML_00212;locus_tag=JKEAML_00212;gene=tauC;product=Hydroxymethylpyrimidine ABC transporter%2C transmembrane component
+2_Mcat_OG_46358_2_356_mcat_sr_og_argC_locus	annotation	CDS	9779	10762	.	+	0	ID=JKEAML_00213;locus_tag=JKEAML_00213;gene=tauA;product=Nitrate ABC transporter substrate-binding protein
+2_Mcat_OG_46358_2_356_mcat_sr_og_argC_locus	annotation	CDS	10773	11513	.	+	0	ID=JKEAML_00214;locus_tag=JKEAML_00214;gene=tauB;product=Hydroxymethylpyrimidine ABC transporter%2C ATPase component
+2_Mcat_OG_46358_2_356_mcat_sr_og_argC_locus	annotation	CDS	11612	12181	.	-	0	ID=JKEAML_00215;locus_tag=JKEAML_00215;gene=rlpA;product=Endolytic peptidoglycan transglycosylase RlpA
+2_Mcat_OG_46358_2_356_mcat_sr_og_argC_locus	annotation	CDS	12711	13415	.	+	0	ID=JKEAML_00216;locus_tag=JKEAML_00216;gene=ycbK;product=Peptidase M15

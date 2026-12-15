@@ -1,0 +1,9 @@
+##gff-version 3
+##sequence-region 6_D1_Empty_hflu_yada_taca_srmb_locus 1 8739
+6_D1_Empty_hflu_yada_taca_srmb_locus	annotation	CDS	123	1490	.	-	0	ID=FGGCOC_01515;locus_tag=FGGCOC_01515;gene=pssA;product=CDP-diacylglycerol--serine
+6_D1_Empty_hflu_yada_taca_srmb_locus	annotation	CDS	1637	2692	.	+	0	ID=FGGCOC_01516;locus_tag=FGGCOC_01516;gene=spoU;product=tRNA/rRNA methyltransferase
+6_D1_Empty_hflu_yada_taca_srmb_locus	annotation	CDS	2724	3422	.	-	0	ID=FGGCOC_01517;locus_tag=FGGCOC_01517;gene=trmN6;product=tRNA1(Val) (adenine(37)-N6)-methyltransferase
+6_D1_Empty_hflu_yada_taca_srmb_locus	annotation	CDS	3492	4811	.	+	0	ID=FGGCOC_01518;locus_tag=FGGCOC_01518;gene=srmB;product=ATP-dependent RNA helicase SrmB
+6_D1_Empty_hflu_yada_taca_srmb_locus	annotation	CDS	4845	6224	.	-	0	ID=FGGCOC_01519;locus_tag=FGGCOC_01519;gene=yegQ;product=tRNA 5-hydroxyuridine modification protein YegQ
+6_D1_Empty_hflu_yada_taca_srmb_locus	annotation	CDS	6393	7697	.	-	0	ID=FGGCOC_01520;locus_tag=FGGCOC_01520;product=Putative metabolite transport protein HI_0418
+6_D1_Empty_hflu_yada_taca_srmb_locus	annotation	CDS	7681	8361	.	-	0	ID=FGGCOC_01521;locus_tag=FGGCOC_01521;gene=thiE;product=Thiamine-phosphate synthase

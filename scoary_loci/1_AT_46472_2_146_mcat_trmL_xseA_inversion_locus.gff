@@ -1,0 +1,64 @@
+##gff-version 3
+##sequence-region 1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus 1 62740
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	62209	62740	.	-	0	ID=46472_2_146_gene_01242;locus_tag=46472_2_146_gene_01242;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	58199	62140	.	-	0	ID=46472_2_146_gene_01243;locus_tag=46472_2_146_gene_01243;gene=recB;product=RecBCD enzyme subunit RecB
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	56108	58165	.	-	0	ID=46472_2_146_gene_01244;locus_tag=46472_2_146_gene_01244;gene=recD;product=RecBCD enzyme subunit RecD
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	54936	55958	.	-	0	ID=46472_2_146_gene_01245;locus_tag=46472_2_146_gene_01245;gene=dusB;product=tRNA-dihydrouridine synthase B
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	53375	54928	.	+	0	ID=46472_2_146_gene_01246;locus_tag=46472_2_146_gene_01246;gene=xseA;product=Exodeoxyribonuclease 7 large subunit
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	52541	53197	.	+	0	ID=46472_2_146_gene_01247;locus_tag=46472_2_146_gene_01247;gene=ppk2;product=Polyphosphate:ADP/GDP phosphotransferase
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	52099	52437	.	+	0	ID=46472_2_146_gene_01248;locus_tag=46472_2_146_gene_01248;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	51151	51531	.	-	0	ID=46472_2_146_gene_01250;locus_tag=46472_2_146_gene_01250;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	50996	51088	.	-	0	ID=46472_2_146_gene_01251;locus_tag=46472_2_146_gene_01251;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	49368	50057	.	+	0	ID=46472_2_146_gene_01252;locus_tag=46472_2_146_gene_01252;gene=prtR;product=HTH-type transcriptional regulator PrtR
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	48900	49241	.	-	0	ID=46472_2_146_gene_01253;locus_tag=46472_2_146_gene_01253;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	47602	48564	.	-	0	ID=46472_2_146_gene_01254;locus_tag=46472_2_146_gene_01254;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	46871	47530	.	-	0	ID=46472_2_146_gene_01255;locus_tag=46472_2_146_gene_01255;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	45840	46784	.	-	0	ID=46472_2_146_gene_01256;locus_tag=46472_2_146_gene_01256;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	45599	45838	.	-	0	ID=46472_2_146_gene_01257;locus_tag=46472_2_146_gene_01257;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	45196	45552	.	-	0	ID=46472_2_146_gene_01258;locus_tag=46472_2_146_gene_01258;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	44840	45199	.	-	0	ID=46472_2_146_gene_01259;locus_tag=46472_2_146_gene_01259;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	44503	44850	.	-	0	ID=46472_2_146_gene_01260;locus_tag=46472_2_146_gene_01260;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	44306	44506	.	+	0	ID=46472_2_146_gene_01261;locus_tag=46472_2_146_gene_01261;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	43548	43952	.	-	0	ID=46472_2_146_gene_01262;locus_tag=46472_2_146_gene_01262;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	43360	43548	.	-	0	ID=46472_2_146_gene_01263;locus_tag=46472_2_146_gene_01263;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	42448	43356	.	-	0	ID=46472_2_146_gene_01264;locus_tag=46472_2_146_gene_01264;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	41708	42169	.	-	0	ID=46472_2_146_gene_01265;locus_tag=46472_2_146_gene_01265;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	40818	41342	.	-	0	ID=46472_2_146_gene_01266;locus_tag=46472_2_146_gene_01266;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	39674	40510	.	-	0	ID=46472_2_146_gene_01267;locus_tag=46472_2_146_gene_01267;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	35717	39577	.	-	0	ID=46472_2_146_gene_01268;locus_tag=46472_2_146_gene_01268;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	35282	35614	.	-	0	ID=46472_2_146_gene_01269;locus_tag=46472_2_146_gene_01269;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	35083	35280	.	+	0	ID=46472_2_146_gene_01270;locus_tag=46472_2_146_gene_01270;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	34270	34668	.	-	0	ID=46472_2_146_gene_01271;locus_tag=46472_2_146_gene_01271;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	33464	34132	.	-	0	ID=46472_2_146_gene_01272;locus_tag=46472_2_146_gene_01272;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	32900	33454	.	-	0	ID=46472_2_146_gene_01273;locus_tag=46472_2_146_gene_01273;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	32524	32952	.	-	0	ID=46472_2_146_gene_01274;locus_tag=46472_2_146_gene_01274;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	31748	32527	.	-	0	ID=46472_2_146_gene_01275;locus_tag=46472_2_146_gene_01275;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	31560	31763	.	+	0	ID=46472_2_146_gene_01276;locus_tag=46472_2_146_gene_01276;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	30912	31205	.	-	0	ID=46472_2_146_gene_01277;locus_tag=46472_2_146_gene_01277;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	30519	30932	.	+	0	ID=46472_2_146_gene_01278;locus_tag=46472_2_146_gene_01278;gene=hicB;product=Antitoxin HicB
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	28698	29798	.	+	0	ID=46472_2_146_gene_01279;locus_tag=46472_2_146_gene_01279;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	27520	28698	.	+	0	ID=46472_2_146_gene_01280;locus_tag=46472_2_146_gene_01280;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	26329	27492	.	+	0	ID=46472_2_146_gene_01281;locus_tag=46472_2_146_gene_01281;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	24873	26282	.	+	0	ID=46472_2_146_gene_01282;locus_tag=46472_2_146_gene_01282;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	23500	24591	.	+	0	ID=46472_2_146_gene_01283;locus_tag=46472_2_146_gene_01283;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	23210	23503	.	+	0	ID=46472_2_146_gene_01284;locus_tag=46472_2_146_gene_01284;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	21633	23207	.	+	0	ID=46472_2_146_gene_01285;locus_tag=46472_2_146_gene_01285;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	20220	21512	.	+	0	ID=46472_2_146_gene_01286;locus_tag=46472_2_146_gene_01286;gene=sctC;product=Type 3 secretion system secretin
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	19863	20084	.	+	0	ID=46472_2_146_gene_01287;locus_tag=46472_2_146_gene_01287;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	19335	19631	.	+	0	ID=46472_2_146_gene_01288;locus_tag=46472_2_146_gene_01288;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	18285	19319	.	+	0	ID=46472_2_146_gene_01289;locus_tag=46472_2_146_gene_01289;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	13799	17971	.	+	0	ID=46472_2_146_gene_01290;locus_tag=46472_2_146_gene_01290;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	12844	13524	.	-	0	ID=46472_2_146_gene_01291;locus_tag=46472_2_146_gene_01291;gene=tolQ_2;product=Tol-Pal system protein TolQ
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	12376	12810	.	-	0	ID=46472_2_146_gene_01292;locus_tag=46472_2_146_gene_01292;gene=exbD_2;product=Biopolymer transport protein ExbD
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	11566	12345	.	-	0	ID=46472_2_146_gene_01293;locus_tag=46472_2_146_gene_01293;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	10280	11542	.	-	0	ID=46472_2_146_gene_01294;locus_tag=46472_2_146_gene_01294;gene=tolB;product=Tol-Pal system protein TolB
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	6460	10014	.	+	0	ID=46472_2_146_gene_01295;locus_tag=46472_2_146_gene_01295;gene=mfd;product=Transcription-repair-coupling factor
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	5793	6455	.	+	0	ID=46472_2_146_gene_01296;locus_tag=46472_2_146_gene_01296;gene=thiE;product=Thiamine-phosphate synthase
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	5193	5630	.	+	0	ID=46472_2_146_gene_01297;locus_tag=46472_2_146_gene_01297;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	4648	4917	.	-	0	ID=46472_2_146_gene_01298;locus_tag=46472_2_146_gene_01298;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	4060	4260	.	-	0	ID=46472_2_146_gene_01299;locus_tag=46472_2_146_gene_01299;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	3417	3962	.	+	0	ID=46472_2_146_gene_01300;locus_tag=46472_2_146_gene_01300;gene=trmL;product=tRNA (cytidine(34)-2'-O)-methyltransferase
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	3029	3169	.	-	0	ID=46472_2_146_gene_01301;locus_tag=46472_2_146_gene_01301;product=hypothetical protein
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	1763	2965	.	+	0	ID=46472_2_146_gene_01302;locus_tag=46472_2_146_gene_01302;gene=hemW;product=Heme chaperone HemW
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	601	1776	.	+	0	ID=46472_2_146_gene_01303;locus_tag=46472_2_146_gene_01303;gene=rhlB;product=ATP-dependent RNA helicase RhlB
+1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	annotation	CDS	139	570	.	+	0	ID=46472_2_146_gene_01304;locus_tag=46472_2_146_gene_01304;product=hypothetical protein

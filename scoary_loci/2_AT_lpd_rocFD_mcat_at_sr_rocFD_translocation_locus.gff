@@ -1,0 +1,15 @@
+##gff-version 3
+##sequence-region 2_AT_lpd_rocFD_mcat_at_sr_rocFD_translocation_locus 1 20152
+2_AT_lpd_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	301	1533	.	+	0	ID=46472_2_146_gene_00440;locus_tag=46472_2_146_gene_00440;gene=sucB;product=Dihydrolipoyllysine-residue succinyltransferase component of 2-oxoglutarate dehydrogenase complex
+2_AT_lpd_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	1544	3070	.	+	0	ID=46472_2_146_gene_00441;locus_tag=46472_2_146_gene_00441;gene=lpd;product=Dihydrolipoyl dehydrogenase
+2_AT_lpd_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	3136	5193	.	-	0	ID=46472_2_146_gene_00442;locus_tag=46472_2_146_gene_00442;gene=fhuB;product=Iron(3+)-hydroxamate import system permease protein FhuB
+2_AT_lpd_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	5183	6145	.	-	0	ID=46472_2_146_gene_00443;locus_tag=46472_2_146_gene_00443;gene=fpuA;product=Petrobactin-binding protein FpuA
+2_AT_lpd_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	6142	6915	.	-	0	ID=46472_2_146_gene_00444;locus_tag=46472_2_146_gene_00444;gene=fhuC;product=Iron(3+)-hydroxamate import ATP-binding protein FhuC
+2_AT_lpd_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	7071	8150	.	-	0	ID=46472_2_146_gene_00445;locus_tag=46472_2_146_gene_00445;product=hypothetical protein
+2_AT_lpd_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	8220	10355	.	-	0	ID=46472_2_146_gene_00446;locus_tag=46472_2_146_gene_00446;gene=fhuA;product=Ferrichrome outer membrane transporter/phage receptor
+2_AT_lpd_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	10986	11918	.	+	0	ID=46472_2_146_gene_00447;locus_tag=46472_2_146_gene_00447;gene=rocF;product=Arginase
+2_AT_lpd_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	11959	13212	.	+	0	ID=46472_2_146_gene_00448;locus_tag=46472_2_146_gene_00448;gene=rocD2;product=Ornithine aminotransferase 2
+2_AT_lpd_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	13629	14039	.	+	0	ID=46472_2_146_gene_00449;locus_tag=46472_2_146_gene_00449;product=hypothetical protein
+2_AT_lpd_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	14211	16952	.	+	0	ID=46472_2_146_gene_00450;locus_tag=46472_2_146_gene_00450;gene=btuB_1;product=Vitamin B12 transporter BtuB
+2_AT_lpd_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	17366	18583	.	+	0	ID=46472_2_146_gene_00451;locus_tag=46472_2_146_gene_00451;product=hypothetical protein
+2_AT_lpd_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	18682	19914	.	+	0	ID=46472_2_146_gene_00452;locus_tag=46472_2_146_gene_00452;product=hypothetical protein

@@ -1,0 +1,16 @@
+##gff-version 3
+##sequence-region 2_D1_g1289_hflu_yada_artm_lomr_locus 1 10282
+2_D1_g1289_hflu_yada_artm_lomr_locus	annotation	CDS	9594	10160	.	+	0	ID=IPNLIP_00508;locus_tag=IPNLIP_00508;gene=ilvE;product=Uncharacterized protein HI_1169
+2_D1_g1289_hflu_yada_artm_lomr_locus	annotation	CDS	8608	9594	.	+	0	ID=IPNLIP_00509;locus_tag=IPNLIP_00509;gene=trpE;product=aminodeoxychorismate synthase component I
+2_D1_g1289_hflu_yada_artm_lomr_locus	annotation	CDS	7985	8566	.	-	0	ID=IPNLIP_00510;locus_tag=IPNLIP_00510;gene=pabA;product=anthranilate synthase component II
+2_D1_g1289_hflu_yada_artm_lomr_locus	annotation	CDS	6746	7900	.	-	0	ID=IPNLIP_00511;locus_tag=IPNLIP_00511;gene=metK;product=methionine adenosyltransferase
+2_D1_g1289_hflu_yada_artm_lomr_locus	annotation	CDS	5943	6419	.	-	0	ID=IPNLIP_00512;locus_tag=IPNLIP_00512;gene=sprT;product=SprT family zinc-dependent metalloprotease
+2_D1_g1289_hflu_yada_artm_lomr_locus	annotation	CDS	5380	5892	.	-	0	ID=IPNLIP_00513;locus_tag=IPNLIP_00513;gene=lomR;product=Porin opacity type domain-containing protein
+2_D1_g1289_hflu_yada_artm_lomr_locus	annotation	CDS	5001	5282	.	+	0	ID=IPNLIP_00514;locus_tag=IPNLIP_00514;gene=tabB_trunc2;product=YadA C-terminal domain-containing protein
+2_D1_g1289_hflu_yada_artm_lomr_locus	annotation	CDS	3914	4882	.	+	0	ID=IPNLIP_00515;locus_tag=IPNLIP_00515;gene=hypothetical protein;product=hypothetical protein
+2_D1_g1289_hflu_yada_artm_lomr_locus	annotation	CDS	3505	3729	.	+	0	ID=IPNLIP_00516;locus_tag=IPNLIP_00516;gene=hypothetical protein;product=hypothetical protein
+2_D1_g1289_hflu_yada_artm_lomr_locus	annotation	CDS	2687	3370	.	+	0	ID=IPNLIP_00517;locus_tag=IPNLIP_00517;gene=artM;product=arginine ABC transporter permease ArtM
+2_D1_g1289_hflu_yada_artm_lomr_locus	annotation	CDS	2022	2687	.	+	0	ID=IPNLIP_00518;locus_tag=IPNLIP_00518;gene=artQ;product=arginine ABC transporter permease ArtQ
+2_D1_g1289_hflu_yada_artm_lomr_locus	annotation	CDS	1299	2018	.	+	0	ID=IPNLIP_00519;locus_tag=IPNLIP_00519;gene=artI;product=ABC transporter arginine-binding protein
+2_D1_g1289_hflu_yada_artm_lomr_locus	annotation	CDS	551	1282	.	+	0	ID=IPNLIP_00520;locus_tag=IPNLIP_00520;gene=artP;product=arginine ABC transporter ATP-binding protein ArtP
+2_D1_g1289_hflu_yada_artm_lomr_locus	annotation	CDS	1	424	.	+	0	ID=IPNLIP_00521;locus_tag=IPNLIP_00521;gene=gmhA;product=phosphoheptose isomerase

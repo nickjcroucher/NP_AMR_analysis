@@ -1,0 +1,12 @@
+2_SR_46472_2_60_mcat_trmL_xseA_inversion_locus	45891	4481	5011	+	1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	62740	4397	4944	520	549	60	de:f:0.0526
+2_SR_46472_2_60_mcat_trmL_xseA_inversion_locus	45891	5930	19004	+	1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	62740	4978	18041	12414	13103	60	de:f:0.0526
+2_SR_46472_2_60_mcat_trmL_xseA_inversion_locus	45891	19004	24242	+	1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	62740	24590	29816	4963	5239	60	de:f:0.0526
+2_SR_46472_2_60_mcat_trmL_xseA_inversion_locus	45891	34296	45886	+	1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	62740	51012	62740	11132	11804	60	de:f:0.0569
+2_SR_46472_2_60_mcat_trmL_xseA_inversion_locus	45891	117	4093	+	1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	62740	123	4076	3787	3977	60	de:f:0.0478
+2_SR_46472_2_60_mcat_trmL_xseA_inversion_locus	45891	27256	32283	+	1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	62740	44172	49181	4545	5035	60	de:f:0.0974
+2_SR_46472_2_60_mcat_trmL_xseA_inversion_locus	45891	32755	33197	+	1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus	62740	49614	50056	425	442	60	de:f:0.0385
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	37714	4888	23863	-	2_SR_46472_2_60_mcat_trmL_xseA_inversion_locus	45891	5293	24242	18159	19017	60	de:f:0.0451
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	37714	26711	37714	+	2_SR_46472_2_60_mcat_trmL_xseA_inversion_locus	45891	34890	45891	10643	11027	60	de:f:0.0348
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	37714	8	3962	+	2_SR_46472_2_60_mcat_trmL_xseA_inversion_locus	45891	0	3962	3781	3963	60	de:f:0.0460
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	59825	26265	59825	+	3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	37714	4073	37714	32890	33723	60	de:f:0.0247
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	59825	0	4025	+	3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	37714	12	4012	3950	4025	60	de:f:0.0187

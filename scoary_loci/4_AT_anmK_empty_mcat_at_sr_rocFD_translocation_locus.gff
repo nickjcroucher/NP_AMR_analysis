@@ -1,0 +1,18 @@
+##gff-version 3
+##sequence-region 4_AT_anmK_empty_mcat_at_sr_rocFD_translocation_locus 1 16196
+4_AT_anmK_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	675	1601	.	+	0	ID=46472_2_146_gene_00352;locus_tag=46472_2_146_gene_00352;product=putative periplasmic iron-binding protein
+4_AT_anmK_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	1601	2509	.	+	0	ID=46472_2_146_gene_00353;locus_tag=46472_2_146_gene_00353;gene=btuD;product=Vitamin B12 import ATP-binding protein BtuD
+4_AT_anmK_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	2506	3348	.	+	0	ID=46472_2_146_gene_00354;locus_tag=46472_2_146_gene_00354;gene=mntB_1;product=Manganese transport system membrane protein MntB
+4_AT_anmK_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	3523	4227	.	+	0	ID=46472_2_146_gene_00355;locus_tag=46472_2_146_gene_00355;gene=mntB_2;product=Manganese transport system membrane protein MntB
+4_AT_anmK_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	4753	5031	.	-	0	ID=46472_2_146_gene_00356;locus_tag=46472_2_146_gene_00356;product=hypothetical protein
+4_AT_anmK_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	5033	6244	.	-	0	ID=46472_2_146_gene_00357;locus_tag=46472_2_146_gene_00357;gene=tyrS;product=Tyrosine--tRNA ligase
+4_AT_anmK_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	6406	7641	.	+	0	ID=46472_2_146_gene_00358;locus_tag=46472_2_146_gene_00358;gene=anmK;product=Anhydro-N-acetylmuramic acid kinase
+4_AT_anmK_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	7863	8642	.	+	0	ID=46472_2_146_gene_00359;locus_tag=46472_2_146_gene_00359;product=hypothetical protein
+4_AT_anmK_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	8655	8756	.	+	0	ID=46472_2_146_gene_00360;locus_tag=46472_2_146_gene_00360;product=hypothetical protein
+4_AT_anmK_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	9077	10861	.	-	0	ID=46472_2_146_gene_00361;locus_tag=46472_2_146_gene_00361;product=hypothetical protein
+4_AT_anmK_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	11093	11701	.	+	0	ID=46472_2_146_gene_00362;locus_tag=46472_2_146_gene_00362;gene=rsmC;product=Ribosomal RNA small subunit methyltransferase C
+4_AT_anmK_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	11762	12253	.	-	0	ID=46472_2_146_gene_00363;locus_tag=46472_2_146_gene_00363;product=hypothetical protein
+4_AT_anmK_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	12340	13578	.	+	0	ID=46472_2_146_gene_00364;locus_tag=46472_2_146_gene_00364;gene=rarA;product=Replication-associated recombination protein A
+4_AT_anmK_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	13692	14786	.	+	0	ID=46472_2_146_gene_00365;locus_tag=46472_2_146_gene_00365;gene=ribBA;product=Riboflavin biosynthesis protein RibBA
+4_AT_anmK_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	14953	15213	.	+	0	ID=46472_2_146_gene_00366;locus_tag=46472_2_146_gene_00366;product=hypothetical protein
+4_AT_anmK_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	15282	15896	.	-	0	ID=46472_2_146_gene_00367;locus_tag=46472_2_146_gene_00367;gene=tsaC;product=Threonylcarbamoyl-AMP synthase

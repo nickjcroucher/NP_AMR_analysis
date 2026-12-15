@@ -1,0 +1,13 @@
+##gff-version 3
+##sequence-region 1_Hflu_IN_46321_2_144_hflu_in_og2_ompU1_locus 1 15001
+1_Hflu_IN_46321_2_144_hflu_in_og2_ompU1_locus	annotation	CDS	1	1574	.	-	0	ID=FGGCOC_00928;locus_tag=FGGCOC_00928;gene=ppiD;product=Periplasmic chaperone PpiD
+1_Hflu_IN_46321_2_144_hflu_in_og2_ompU1_locus	annotation	CDS	1762	3120	.	-	0	ID=FGGCOC_00929;locus_tag=FGGCOC_00929;gene=mnmE;product=tRNA uridine-5-carboxymethylaminomethyl(34)
+1_Hflu_IN_46321_2_144_hflu_in_og2_ompU1_locus	annotation	CDS	3279	4904	.	-	0	ID=FGGCOC_00930;locus_tag=FGGCOC_00930;gene=yidC;product=membrane protein insertase YidC
+1_Hflu_IN_46321_2_144_hflu_in_og2_ompU1_locus	annotation	CDS	4904	5164	.	-	0	ID=FGGCOC_00931;locus_tag=FGGCOC_00931;gene=yidD;product=membrane protein insertion efficiency factor
+1_Hflu_IN_46321_2_144_hflu_in_og2_ompU1_locus	annotation	CDS	5128	5487	.	-	0	ID=FGGCOC_00932;locus_tag=FGGCOC_00932;gene=rnpA;product=ribonuclease P protein component
+1_Hflu_IN_46321_2_144_hflu_in_og2_ompU1_locus	annotation	CDS	5500	5634	.	-	0	ID=FGGCOC_00933;locus_tag=FGGCOC_00933;gene=rpmH;product=50S ribosomal protein L34
+1_Hflu_IN_46321_2_144_hflu_in_og2_ompU1_locus	annotation	CDS	5810	7270	.	-	0	ID=FGGCOC_00934;locus_tag=FGGCOC_00934;product=Surface lipoprotein assembly modifier
+1_Hflu_IN_46321_2_144_hflu_in_og2_ompU1_locus	annotation	CDS	7367	9274	.	+	0	ID=FGGCOC_00935;locus_tag=FGGCOC_00935;product=Transferrin-binding protein B
+1_Hflu_IN_46321_2_144_hflu_in_og2_ompU1_locus	annotation	CDS	9302	12043	.	+	0	ID=FGGCOC_00936;locus_tag=FGGCOC_00936;product=lactoferrin/transferrin family TonB-dependent
+1_Hflu_IN_46321_2_144_hflu_in_og2_ompU1_locus	annotation	CDS	12235	13599	.	+	0	ID=FGGCOC_00937;locus_tag=FGGCOC_00937;gene=dnaA;product=chromosomal replication initiator protein DnaA
+1_Hflu_IN_46321_2_144_hflu_in_og2_ompU1_locus	annotation	CDS	13612	14712	.	+	0	ID=FGGCOC_00938;locus_tag=FGGCOC_00938;gene=dnaN;product=DNA polymerase III subunit beta

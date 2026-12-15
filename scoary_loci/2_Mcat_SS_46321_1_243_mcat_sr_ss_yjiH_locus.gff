@@ -1,0 +1,12 @@
+##gff-version 3
+##sequence-region 2_Mcat_SS_46321_1_243_mcat_sr_ss_yjiH_locus 1 14001
+2_Mcat_SS_46321_1_243_mcat_sr_ss_yjiH_locus	annotation	CDS	307	1197	.	+	0	ID=46321_1_243_gene_01019;locus_tag=46321_1_243_gene_01019;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_yjiH_locus	annotation	CDS	1184	2503	.	-	0	ID=46321_1_243_gene_01020;locus_tag=46321_1_243_gene_01020;gene=hutI;product=Imidazolonepropionase
+2_Mcat_SS_46321_1_243_mcat_sr_ss_yjiH_locus	annotation	CDS	2605	3678	.	-	0	ID=46321_1_243_gene_01021;locus_tag=46321_1_243_gene_01021;gene=hutG;product=Formimidoylglutamase
+2_Mcat_SS_46321_1_243_mcat_sr_ss_yjiH_locus	annotation	CDS	3693	4577	.	-	0	ID=46321_1_243_gene_01022;locus_tag=46321_1_243_gene_01022;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_yjiH_locus	annotation	CDS	4720	6273	.	-	0	ID=46321_1_243_gene_01023;locus_tag=46321_1_243_gene_01023;gene=hutH;product=Histidine ammonia-lyase
+2_Mcat_SS_46321_1_243_mcat_sr_ss_yjiH_locus	annotation	CDS	6388	7704	.	-	0	ID=46321_1_243_gene_01024;locus_tag=46321_1_243_gene_01024;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_yjiH_locus	annotation	CDS	7884	9599	.	-	0	ID=46321_1_243_gene_01025;locus_tag=46321_1_243_gene_01025;gene=hutU;product=Urocanate hydratase
+2_Mcat_SS_46321_1_243_mcat_sr_ss_yjiH_locus	annotation	CDS	9760	12393	.	-	0	ID=46321_1_243_gene_01026;locus_tag=46321_1_243_gene_01026;gene=acnB;product=Aconitate hydratase B
+2_Mcat_SS_46321_1_243_mcat_sr_ss_yjiH_locus	annotation	CDS	12759	13256	.	+	0	ID=46321_1_243_gene_01027;locus_tag=46321_1_243_gene_01027;gene=fimA;product=Fimbrial protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_yjiH_locus	annotation	CDS	13320	13691	.	-	0	ID=46321_1_243_gene_01028;locus_tag=46321_1_243_gene_01028;gene=rplS;product=50S ribosomal protein L19

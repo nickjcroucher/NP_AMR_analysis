@@ -1,0 +1,15 @@
+##gff-version 3
+##sequence-region 1_D1_g2662_hflu_yada_artm_lomr_locus 1 10312
+1_D1_g2662_hflu_yada_artm_lomr_locus	annotation	CDS	250	1167	.	-	0	ID=FGGCOC_00754;locus_tag=FGGCOC_00754;gene=ligA;product=DNA ligase
+1_D1_g2662_hflu_yada_artm_lomr_locus	annotation	CDS	1264	1848	.	+	0	ID=FGGCOC_00755;locus_tag=FGGCOC_00755;gene=gmhA;product=phosphoheptose isomerase
+1_D1_g2662_hflu_yada_artm_lomr_locus	annotation	CDS	1975	2706	.	+	0	ID=FGGCOC_00756;locus_tag=FGGCOC_00756;gene=artP;product=arginine ABC transporter ATP-binding protein
+1_D1_g2662_hflu_yada_artm_lomr_locus	annotation	CDS	2724	3443	.	+	0	ID=FGGCOC_00757;locus_tag=FGGCOC_00757;gene=artI;product=ABC transporter arginine-binding protein
+1_D1_g2662_hflu_yada_artm_lomr_locus	annotation	CDS	3447	4112	.	+	0	ID=FGGCOC_00758;locus_tag=FGGCOC_00758;gene=artQ;product=arginine ABC transporter permease ArtQ
+1_D1_g2662_hflu_yada_artm_lomr_locus	annotation	CDS	4112	4795	.	+	0	ID=FGGCOC_00759;locus_tag=FGGCOC_00759;gene=artM;product=arginine ABC transporter permease ArtM
+1_D1_g2662_hflu_yada_artm_lomr_locus	annotation	CDS	5001	5312	.	+	0	ID=FGGCOC_00760;locus_tag=FGGCOC_00760;gene=tabB_trunc1;product=YadA C-terminal domain-containing protein
+1_D1_g2662_hflu_yada_artm_lomr_locus	annotation	CDS	5410	5922	.	-	0	ID=FGGCOC_00761;locus_tag=FGGCOC_00761;gene=lomR;product=Porin opacity type domain-containing protein
+1_D1_g2662_hflu_yada_artm_lomr_locus	annotation	CDS	5973	6449	.	-	0	ID=FGGCOC_00762;locus_tag=FGGCOC_00762;gene=sprT;product=SprT family zinc-dependent metalloprotease
+1_D1_g2662_hflu_yada_artm_lomr_locus	annotation	CDS	6777	7931	.	-	0	ID=FGGCOC_00763;locus_tag=FGGCOC_00763;gene=metK;product=methionine adenosyltransferase
+1_D1_g2662_hflu_yada_artm_lomr_locus	annotation	CDS	8016	8597	.	-	0	ID=FGGCOC_00764;locus_tag=FGGCOC_00764;gene=pabA;product=anthranilate synthase component II
+1_D1_g2662_hflu_yada_artm_lomr_locus	annotation	CDS	8654	9625	.	+	0	ID=FGGCOC_00765;locus_tag=FGGCOC_00765;gene=trpE;product=aminodeoxychorismate synthase component I
+1_D1_g2662_hflu_yada_artm_lomr_locus	annotation	CDS	9625	10191	.	+	0	ID=FGGCOC_00766;locus_tag=FGGCOC_00766;gene=ilvE;product=Uncharacterized protein HI_1169

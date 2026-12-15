@@ -1,0 +1,12 @@
+##gff-version 3
+##sequence-region 3_SS_yadA_mcat_yada_uspa2_locus 1 12443
+3_SS_yadA_mcat_yada_uspa2_locus	annotation	CDS	11632	12342	.	+	0	ID=MOGICM_01002;locus_tag=MOGICM_01002;gene=yggS;product=Pyridoxal phosphate homeostasis protein
+3_SS_yadA_mcat_yada_uspa2_locus	annotation	CDS	10312	11361	.	-	0	ID=MOGICM_01003;locus_tag=MOGICM_01003;gene=pilT;product=type IV pilus twitching motility protein PilT
+3_SS_yadA_mcat_yada_uspa2_locus	annotation	CDS	9722	10162	.	+	0	ID=MOGICM_01004;locus_tag=MOGICM_01004;gene=fur;product=ferric iron uptake transcriptional regulator
+3_SS_yadA_mcat_yada_uspa2_locus	annotation	CDS	9117	9485	.	-	0	ID=MOGICM_01005;locus_tag=MOGICM_01005;gene=bamE;product=Outer membrane protein assembly factor BamE
+3_SS_yadA_mcat_yada_uspa2_locus	annotation	CDS	8435	9073	.	+	0	ID=MOGICM_01006;locus_tag=MOGICM_01006;gene=dedA;product=DedA family protein
+3_SS_yadA_mcat_yada_uspa2_locus	annotation	CDS	7369	8256	.	-	0	ID=MOGICM_01007;locus_tag=MOGICM_01007;gene=lysR;product=HTH-type transcriptional regulator MetR
+3_SS_yadA_mcat_yada_uspa2_locus	annotation	CDS	5201	7243	.	+	0	ID=MOGICM_01008;locus_tag=MOGICM_01008;gene=uspA2a1;product=hypothetical protein
+3_SS_yadA_mcat_yada_uspa2_locus	annotation	CDS	3816	4862	.	+	0	ID=MOGICM_01009;locus_tag=MOGICM_01009;gene=tsaD;product=tRNA (adenosine(37)-N6)-threonylcarbamoyltransferase complex transferase subunit TsaD
+3_SS_yadA_mcat_yada_uspa2_locus	annotation	CDS	1262	3487	.	-	0	ID=MOGICM_01010;locus_tag=MOGICM_01010;gene=icdM;product=NADP-dependent isocitrate dehydrogenase
+3_SS_yadA_mcat_yada_uspa2_locus	annotation	CDS	1	1102	.	+	0	ID=MOGICM_01011;locus_tag=MOGICM_01011;gene=Peptide chain release factor 1;product=Peptide chain release factor 1

@@ -1,0 +1,14 @@
+##gff-version 3
+##sequence-region 1_D1_Empty_hflu_yada_hia_hsf_locus 1 12483
+1_D1_Empty_hflu_yada_hia_hsf_locus	annotation	CDS	1	671	.	+	0	ID=CHBAEA_01434;locus_tag=CHBAEA_01434;gene=metR;product=HTH-type transcriptional regulator MetR
+1_D1_Empty_hflu_yada_hia_hsf_locus	annotation	CDS	681	1415	.	+	0	ID=CHBAEA_01435;locus_tag=CHBAEA_01435;gene=azlC;product=azaleucine resistance protein AzlC
+1_D1_Empty_hflu_yada_hia_hsf_locus	annotation	CDS	1412	1741	.	+	0	ID=CHBAEA_01436;locus_tag=CHBAEA_01436;gene=azlD;product=Uncharacterized protein HI_1737
+1_D1_Empty_hflu_yada_hia_hsf_locus	annotation	CDS	1844	2077	.	+	0	ID=CHBAEA_01437;locus_tag=CHBAEA_01437;product=Uncharacterized protein HI_1736
+1_D1_Empty_hflu_yada_hia_hsf_locus	annotation	CDS	2153	3736	.	-	0	ID=CHBAEA_01438;locus_tag=CHBAEA_01438;gene=prfC;product=peptide chain release factor 3
+1_D1_Empty_hflu_yada_hia_hsf_locus	annotation	CDS	3915	4703	.	+	0	ID=CHBAEA_01439;locus_tag=CHBAEA_01439;gene=fabI;product=Enoyl-[acyl-carrier-protein] reductase [NADH]
+1_D1_Empty_hflu_yada_hia_hsf_locus	annotation	CDS	4801	6780	.	+	0	ID=CHBAEA_01440;locus_tag=CHBAEA_01440;gene=rnb;product=exoribonuclease II
+1_D1_Empty_hflu_yada_hia_hsf_locus	annotation	CDS	7042	7683	.	+	0	ID=CHBAEA_01441;locus_tag=CHBAEA_01441;gene=pxpB;product=5-oxoprolinase subunit PxpB
+1_D1_Empty_hflu_yada_hia_hsf_locus	annotation	CDS	7680	8609	.	+	0	ID=CHBAEA_01442;locus_tag=CHBAEA_01442;gene=pxpC;product=5-oxoprolinase subunit C
+1_D1_Empty_hflu_yada_hia_hsf_locus	annotation	CDS	8596	9333	.	+	0	ID=CHBAEA_01443;locus_tag=CHBAEA_01443;gene=pxpA;product=5-oxoprolinase subunit PxpA
+1_D1_Empty_hflu_yada_hia_hsf_locus	annotation	CDS	9377	10570	.	+	0	ID=CHBAEA_01444;locus_tag=CHBAEA_01444;gene=mntH;product=Uncharacterized membrane protein HI_1728
+1_D1_Empty_hflu_yada_hia_hsf_locus	annotation	CDS	10641	11975	.	-	0	ID=CHBAEA_01445;locus_tag=CHBAEA_01445;gene=argG;product=argininosuccinate synthase

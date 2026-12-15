@@ -1,0 +1,11 @@
+##gff-version 3
+##sequence-region 1_Mcat_SR_46321_2_205_mcat_sr_ss_yjiH_locus 1 12001
+1_Mcat_SR_46321_2_205_mcat_sr_ss_yjiH_locus	annotation	CDS	381	752	.	+	0	ID=46321_2_205_gene_01376;locus_tag=46321_2_205_gene_01376;gene=rplS;product=50S ribosomal protein L19
+1_Mcat_SR_46321_2_205_mcat_sr_ss_yjiH_locus	annotation	CDS	857	1276	.	-	0	ID=46321_2_205_gene_01377;locus_tag=46321_2_205_gene_01377;gene=fimA;product=Fimbrial protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_yjiH_locus	annotation	CDS	1666	4299	.	+	0	ID=46321_2_205_gene_01378;locus_tag=46321_2_205_gene_01378;gene=acnB;product=Aconitate hydratase B
+1_Mcat_SR_46321_2_205_mcat_sr_ss_yjiH_locus	annotation	CDS	4459	6174	.	+	0	ID=46321_2_205_gene_01379;locus_tag=46321_2_205_gene_01379;gene=hutU;product=Urocanate hydratase
+1_Mcat_SR_46321_2_205_mcat_sr_ss_yjiH_locus	annotation	CDS	6272	7825	.	+	0	ID=46321_2_205_gene_01380;locus_tag=46321_2_205_gene_01380;gene=hutH;product=Histidine ammonia-lyase
+1_Mcat_SR_46321_2_205_mcat_sr_ss_yjiH_locus	annotation	CDS	7936	9000	.	+	0	ID=46321_2_205_gene_01381;locus_tag=46321_2_205_gene_01381;gene=hutG;product=Formimidoylglutamase
+1_Mcat_SR_46321_2_205_mcat_sr_ss_yjiH_locus	annotation	CDS	9092	10387	.	+	0	ID=46321_2_205_gene_01382;locus_tag=46321_2_205_gene_01382;gene=hutI;product=Imidazolonepropionase
+1_Mcat_SR_46321_2_205_mcat_sr_ss_yjiH_locus	annotation	CDS	10410	11423	.	-	0	ID=46321_2_205_gene_01383;locus_tag=46321_2_205_gene_01383;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_yjiH_locus	annotation	CDS	11574	12001	.	+	0	ID=46321_2_205_gene_01384;locus_tag=46321_2_205_gene_01384;gene=etfB;product=Electron transfer flavoprotein subunit beta

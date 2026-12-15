@@ -1,0 +1,18 @@
+##gff-version 3
+##sequence-region 1_Mcat_SR_46321_2_205_mcat_sr_og_yiiM_locus 1 13001
+1_Mcat_SR_46321_2_205_mcat_sr_og_yiiM_locus	annotation	CDS	1	884	.	+	0	ID=46321_2_205_gene_01702;locus_tag=46321_2_205_gene_01702;gene=moeA;product=Molybdopterin molybdenumtransferase
+1_Mcat_SR_46321_2_205_mcat_sr_og_yiiM_locus	annotation	CDS	905	1576	.	-	0	ID=46321_2_205_gene_01703;locus_tag=46321_2_205_gene_01703;gene=fbpC_2;product=Fe(3+) ions import ATP-binding protein FbpC
+1_Mcat_SR_46321_2_205_mcat_sr_og_yiiM_locus	annotation	CDS	1573	2265	.	-	0	ID=46321_2_205_gene_01704;locus_tag=46321_2_205_gene_01704;gene=modB;product=Molybdenum transport system permease protein ModB
+1_Mcat_SR_46321_2_205_mcat_sr_og_yiiM_locus	annotation	CDS	2293	3057	.	-	0	ID=46321_2_205_gene_01705;locus_tag=46321_2_205_gene_01705;gene=modA;product=Molybdate-binding protein ModA
+1_Mcat_SR_46321_2_205_mcat_sr_og_yiiM_locus	annotation	CDS	3098	3523	.	-	0	ID=46321_2_205_gene_01706;locus_tag=46321_2_205_gene_01706;gene=mopA;product=Molybdenum-pterin-binding protein MopA
+1_Mcat_SR_46321_2_205_mcat_sr_og_yiiM_locus	annotation	CDS	3573	4067	.	-	0	ID=46321_2_205_gene_01707;locus_tag=46321_2_205_gene_01707;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_og_yiiM_locus	annotation	CDS	4069	4320	.	-	0	ID=46321_2_205_gene_01708;locus_tag=46321_2_205_gene_01708;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_og_yiiM_locus	annotation	CDS	4310	4801	.	-	0	ID=46321_2_205_gene_01709;locus_tag=46321_2_205_gene_01709;gene=moaC;product=Cyclic pyranopterin monophosphate synthase
+1_Mcat_SR_46321_2_205_mcat_sr_og_yiiM_locus	annotation	CDS	4794	5381	.	-	0	ID=46321_2_205_gene_01710;locus_tag=46321_2_205_gene_01710;gene=mobA;product=putative molybdenum cofactor guanylyltransferase
+1_Mcat_SR_46321_2_205_mcat_sr_og_yiiM_locus	annotation	CDS	5449	6018	.	-	0	ID=46321_2_205_gene_01711;locus_tag=46321_2_205_gene_01711;gene=moaB;product=Molybdenum cofactor biosynthesis protein B
+1_Mcat_SR_46321_2_205_mcat_sr_og_yiiM_locus	annotation	CDS	6057	6734	.	-	0	ID=46321_2_205_gene_01712;locus_tag=46321_2_205_gene_01712;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_og_yiiM_locus	annotation	CDS	6796	7881	.	-	0	ID=46321_2_205_gene_01713;locus_tag=46321_2_205_gene_01713;gene=moaA;product=GTP 3'%2C8-cyclase
+1_Mcat_SR_46321_2_205_mcat_sr_og_yiiM_locus	annotation	CDS	8034	8690	.	-	0	ID=46321_2_205_gene_01714;locus_tag=46321_2_205_gene_01714;gene=narL;product=Nitrate/nitrite response regulator protein NarL
+1_Mcat_SR_46321_2_205_mcat_sr_og_yiiM_locus	annotation	CDS	8698	10668	.	-	0	ID=46321_2_205_gene_01715;locus_tag=46321_2_205_gene_01715;gene=narX;product=Nitrate/nitrite sensor protein NarX
+1_Mcat_SR_46321_2_205_mcat_sr_og_yiiM_locus	annotation	CDS	10977	12248	.	+	0	ID=46321_2_205_gene_01716;locus_tag=46321_2_205_gene_01716;gene=narT;product=putative nitrate transporter NarT
+1_Mcat_SR_46321_2_205_mcat_sr_og_yiiM_locus	annotation	CDS	12269	13001	.	+	0	ID=46321_2_205_gene_01717;locus_tag=46321_2_205_gene_01717;gene=narK;product=Nitrate/nitrite transporter NarK

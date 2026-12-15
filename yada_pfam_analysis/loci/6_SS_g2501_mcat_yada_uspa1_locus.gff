@@ -1,0 +1,13 @@
+##gff-version 3
+##sequence-region 6_SS_g2501_mcat_yada_uspa1_locus 1 13651
+6_SS_g2501_mcat_yada_uspa1_locus	annotation	CDS	12407	13498	.	-	0	ID=CGEEJL_00183;locus_tag=CGEEJL_00183;gene=serC;product=3-phosphoserine/phosphohydroxythreonine transaminase
+6_SS_g2501_mcat_yada_uspa1_locus	annotation	CDS	11513	12304	.	-	0	ID=CGEEJL_00184;locus_tag=CGEEJL_00184;gene=gloB;product=hydroxyacylglutathione hydrolase
+6_SS_g2501_mcat_yada_uspa1_locus	annotation	CDS	10873	11349	.	+	0	ID=CGEEJL_00185;locus_tag=CGEEJL_00185;gene=lrp;product=Transcriptional regulator%2C AsnC family
+6_SS_g2501_mcat_yada_uspa1_locus	annotation	CDS	8966	10678	.	-	0	ID=CGEEJL_00186;locus_tag=CGEEJL_00186;gene=leuA;product=2-isopropylmalate synthase
+6_SS_g2501_mcat_yada_uspa1_locus	annotation	CDS	5001	8651	.	-	0	ID=CGEEJL_00187;locus_tag=CGEEJL_00187;gene=uspA1V5;product=hypothetical protein
+6_SS_g2501_mcat_yada_uspa1_locus	annotation	CDS	4379	4840	.	+	0	ID=CGEEJL_00188;locus_tag=CGEEJL_00188;gene=yjjB;product=Threonine/Serine exporter ThrE domain-containing protein
+6_SS_g2501_mcat_yada_uspa1_locus	annotation	CDS	3480	4379	.	+	0	ID=CGEEJL_00189;locus_tag=CGEEJL_00189;gene=yjjP;product=Putative membrane protein
+6_SS_g2501_mcat_yada_uspa1_locus	annotation	CDS	3227	3475	.	+	0	ID=CGEEJL_00190;locus_tag=CGEEJL_00190;gene=hypothetical protein;product=hypothetical protein
+6_SS_g2501_mcat_yada_uspa1_locus	annotation	CDS	1205	2698	.	-	0	ID=CGEEJL_00191;locus_tag=CGEEJL_00191;gene=DUF3360 domain-containing protein;product=DUF3360 domain-containing protein
+6_SS_g2501_mcat_yada_uspa1_locus	annotation	CDS	871	1038	.	-	0	ID=CGEEJL_00192;locus_tag=CGEEJL_00192;gene=copG;product=Ribbon-helix-helix protein CopG domain-containing protein
+6_SS_g2501_mcat_yada_uspa1_locus	annotation	CDS	80	802	.	-	0	ID=CGEEJL_00193;locus_tag=CGEEJL_00193;gene=nfnB;product=Putative nitroreductase

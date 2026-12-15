@@ -1,0 +1,24 @@
+##gff-version 3
+##sequence-region 3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus 1 21159
+3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	20245	20859	.	-	0	ID=46472_2_60_gene_00735;locus_tag=46472_2_60_gene_00735;gene=tsaC;product=Threonylcarbamoyl-AMP synthase
+3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	19917	20177	.	+	0	ID=46472_2_60_gene_00736;locus_tag=46472_2_60_gene_00736;product=hypothetical protein
+3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	18656	19750	.	+	0	ID=46472_2_60_gene_00737;locus_tag=46472_2_60_gene_00737;gene=ribBA;product=Riboflavin biosynthesis protein RibBA
+3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	17304	18542	.	+	0	ID=46472_2_60_gene_00738;locus_tag=46472_2_60_gene_00738;gene=rarA;product=Replication-associated recombination protein A
+3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	16717	17148	.	-	0	ID=46472_2_60_gene_00739;locus_tag=46472_2_60_gene_00739;product=hypothetical protein
+3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	16024	16632	.	+	0	ID=46472_2_60_gene_00740;locus_tag=46472_2_60_gene_00740;gene=rlmG;product=Ribosomal RNA large subunit methyltransferase G
+3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	14010	15791	.	-	0	ID=46472_2_60_gene_00741;locus_tag=46472_2_60_gene_00741;product=hypothetical protein
+3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	13634	13807	.	+	0	ID=46472_2_60_gene_00742;locus_tag=46472_2_60_gene_00742;product=hypothetical protein
+3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	12129	13061	.	-	0	ID=46472_2_60_gene_00743;locus_tag=46472_2_60_gene_00743;gene=rocF;product=Arginase
+3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	10835	12088	.	-	0	ID=46472_2_60_gene_00744;locus_tag=46472_2_60_gene_00744;gene=rocD2;product=Ornithine aminotransferase 2
+3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	10176	10637	.	+	0	ID=46472_2_60_gene_00745;locus_tag=46472_2_60_gene_00745;product=hypothetical protein
+3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	9105	9905	.	+	0	ID=46472_2_60_gene_00746;locus_tag=46472_2_60_gene_00746;gene=zitB;product=Zinc transporter ZitB
+3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	8369	8617	.	+	0	ID=46472_2_60_gene_00747;locus_tag=46472_2_60_gene_00747;product=hypothetical protein
+3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	7596	8375	.	+	0	ID=46472_2_60_gene_00748;locus_tag=46472_2_60_gene_00748;product=hypothetical protein
+3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	6111	7346	.	+	0	ID=46472_2_60_gene_00749;locus_tag=46472_2_60_gene_00749;gene=anmK;product=Anhydro-N-acetylmuramic acid kinase
+3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	4729	5949	.	-	0	ID=46472_2_60_gene_00750;locus_tag=46472_2_60_gene_00750;gene=tyrS;product=Tyrosine--tRNA ligase
+3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	3520	4224	.	+	0	ID=46472_2_60_gene_00751;locus_tag=46472_2_60_gene_00751;gene=mntB_1;product=Manganese transport system membrane protein MntB
+3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	2503	3345	.	+	0	ID=46472_2_60_gene_00752;locus_tag=46472_2_60_gene_00752;gene=mntB_2;product=Manganese transport system membrane protein MntB
+3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	1601	2506	.	+	0	ID=46472_2_60_gene_00753;locus_tag=46472_2_60_gene_00753;gene=btuD_2;product=Vitamin B12 import ATP-binding protein BtuD
+3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	675	1601	.	+	0	ID=46472_2_60_gene_00754;locus_tag=46472_2_60_gene_00754;product=putative periplasmic iron-binding protein
+3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	277	366	.	+	0	ID=46472_2_60_gene_00755;locus_tag=46472_2_60_gene_00755;product=hypothetical protein
+3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	1	141	.	-	0	ID=46472_2_60_gene_00756;locus_tag=46472_2_60_gene_00756;product=hypothetical protein

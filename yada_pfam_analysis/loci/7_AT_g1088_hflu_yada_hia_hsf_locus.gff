@@ -1,0 +1,14 @@
+##gff-version 3
+##sequence-region 7_AT_g1088_hflu_yada_hia_hsf_locus 1 21606
+7_AT_g1088_hflu_yada_hia_hsf_locus	annotation	CDS	1	1341	.	+	0	ID=JDEAMH_00660;locus_tag=JDEAMH_00660;gene=rnb;product=exoribonuclease II
+7_AT_g1088_hflu_yada_hia_hsf_locus	annotation	CDS	2119	2313	.	+	0	ID=JDEAMH_00661;locus_tag=JDEAMH_00661;gene=mipZ;product=division plane positioning ATPase MipZ
+7_AT_g1088_hflu_yada_hia_hsf_locus	annotation	CDS	2441	2680	.	+	0	ID=JDEAMH_00662;locus_tag=JDEAMH_00662;gene=Phage protein;product=Phage protein
+7_AT_g1088_hflu_yada_hia_hsf_locus	annotation	CDS	2696	3406	.	+	0	ID=JDEAMH_00663;locus_tag=JDEAMH_00663;gene=zeta toxin family protein;product=zeta toxin family protein
+7_AT_g1088_hflu_yada_hia_hsf_locus	annotation	CDS	3452	3760	.	-	0	ID=JDEAMH_00664;locus_tag=JDEAMH_00664;gene=yafQ;product=YafQ family addiction module toxin
+7_AT_g1088_hflu_yada_hia_hsf_locus	annotation	CDS	3760	4056	.	-	0	ID=JDEAMH_00665;locus_tag=JDEAMH_00665;gene=relB;product=Putative antitoxin RelB
+7_AT_g1088_hflu_yada_hia_hsf_locus	annotation	CDS	4801	16806	.	+	0	ID=JDEAMH_00666;locus_tag=JDEAMH_00666;gene=hsfV3;product=Adhesin
+7_AT_g1088_hflu_yada_hia_hsf_locus	annotation	CDS	17044	17685	.	+	0	ID=JDEAMH_00667;locus_tag=JDEAMH_00667;gene=pxpB;product=5-oxoprolinase subunit PxpB
+7_AT_g1088_hflu_yada_hia_hsf_locus	annotation	CDS	17682	18611	.	+	0	ID=JDEAMH_00668;locus_tag=JDEAMH_00668;gene=pxpC;product=5-oxoprolinase subunit C
+7_AT_g1088_hflu_yada_hia_hsf_locus	annotation	CDS	18598	19335	.	+	0	ID=JDEAMH_00669;locus_tag=JDEAMH_00669;gene=pxpA;product=5-oxoprolinase subunit PxpA
+7_AT_g1088_hflu_yada_hia_hsf_locus	annotation	CDS	19379	20572	.	+	0	ID=JDEAMH_00670;locus_tag=JDEAMH_00670;gene=mntH;product=Uncharacterized membrane protein HI_1728
+7_AT_g1088_hflu_yada_hia_hsf_locus	annotation	CDS	20650	21606	.	-	0	ID=JDEAMH_00671;locus_tag=JDEAMH_00671;gene=argG;product=argininosuccinate synthase

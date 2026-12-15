@@ -1,0 +1,13 @@
+##gff-version 3
+##sequence-region 5_SS_g2424_mcat_yada_uspa1_locus 1 14719
+5_SS_g2424_mcat_yada_uspa1_locus	annotation	CDS	13516	14607	.	-	0	ID=PBNNMH_00813;locus_tag=PBNNMH_00813;gene=serC;product=3-phosphoserine/phosphohydroxythreonine transaminase
+5_SS_g2424_mcat_yada_uspa1_locus	annotation	CDS	12626	13417	.	-	0	ID=PBNNMH_00814;locus_tag=PBNNMH_00814;gene=gloB;product=hydroxyacylglutathione hydrolase
+5_SS_g2424_mcat_yada_uspa1_locus	annotation	CDS	11985	12461	.	+	0	ID=PBNNMH_00815;locus_tag=PBNNMH_00815;gene=lrp;product=Transcriptional regulator%2C AsnC family
+5_SS_g2424_mcat_yada_uspa1_locus	annotation	CDS	10082	11794	.	-	0	ID=PBNNMH_00816;locus_tag=PBNNMH_00816;gene=leuA;product=2-isopropylmalate synthase
+5_SS_g2424_mcat_yada_uspa1_locus	annotation	CDS	5001	9719	.	-	0	ID=PBNNMH_00817;locus_tag=PBNNMH_00817;gene=uspA1V4;product=hypothetical protein
+5_SS_g2424_mcat_yada_uspa1_locus	annotation	CDS	4395	4856	.	+	0	ID=PBNNMH_00818;locus_tag=PBNNMH_00818;gene=yjjB;product=Threonine/Serine exporter ThrE domain-containing protein
+5_SS_g2424_mcat_yada_uspa1_locus	annotation	CDS	3496	4395	.	+	0	ID=PBNNMH_00819;locus_tag=PBNNMH_00819;gene=yjjP;product=Putative membrane protein
+5_SS_g2424_mcat_yada_uspa1_locus	annotation	CDS	3243	3491	.	+	0	ID=PBNNMH_00820;locus_tag=PBNNMH_00820;gene=argD;product=Acetylornithine/succinyldiaminopimelate/putrescine aminotransferase
+5_SS_g2424_mcat_yada_uspa1_locus	annotation	CDS	1233	2726	.	-	0	ID=PBNNMH_00821;locus_tag=PBNNMH_00821;gene=DUF3360 domain-containing protein;product=DUF3360 domain-containing protein
+5_SS_g2424_mcat_yada_uspa1_locus	annotation	CDS	899	1066	.	-	0	ID=PBNNMH_00822;locus_tag=PBNNMH_00822;gene=copG;product=Ribbon-helix-helix protein CopG domain-containing protein
+5_SS_g2424_mcat_yada_uspa1_locus	annotation	CDS	108	830	.	-	0	ID=PBNNMH_00823;locus_tag=PBNNMH_00823;gene=nfnB;product=Putative nitroreductase

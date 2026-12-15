@@ -1,0 +1,17 @@
+##gff-version 3
+##sequence-region 1_Mcat_SR_46321_2_205_mcat_sr_ss_pst_locus 1 15501
+1_Mcat_SR_46321_2_205_mcat_sr_ss_pst_locus	annotation	CDS	208	1314	.	-	0	ID=46321_2_205_gene_00845;locus_tag=46321_2_205_gene_00845;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_pst_locus	annotation	CDS	2167	3657	.	-	0	ID=46321_2_205_gene_00847;locus_tag=46321_2_205_gene_00847;gene=ppx_2;product=Exopolyphosphatase
+1_Mcat_SR_46321_2_205_mcat_sr_ss_pst_locus	annotation	CDS	3670	4719	.	-	0	ID=46321_2_205_gene_00848;locus_tag=46321_2_205_gene_00848;gene=rcsC_1;product=Sensor histidine kinase RcsC
+1_Mcat_SR_46321_2_205_mcat_sr_ss_pst_locus	annotation	CDS	4716	5408	.	-	0	ID=46321_2_205_gene_00849;locus_tag=46321_2_205_gene_00849;gene=phoB;product=Phosphate regulon transcriptional regulatory protein PhoB
+1_Mcat_SR_46321_2_205_mcat_sr_ss_pst_locus	annotation	CDS	5639	6478	.	-	0	ID=46321_2_205_gene_00850;locus_tag=46321_2_205_gene_00850;gene=pstB;product=Phosphate import ATP-binding protein PstB
+1_Mcat_SR_46321_2_205_mcat_sr_ss_pst_locus	annotation	CDS	6547	7419	.	-	0	ID=46321_2_205_gene_00851;locus_tag=46321_2_205_gene_00851;gene=pstA;product=Phosphate transport system permease protein PstA
+1_Mcat_SR_46321_2_205_mcat_sr_ss_pst_locus	annotation	CDS	7430	8392	.	-	0	ID=46321_2_205_gene_00852;locus_tag=46321_2_205_gene_00852;gene=pstC;product=Phosphate transport system permease protein PstC
+1_Mcat_SR_46321_2_205_mcat_sr_ss_pst_locus	annotation	CDS	8500	9639	.	-	0	ID=46321_2_205_gene_00853;locus_tag=46321_2_205_gene_00853;gene=pstS;product=Phosphate-binding protein PstS
+1_Mcat_SR_46321_2_205_mcat_sr_ss_pst_locus	annotation	CDS	9988	10815	.	+	0	ID=46321_2_205_gene_00854;locus_tag=46321_2_205_gene_00854;gene=loiP;product=Metalloprotease LoiP
+1_Mcat_SR_46321_2_205_mcat_sr_ss_pst_locus	annotation	CDS	10848	11168	.	+	0	ID=46321_2_205_gene_00855;locus_tag=46321_2_205_gene_00855;gene=bolA;product=DNA-binding transcriptional regulator BolA
+1_Mcat_SR_46321_2_205_mcat_sr_ss_pst_locus	annotation	CDS	11237	11356	.	+	0	ID=46321_2_205_gene_00856;locus_tag=46321_2_205_gene_00856;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_pst_locus	annotation	CDS	11609	13318	.	+	0	ID=46321_2_205_gene_00857;locus_tag=46321_2_205_gene_00857;product=putative sulfate transporter
+1_Mcat_SR_46321_2_205_mcat_sr_ss_pst_locus	annotation	CDS	13457	13783	.	+	0	ID=46321_2_205_gene_00858;locus_tag=46321_2_205_gene_00858;gene=blh_2;product=Beta-lactamase hydrolase-like protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_pst_locus	annotation	CDS	13832	14560	.	-	0	ID=46321_2_205_gene_00859;locus_tag=46321_2_205_gene_00859;gene=rluA;product=Dual-specificity RNA pseudouridine synthase RluA
+1_Mcat_SR_46321_2_205_mcat_sr_ss_pst_locus	annotation	CDS	14758	15078	.	+	0	ID=46321_2_205_gene_00860;locus_tag=46321_2_205_gene_00860;gene=trxA;product=Thioredoxin

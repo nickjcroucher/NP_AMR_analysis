@@ -1,0 +1,14 @@
+##gff-version 3
+##sequence-region 3_SS_g2258_mcat_yada_uspa1_locus 1 12850
+3_SS_g2258_mcat_yada_uspa1_locus	annotation	CDS	11962	12753	.	-	0	ID=KEOGIO_00182;locus_tag=KEOGIO_00182;gene=gloB;product=hydroxyacylglutathione hydrolase
+3_SS_g2258_mcat_yada_uspa1_locus	annotation	CDS	11322	11798	.	+	0	ID=KEOGIO_00183;locus_tag=KEOGIO_00183;gene=lrp;product=Transcriptional regulator%2C AsnC family
+3_SS_g2258_mcat_yada_uspa1_locus	annotation	CDS	9413	11125	.	-	0	ID=KEOGIO_00184;locus_tag=KEOGIO_00184;gene=leuA;product=2-isopropylmalate synthase
+3_SS_g2258_mcat_yada_uspa1_locus	annotation	CDS	9070	9300	.	+	0	ID=KEOGIO_00185;locus_tag=KEOGIO_00185;gene=hypothetical protein;product=hypothetical protein
+3_SS_g2258_mcat_yada_uspa1_locus	annotation	CDS	8402	9052	.	-	0	ID=KEOGIO_00186;locus_tag=KEOGIO_00186;gene=hypothetical protein;product=hypothetical protein
+3_SS_g2258_mcat_yada_uspa1_locus	annotation	CDS	5001	7850	.	-	0	ID=KEOGIO_00187;locus_tag=KEOGIO_00187;gene=uspA1V2;product=hypothetical protein
+3_SS_g2258_mcat_yada_uspa1_locus	annotation	CDS	4407	4868	.	+	0	ID=KEOGIO_00188;locus_tag=KEOGIO_00188;gene=yjjB;product=Threonine/Serine exporter ThrE domain-containing protein
+3_SS_g2258_mcat_yada_uspa1_locus	annotation	CDS	3508	4407	.	+	0	ID=KEOGIO_00189;locus_tag=KEOGIO_00189;gene=yjjP;product=Putative membrane protein
+3_SS_g2258_mcat_yada_uspa1_locus	annotation	CDS	3255	3503	.	+	0	ID=KEOGIO_00190;locus_tag=KEOGIO_00190;gene=hypothetical protein;product=hypothetical protein
+3_SS_g2258_mcat_yada_uspa1_locus	annotation	CDS	1233	2726	.	-	0	ID=KEOGIO_00191;locus_tag=KEOGIO_00191;gene=DUF3360 domain-containing protein;product=DUF3360 domain-containing protein
+3_SS_g2258_mcat_yada_uspa1_locus	annotation	CDS	899	1066	.	-	0	ID=KEOGIO_00192;locus_tag=KEOGIO_00192;gene=copG;product=Ribbon-helix-helix protein CopG domain-containing protein
+3_SS_g2258_mcat_yada_uspa1_locus	annotation	CDS	108	830	.	-	0	ID=KEOGIO_00193;locus_tag=KEOGIO_00193;gene=nfnB;product=Putative nitroreductase

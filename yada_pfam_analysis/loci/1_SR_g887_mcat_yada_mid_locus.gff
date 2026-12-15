@@ -1,0 +1,12 @@
+##gff-version 3
+##sequence-region 1_SR_g887_mcat_yada_mid_locus 1 18310
+1_SR_g887_mcat_yada_mid_locus	annotation	CDS	1	392	.	-	0	ID=46321_2_99_gene_01605;locus_tag=46321_2_99_gene_01605;gene=iscR;product=HTH-type transcriptional regulator IscR
+1_SR_g887_mcat_yada_mid_locus	annotation	CDS	588	1265	.	-	0	ID=46321_2_99_gene_01606;locus_tag=46321_2_99_gene_01606;product=hypothetical protein
+1_SR_g887_mcat_yada_mid_locus	annotation	CDS	1741	2013	.	+	0	ID=46321_2_99_gene_01607;locus_tag=46321_2_99_gene_01607;gene=hupB;product=DNA-binding protein HU-beta
+1_SR_g887_mcat_yada_mid_locus	annotation	CDS	2179	4032	.	+	0	ID=46321_2_99_gene_01608;locus_tag=46321_2_99_gene_01608;gene=ppiD;product=Peptidyl-prolyl cis-trans isomerase D
+1_SR_g887_mcat_yada_mid_locus	annotation	CDS	4152	5750	.	-	0	ID=46321_2_99_gene_01609;locus_tag=46321_2_99_gene_01609;gene=purH;product=Bifunctional purine biosynthesis protein PurH
+1_SR_g887_mcat_yada_mid_locus	annotation	CDS	6201	12110	.	-	0	ID=46321_2_99_gene_01610;locus_tag=46321_2_99_gene_01610;product=hypothetical protein;gene=mid2
+1_SR_g887_mcat_yada_mid_locus	annotation	CDS	12648	12893	.	-	0	ID=46321_2_99_gene_01611;locus_tag=46321_2_99_gene_01611;gene=fis;product=DNA-binding protein Fis
+1_SR_g887_mcat_yada_mid_locus	annotation	CDS	12904	13836	.	-	0	ID=46321_2_99_gene_01612;locus_tag=46321_2_99_gene_01612;gene=prmA;product=Ribosomal protein L11 methyltransferase
+1_SR_g887_mcat_yada_mid_locus	annotation	CDS	14073	16895	.	+	0	ID=46321_2_99_gene_01613;locus_tag=46321_2_99_gene_01613;product=hypothetical protein
+1_SR_g887_mcat_yada_mid_locus	annotation	CDS	16961	18310	.	-	0	ID=46321_2_99_gene_01614;locus_tag=46321_2_99_gene_01614;gene=mrcB;product=Penicillin-binding protein 1B

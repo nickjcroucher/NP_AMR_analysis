@@ -1,0 +1,13 @@
+##gff-version 3
+##sequence-region 2_SS_g1017_mcat_yada_uspa2_locus 1 12608
+2_SS_g1017_mcat_yada_uspa2_locus	annotation	CDS	11897	12607	.	+	0	ID=46321_1_243_gene_01084;locus_tag=46321_1_243_gene_01084;product=Pyridoxal phosphate homeostasis protein
+2_SS_g1017_mcat_yada_uspa2_locus	annotation	CDS	10553	11602	.	-	0	ID=46321_1_243_gene_01085;locus_tag=46321_1_243_gene_01085;gene=pilT;product=Twitching mobility protein
+2_SS_g1017_mcat_yada_uspa2_locus	annotation	CDS	9978	10418	.	+	0	ID=46321_1_243_gene_01086;locus_tag=46321_1_243_gene_01086;gene=fur;product=Ferric uptake regulation protein
+2_SS_g1017_mcat_yada_uspa2_locus	annotation	CDS	9373	9741	.	-	0	ID=46321_1_243_gene_01087;locus_tag=46321_1_243_gene_01087;gene=bamE;product=Outer membrane protein assembly factor BamE
+2_SS_g1017_mcat_yada_uspa2_locus	annotation	CDS	8685	9329	.	+	0	ID=46321_1_243_gene_01088;locus_tag=46321_1_243_gene_01088;gene=dedA_1;product=Protein DedA
+2_SS_g1017_mcat_yada_uspa2_locus	annotation	CDS	7534	8421	.	-	0	ID=46321_1_243_gene_01089;locus_tag=46321_1_243_gene_01089;gene=metR;product=HTH-type transcriptional regulator MetR
+2_SS_g1017_mcat_yada_uspa2_locus	annotation	CDS	5201	7408	.	+	0	ID=46321_1_243_gene_01090;locus_tag=46321_1_243_gene_01090;product=hypothetical protein;gene=uspA2V
+2_SS_g1017_mcat_yada_uspa2_locus	annotation	CDS	4917	5120	.	-	0	ID=46321_1_243_gene_01091;locus_tag=46321_1_243_gene_01091;product=hypothetical protein
+2_SS_g1017_mcat_yada_uspa2_locus	annotation	CDS	3734	4780	.	+	0	ID=46321_1_243_gene_01092;locus_tag=46321_1_243_gene_01092;gene=tsaD;product=tRNA N6-adenosine threonylcarbamoyltransferase
+2_SS_g1017_mcat_yada_uspa2_locus	annotation	CDS	1167	3392	.	-	0	ID=46321_1_243_gene_01093;locus_tag=46321_1_243_gene_01093;gene=icd;product=Isocitrate dehydrogenase [NADP]
+2_SS_g1017_mcat_yada_uspa2_locus	annotation	CDS	1	987	.	+	0	ID=46321_1_243_gene_01094;locus_tag=46321_1_243_gene_01094;product=hypothetical protein

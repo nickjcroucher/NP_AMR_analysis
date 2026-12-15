@@ -1,0 +1,7 @@
+Species	Population	N_genomes	Anchor_median	Anchor_IQR	Anchor_mean	Anchor_range	Anchor_zero_n	Anchor_zero_pct	Intact_median	Intact_mean	Intact_zero_n	Intact_zero_pct	AnchorOnly_median	AnchorOnly_mean	HeadStalkOnly_median	HeadStalkOnly_mean
+H. influenzae	Division I	3962	2	2-3	2.19	0-4	74	1.9	1	0.68	1347	34.0	1	1.51	0	0.07
+H. influenzae	Division II	253	5	4-6	4.83	2-7	0	0.0	4	3.59	0	0.0	1	1.24	3	2.87
+H. influenzae	Atypical	4	13	10-14	11.25	8-14	0	0.0	11	9.75	0	0.0	2	1.5	2	1.25
+M. catarrhalis	Seroresistant	2091	3	3-3	3.0	2-3	0	0.0	2	2.11	0	0.0	1	0.89	0	0.01
+M. catarrhalis	Serosensitive	361	3	2-3	2.72	2-4	0	0.0	1	1.17	0	0.0	2	1.55	0	0.01
+M. catarrhalis	Outgroup	10	3	3-3	3.0	3-3	0	0.0	2	1.8	0	0.0	1	1.2	0	0.0
