@@ -9745,7 +9745,69 @@ ggsave(
 
 
 
+### 
+```{r yada_unitig_to_gene_map, message=FALSE, warning=FALSE, fig.width=8, fig.height=4.5}
 
+# Which of Nick's trimeric autotransporter gene names (mid, uspA1, uspA2, ...) do the 987 significant
+# pooled M. catarrhalis unitigs map to? (exact match of the unitig, or its reverse complement, inside the gene)
+yada_per_unitig <- readr::read_tsv(
+  "yada_unitig_mapping/yada_summary_per_unitig.tsv",
+  show_col_types = FALSE
+)
+
+yada_long <- yada_per_unitig %>%
+  dplyr::filter(names != "NA") %>%
+  dplyr::mutate(
+    Specificity = ifelse(n_names == 1, "Maps to this gene name only", "Shared with other gene names")
+  ) %>%
+  tidyr::separate_rows(names, sep = ";") %>%
+  dplyr::rename(gene_name = names)
+
+yada_counts <- yada_long %>%
+  dplyr::count(gene_name, Specificity, name = "n_unitigs")
+
+yada_order <- yada_long %>%
+  dplyr::count(gene_name, name = "n_total") %>%
+  dplyr::arrange(dplyr::desc(n_total)) %>%
+  dplyr::pull(gene_name)
+
+yada_counts$gene_name <- factor(yada_counts$gene_name, levels = rev(yada_order))
+yada_counts$Specificity <- factor(
+  yada_counts$Specificity,
+  levels = c("Shared with other gene names", "Maps to this gene name only")
+)
+
+p_yada <- ggplot2::ggplot(yada_counts, ggplot2::aes(x = n_unitigs, y = gene_name, fill = Specificity)) +
+  ggplot2::geom_col(width = 0.7) +
+  ggplot2::scale_fill_manual(
+    values = c("Maps to this gene name only" = "#386CB0", "Shared with other gene names" = "#BEAED4"),
+    name = NULL
+  ) +
+  ggplot2::labs(
+    title    = "Significant pooled M. catarrhalis unitigs mapped to trimeric autotransporter genes",
+    subtitle = sprintf(
+      "%d of %d significant unitigs map to at least one gene; each unitig is counted once per gene name",
+      sum(yada_per_unitig$n_genes > 0), nrow(yada_per_unitig)
+    ),
+    x = "Number of unique unitigs",
+    y = NULL
+  ) +
+  ggplot2::theme_bw(base_size = 11) +
+  ggplot2::theme(
+    legend.position  = "bottom",
+    panel.grid.minor = ggplot2::element_blank(),
+    axis.text.y      = ggplot2::element_text(face = "italic")
+  )
+
+dir.create("Papers/Mcat_Hflu_paper/Figures", recursive = TRUE, showWarnings = FALSE)
+ggplot2::ggsave(
+  "Papers/Mcat_Hflu_paper/Figures/Mcat_unitigs_mapped_to_yada_genes.png",
+  p_yada, width = 8, height = 4.5, dpi = 300
+)
+
+(p_yada)
+
+```
 
 
 
