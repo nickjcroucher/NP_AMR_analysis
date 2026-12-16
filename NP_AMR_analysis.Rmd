@@ -9423,119 +9423,125 @@ mcat_cols <- c(
   "Atypical 2"    = "#0F766E"
 )
 
-# ==============================================================================
-# 2. COLLAPSE 524 UNITIGS INTO HARMONIZED GENE/LOCUS PRESENCE-ABSENCE
-# ==============================================================================
-rtab_raw <- readr::read_tsv(
-  "./rerun_cov/Mcat_pooled_RAW_log10p_ge20_in_2462_isolates.rtab",
-  show_col_types = FALSE
-)
+rtab_harm_path  <- "./rerun_cov/Mcat_pooled_RAW_log10p_ge20_in_2462_isolates.rtab"
+annot_harm_path <- "./rerun_cov/Mcat_524_pyseer_HARMONIZED_decoded.tsv"
+if (file.exists(rtab_harm_path) && file.exists(annot_harm_path)) {
+  # ==============================================================================
+  # 2. COLLAPSE 524 UNITIGS INTO HARMONIZED GENE/LOCUS PRESENCE-ABSENCE
+  # ==============================================================================
+  rtab_raw <- readr::read_tsv(
+    "./rerun_cov/Mcat_pooled_RAW_log10p_ge20_in_2462_isolates.rtab",
+    show_col_types = FALSE
+  )
 
-annot_harm <- readr::read_tsv(
-  "./rerun_cov/Mcat_524_pyseer_HARMONIZED_decoded.tsv",
-  show_col_types = FALSE
-) %>%
-  dplyr::mutate(
-    short_label = dplyr::case_when(
-      grepl("^mid ", harmonized_product) ~ "mid / hag",
-      grepl("^Methyl-accepting", harmonized_product) ~ "Methyl-accepting transducer",
-      grepl("^uspA2H", harmonized_product) ~ "uspA2H",
-      grepl("^uspA1", harmonized_product) ~ "uspA1",
-      grepl("^HEXXH", harmonized_product) ~ "HEXXH metalloprotease",
-      grepl("^Acetylornithine", harmonized_product) ~ "argD (Acetylornithine AT)",
-      grepl("^Peptidoglycan-binding", harmonized_product) ~ "Peptidoglycan-binding protein",
-      grepl("^helix-turn-helix", harmonized_product) ~ "HTH transcriptional regulator",
-      grepl("^IS1595", harmonized_product) ~ "IS1595 transposase",
-      grepl("^membrane protein-like", harmonized_product) ~ "MCR_1286 (DUF4212)",
-      grepl("^HK97", harmonized_product) ~ "HK97 phage protein",
-      harmonized_product %in% c("hypothetical protein", "Intergenic_contig_edge") ~ NA_character_,
-      TRUE ~ harmonized_product
+  annot_harm <- readr::read_tsv(
+    "./rerun_cov/Mcat_524_pyseer_HARMONIZED_decoded.tsv",
+    show_col_types = FALSE
+  ) %>%
+    dplyr::mutate(
+      short_label = dplyr::case_when(
+        grepl("^mid ", harmonized_product) ~ "mid / hag",
+        grepl("^Methyl-accepting", harmonized_product) ~ "Methyl-accepting transducer",
+        grepl("^uspA2H", harmonized_product) ~ "uspA2H",
+        grepl("^uspA1", harmonized_product) ~ "uspA1",
+        grepl("^HEXXH", harmonized_product) ~ "HEXXH metalloprotease",
+        grepl("^Acetylornithine", harmonized_product) ~ "argD (Acetylornithine AT)",
+        grepl("^Peptidoglycan-binding", harmonized_product) ~ "Peptidoglycan-binding protein",
+        grepl("^helix-turn-helix", harmonized_product) ~ "HTH transcriptional regulator",
+        grepl("^IS1595", harmonized_product) ~ "IS1595 transposase",
+        grepl("^membrane protein-like", harmonized_product) ~ "MCR_1286 (DUF4212)",
+        grepl("^HK97", harmonized_product) ~ "HK97 phage protein",
+        harmonized_product %in% c("hypothetical protein", "Intergenic_contig_edge") ~ NA_character_,
+        TRUE ~ harmonized_product
+      )
     )
+
+  # Keep named functional loci with >= 2 unitigs (18 clean biological loci)
+  locus_counts <- annot_harm %>%
+    dplyr::filter(!is.na(short_label)) %>%
+    dplyr::count(short_label, name = "n_u") %>%
+    dplyr::filter(n_u >= 2)
+
+  annot_keep <- annot_harm %>%
+    dplyr::inner_join(locus_counts, by = "short_label") %>%
+    dplyr::mutate(col_name = paste0(short_label, " (n=", n_u, ")"))
+
+  # Build taxon x locus binary matrix (1 if isolate carries >= 1 unitig in locus)
+  rtab_mat <- as.matrix(rtab_raw[, -1])
+  rownames(rtab_mat) <- rtab_raw[["Unitig_sequence"]]
+
+  loci_list <- unique(annot_keep[["col_name"]])
+  locus_mat <- sapply(loci_list, function(cname) {
+    seqs <- annot_keep[["variant"]][annot_keep[["col_name"]] == cname]
+    sub_m <- rtab_mat[seqs, , drop = FALSE]
+    as.integer(colSums(sub_m, na.rm = TRUE) > 0)
+  })
+  rownames(locus_mat) <- colnames(rtab_mat)
+  locus_mat <- locus_mat[tree_mcat[["tip.label"]], , drop = FALSE]
+
+  # Order columns from Serosensitive-enriched (left) to Seroresistant-enriched (right)
+  ss_taxa <- meta_mcat[["label"]][meta_mcat[["Label"]] == "Serosensitive"]
+  sr_taxa <- meta_mcat[["label"]][meta_mcat[["Label"]] == "Seroresistant"]
+  col_ord <- order(
+    colSums(locus_mat[ss_taxa, , drop = FALSE], na.rm = TRUE) -
+    colSums(locus_mat[sr_taxa, , drop = FALSE], na.rm = TRUE),
+    decreasing = TRUE
   )
+  locus_mat <- locus_mat[, col_ord, drop = FALSE]
+  locus_df  <- as.data.frame(apply(locus_mat, 2, as.character), row.names = rownames(locus_mat))
 
-# Keep named functional loci with >= 2 unitigs (18 clean biological loci)
-locus_counts <- annot_harm %>%
-  dplyr::filter(!is.na(short_label)) %>%
-  dplyr::count(short_label, name = "n_u") %>%
-  dplyr::filter(n_u >= 2)
+  # ==============================================================================
+  # 3. PLOT RECTANGULAR TREE + COLLAPSED GENE HEATMAP
+  # ==============================================================================
+  p_tree_rect <- ggtree::ggtree(tree_mcat, layout = "rectangular", size = 0.25, color = "#64748B") %<+% meta_mcat +
+    ggtree::geom_tippoint(ggplot2::aes(color = Label), size = 0.9, alpha = 0.85) +
+    ggplot2::scale_color_manual(
+      values = mcat_cols,
+      name   = "Lineage",
+      guide  = ggplot2::guide_legend(override.aes = list(size = 3))
+    )
 
-annot_keep <- annot_harm %>%
-  dplyr::inner_join(locus_counts, by = "short_label") %>%
-  dplyr::mutate(col_name = paste0(short_label, " (n=", n_u, ")"))
-
-# Build taxon x locus binary matrix (1 if isolate carries >= 1 unitig in locus)
-rtab_mat <- as.matrix(rtab_raw[, -1])
-rownames(rtab_mat) <- rtab_raw[["Unitig_sequence"]]
-
-loci_list <- unique(annot_keep[["col_name"]])
-locus_mat <- sapply(loci_list, function(cname) {
-  seqs <- annot_keep[["variant"]][annot_keep[["col_name"]] == cname]
-  sub_m <- rtab_mat[seqs, , drop = FALSE]
-  as.integer(colSums(sub_m, na.rm = TRUE) > 0)
-})
-rownames(locus_mat) <- colnames(rtab_mat)
-locus_mat <- locus_mat[tree_mcat[["tip.label"]], , drop = FALSE]
-
-# Order columns from Serosensitive-enriched (left) to Seroresistant-enriched (right)
-ss_taxa <- meta_mcat[["label"]][meta_mcat[["Label"]] == "Serosensitive"]
-sr_taxa <- meta_mcat[["label"]][meta_mcat[["Label"]] == "Seroresistant"]
-col_ord <- order(
-  colSums(locus_mat[ss_taxa, , drop = FALSE], na.rm = TRUE) -
-  colSums(locus_mat[sr_taxa, , drop = FALSE], na.rm = TRUE),
-  decreasing = TRUE
-)
-locus_mat <- locus_mat[, col_ord, drop = FALSE]
-locus_df  <- as.data.frame(apply(locus_mat, 2, as.character), row.names = rownames(locus_mat))
-
-# ==============================================================================
-# 3. PLOT RECTANGULAR TREE + COLLAPSED GENE HEATMAP
-# ==============================================================================
-p_tree_rect <- ggtree::ggtree(tree_mcat, layout = "rectangular", size = 0.25, color = "#64748B") %<+% meta_mcat +
-  ggtree::geom_tippoint(ggplot2::aes(color = Label), size = 0.9, alpha = 0.85) +
-  ggplot2::scale_color_manual(
-    values = mcat_cols,
-    name   = "Lineage",
-    guide  = ggplot2::guide_legend(override.aes = list(size = 3))
-  )
-
-fig_mcat_loci <- ggtree::gheatmap(
-  p_tree_rect,
-  locus_df,
-  offset            = 0.002,
-  width             = 1.15,
-  colnames          = TRUE,
-  colnames_position = "top",
-  colnames_angle    = 90,
-  colnames_offset_y = 12,
-  hjust             = 0,
-  font.size         = 2.8,
-  color             = NA
-) +
-  ggplot2::scale_fill_manual(
-    values = c("0" = "#EBEBEB", "1" = "#1E3A8A"),
-    name   = "GWAS locus\npresence",
-    labels = c("0" = "Absent", "1" = "Present")
+  fig_mcat_loci <- ggtree::gheatmap(
+    p_tree_rect,
+    locus_df,
+    offset            = 0.002,
+    width             = 1.15,
+    colnames          = TRUE,
+    colnames_position = "top",
+    colnames_angle    = 90,
+    colnames_offset_y = 12,
+    hjust             = 0,
+    font.size         = 2.8,
+    color             = NA
   ) +
-  ggplot2::ylim(NA, length(tree_mcat[["tip.label"]]) + 360) +
-  ggplot2::ggtitle(expression(bolditalic("Moraxella catarrhalis") ~ bold("Collapsed GWAS-Associated Loci (-log10P >= 20) across Isolates (n = 2,462)"))) +
-  ggplot2::theme(
-    plot.title      = ggplot2::element_text(size = 12, hjust = 0.5, margin = ggplot2::margin(b = 6)),
-    legend.position = "right",
-    legend.title    = ggplot2::element_text(face = "bold", size = 9.5),
-    legend.text     = ggplot2::element_text(size = 9.0),
-    plot.margin     = ggplot2::margin(t = 10, r = 10, b = 10, l = 10)
+    ggplot2::scale_fill_manual(
+      values = c("0" = "#EBEBEB", "1" = "#1E3A8A"),
+      name   = "GWAS locus\npresence",
+      labels = c("0" = "Absent", "1" = "Present")
+    ) +
+    ggplot2::ylim(NA, length(tree_mcat[["tip.label"]]) + 360) +
+    ggplot2::ggtitle(expression(bolditalic("Moraxella catarrhalis") ~ bold("Collapsed GWAS-Associated Loci (-log10P >= 20) across Isolates (n = 2,462)"))) +
+    ggplot2::theme(
+      plot.title      = ggplot2::element_text(size = 12, hjust = 0.5, margin = ggplot2::margin(b = 6)),
+      legend.position = "right",
+      legend.title    = ggplot2::element_text(face = "bold", size = 9.5),
+      legend.text     = ggplot2::element_text(size = 9.0),
+      plot.margin     = ggplot2::margin(t = 10, r = 10, b = 10, l = 10)
+    )
+
+  print(fig_mcat_loci)
+
+  ggplot2::ggsave(
+    filename    = "Papers/Mcat_Hflu_paper/Figures/Figure_Mcat_Collapsed_GWAS_Loci_Tree.tiff",
+    plot        = fig_mcat_loci,
+    width       = 14.5,
+    height      = 10.5,
+    dpi         = 300,
+    compression = "lzw"
   )
-
-print(fig_mcat_loci)
-
-ggplot2::ggsave(
-  filename    = "Papers/Mcat_Hflu_paper/Figures/Figure_Mcat_Collapsed_GWAS_Loci_Tree.tiff",
-  plot        = fig_mcat_loci,
-  width       = 14.5,
-  height      = 10.5,
-  dpi         = 300,
-  compression = "lzw"
-)
+} else {
+  message("Skipping fig_mcat_harmonized_loci_tree heatmap: missing ./rerun_cov/ input files.")
+}
 ```
 
 
