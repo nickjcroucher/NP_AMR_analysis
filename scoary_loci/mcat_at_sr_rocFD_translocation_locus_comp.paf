@@ -1,0 +1,7 @@
+2_AT_lpd_rocFD_mcat_at_sr_rocFD_translocation_locus	20152	1	10442	+	1_SR_lpd_empty_mcat_at_sr_rocFD_translocation_locus	16740	9	10479	10098	10484	60	de:f:0.0368
+2_AT_lpd_rocFD_mcat_at_sr_rocFD_translocation_locus	20152	14055	20150	+	1_SR_lpd_empty_mcat_at_sr_rocFD_translocation_locus	16740	10642	16740	5885	6110	60	de:f:0.0368
+3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	21159	10844	13302	-	2_AT_lpd_rocFD_mcat_at_sr_rocFD_translocation_locus	20152	10744	13202	2400	2458	60	de:f:0.0236
+4_AT_anmK_empty_mcat_at_sr_rocFD_translocation_locus	16196	48	4729	+	3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	21159	71	4732	4454	4704	60	de:f:0.0531
+4_AT_anmK_empty_mcat_at_sr_rocFD_translocation_locus	16196	5021	8640	+	3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	21159	4732	8373	3453	3647	60	de:f:0.0531
+4_AT_anmK_empty_mcat_at_sr_rocFD_translocation_locus	16196	8640	8790	+	3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	21159	8818	8968	142	150	60	de:f:0.0531
+4_AT_anmK_empty_mcat_at_sr_rocFD_translocation_locus	16196	8790	16196	+	3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus	21159	13719	21159	7052	7447	60	de:f:0.0531

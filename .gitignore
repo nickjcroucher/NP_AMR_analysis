@@ -15,6 +15,8 @@ NP_AMR_analysis_cache
 # outputs
 *.tiff
 *.png
+!chromsyn_analysis/Hflu/Hflu_ONT_chromsyn.png
+!chromsyn_analysis/Mcat/Mcat_ONT_chromsyn.png
 *.pdf
 *.html
 *.docx
@@ -27,6 +29,14 @@ Hinf_results/
 Mcat_results/
 ML_Prob/
 motifs/
+resistance_proteins/Mcat_gene_data.csv
+resistance_proteins/Mcat_gene_presence_absence.tar.gz
+resistance_proteins/fol_fg.tar.gz
+resistance_proteins/fol_genes.tar.gz
+chromsyn_analysis/*/rotated_fasta/
+yada_pfam_analysis/Hflu_Mcat_yada_pfam_dna.fasta
+yada_pfam_analysis/Hflu_yada_pfam_dna.fasta
+yada_pfam_analysis/Mcat_yada_pfam_dna.fasta
 
 # git sub-repo issue
 microbemod/

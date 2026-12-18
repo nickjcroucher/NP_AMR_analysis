@@ -1,0 +1,11 @@
+##gff-version 3
+##sequence-region 6_D2_g1089_hflu_yada_hia_hsf_locus 1 16806
+6_D2_g1089_hflu_yada_hia_hsf_locus	annotation	CDS	15852	16806	.	-	0	ID=DMFGDL_01175;locus_tag=DMFGDL_01175;gene=argG;product=argininosuccinate synthase
+6_D2_g1089_hflu_yada_hia_hsf_locus	annotation	CDS	14578	15771	.	+	0	ID=DMFGDL_01176;locus_tag=DMFGDL_01176;gene=mntH;product=Uncharacterized membrane protein HI_1728
+6_D2_g1089_hflu_yada_hia_hsf_locus	annotation	CDS	13797	14534	.	+	0	ID=DMFGDL_01177;locus_tag=DMFGDL_01177;gene=pxpA;product=5-oxoprolinase subunit PxpA
+6_D2_g1089_hflu_yada_hia_hsf_locus	annotation	CDS	12881	13810	.	+	0	ID=DMFGDL_01178;locus_tag=DMFGDL_01178;gene=pxpC;product=5-oxoprolinase subunit C
+6_D2_g1089_hflu_yada_hia_hsf_locus	annotation	CDS	12243	12884	.	+	0	ID=DMFGDL_01179;locus_tag=DMFGDL_01179;gene=pxpB;product=5-oxoprolinase subunit PxpB
+6_D2_g1089_hflu_yada_hia_hsf_locus	annotation	CDS	4801	12006	.	+	0	ID=DMFGDL_01180;locus_tag=DMFGDL_01180;gene=hsfV2;product=YadA-like family protein
+6_D2_g1089_hflu_yada_hia_hsf_locus	annotation	CDS	2413	4392	.	+	0	ID=DMFGDL_01181;locus_tag=DMFGDL_01181;gene=rnb;product=exoribonuclease II
+6_D2_g1089_hflu_yada_hia_hsf_locus	annotation	CDS	1545	2333	.	+	0	ID=DMFGDL_01182;locus_tag=DMFGDL_01182;gene=fabI;product=Enoyl-[acyl-carrier-protein] reductase [NADH] FabI
+6_D2_g1089_hflu_yada_hia_hsf_locus	annotation	CDS	1	1314	.	-	0	ID=DMFGDL_01183;locus_tag=DMFGDL_01183;gene=prfC;product=peptide chain release factor 3

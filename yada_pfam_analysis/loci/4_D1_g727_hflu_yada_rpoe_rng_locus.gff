@@ -1,0 +1,14 @@
+##gff-version 3
+##sequence-region 4_D1_g727_hflu_yada_rpoe_rng_locus 1 10772
+4_D1_g727_hflu_yada_rpoe_rng_locus	annotation	CDS	9069	10406	.	-	0	ID=KOFPIN_00217;locus_tag=KOFPIN_00217;gene=glmM;product=phosphoglucosamine mutase
+4_D1_g727_hflu_yada_rpoe_rng_locus	annotation	CDS	8516	9010	.	-	0	ID=KOFPIN_00218;locus_tag=KOFPIN_00218;gene=sixA;product=phosphohistidine phosphatase SixA
+4_D1_g727_hflu_yada_rpoe_rng_locus	annotation	CDS	7772	8302	.	-	0	ID=KOFPIN_00219;locus_tag=KOFPIN_00219;product=Late embryogenesis abundant protein
+4_D1_g727_hflu_yada_rpoe_rng_locus	annotation	CDS	6330	7694	.	+	0	ID=KOFPIN_00220;locus_tag=KOFPIN_00220;gene=tdeA;product=toxin/drug exporter TdeA
+4_D1_g727_hflu_yada_rpoe_rng_locus	annotation	CDS	5201	5572	.	-	0	ID=KOFPIN_00221;locus_tag=KOFPIN_00221;product=YadA-like family protein;gene=tabD_trunc1
+4_D1_g727_hflu_yada_rpoe_rng_locus	annotation	CDS	4398	4943	.	-	0	ID=KOFPIN_00222;locus_tag=KOFPIN_00222;gene=rpoE;product=putative RNA polymerase sigma factor HI_1459
+4_D1_g727_hflu_yada_rpoe_rng_locus	annotation	CDS	4216	4389	.	-	0	ID=KOFPIN_00223;locus_tag=KOFPIN_00223;product=RNA polymerase sigma factor
+4_D1_g727_hflu_yada_rpoe_rng_locus	annotation	CDS	3258	4121	.	+	0	ID=KOFPIN_00224;locus_tag=KOFPIN_00224;gene=eamA;product=EamA domain-containing protein
+4_D1_g727_hflu_yada_rpoe_rng_locus	annotation	CDS	2022	3083	.	-	0	ID=KOFPIN_00225;locus_tag=KOFPIN_00225;gene=msrB;product=bifunctional peptide-methionine (S)-S-oxide
+4_D1_g727_hflu_yada_rpoe_rng_locus	annotation	CDS	1369	2010	.	-	0	ID=KOFPIN_00226;locus_tag=KOFPIN_00226;gene=ccdA;product=Putative cytochrome c-type biogenesis protein
+4_D1_g727_hflu_yada_rpoe_rng_locus	annotation	CDS	856	1326	.	-	0	ID=KOFPIN_00227;locus_tag=KOFPIN_00227;gene=trxA;product=Uncharacterized protein HI_1453
+4_D1_g727_hflu_yada_rpoe_rng_locus	annotation	CDS	1	615	.	-	0	ID=KOFPIN_00228;locus_tag=KOFPIN_00228;gene=lysO;product=Lysine exporter LysO family protein

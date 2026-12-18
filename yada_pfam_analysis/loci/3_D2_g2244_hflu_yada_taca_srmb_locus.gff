@@ -1,0 +1,12 @@
+##gff-version 3
+##sequence-region 3_D2_g2244_hflu_yada_taca_srmb_locus 1 10969
+3_D2_g2244_hflu_yada_taca_srmb_locus	annotation	CDS	10018	10698	.	-	0	ID=KABNFO_01367;locus_tag=KABNFO_01367;gene=thiE;product=Thiamine-phosphate synthase
+3_D2_g2244_hflu_yada_taca_srmb_locus	annotation	CDS	8730	10034	.	-	0	ID=KABNFO_01368;locus_tag=KABNFO_01368;gene=Putative metabolite transport protein HI_0418;product=Putative metabolite transport protein HI_0418
+3_D2_g2244_hflu_yada_taca_srmb_locus	annotation	CDS	7180	8562	.	-	0	ID=KABNFO_01369;locus_tag=KABNFO_01369;gene=yegQ;product=tRNA 5-hydroxyuridine modification protein YegQ
+3_D2_g2244_hflu_yada_taca_srmb_locus	annotation	CDS	6624	6923	.	-	0	ID=KABNFO_01370;locus_tag=KABNFO_01370;gene=tacA;product=Orphan antixoxin protein TacA
+3_D2_g2244_hflu_yada_taca_srmb_locus	annotation	CDS	6116	6634	.	-	0	ID=KABNFO_01371;locus_tag=KABNFO_01371;gene=Mycothiol acetyltransferase;product=Mycothiol acetyltransferase
+3_D2_g2244_hflu_yada_taca_srmb_locus	annotation	CDS	5001	5969	.	+	0	ID=KABNFO_01372;locus_tag=KABNFO_01372;gene=tabC3;product=Putative yadA-like protein
+3_D2_g2244_hflu_yada_taca_srmb_locus	annotation	CDS	3491	4810	.	+	0	ID=KABNFO_01373;locus_tag=KABNFO_01373;gene=srmB;product=ATP-dependent RNA helicase SrmB
+3_D2_g2244_hflu_yada_taca_srmb_locus	annotation	CDS	2723	3421	.	-	0	ID=KABNFO_01374;locus_tag=KABNFO_01374;gene=trmN6;product=tRNA1(Val) (adenine(37)-N6)-methyltransferase
+3_D2_g2244_hflu_yada_taca_srmb_locus	annotation	CDS	1819	2694	.	+	0	ID=KABNFO_01375;locus_tag=KABNFO_01375;gene=virK;product=Uncharacterized protein HI_0461
+3_D2_g2244_hflu_yada_taca_srmb_locus	annotation	CDS	1	1628	.	-	0	ID=KABNFO_01376;locus_tag=KABNFO_01376;gene=lon;product=endopeptidase La

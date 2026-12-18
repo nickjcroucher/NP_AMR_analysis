@@ -1,0 +1,64 @@
+##gff-version 3
+##sequence-region 4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus 1 59825
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	130	570	.	+	0	ID=46321_1_243_gene_00465;locus_tag=46321_1_243_gene_00465;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	601	1776	.	+	0	ID=46321_1_243_gene_00466;locus_tag=46321_1_243_gene_00466;gene=rhlB;product=ATP-dependent RNA helicase RhlB
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	1763	2965	.	+	0	ID=46321_1_243_gene_00467;locus_tag=46321_1_243_gene_00467;gene=hemW;product=Heme chaperone HemW
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	3060	3200	.	-	0	ID=46321_1_243_gene_00468;locus_tag=46321_1_243_gene_00468;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	3448	3993	.	+	0	ID=46321_1_243_gene_00469;locus_tag=46321_1_243_gene_00469;gene=trmL;product=tRNA (cytidine(34)-2'-O)-methyltransferase
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	4572	4919	.	+	0	ID=46321_1_243_gene_00470;locus_tag=46321_1_243_gene_00470;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	4916	5116	.	-	0	ID=46321_1_243_gene_00471;locus_tag=46321_1_243_gene_00471;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	5482	6087	.	+	0	ID=46321_1_243_gene_00472;locus_tag=46321_1_243_gene_00472;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	6208	6384	.	-	0	ID=46321_1_243_gene_00473;locus_tag=46321_1_243_gene_00473;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	6498	7115	.	-	0	ID=46321_1_243_gene_00474;locus_tag=46321_1_243_gene_00474;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	7513	8658	.	-	0	ID=46321_1_243_gene_00475;locus_tag=46321_1_243_gene_00475;product=IS200/IS605 family transposase ISPa83
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	8812	9846	.	-	0	ID=46321_1_243_gene_00476;locus_tag=46321_1_243_gene_00476;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	10070	10537	.	-	0	ID=46321_1_243_gene_00477;locus_tag=46321_1_243_gene_00477;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	10534	11163	.	-	0	ID=46321_1_243_gene_00478;locus_tag=46321_1_243_gene_00478;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	11263	11760	.	-	0	ID=46321_1_243_gene_00479;locus_tag=46321_1_243_gene_00479;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	11729	11896	.	-	0	ID=46321_1_243_gene_00480;locus_tag=46321_1_243_gene_00480;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	11893	12135	.	-	0	ID=46321_1_243_gene_00481;locus_tag=46321_1_243_gene_00481;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	12337	12612	.	-	0	ID=46321_1_243_gene_00482;locus_tag=46321_1_243_gene_00482;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	12933	13541	.	-	0	ID=46321_1_243_gene_00483;locus_tag=46321_1_243_gene_00483;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	13564	14535	.	-	0	ID=46321_1_243_gene_00484;locus_tag=46321_1_243_gene_00484;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	14588	15292	.	-	0	ID=46321_1_243_gene_00485;locus_tag=46321_1_243_gene_00485;gene=prtR;product=HTH-type transcriptional regulator PrtR
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	15435	15665	.	+	0	ID=46321_1_243_gene_00486;locus_tag=46321_1_243_gene_00486;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	15705	16127	.	+	0	ID=46321_1_243_gene_00487;locus_tag=46321_1_243_gene_00487;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	16134	17072	.	+	0	ID=46321_1_243_gene_00488;locus_tag=46321_1_243_gene_00488;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	17038	17574	.	+	0	ID=46321_1_243_gene_00489;locus_tag=46321_1_243_gene_00489;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	17627	17932	.	+	0	ID=46321_1_243_gene_00490;locus_tag=46321_1_243_gene_00490;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	17961	18449	.	+	0	ID=46321_1_243_gene_00491;locus_tag=46321_1_243_gene_00491;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	18459	18638	.	+	0	ID=46321_1_243_gene_00492;locus_tag=46321_1_243_gene_00492;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	18613	18993	.	+	0	ID=46321_1_243_gene_00493;locus_tag=46321_1_243_gene_00493;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	18983	19627	.	+	0	ID=46321_1_243_gene_00494;locus_tag=46321_1_243_gene_00494;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	19736	20161	.	+	0	ID=46321_1_243_gene_00495;locus_tag=46321_1_243_gene_00495;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	20162	21634	.	+	0	ID=46321_1_243_gene_00496;locus_tag=46321_1_243_gene_00496;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	21634	22158	.	+	0	ID=46321_1_243_gene_00497;locus_tag=46321_1_243_gene_00497;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	22134	23048	.	+	0	ID=46321_1_243_gene_00498;locus_tag=46321_1_243_gene_00498;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	23060	24049	.	+	0	ID=46321_1_243_gene_00499;locus_tag=46321_1_243_gene_00499;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	24102	24752	.	+	0	ID=46321_1_243_gene_00500;locus_tag=46321_1_243_gene_00500;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	24756	25772	.	+	0	ID=46321_1_243_gene_00501;locus_tag=46321_1_243_gene_00501;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	25783	25986	.	+	0	ID=46321_1_243_gene_00502;locus_tag=46321_1_243_gene_00502;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	26035	26394	.	+	0	ID=46321_1_243_gene_00503;locus_tag=46321_1_243_gene_00503;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	26476	26685	.	-	0	ID=46321_1_243_gene_00504;locus_tag=46321_1_243_gene_00504;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	27097	28197	.	-	0	ID=46321_1_243_gene_00505;locus_tag=46321_1_243_gene_00505;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	28197	29375	.	-	0	ID=46321_1_243_gene_00506;locus_tag=46321_1_243_gene_00506;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	29403	30566	.	-	0	ID=46321_1_243_gene_00507;locus_tag=46321_1_243_gene_00507;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	30613	32109	.	-	0	ID=46321_1_243_gene_00508;locus_tag=46321_1_243_gene_00508;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	32289	36461	.	-	0	ID=46321_1_243_gene_00509;locus_tag=46321_1_243_gene_00509;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	36737	37426	.	+	0	ID=46321_1_243_gene_00510;locus_tag=46321_1_243_gene_00510;gene=tolQ_1;product=Tol-Pal system protein TolQ
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	37451	37885	.	+	0	ID=46321_1_243_gene_00511;locus_tag=46321_1_243_gene_00511;gene=exbD_1;product=Biopolymer transport protein ExbD
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	37916	38710	.	+	0	ID=46321_1_243_gene_00512;locus_tag=46321_1_243_gene_00512;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	38727	39989	.	+	0	ID=46321_1_243_gene_00513;locus_tag=46321_1_243_gene_00513;gene=tolB;product=Tol-Pal system protein TolB
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	40255	43809	.	-	0	ID=46321_1_243_gene_00514;locus_tag=46321_1_243_gene_00514;gene=mfd;product=Transcription-repair-coupling factor
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	43814	44476	.	-	0	ID=46321_1_243_gene_00515;locus_tag=46321_1_243_gene_00515;gene=thiE;product=Thiamine-phosphate synthase
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	44631	45068	.	-	0	ID=46321_1_243_gene_00516;locus_tag=46321_1_243_gene_00516;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	45687	45884	.	+	0	ID=46321_1_243_gene_00517;locus_tag=46321_1_243_gene_00517;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	45906	46166	.	-	0	ID=46321_1_243_gene_00518;locus_tag=46321_1_243_gene_00518;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	46159	47190	.	-	0	ID=46321_1_243_gene_00519;locus_tag=46321_1_243_gene_00519;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	47162	48019	.	-	0	ID=46321_1_243_gene_00520;locus_tag=46321_1_243_gene_00520;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	49177	50313	.	+	0	ID=46321_1_243_gene_00522;locus_tag=46321_1_243_gene_00522;product=hypothetical protein
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	50478	52031	.	+	0	ID=46321_1_243_gene_00523;locus_tag=46321_1_243_gene_00523;gene=xseA;product=Exodeoxyribonuclease 7 large subunit
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	52028	53050	.	-	0	ID=46321_1_243_gene_00524;locus_tag=46321_1_243_gene_00524;gene=dusB;product=tRNA-dihydrouridine synthase B
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	53173	55230	.	-	0	ID=46321_1_243_gene_00525;locus_tag=46321_1_243_gene_00525;gene=recD;product=RecBCD enzyme subunit RecD
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	55278	59225	.	-	0	ID=46321_1_243_gene_00526;locus_tag=46321_1_243_gene_00526;gene=recB;product=RecBCD enzyme subunit RecB
+4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus	annotation	CDS	59289	59825	.	-	0	ID=46321_1_243_gene_00527;locus_tag=46321_1_243_gene_00527;product=hypothetical protein

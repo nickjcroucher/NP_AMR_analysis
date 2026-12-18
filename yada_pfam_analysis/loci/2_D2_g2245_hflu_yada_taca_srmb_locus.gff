@@ -1,0 +1,12 @@
+##gff-version 3
+##sequence-region 2_D2_g2245_hflu_yada_taca_srmb_locus 1 11131
+2_D2_g2245_hflu_yada_taca_srmb_locus	annotation	CDS	1	1655	.	-	0	ID=DMFGDL_01234;locus_tag=DMFGDL_01234;gene=lon;product=endopeptidase La
+2_D2_g2245_hflu_yada_taca_srmb_locus	annotation	CDS	1846	2721	.	+	0	ID=DMFGDL_01235;locus_tag=DMFGDL_01235;gene=virK;product=Uncharacterized protein HI_0461
+2_D2_g2245_hflu_yada_taca_srmb_locus	annotation	CDS	2750	3448	.	-	0	ID=DMFGDL_01236;locus_tag=DMFGDL_01236;gene=trmN6;product=tRNA1(Val) (adenine(37)-N6)-methyltransferase
+2_D2_g2245_hflu_yada_taca_srmb_locus	annotation	CDS	3518	4837	.	+	0	ID=DMFGDL_01237;locus_tag=DMFGDL_01237;gene=srmB;product=ATP-dependent RNA helicase SrmB
+2_D2_g2245_hflu_yada_taca_srmb_locus	annotation	CDS	5001	6131	.	+	0	ID=DMFGDL_01238;locus_tag=DMFGDL_01238;gene=tabC1;product=YadA C-terminal domain-containing protein
+2_D2_g2245_hflu_yada_taca_srmb_locus	annotation	CDS	6276	6794	.	-	0	ID=DMFGDL_01239;locus_tag=DMFGDL_01239;gene=Mycothiol acetyltransferase;product=Mycothiol acetyltransferase
+2_D2_g2245_hflu_yada_taca_srmb_locus	annotation	CDS	6784	7083	.	-	0	ID=DMFGDL_01240;locus_tag=DMFGDL_01240;gene=tacA;product=Orphan antixoxin protein TacA
+2_D2_g2245_hflu_yada_taca_srmb_locus	annotation	CDS	7348	8730	.	-	0	ID=DMFGDL_01241;locus_tag=DMFGDL_01241;gene=yegQ;product=tRNA 5-hydroxyuridine modification protein YegQ
+2_D2_g2245_hflu_yada_taca_srmb_locus	annotation	CDS	8897	10201	.	-	0	ID=DMFGDL_01242;locus_tag=DMFGDL_01242;gene=Putative metabolite transport protein HI_0418;product=Putative metabolite transport protein HI_0418
+2_D2_g2245_hflu_yada_taca_srmb_locus	annotation	CDS	10185	10865	.	-	0	ID=DMFGDL_01243;locus_tag=DMFGDL_01243;gene=thiE;product=Thiamine-phosphate synthase

@@ -1,0 +1,11 @@
+2_SS_g1017_mcat_yada_uspa2_locus	12608	6823	12545	+	1_SR_uspA2_mcat_yada_uspa2_locus	12560	6814	12560	5538	5795	60	de:f:0.0443
+2_SS_g1017_mcat_yada_uspa2_locus	12608	7	5286	+	1_SR_uspA2_mcat_yada_uspa2_locus	12560	0	5286	5093	5358	60	de:f:0.0495
+3_SS_yadA_mcat_yada_uspa2_locus	12443	6154	12343	+	2_SS_g1017_mcat_yada_uspa2_locus	12608	6169	12608	6219	6475	60	de:f:0.0395
+3_SS_yadA_mcat_yada_uspa2_locus	12443	115	5286	+	2_SS_g1017_mcat_yada_uspa2_locus	12608	0	5286	5153	5298	60	de:f:0.0273
+4_SS_g2487_mcat_yada_uspa2_locus	12377	5977	12377	+	3_SS_yadA_mcat_yada_uspa2_locus	12443	5896	12435	6412	6607	60	de:f:0.0295
+4_SS_g2487_mcat_yada_uspa2_locus	12377	4	5286	+	3_SS_yadA_mcat_yada_uspa2_locus	12443	61	5286	5174	5293	60	de:f:0.0224
+5_AT_g2454_mcat_yada_uspa2_locus	12254	0	5286	+	4_SS_g2487_mcat_yada_uspa2_locus	12377	41	5286	5066	5329	60	de:f:0.0493
+5_AT_g2454_mcat_yada_uspa2_locus	12254	6103	6318	+	4_SS_g2487_mcat_yada_uspa2_locus	12377	6568	6711	202	215	60	de:f:0.0589
+5_AT_g2454_mcat_yada_uspa2_locus	12254	7035	12254	+	4_SS_g2487_mcat_yada_uspa2_locus	12377	6804	12030	5022	5336	60	de:f:0.0589
+6_SS_UspA2H_mcat_yada_uspa2_locus	13424	59	5289	+	5_AT_g2454_mcat_yada_uspa2_locus	12254	0	5289	5057	5298	60	de:f:0.0455
+6_SS_UspA2H_mcat_yada_uspa2_locus	13424	7918	13067	+	5_AT_g2454_mcat_yada_uspa2_locus	12254	7101	12254	5004	5261	60	de:f:0.0489

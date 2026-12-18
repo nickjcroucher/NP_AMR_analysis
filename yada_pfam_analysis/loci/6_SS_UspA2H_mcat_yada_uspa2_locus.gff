@@ -1,0 +1,12 @@
+##gff-version 3
+##sequence-region 6_SS_UspA2H_mcat_yada_uspa2_locus 1 13424
+6_SS_UspA2H_mcat_yada_uspa2_locus	annotation	CDS	12611	13321	.	+	0	ID=PBNNMH_01731;locus_tag=PBNNMH_01731;gene=yggS;product=Pyridoxal phosphate homeostasis protein
+6_SS_UspA2H_mcat_yada_uspa2_locus	annotation	CDS	11275	12324	.	-	0	ID=PBNNMH_01732;locus_tag=PBNNMH_01732;gene=pilT;product=type IV pilus twitching motility protein PilT
+6_SS_UspA2H_mcat_yada_uspa2_locus	annotation	CDS	10700	11140	.	+	0	ID=PBNNMH_01733;locus_tag=PBNNMH_01733;gene=fur;product=ferric iron uptake transcriptional regulator
+6_SS_UspA2H_mcat_yada_uspa2_locus	annotation	CDS	10095	10463	.	-	0	ID=PBNNMH_01734;locus_tag=PBNNMH_01734;gene=bamE;product=Outer membrane protein assembly factor BamE
+6_SS_UspA2H_mcat_yada_uspa2_locus	annotation	CDS	9413	10051	.	+	0	ID=PBNNMH_01735;locus_tag=PBNNMH_01735;gene=dedA;product=DedA family protein
+6_SS_UspA2H_mcat_yada_uspa2_locus	annotation	CDS	8347	9234	.	-	0	ID=PBNNMH_01736;locus_tag=PBNNMH_01736;gene=lysR;product=HTH-type transcriptional regulator MetR
+6_SS_UspA2H_mcat_yada_uspa2_locus	annotation	CDS	5201	8224	.	+	0	ID=PBNNMH_01737;locus_tag=PBNNMH_01737;gene=uspA2H;product=Ubiquitous surface protein A2
+6_SS_UspA2H_mcat_yada_uspa2_locus	annotation	CDS	3787	4833	.	+	0	ID=PBNNMH_01738;locus_tag=PBNNMH_01738;gene=tsaD;product=tRNA (adenosine(37)-N6)-threonylcarbamoyltransferase complex transferase subunit TsaD
+6_SS_UspA2H_mcat_yada_uspa2_locus	annotation	CDS	1233	3458	.	-	0	ID=PBNNMH_01739;locus_tag=PBNNMH_01739;gene=icdM;product=NADP-dependent isocitrate dehydrogenase
+6_SS_UspA2H_mcat_yada_uspa2_locus	annotation	CDS	1	1063	.	+	0	ID=PBNNMH_01740;locus_tag=PBNNMH_01740;gene=Peptide chain release factor 1;product=Peptide chain release factor 1

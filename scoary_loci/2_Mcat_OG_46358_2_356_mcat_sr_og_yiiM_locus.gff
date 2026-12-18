@@ -1,0 +1,17 @@
+##gff-version 3
+##sequence-region 2_Mcat_OG_46358_2_356_mcat_sr_og_yiiM_locus 1 12801
+2_Mcat_OG_46358_2_356_mcat_sr_og_yiiM_locus	annotation	CDS	1	728	.	-	0	ID=JKEAML_00631;locus_tag=JKEAML_00631;gene=narK;product=Nitrate/nitrite transporter
+2_Mcat_OG_46358_2_356_mcat_sr_og_yiiM_locus	annotation	CDS	749	2020	.	-	0	ID=JKEAML_00632;locus_tag=JKEAML_00632;gene=narK;product=MFS transporter
+2_Mcat_OG_46358_2_356_mcat_sr_og_yiiM_locus	annotation	CDS	2329	4299	.	+	0	ID=JKEAML_00633;locus_tag=JKEAML_00633;gene=narQ;product=Sensor protein
+2_Mcat_OG_46358_2_356_mcat_sr_og_yiiM_locus	annotation	CDS	4307	4963	.	+	0	ID=JKEAML_00634;locus_tag=JKEAML_00634;gene=narL;product=two-component system response regulator NarL
+2_Mcat_OG_46358_2_356_mcat_sr_og_yiiM_locus	annotation	CDS	5116	6201	.	+	0	ID=JKEAML_00635;locus_tag=JKEAML_00635;gene=moaA;product=GTP 3'%2C8-cyclase MoaA
+2_Mcat_OG_46358_2_356_mcat_sr_og_yiiM_locus	annotation	CDS	6375	6944	.	+	0	ID=JKEAML_00636;locus_tag=JKEAML_00636;gene=moaB;product=molybdenum cofactor biosynthesis protein B
+2_Mcat_OG_46358_2_356_mcat_sr_og_yiiM_locus	annotation	CDS	7012	7599	.	+	0	ID=JKEAML_00637;locus_tag=JKEAML_00637;gene=mobA;product=Molybdenum cofactor guanylyltransferase
+2_Mcat_OG_46358_2_356_mcat_sr_og_yiiM_locus	annotation	CDS	7592	8083	.	+	0	ID=JKEAML_00638;locus_tag=JKEAML_00638;gene=moaC;product=cyclic pyranopterin monophosphate synthase MoaC
+2_Mcat_OG_46358_2_356_mcat_sr_og_yiiM_locus	annotation	CDS	8073	8324	.	+	0	ID=JKEAML_00639;locus_tag=JKEAML_00639;gene=moaD;product=Molybdopterin synthase sulfur carrier subunit
+2_Mcat_OG_46358_2_356_mcat_sr_og_yiiM_locus	annotation	CDS	8326	8820	.	+	0	ID=JKEAML_00640;locus_tag=JKEAML_00640;gene=moaE;product=Molybdopterin synthase catalytic subunit
+2_Mcat_OG_46358_2_356_mcat_sr_og_yiiM_locus	annotation	CDS	8884	9309	.	+	0	ID=JKEAML_00641;locus_tag=JKEAML_00641;gene=modE;product=Transcriptional regulator modE
+2_Mcat_OG_46358_2_356_mcat_sr_og_yiiM_locus	annotation	CDS	9351	10115	.	+	0	ID=JKEAML_00642;locus_tag=JKEAML_00642;gene=modA;product=molybdate ABC transporter substrate-binding protein
+2_Mcat_OG_46358_2_356_mcat_sr_og_yiiM_locus	annotation	CDS	10157	10849	.	+	0	ID=JKEAML_00643;locus_tag=JKEAML_00643;gene=modB;product=molybdate ABC transporter permease subunit
+2_Mcat_OG_46358_2_356_mcat_sr_og_yiiM_locus	annotation	CDS	10846	11511	.	+	0	ID=JKEAML_00644;locus_tag=JKEAML_00644;gene=fbpC;product=Fe(3+) ions import ATP-binding protein FbpC
+2_Mcat_OG_46358_2_356_mcat_sr_og_yiiM_locus	annotation	CDS	11532	12801	.	-	0	ID=JKEAML_00645;locus_tag=JKEAML_00645;gene=glp;product=gephyrin-like molybdotransferase Glp

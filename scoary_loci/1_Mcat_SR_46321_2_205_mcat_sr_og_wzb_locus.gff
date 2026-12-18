@@ -1,0 +1,15 @@
+##gff-version 3
+##sequence-region 1_Mcat_SR_46321_2_205_mcat_sr_og_wzb_locus 1 13001
+1_Mcat_SR_46321_2_205_mcat_sr_og_wzb_locus	annotation	CDS	95	844	.	-	0	ID=46321_2_205_gene_01672;locus_tag=46321_2_205_gene_01672;gene=PGdx;product=Hybrid peroxiredoxin hyPrx5
+1_Mcat_SR_46321_2_205_mcat_sr_og_wzb_locus	annotation	CDS	1101	1922	.	+	0	ID=46321_2_205_gene_01673;locus_tag=46321_2_205_gene_01673;gene=fpr_2;product=Flavodoxin/ferredoxin--NADP reductase
+1_Mcat_SR_46321_2_205_mcat_sr_og_wzb_locus	annotation	CDS	2134	3861	.	-	0	ID=46321_2_205_gene_01674;locus_tag=46321_2_205_gene_01674;gene=argS;product=Arginine--tRNA ligase
+1_Mcat_SR_46321_2_205_mcat_sr_og_wzb_locus	annotation	CDS	4413	5171	.	-	0	ID=46321_2_205_gene_01677;locus_tag=46321_2_205_gene_01677;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_og_wzb_locus	annotation	CDS	5155	6162	.	-	0	ID=46321_2_205_gene_01678;locus_tag=46321_2_205_gene_01678;gene=murB;product=UDP-N-acetylenolpyruvoylglucosamine reductase
+1_Mcat_SR_46321_2_205_mcat_sr_og_wzb_locus	annotation	CDS	6256	6756	.	-	0	ID=46321_2_205_gene_01679;locus_tag=46321_2_205_gene_01679;product=Putative low molecular weight protein-tyrosine-phosphatase
+1_Mcat_SR_46321_2_205_mcat_sr_og_wzb_locus	annotation	CDS	6762	7163	.	-	0	ID=46321_2_205_gene_01680;locus_tag=46321_2_205_gene_01680;gene=hslR;product=Heat shock protein 15
+1_Mcat_SR_46321_2_205_mcat_sr_og_wzb_locus	annotation	CDS	7187	7876	.	-	0	ID=46321_2_205_gene_01681;locus_tag=46321_2_205_gene_01681;gene=haeIIIM_1;product=Modification methylase HaeIII
+1_Mcat_SR_46321_2_205_mcat_sr_og_wzb_locus	annotation	CDS	7943	8197	.	-	0	ID=46321_2_205_gene_01682;locus_tag=46321_2_205_gene_01682;gene=haeIIIM_2;product=Modification methylase HaeIII
+1_Mcat_SR_46321_2_205_mcat_sr_og_wzb_locus	annotation	CDS	8282	8425	.	-	0	ID=46321_2_205_gene_01683;locus_tag=46321_2_205_gene_01683;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_og_wzb_locus	annotation	CDS	8430	9971	.	-	0	ID=46321_2_205_gene_01684;locus_tag=46321_2_205_gene_01684;gene=ilvA;product=L-threonine dehydratase biosynthetic IlvA
+1_Mcat_SR_46321_2_205_mcat_sr_og_wzb_locus	annotation	CDS	10149	10898	.	-	0	ID=46321_2_205_gene_01685;locus_tag=46321_2_205_gene_01685;gene=pmpR;product=Transcriptional regulatory protein PmpR
+1_Mcat_SR_46321_2_205_mcat_sr_og_wzb_locus	annotation	CDS	11167	12681	.	-	0	ID=46321_2_205_gene_01686;locus_tag=46321_2_205_gene_01686;gene=rimO;product=Ribosomal protein S12 methylthiotransferase RimO

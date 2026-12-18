@@ -1,0 +1,10 @@
+##gff-version 3
+##sequence-region 1_Hflu_IN_46321_2_144_hflu_in_og2_group_3767_locus 1 9301
+1_Hflu_IN_46321_2_144_hflu_in_og2_group_3767_locus	annotation	CDS	1	526	.	-	0	ID=FGGCOC_01854;locus_tag=FGGCOC_01854;gene=dcd;product=dCTP deaminase
+1_Hflu_IN_46321_2_144_hflu_in_og2_group_3767_locus	annotation	CDS	535	1176	.	-	0	ID=FGGCOC_01855;locus_tag=FGGCOC_01855;gene=udk;product=uridine kinase
+1_Hflu_IN_46321_2_144_hflu_in_og2_group_3767_locus	annotation	CDS	1342	2382	.	+	0	ID=FGGCOC_01856;locus_tag=FGGCOC_01856;gene=afuA;product=Uncharacterized protein HI_0131
+1_Hflu_IN_46321_2_144_hflu_in_og2_group_3767_locus	annotation	CDS	2546	4603	.	+	0	ID=FGGCOC_01857;locus_tag=FGGCOC_01857;gene=fbpB1;product=Putative ferric transport system permease protein
+1_Hflu_IN_46321_2_144_hflu_in_og2_group_3767_locus	annotation	CDS	4628	5677	.	+	0	ID=FGGCOC_01858;locus_tag=FGGCOC_01858;gene=fbpC;product=ferric ABC transporter ATP-binding protein
+1_Hflu_IN_46321_2_144_hflu_in_og2_group_3767_locus	annotation	CDS	5766	7082	.	-	0	ID=FGGCOC_01859;locus_tag=FGGCOC_01859;gene=nCS2;product=Cystathionine beta-lyase
+1_Hflu_IN_46321_2_144_hflu_in_og2_group_3767_locus	annotation	CDS	7316	7846	.	+	0	ID=FGGCOC_01860;locus_tag=FGGCOC_01860;gene=ppa;product=Inorganic pyrophosphatase
+1_Hflu_IN_46321_2_144_hflu_in_og2_group_3767_locus	annotation	CDS	8413	8970	.	-	0	ID=FGGCOC_01864;locus_tag=FGGCOC_01864;gene=pgsA;product=CDP-diacylglycerol--glycerol-3-phosphate

@@ -1,0 +1,13 @@
+##gff-version 3
+##sequence-region 2_Mcat_OG_46358_2_356_mcat_sr_og_wzb_locus 1 13701
+2_Mcat_OG_46358_2_356_mcat_sr_og_wzb_locus	annotation	CDS	686	2200	.	+	0	ID=JKEAML_00660;locus_tag=JKEAML_00660;gene=rimO;product=30S ribosomal protein S12 methylthiotransferase RimO
+2_Mcat_OG_46358_2_356_mcat_sr_og_wzb_locus	annotation	CDS	2472	3221	.	+	0	ID=JKEAML_00661;locus_tag=JKEAML_00661;gene=tACO1;product=YebC/PmpR family DNA-binding transcriptional regulator
+2_Mcat_OG_46358_2_356_mcat_sr_og_wzb_locus	annotation	CDS	3411	4952	.	+	0	ID=JKEAML_00662;locus_tag=JKEAML_00662;gene=ilvA;product=threonine ammonia-lyase%2C biosynthetic
+2_Mcat_OG_46358_2_356_mcat_sr_og_wzb_locus	annotation	CDS	5047	5805	.	+	0	ID=JKEAML_00663;locus_tag=JKEAML_00663;product=Restriction endonuclease
+2_Mcat_OG_46358_2_356_mcat_sr_og_wzb_locus	annotation	CDS	5802	6824	.	+	0	ID=JKEAML_00664;locus_tag=JKEAML_00664;product=DNA-cytosine methyltransferase
+2_Mcat_OG_46358_2_356_mcat_sr_og_wzb_locus	annotation	CDS	6839	7240	.	+	0	ID=JKEAML_00665;locus_tag=JKEAML_00665;gene=hslR;product=Heat shock protein 15
+2_Mcat_OG_46358_2_356_mcat_sr_og_wzb_locus	annotation	CDS	7394	8401	.	+	0	ID=JKEAML_00666;locus_tag=JKEAML_00666;gene=murB;product=UDP-N-acetylmuramate dehydrogenase
+2_Mcat_OG_46358_2_356_mcat_sr_og_wzb_locus	annotation	CDS	8385	9158	.	+	0	ID=JKEAML_00667;locus_tag=JKEAML_00667;gene=elyC;product=DUF218 domain-containing protein
+2_Mcat_OG_46358_2_356_mcat_sr_og_wzb_locus	annotation	CDS	9706	11433	.	+	0	ID=JKEAML_00670;locus_tag=JKEAML_00670;gene=argS;product=arginine--tRNA ligase
+2_Mcat_OG_46358_2_356_mcat_sr_og_wzb_locus	annotation	CDS	11572	12393	.	-	0	ID=JKEAML_00671;locus_tag=JKEAML_00671;gene=fpr;product=ferredoxin--NADP(+) reductase
+2_Mcat_OG_46358_2_356_mcat_sr_og_wzb_locus	annotation	CDS	12657	13406	.	+	0	ID=JKEAML_00672;locus_tag=JKEAML_00672;gene=grxC;product=Hybrid peroxiredoxin hyPrx5

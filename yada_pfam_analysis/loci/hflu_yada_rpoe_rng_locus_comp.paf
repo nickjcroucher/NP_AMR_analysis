@@ -1,0 +1,4 @@
+2_D2_g722_hflu_yada_rpoe_rng_locus	11360	6399	11360	+	1_D1_g713_hflu_yada_rpoe_rng_locus	10526	5460	10421	4724	4962	60	de:f:0.0480
+3_AT_g722_hflu_yada_rpoe_rng_locus	12203	818	5059	+	2_D2_g722_hflu_yada_rpoe_rng_locus	11360	1033	5272	4030	4242	60	de:f:0.0500
+3_AT_g722_hflu_yada_rpoe_rng_locus	12203	6106	12189	+	2_D2_g722_hflu_yada_rpoe_rng_locus	11360	5272	11228	5781	6085	60	de:f:0.0500
+4_D1_g727_hflu_yada_rpoe_rng_locus	10772	0	5563	+	3_AT_g722_hflu_yada_rpoe_rng_locus	12203	1	5563	5339	5566	60	de:f:0.0408

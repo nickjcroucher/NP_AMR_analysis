@@ -1,0 +1,14 @@
+##gff-version 3
+##sequence-region 1_Mcat_SR_46321_2_205_mcat_sr_og_argC_locus 1 13501
+1_Mcat_SR_46321_2_205_mcat_sr_og_argC_locus	annotation	CDS	153	860	.	-	0	ID=46321_2_205_gene_00387;locus_tag=46321_2_205_gene_00387;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_og_argC_locus	annotation	CDS	1379	1948	.	+	0	ID=46321_2_205_gene_00388;locus_tag=46321_2_205_gene_00388;gene=rlpA_1;product=Endolytic peptidoglycan transglycosylase RlpA
+1_Mcat_SR_46321_2_205_mcat_sr_og_argC_locus	annotation	CDS	2102	2842	.	-	0	ID=46321_2_205_gene_00389;locus_tag=46321_2_205_gene_00389;gene=tauB;product=Taurine import ATP-binding protein TauB
+1_Mcat_SR_46321_2_205_mcat_sr_og_argC_locus	annotation	CDS	2853	3836	.	-	0	ID=46321_2_205_gene_00390;locus_tag=46321_2_205_gene_00390;gene=thiY;product=Formylaminopyrimidine-binding protein
+1_Mcat_SR_46321_2_205_mcat_sr_og_argC_locus	annotation	CDS	3839	4591	.	-	0	ID=46321_2_205_gene_00391;locus_tag=46321_2_205_gene_00391;gene=ribX;product=Riboflavin transport system permease protein RibX
+1_Mcat_SR_46321_2_205_mcat_sr_og_argC_locus	annotation	CDS	4926	5279	.	+	0	ID=46321_2_205_gene_00392;locus_tag=46321_2_205_gene_00392;product=IS1 family transposase ISCaa4
+1_Mcat_SR_46321_2_205_mcat_sr_og_argC_locus	annotation	CDS	5307	6608	.	-	0	ID=46321_2_205_gene_00393;locus_tag=46321_2_205_gene_00393;gene=degS;product=Serine endoprotease DegS
+1_Mcat_SR_46321_2_205_mcat_sr_og_argC_locus	annotation	CDS	7414	8490	.	-	0	ID=46321_2_205_gene_00394;locus_tag=46321_2_205_gene_00394;gene=hemE;product=Uroporphyrinogen decarboxylase
+1_Mcat_SR_46321_2_205_mcat_sr_og_argC_locus	annotation	CDS	8821	10035	.	-	0	ID=46321_2_205_gene_00395;locus_tag=46321_2_205_gene_00395;gene=obg;product=GTPase Obg
+1_Mcat_SR_46321_2_205_mcat_sr_og_argC_locus	annotation	CDS	10166	10687	.	+	0	ID=46321_2_205_gene_00396;locus_tag=46321_2_205_gene_00396;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_og_argC_locus	annotation	CDS	10836	12179	.	-	0	ID=46321_2_205_gene_00397;locus_tag=46321_2_205_gene_00397;gene=gap2;product=Glyceraldehyde-3-phosphate dehydrogenase-like protein
+1_Mcat_SR_46321_2_205_mcat_sr_og_argC_locus	annotation	CDS	12347	13387	.	-	0	ID=46321_2_205_gene_00398;locus_tag=46321_2_205_gene_00398;gene=rppH_1;product=RNA pyrophosphohydrolase

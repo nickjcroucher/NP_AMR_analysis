@@ -1,0 +1,14 @@
+##gff-version 3
+##sequence-region 3_D2_g1042_hflu_yada_artm_lomr_locus 1 11953
+3_D2_g1042_hflu_yada_artm_lomr_locus	annotation	CDS	10557	11342	.	+	0	ID=DMFGDL_01521;locus_tag=DMFGDL_01521;gene=cof;product=Putative phosphatase HI_0003
+3_D2_g1042_hflu_yada_artm_lomr_locus	annotation	CDS	10075	10539	.	+	0	ID=DMFGDL_01522;locus_tag=DMFGDL_01522;gene=ybeY;product=rRNA maturation RNase YbeY
+3_D2_g1042_hflu_yada_artm_lomr_locus	annotation	CDS	8421	9575	.	-	0	ID=DMFGDL_01523;locus_tag=DMFGDL_01523;gene=metK;product=methionine adenosyltransferase
+3_D2_g1042_hflu_yada_artm_lomr_locus	annotation	CDS	7611	8126	.	-	0	ID=DMFGDL_01524;locus_tag=DMFGDL_01524;gene=sprT;product=SprT family zinc-dependent metalloprotease
+3_D2_g1042_hflu_yada_artm_lomr_locus	annotation	CDS	7049	7561	.	-	0	ID=DMFGDL_01525;locus_tag=DMFGDL_01525;gene=lomR;product=Porin opacity type domain-containing protein
+3_D2_g1042_hflu_yada_artm_lomr_locus	annotation	CDS	5001	6953	.	+	0	ID=DMFGDL_01526;locus_tag=DMFGDL_01526;gene=tabB1;product=YadA-like family protein
+3_D2_g1042_hflu_yada_artm_lomr_locus	annotation	CDS	3755	4438	.	+	0	ID=DMFGDL_01527;locus_tag=DMFGDL_01527;gene=artM;product=arginine ABC transporter permease ArtM
+3_D2_g1042_hflu_yada_artm_lomr_locus	annotation	CDS	3090	3755	.	+	0	ID=DMFGDL_01528;locus_tag=DMFGDL_01528;gene=artQ;product=arginine ABC transporter permease ArtQ
+3_D2_g1042_hflu_yada_artm_lomr_locus	annotation	CDS	2367	3086	.	+	0	ID=DMFGDL_01529;locus_tag=DMFGDL_01529;gene=artI;product=ABC transporter arginine-binding protein
+3_D2_g1042_hflu_yada_artm_lomr_locus	annotation	CDS	1618	2349	.	+	0	ID=DMFGDL_01530;locus_tag=DMFGDL_01530;gene=artP;product=arginine ABC transporter ATP-binding protein ArtP
+3_D2_g1042_hflu_yada_artm_lomr_locus	annotation	CDS	907	1491	.	+	0	ID=DMFGDL_01531;locus_tag=DMFGDL_01531;gene=gmhA;product=phosphoheptose isomerase
+3_D2_g1042_hflu_yada_artm_lomr_locus	annotation	CDS	1	590	.	-	0	ID=DMFGDL_01532;locus_tag=DMFGDL_01532;gene=DNA ligase;product=DNA ligase

@@ -1,0 +1,12 @@
+##gff-version 3
+##sequence-region 4_SS_g2487_mcat_yada_uspa2_locus 1 12377
+4_SS_g2487_mcat_yada_uspa2_locus	annotation	CDS	1	1045	.	+	0	ID=CGEEJL_01067;locus_tag=CGEEJL_01067;gene=Peptide chain release factor 1;product=Peptide chain release factor 1
+4_SS_g2487_mcat_yada_uspa2_locus	annotation	CDS	1206	3431	.	-	0	ID=CGEEJL_01068;locus_tag=CGEEJL_01068;gene=icdM;product=NADP-dependent isocitrate dehydrogenase
+4_SS_g2487_mcat_yada_uspa2_locus	annotation	CDS	3793	4839	.	+	0	ID=CGEEJL_01069;locus_tag=CGEEJL_01069;gene=tsaD;product=tRNA (adenosine(37)-N6)-threonylcarbamoyltransferase complex transferase subunit TsaD
+4_SS_g2487_mcat_yada_uspa2_locus	annotation	CDS	5201	7177	.	+	0	ID=CGEEJL_01070;locus_tag=CGEEJL_01070;gene=uspA2a2;product=hypothetical protein
+4_SS_g2487_mcat_yada_uspa2_locus	annotation	CDS	7302	8189	.	-	0	ID=CGEEJL_01071;locus_tag=CGEEJL_01071;gene=lysR;product=HTH-type transcriptional regulator MetR
+4_SS_g2487_mcat_yada_uspa2_locus	annotation	CDS	8369	9007	.	+	0	ID=CGEEJL_01072;locus_tag=CGEEJL_01072;gene=dedA;product=DedA family protein
+4_SS_g2487_mcat_yada_uspa2_locus	annotation	CDS	9051	9425	.	-	0	ID=CGEEJL_01073;locus_tag=CGEEJL_01073;gene=bamE;product=Outer membrane protein assembly factor BamE
+4_SS_g2487_mcat_yada_uspa2_locus	annotation	CDS	9663	10103	.	+	0	ID=CGEEJL_01074;locus_tag=CGEEJL_01074;gene=fur;product=ferric iron uptake transcriptional regulator
+4_SS_g2487_mcat_yada_uspa2_locus	annotation	CDS	10238	11287	.	-	0	ID=CGEEJL_01075;locus_tag=CGEEJL_01075;gene=pilT;product=type IV pilus twitching motility protein PilT
+4_SS_g2487_mcat_yada_uspa2_locus	annotation	CDS	11574	12284	.	+	0	ID=CGEEJL_01076;locus_tag=CGEEJL_01076;gene=yggS;product=Pyridoxal phosphate homeostasis protein

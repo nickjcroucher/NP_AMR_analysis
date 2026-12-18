@@ -1,0 +1,5 @@
+2_SR_g1145_mcat_yada_mid_locus	19330	2	7563	+	1_SR_g887_mcat_yada_mid_locus	18310	0	7563	7317	7563	60	de:f:0.0325
+2_SR_g1145_mcat_yada_mid_locus	19330	8544	10750	+	1_SR_g887_mcat_yada_mid_locus	18310	7563	9706	2163	2236	60	de:f:0.0325
+2_SR_g1145_mcat_yada_mid_locus	19330	12287	19328	+	1_SR_g887_mcat_yada_mid_locus	18310	11270	18310	6892	7063	60	de:f:0.0242
+3_SS_g1145_mcat_yada_mid_locus	27766	0	9578	+	2_SR_g1145_mcat_yada_mid_locus	19330	33	9560	9113	9596	60	de:f:0.0503
+3_SS_g1145_mcat_yada_mid_locus	27766	23637	24889	+	2_SR_g1145_mcat_yada_mid_locus	19330	18078	19330	1201	1252	60	de:f:0.0407

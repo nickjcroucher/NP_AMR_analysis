@@ -1,0 +1,39 @@
+##gff-version 3
+##sequence-region 2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus 1 33001
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	306	1556	.	+	0	ID=46321_1_243_gene_00655;locus_tag=46321_1_243_gene_00655;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	1699	3195	.	-	0	ID=46321_1_243_gene_00656;locus_tag=46321_1_243_gene_00656;gene=gabD;product=Succinate-semialdehyde dehydrogenase [NADP(+)] GabD
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	4078	4959	.	-	0	ID=46321_1_243_gene_00657;locus_tag=46321_1_243_gene_00657;gene=opuCC;product=Carnitine transport binding protein OpuCC
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	4952	5596	.	-	0	ID=46321_1_243_gene_00658;locus_tag=46321_1_243_gene_00658;gene=opuCD;product=Carnitine transport permease protein OpuCD
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	6160	6837	.	+	0	ID=46321_1_243_gene_00659;locus_tag=46321_1_243_gene_00659;gene=hchA;product=Protein/nucleic acid deglycase HchA
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	7096	7896	.	-	0	ID=46321_1_243_gene_00660;locus_tag=46321_1_243_gene_00660;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	8116	8643	.	-	0	ID=46321_1_243_gene_00661;locus_tag=46321_1_243_gene_00661;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	8640	9155	.	-	0	ID=46321_1_243_gene_00662;locus_tag=46321_1_243_gene_00662;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	9139	9639	.	-	0	ID=46321_1_243_gene_00663;locus_tag=46321_1_243_gene_00663;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	9995	10120	.	-	0	ID=46321_1_243_gene_00664;locus_tag=46321_1_243_gene_00664;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	10671	11267	.	-	0	ID=46321_1_243_gene_00665;locus_tag=46321_1_243_gene_00665;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	11306	11677	.	-	0	ID=46321_1_243_gene_00666;locus_tag=46321_1_243_gene_00666;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	11837	12211	.	-	0	ID=46321_1_243_gene_00667;locus_tag=46321_1_243_gene_00667;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	12208	12555	.	-	0	ID=46321_1_243_gene_00668;locus_tag=46321_1_243_gene_00668;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	12591	13103	.	-	0	ID=46321_1_243_gene_00669;locus_tag=46321_1_243_gene_00669;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	13207	13461	.	-	0	ID=46321_1_243_gene_00670;locus_tag=46321_1_243_gene_00670;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	13514	14047	.	-	0	ID=46321_1_243_gene_00671;locus_tag=46321_1_243_gene_00671;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	14057	14719	.	-	0	ID=46321_1_243_gene_00672;locus_tag=46321_1_243_gene_00672;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	14852	15253	.	-	0	ID=46321_1_243_gene_00673;locus_tag=46321_1_243_gene_00673;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	15284	16006	.	-	0	ID=46321_1_243_gene_00674;locus_tag=46321_1_243_gene_00674;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	16003	16674	.	-	0	ID=46321_1_243_gene_00675;locus_tag=46321_1_243_gene_00675;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	17268	17486	.	+	0	ID=46321_1_243_gene_00676;locus_tag=46321_1_243_gene_00676;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	17497	17682	.	-	0	ID=46321_1_243_gene_00677;locus_tag=46321_1_243_gene_00677;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	17669	18040	.	-	0	ID=46321_1_243_gene_00678;locus_tag=46321_1_243_gene_00678;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	18054	18443	.	-	0	ID=46321_1_243_gene_00679;locus_tag=46321_1_243_gene_00679;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	18845	19747	.	+	0	ID=46321_1_243_gene_00680;locus_tag=46321_1_243_gene_00680;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	19748	20215	.	+	0	ID=46321_1_243_gene_00681;locus_tag=46321_1_243_gene_00681;gene=COQ3;product=Ubiquinone biosynthesis O-methyltransferase%2C mitochondrial
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	20212	20340	.	+	0	ID=46321_1_243_gene_00682;locus_tag=46321_1_243_gene_00682;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	20903	21259	.	+	0	ID=46321_1_243_gene_00683;locus_tag=46321_1_243_gene_00683;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	23039	23833	.	+	0	ID=46321_1_243_gene_00684;locus_tag=46321_1_243_gene_00684;gene=moeB_2;product=Molybdopterin-synthase adenylyltransferase
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	24614	25960	.	-	0	ID=46321_1_243_gene_00685;locus_tag=46321_1_243_gene_00685;gene=narK;product=Nitrate/nitrite transporter NarK
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	25981	27252	.	-	0	ID=46321_1_243_gene_00686;locus_tag=46321_1_243_gene_00686;gene=narT;product=putative nitrate transporter NarT
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	27561	29531	.	+	0	ID=46321_1_243_gene_00687;locus_tag=46321_1_243_gene_00687;gene=narX;product=Nitrate/nitrite sensor protein NarX
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	29539	30195	.	+	0	ID=46321_1_243_gene_00688;locus_tag=46321_1_243_gene_00688;gene=narL;product=Nitrate/nitrite response regulator protein NarL
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	30348	31433	.	+	0	ID=46321_1_243_gene_00689;locus_tag=46321_1_243_gene_00689;gene=moaA;product=GTP 3'%2C8-cyclase
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	31495	32172	.	+	0	ID=46321_1_243_gene_00690;locus_tag=46321_1_243_gene_00690;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus	annotation	CDS	32211	32780	.	+	0	ID=46321_1_243_gene_00691;locus_tag=46321_1_243_gene_00691;gene=moaB;product=Molybdenum cofactor biosynthesis protein B
