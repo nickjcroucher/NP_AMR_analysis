@@ -1,0 +1,62 @@
+Sequence_Id	Type	Start	Stop	Strand	Locus_Tag	Gene	Product
+Hflu_1737-2_ICEHin	tRNA	1	87	+	HDODFG_01900	trnL	tRNA-Leu(taa)
+Hflu_1737-2_ICEHin	CDS	163	999	+	HDODFG_01901		Atpase involved in chromosome partitioning
+Hflu_1737-2_ICEHin	CDS	1001	2356	+	HDODFG_01902	dnaB	replicative DNA helicase
+Hflu_1737-2_ICEHin	CDS	2349	4037	+	HDODFG_01903		ParB/Sulfiredoxin domain-containing protein
+Hflu_1737-2_ICEHin	CDS	4037	4588	+	HDODFG_01904		DUF2857 domain-containing protein
+Hflu_1737-2_ICEHin	CDS	4738	5961	+	HDODFG_01905		STY4528 family pathogenicity island replication protein
+Hflu_1737-2_ICEHin	CDS	6186	6941	+	HDODFG_01906		PFL_4669 family integrating conjugative element protein
+Hflu_1737-2_ICEHin	CDS	6956	7429	+	HDODFG_01907		DUF3158 domain-containing protein
+Hflu_1737-2_ICEHin	CDS	7676	8098	+	HDODFG_01908	ssb	Single-stranded DNA-binding protein
+Hflu_1737-2_ICEHin	CDS	8125	8643	+	HDODFG_01909	virB7	Type IV secretion system putative lipoprotein virB7
+Hflu_1737-2_ICEHin	CDS	8859	9416	-	HDODFG_01910		hypothetical protein
+Hflu_1737-2_ICEHin	CDS	9507	11552	+	HDODFG_01911	topB	DNA topoisomerase
+Hflu_1737-2_ICEHin	CDS	12437	12865	+	HDODFG_01912		STY4534 family ICE replication protein
+Hflu_1737-2_ICEHin	CDS	12980	13621	+	HDODFG_01913		DUF3560 domain-containing protein
+Hflu_1737-2_ICEHin	CDS	13760	14230	+	HDODFG_01914		DNA repair protein
+Hflu_1737-2_ICEHin	CDS	14323	14919	+	HDODFG_01915		hypothetical protein
+Hflu_1737-2_ICEHin	CDS	15010	15741	+	HDODFG_01916	traX	Conjugal transfer protein TraX
+Hflu_1737-2_ICEHin	CDS	15840	16469	+	HDODFG_01917	virB7	Type IV secretion system putative lipoprotein virB7
+Hflu_1737-2_ICEHin	CDS	16473	17213	+	HDODFG_01918		Conj_TIGR03759: integrating conjugative element protein
+Hflu_1737-2_ICEHin	CDS	17192	17950	+	HDODFG_01919		Transglycosylase SLT domain-containing protein
+Hflu_1737-2_ICEHin	CDS	17966	18472	+	HDODFG_01920		Integrating conjugative element protein
+Hflu_1737-2_ICEHin	CDS	18469	20718	+	HDODFG_01921	traD	type IV conjugative transfer system coupling protein TraD
+Hflu_1737-2_ICEHin	CDS	20702	21037	+	HDODFG_01922		Hemophilus-specific protein
+Hflu_1737-2_ICEHin	CDS	21037	21723	+	HDODFG_01923		Integrating conjugative element membrane protein, PFL_4697 family
+Hflu_1737-2_ICEHin	CDS	21884	22204	+	HDODFG_01924		RAQPRD family integrative conjugative element protein
+Hflu_1737-2_ICEHin	CDS	22208	22453	+	HDODFG_01925		DUF3262 domain-containing protein
+Hflu_1737-2_ICEHin	CDS	22473	22874	+	HDODFG_01926		Integrating conjugative element membrane protein, PFL_4702 family
+Hflu_1737-2_ICEHin	CDS	22894	23265	+	HDODFG_01927		Conjugative transfer region protein
+Hflu_1737-2_ICEHin	CDS	23277	23921	+	HDODFG_01928		PFL_4703 family integrating conjugative element protein
+Hflu_1737-2_ICEHin	CDS	23921	24790	+	HDODFG_01929		Integrating conjugative element protein, PFL_4704 family
+Hflu_1737-2_ICEHin	CDS	24801	26201	+	HDODFG_01930		Conj_TIGR03752: integrating conjugative element protein
+Hflu_1737-2_ICEHin	CDS	26211	26618	+	HDODFG_01931		Conjugative transfer region lipoprotein
+Hflu_1737-2_ICEHin	CDS	26634	29504	+	HDODFG_01932		conjugative transfer ATPase
+Hflu_1737-2_ICEHin	CDS	29476	29919	+	HDODFG_01933		DUF5655 domain-containing protein
+Hflu_1737-2_ICEHin	CDS	29929	30252	+	HDODFG_01934		Hemophilus-specific protein
+Hflu_1737-2_ICEHin	CDS	30261	31754	+	HDODFG_01935	traG	TraG N-terminal Proteobacteria domain-containing protein
+Hflu_1737-2_ICEHin	CDS	31810	32139	-	HDODFG_01936		hypothetical protein
+Hflu_1737-2_ICEHin	CDS	32297	35431	-	HDODFG_01937	tnp	Tn3-like element Tn3 family transposase
+Hflu_1737-2_ICEHin	CDS	35466	36023	+	HDODFG_01938	tnp	Transposon Tn1331 resolvase
+Hflu_1737-2_ICEHin	CDS	36071	36931	+	HDODFG_01939	blaTEM-1	broad-spectrum class A beta-lactamase TEM-1
+Hflu_1737-2_ICEHin	CDS	37155	37334	+	HDODFG_01940		hypothetical protein
+Hflu_1737-2_ICEHin	CDS	37379	37786	-	HDODFG_01941		C-type lysozyme inhibitor domain-containing protein
+Hflu_1737-2_ICEHin	CDS	37802	39802	-	HDODFG_01942		integrating conjugative element protein
+Hflu_1737-2_ICEHin	CDS	39817	40758	-	HDODFG_01943		Exported protein
+Hflu_1737-2_ICEHin	CDS	40755	41192	-	HDODFG_01944		Integrating conjugative element protein, PFL_4709 family
+Hflu_1737-2_ICEHin	CDS	41573	41929	+	HDODFG_01945		hypothetical protein
+Hflu_1737-2_ICEHin	CDS	42014	42247	+	HDODFG_01946		Hemophilus-specific protein
+Hflu_1737-2_ICEHin	CDS	42250	42498	+	HDODFG_01947		hypothetical protein
+Hflu_1737-2_ICEHin	CDS	42502	42660	+	HDODFG_01948		hypothetical protein
+Hflu_1737-2_ICEHin	CDS	42791	43744	+	HDODFG_01949		Antirestriction protein
+Hflu_1737-2_ICEHin	CDS	43848	44609	+	HDODFG_01950		site-specific DNA-methyltransferase (adenine-specific)
+Hflu_1737-2_ICEHin	CDS	44686	45129	-	HDODFG_01951		hypothetical protein
+Hflu_1737-2_ICEHin	CDS	45212	45802	-	HDODFG_01952		E14 prophage site-specific DNA recombinase
+Hflu_1737-2_ICEHin	CDS	45817	46008	-	HDODFG_01953		hypothetical protein
+Hflu_1737-2_ICEHin	CDS	46258	46542	+	HDODFG_01954		hypothetical protein
+Hflu_1737-2_ICEHin	CDS	46614	47627	-	HDODFG_01955		DUF1814 domain-containing protein
+Hflu_1737-2_ICEHin	CDS	47611	48231	-	HDODFG_01956		DUF6088 domain-containing protein
+Hflu_1737-2_ICEHin	CDS	48540	50447	+	HDODFG_01957	mobH	MobH family relaxase
+Hflu_1737-2_ICEHin	CDS	51051	51350	+	HDODFG_01958		Site-specific recombinase
+Hflu_1737-2_ICEHin	CDS	51345	52121	-	HDODFG_01959		HNH endonuclease
+Hflu_1737-2_ICEHin	tRNA	52371	52501	+	HDODFG_01960	trnL	tRNA-Leu(taa)

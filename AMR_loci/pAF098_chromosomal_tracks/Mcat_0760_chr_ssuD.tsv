@@ -1,0 +1,24 @@
+seq_id	start	end	strand	feat_id	type	gene	product
+Mcat_0760_chr_ssuD	1	1140	+	MEGIMD_04365	CDS	pstS	phosphate ABC transporter substrate-binding protein PstS
+Mcat_0760_chr_ssuD	1248	2210	+	MEGIMD_04370	CDS	pstC	phosphate ABC transporter permease subunit PstC
+Mcat_0760_chr_ssuD	2221	3093	+	MEGIMD_04375	CDS	pstA	phosphate ABC transporter permease PstA
+Mcat_0760_chr_ssuD	3162	4001	+	MEGIMD_04380	CDS	pstB	phosphate ABC transporter ATP-binding protein PstB
+Mcat_0760_chr_ssuD	4232	4924	+	MEGIMD_04385	CDS	phoB	phosphate regulon transcriptional regulator PhoB
+Mcat_0760_chr_ssuD	4921	5970	+	MEGIMD_04390	CDS	phoR	phosphate regulon sensor histidine kinase PhoR
+Mcat_0760_chr_ssuD	5983	7473	+	MEGIMD_04395	CDS	ppx	Exopolyphosphatase/pppGpp-phosphohydrolase
+Mcat_0760_chr_ssuD	8326	9432	+	MEGIMD_04405	CDS	afuA	ABC-type Fe3+ transport system, periplasmic component
+Mcat_0760_chr_ssuD	9502	9786	+	MEGIMD_04410	CDS		Type I phosphodiesterase/nucleotide pyrophosphatase
+Mcat_0760_chr_ssuD	9728	10798	-	MEGIMD_04415	CDS	gltS	sodium/glutamate symporter
+Mcat_0760_chr_ssuD	11242	11562	+	MEGIMD_04420	CDS	hmoA	Heme-degrading monooxygenase HmoA and related ABM domain proteins
+Mcat_0760_chr_ssuD	11555	11941	+	MEGIMD_04425	CDS	aCTx2	ACT domain-containing protein
+Mcat_0760_chr_ssuD	12012	12635	+	MEGIMD_04430	CDS	arsR	DNA-binding transcriptional regulator, ArsR family
+Mcat_0760_chr_ssuD	12613	13236	-	MEGIMD_04435	CDS	tetR(B)	tetracycline resistance transcriptional repressor TetR(B)
+Mcat_0760_chr_ssuD	13318	14523	+	MEGIMD_04440	CDS	tet(B)	tetracycline efflux MFS transporter Tet(B)
+Mcat_0760_chr_ssuD	14636	15229	-	MEGIMD_04445	CDS	tetC	tetracyline resistance-associated transcriptional repressor TetC
+Mcat_0760_chr_ssuD	15317	15733	+	MEGIMD_04450	CDS	tetD	Transposon Tn10 TetD protein
+Mcat_0760_chr_ssuD	15709	16341	+	MEGIMD_04455	CDS		Nucleotide pyrophosphatase
+Mcat_0760_chr_ssuD	16338	17255	+	MEGIMD_04460	CDS		ABC-type uncharacterized transport system, permease component
+Mcat_0760_chr_ssuD	17271	18116	+	MEGIMD_04465	CDS	potC	ABC-type spermidine/putrescine transport system, permease component II
+Mcat_0760_chr_ssuD	18113	19108	+	MEGIMD_04470	CDS	ccmA	ABC-type Fe3+/spermidine/putrescine transport systems, ATPase component
+Mcat_0760_chr_ssuD	19182	19883	+	MEGIMD_04475	CDS	serB	Phosphoserine phosphatase
+Mcat_0760_chr_ssuD	20450	21442	+	MEGIMD_04480	CDS	ssuD	Flavin-dependent oxidoreductase, luciferase family (includes alkanesulfonate monooxygenase SsuD and methylene tetrahydromethanopterin reductase)

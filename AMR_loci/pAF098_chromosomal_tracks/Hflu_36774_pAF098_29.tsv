@@ -1,0 +1,10 @@
+seq_id	start	end	strand	feat_id	type	gene	product
+Hflu_36774_pAF098_29	607	1248	-	ANCKCK_09	CDS	catA2	type A-2 chloramphenicol O-acetyltransferase CatII
+Hflu_36774_pAF098_29	1411	2358	-	ANCKCK_08	CDS	tnp	IS30 family ISAeca1 transposase
+Hflu_36774_pAF098_29	2859	3179	+	ANCKCK_01	CDS	hmoA	Antibiotic biosynthesis monooxygenase
+Hflu_36774_pAF098_29	3172	3558	+	ANCKCK_02	CDS	aCTx2	ACT domain-containing protein
+Hflu_36774_pAF098_29	3566	4252	+	ANCKCK_03	CDS	arsR	Transcriptional regulator
+Hflu_36774_pAF098_29	4230	4853	-	ANCKCK_04	CDS	tetR(B)	tetracycline resistance transcriptional repressor TetR(B)
+Hflu_36774_pAF098_29	4935	6140	+	ANCKCK_05	CDS	tet(B)	tetracycline efflux MFS transporter Tet(B)
+Hflu_36774_pAF098_29	6253	6921	-	ANCKCK_06	CDS	tetC	tetracyline resistance-associated transcriptional repressor TetC
+Hflu_36774_pAF098_29	6934	7350	+	ANCKCK_07	CDS	tetD	Transposon Tn10 TetD protein

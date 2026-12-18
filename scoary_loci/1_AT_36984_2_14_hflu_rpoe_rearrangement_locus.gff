@@ -1,0 +1,120 @@
+##gff-version 3
+##sequence-region 1_AT_36984_2_14_hflu_rpoe_rearrangement_locus 1 130736
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	129905	130736	.	+	0	ID=OLFKCL_00066;locus_tag=OLFKCL_00066;gene=potA;product=spermidine/putrescine ABC transporter ATP-binding protein PotA
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	128397	129635	.	-	0	ID=OLFKCL_00067;locus_tag=OLFKCL_00067;gene=pepT;product=peptidase T
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	127395	127877	.	+	0	ID=OLFKCL_00068;locus_tag=OLFKCL_00068;gene=dps;product=Uncharacterized protein HI_1349
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	126242	127120	.	-	0	ID=OLFKCL_00069;locus_tag=OLFKCL_00069;gene=cdd;product=cytidine deaminase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	125233	126198	.	+	0	ID=OLFKCL_00070;locus_tag=OLFKCL_00070;gene=cmoB;product=tRNA 5-methoxyuridine(34)/uridine 5-oxyacetic acid(34) synthase CmoB
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	123722	125236	.	+	0	ID=OLFKCL_00071;locus_tag=OLFKCL_00071;gene=putP;product=sodium/proline symporter PutP
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	122131	123606	.	-	0	ID=OLFKCL_00072;locus_tag=OLFKCL_00072;gene=rng;product=ribonuclease G
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	121837	121989	.	-	0	ID=OLFKCL_00073;locus_tag=OLFKCL_00073;gene=hypothetical protein;product=hypothetical protein
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	119907	121709	.	-	0	ID=OLFKCL_00074;locus_tag=OLFKCL_00074;gene=Putative trimeric autotransporter adhesin;product=Putative trimeric autotransporter adhesin
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	119105	119650	.	-	0	ID=OLFKCL_00075;locus_tag=OLFKCL_00075;gene=rpoE;product=putative RNA polymerase sigma factor HI_1459
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	118923	119096	.	-	0	ID=OLFKCL_00076;locus_tag=OLFKCL_00076;gene=Putative zinc-finger domain-containing protein;product=Putative zinc-finger domain-containing protein
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	117964	118827	.	+	0	ID=OLFKCL_00077;locus_tag=OLFKCL_00077;gene=eamA;product=EamA domain-containing protein
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	116727	117788	.	-	0	ID=OLFKCL_00078;locus_tag=OLFKCL_00078;gene=msrB;product=bifunctional peptide-methionine (S)-S-oxide reductase MsrA/peptide-methionine (R)-S-oxide reductase MsrB
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	116074	116715	.	-	0	ID=OLFKCL_00079;locus_tag=OLFKCL_00079;gene=ccdA;product=Putative cytochrome c-type biogenesis protein HI_1454
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	115561	116031	.	-	0	ID=OLFKCL_00080;locus_tag=OLFKCL_00080;gene=trxA;product=Uncharacterized protein HI_1453
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	114405	115322	.	-	0	ID=OLFKCL_00081;locus_tag=OLFKCL_00081;gene=lysO;product=Lysine exporter LysO family protein
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	114014	114337	.	+	0	ID=OLFKCL_00082;locus_tag=OLFKCL_00082;gene=yciU;product=HI1450 family dsDNA-mimic protein
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	113215	113946	.	+	0	ID=OLFKCL_00083;locus_tag=OLFKCL_00083;gene=moeB;product=molybdopterin-synthase adenylyltransferase MoeB
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	111997	113211	.	+	0	ID=OLFKCL_00084;locus_tag=OLFKCL_00084;gene=moeA;product=molybdopterin molybdotransferase MoeA
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	111204	111860	.	-	0	ID=OLFKCL_00085;locus_tag=OLFKCL_00085;gene=folE;product=GTP cyclohydrolase I FolE
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	110877	111143	.	-	0	ID=OLFKCL_00086;locus_tag=OLFKCL_00086;gene=ycgL;product=YcgL domain-containing protein NTHI1684
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	110047	110775	.	-	0	ID=OLFKCL_00087;locus_tag=OLFKCL_00087;gene=bioD;product=dethiobiotin synthase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	109080	109958	.	+	0	ID=OLFKCL_00088;locus_tag=OLFKCL_00088;gene=metF;product=methylenetetrahydrofolate reductase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	108187	108615	.	-	0	ID=OLFKCL_00089;locus_tag=OLFKCL_00089;gene=rplM;product=50S ribosomal protein L13
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	107778	108170	.	-	0	ID=OLFKCL_00090;locus_tag=OLFKCL_00090;gene=rpsI;product=30S ribosomal protein S9
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	106959	107597	.	-	0	ID=OLFKCL_00091;locus_tag=OLFKCL_00091;gene=sspA;product=Stringent starvation A-like protein
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	106507	106959	.	-	0	ID=OLFKCL_00092;locus_tag=OLFKCL_00092;gene=sspB;product=ClpXP protease specificity-enhancing factor
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	104594	106471	.	+	0	ID=OLFKCL_00093;locus_tag=OLFKCL_00093;gene=dxs;product=1-deoxy-D-xylulose-5-phosphate synthase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	103662	104552	.	+	0	ID=OLFKCL_00094;locus_tag=OLFKCL_00094;gene=ispA;product=(2E%2C6E)-farnesyl diphosphate synthase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	103423	103662	.	+	0	ID=OLFKCL_00095;locus_tag=OLFKCL_00095;gene=xseB;product=exodeoxyribonuclease VII small subunit
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	101807	103264	.	-	0	ID=OLFKCL_00096;locus_tag=OLFKCL_00096;gene=thiI;product=tRNA uracil 4-sulfurtransferase ThiI
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	101472	101792	.	-	0	ID=OLFKCL_00097;locus_tag=OLFKCL_00097;gene=yqcC;product=Uncharacterized protein HI_1436
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	100759	101478	.	-	0	ID=OLFKCL_00098;locus_tag=OLFKCL_00098;gene=truC;product=tRNA pseudouridine(65) synthase TruC
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	100608	100766	.	-	0	ID=OLFKCL_00099;locus_tag=OLFKCL_00099;gene=yoaH;product=YoaH family protein
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	100245	100463	.	-	0	ID=OLFKCL_00100;locus_tag=OLFKCL_00100;gene=cspD;product=cold shock domain-containing protein CspD
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	99732	100178	.	+	0	ID=OLFKCL_00101;locus_tag=OLFKCL_00101;gene=matP;product=macrodomain Ter protein MatP
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	97830	99605	.	-	0	ID=OLFKCL_00102;locus_tag=OLFKCL_00102;gene=lonB;product=Putative Lon protease-like protein
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	97129	97662	.	-	0	ID=OLFKCL_00103;locus_tag=OLFKCL_00103;gene=fabA;product=bifunctional 3-hydroxydecanoyl-ACP dehydratase/trans-2-decenoyl-ACP isomerase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	96159	96884	.	-	0	ID=OLFKCL_00104;locus_tag=OLFKCL_00104;gene=Uncharacterized protein HI_1326;product=Uncharacterized protein HI_1326
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	96025	96162	.	-	0	ID=OLFKCL_00105;locus_tag=OLFKCL_00105;gene=Uncharacterized protein HI_1327;product=Uncharacterized protein HI_1327
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	95620	95889	.	-	0	ID=OLFKCL_00106;locus_tag=OLFKCL_00106;gene=rpsO;product=30S ribosomal protein S15
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	93454	94893	.	+	0	ID=OLFKCL_00107;locus_tag=OLFKCL_00107;gene=dacB;product=serine-type D-Ala-D-Ala carboxypeptidase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	92815	93291	.	-	0	ID=OLFKCL_00109;locus_tag=OLFKCL_00109;gene=greA;product=transcription elongation factor GreA
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	92477	92776	.	+	0	ID=OLFKCL_00110;locus_tag=OLFKCL_00110;gene=yhbY;product=ribosome assembly RNA-binding protein YhbY
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	91721	92350	.	-	0	ID=OLFKCL_00111;locus_tag=OLFKCL_00111;gene=rlmE;product=23S rRNA (uridine(2552)-2'-O)-methyltransferase RlmE
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	89723	91630	.	-	0	ID=OLFKCL_00112;locus_tag=OLFKCL_00112;gene=ftsH;product=ATP-dependent zinc metalloprotease FtsH
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	88769	89611	.	-	0	ID=OLFKCL_00113;locus_tag=OLFKCL_00113;gene=folP;product=dihydropteroate synthase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	87397	88731	.	-	0	ID=OLFKCL_00114;locus_tag=OLFKCL_00114;gene=glmM;product=phosphoglucosamine mutase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	86840	87334	.	-	0	ID=OLFKCL_00115;locus_tag=OLFKCL_00115;gene=sixA;product=phosphohistidine phosphatase SixA
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	86042	86626	.	-	0	ID=OLFKCL_00116;locus_tag=OLFKCL_00116;gene=hypothetical protein;product=hypothetical protein
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	84601	85965	.	+	0	ID=OLFKCL_00117;locus_tag=OLFKCL_00117;gene=tdeA;product=toxin/drug exporter TdeA
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	82479	84197	.	-	0	ID=OLFKCL_00118;locus_tag=OLFKCL_00118;gene=Putative trimeric autotransporter adhesin;product=Putative trimeric autotransporter adhesin
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	80614	82281	.	-	0	ID=OLFKCL_00119;locus_tag=OLFKCL_00119;gene=glnS;product=glutamine--tRNA ligase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	80105	80536	.	-	0	ID=OLFKCL_00120;locus_tag=OLFKCL_00120;gene=ycgN;product=YcgN family cysteine cluster protein
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	78129	79970	.	-	0	ID=OLFKCL_00121;locus_tag=OLFKCL_00121;gene=HMW1C%2C putative glycosyltransferase involved in glycosylation of HMW1A and HMW2A;product=HMW1C%2C putative glycosyltransferase involved in glycosylation of HMW1A and HMW2A
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	75861	77951	.	-	0	ID=OLFKCL_00122;locus_tag=OLFKCL_00122;gene=malQ;product=4-alpha-glucanotransferase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	73662	75851	.	-	0	ID=OLFKCL_00123;locus_tag=OLFKCL_00123;gene=glgB;product=1%2C4-alpha-glucan branching protein GlgB
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	71682	73658	.	-	0	ID=OLFKCL_00124;locus_tag=OLFKCL_00124;gene=glgX;product=glycogen debranching protein GlgX
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	70358	71659	.	-	0	ID=OLFKCL_00125;locus_tag=OLFKCL_00125;gene=glgC;product=glucose-1-phosphate adenylyltransferase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	68729	70159	.	-	0	ID=OLFKCL_00126;locus_tag=OLFKCL_00126;gene=glgA;product=glycogen synthase GlgA
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	65869	68334	.	-	0	ID=OLFKCL_00127;locus_tag=OLFKCL_00127;gene=glgP;product=Glycogen phosphorylase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	65087	65590	.	-	0	ID=OLFKCL_00128;locus_tag=OLFKCL_00128;gene=Glycine zipper 2TM domain-containing protein;product=Glycine zipper 2TM domain-containing protein
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	64565	65071	.	-	0	ID=OLFKCL_00129;locus_tag=OLFKCL_00129;gene=DUF5384 domain-containing protein;product=DUF5384 domain-containing protein
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	63459	64232	.	+	0	ID=OLFKCL_00130;locus_tag=OLFKCL_00130;gene=fnr;product=fumarate/nitrate reduction transcriptional regulator Fnr
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	63276	63368	.	-	0	ID=OLFKCL_00131;locus_tag=OLFKCL_00131;gene=hypothetical protein;product=hypothetical protein
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	61841	62860	.	-	0	ID=OLFKCL_00133;locus_tag=OLFKCL_00133;gene=pyrD;product=quinone-dependent dihydroorotate dehydrogenase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	61017	61841	.	-	0	ID=OLFKCL_00134;locus_tag=OLFKCL_00134;gene=rnm;product=RNase RNM
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	60318	60926	.	+	0	ID=OLFKCL_00135;locus_tag=OLFKCL_00135;gene=Uncharacterized protein HI_1399;product=Uncharacterized protein HI_1399
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	58796	60190	.	+	0	ID=OLFKCL_00136;locus_tag=OLFKCL_00136;gene=fumC;product=class II fumarate hydratase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	58127	58561	.	-	0	ID=OLFKCL_00137;locus_tag=OLFKCL_00137;gene=holC;product=DNA polymerase III subunit chi
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	57618	58109	.	-	0	ID=OLFKCL_00138;locus_tag=OLFKCL_00138;gene=Lipoprotein;product=Lipoprotein
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	57244	57573	.	-	0	ID=OLFKCL_00139;locus_tag=OLFKCL_00139;gene=yqfB;product=N(4)-acetylcytidine aminohydrolase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	56526	57254	.	-	0	ID=OLFKCL_00140;locus_tag=OLFKCL_00140;gene=hypothetical protein;product=hypothetical protein
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	53607	56471	.	-	0	ID=OLFKCL_00141;locus_tag=OLFKCL_00141;gene=valS;product=valine--tRNA ligase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	53441	53572	.	+	0	ID=OLFKCL_00142;locus_tag=OLFKCL_00142;gene=hypG;product=Hydrogenase 2 accessory protein HypG
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	51892	53310	.	+	0	ID=OLFKCL_00143;locus_tag=OLFKCL_00143;gene=trpF;product=bifunctional indole-3-glycerol-phosphate synthase TrpC/phosphoribosylanthranilate isomerase TrpF
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	51453	51914	.	+	0	ID=OLFKCL_00144;locus_tag=OLFKCL_00144;gene=hypothetical protein;product=hypothetical protein
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	50443	51444	.	+	0	ID=OLFKCL_00145;locus_tag=OLFKCL_00145;gene=Anthranilate phosphoribosyltransferase;product=Anthranilate phosphoribosyltransferase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	50004	50390	.	+	0	ID=OLFKCL_00146;locus_tag=OLFKCL_00146;gene=Uncharacterized protein HI_1388-1;product=Uncharacterized protein HI_1388-1
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	49374	49955	.	+	0	ID=OLFKCL_00147;locus_tag=OLFKCL_00147;gene=trpG;product=Anthranilate synthase component 2
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	47805	49361	.	+	0	ID=OLFKCL_00148;locus_tag=OLFKCL_00148;gene=trpE;product=anthranilate synthase component I
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	46843	47700	.	+	0	ID=OLFKCL_00149;locus_tag=OLFKCL_00149;gene=Putative glycosyltransferase 1;product=Putative glycosyltransferase 1
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	46155	46652	.	+	0	ID=OLFKCL_00150;locus_tag=OLFKCL_00150;gene=ftnA;product=non-heme ferritin
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	45651	46139	.	+	0	ID=OLFKCL_00151;locus_tag=OLFKCL_00151;gene=ftnA;product=non-heme ferritin
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	43546	44967	.	+	0	ID=OLFKCL_00152;locus_tag=OLFKCL_00152;gene=sbcB;product=exodeoxyribonuclease I
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	42658	43533	.	+	0	ID=OLFKCL_00153;locus_tag=OLFKCL_00153;gene=Uncharacterized protein HI_1376;product=Uncharacterized protein HI_1376
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	41581	42537	.	+	0	ID=OLFKCL_00154;locus_tag=OLFKCL_00154;gene=haeIIIR;product=Type II restriction enzyme HaeIII
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	40586	41578	.	+	0	ID=OLFKCL_00155;locus_tag=OLFKCL_00155;gene=haeIIIM;product=Type II methyltransferase M-HaeIII
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	35974	40506	.	+	0	ID=OLFKCL_00156;locus_tag=OLFKCL_00156;gene=mukB;product=chromosome partition protein MukB
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	35240	35974	.	+	0	ID=OLFKCL_00157;locus_tag=OLFKCL_00157;gene=mukE;product=chromosome partition protein MukE
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	33757	35091	.	+	0	ID=OLFKCL_00158;locus_tag=OLFKCL_00158;gene=mukF;product=chromosome partition protein MukF
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	32675	33607	.	-	0	ID=OLFKCL_00159;locus_tag=OLFKCL_00159;gene=ttcA;product=tRNA 2-thiocytidine(32) synthetase TtcA
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	32344	32673	.	-	0	ID=OLFKCL_00160;locus_tag=OLFKCL_00160;gene=tusE;product=Sulfurtransferase TusE-like protein
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	32016	32225	.	-	0	ID=OLFKCL_00161;locus_tag=OLFKCL_00161;gene=mopI;product=putative molybdenum-pterin-binding protein
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	29433	31853	.	-	0	ID=OLFKCL_00162;locus_tag=OLFKCL_00162;gene=TonB-dependent siderophore receptor;product=TonB-dependent siderophore receptor
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	26549	29329	.	-	0	ID=OLFKCL_00163;locus_tag=OLFKCL_00163;gene=pqqL;product=putative zinc protease PqqL
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	24495	26426	.	+	0	ID=OLFKCL_00164;locus_tag=OLFKCL_00164;gene=thrS;product=threonine--tRNA ligase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	23627	24211	.	-	0	ID=OLFKCL_00165;locus_tag=OLFKCL_00165;gene=azoR;product=FMN-dependent NADH:quinone oxidoreductase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	20945	23551	.	+	0	ID=OLFKCL_00166;locus_tag=OLFKCL_00166;gene=topA;product=type I DNA topoisomerase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	19932	20849	.	-	0	ID=OLFKCL_00167;locus_tag=OLFKCL_00167;gene=lysR;product=Uncharacterized HTH-type transcriptional regulator HI_1364
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	18434	19858	.	+	0	ID=OLFKCL_00168;locus_tag=OLFKCL_00168;gene=pntB;product=Re/Si-specific NAD(P)(+) transhydrogenase subunit beta
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	16885	18423	.	+	0	ID=OLFKCL_00169;locus_tag=OLFKCL_00169;gene=pntA;product=Re/Si-specific NAD(P)(+) transhydrogenase subunit alpha
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	15182	16111	.	-	0	ID=OLFKCL_00170;locus_tag=OLFKCL_00170;gene=uspE;product=universal stress protein UspE
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	14147	14956	.	-	0	ID=OLFKCL_00171;locus_tag=OLFKCL_00171;gene=Uncharacterized protein HI_1427;product=Uncharacterized protein HI_1427
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	13425	14063	.	+	0	ID=OLFKCL_00172;locus_tag=OLFKCL_00172;gene=purN;product=phosphoribosylglycinamide formyltransferase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	12336	13370	.	+	0	ID=OLFKCL_00173;locus_tag=OLFKCL_00173;gene=purM;product=Phosphoribosylformylglycinamidine cyclo-ligase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	11398	12156	.	-	0	ID=OLFKCL_00174;locus_tag=OLFKCL_00174;gene=ydfG;product=putative NADP-dependent dehydrogenase HI_1430
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	10185	11378	.	-	0	ID=OLFKCL_00175;locus_tag=OLFKCL_00175;gene=trpB;product=tryptophan synthase subunit beta
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	9379	10185	.	-	0	ID=OLFKCL_00176;locus_tag=OLFKCL_00176;gene=trpA;product=tryptophan synthase subunit alpha
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	9103	9282	.	+	0	ID=OLFKCL_00177;locus_tag=OLFKCL_00177;gene=dsrE;product=Phosphoribosylglycinamide formyltransferase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	8004	8957	.	+	0	ID=OLFKCL_00178;locus_tag=OLFKCL_00178;gene=usg;product=oxidoreductase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	7469	7945	.	-	0	ID=OLFKCL_00179;locus_tag=OLFKCL_00179;gene=ybaK;product=Cys-tRNA(Pro) deacylase
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	5501	7423	.	+	0	ID=OLFKCL_00180;locus_tag=OLFKCL_00180;gene=recD;product=exodeoxyribonuclease V subunit alpha
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	1866	5501	.	+	0	ID=OLFKCL_00181;locus_tag=OLFKCL_00181;gene=recB;product=exodeoxyribonuclease V subunit beta
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	1403	1756	.	+	0	ID=OLFKCL_00182;locus_tag=OLFKCL_00182;gene=rplT;product=50S ribosomal protein L20
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	1068	1337	.	+	0	ID=OLFKCL_00183;locus_tag=OLFKCL_00183;gene=rpmI;product=50S ribosomal protein L35
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	345	929	.	+	0	ID=OLFKCL_00184;locus_tag=OLFKCL_00184;gene=infC;product=translation initiation factor IF-3
+1_AT_36984_2_14_hflu_rpoe_rearrangement_locus	annotation	CDS	1	254	.	+	0	ID=OLFKCL_00185;locus_tag=OLFKCL_00185;gene=yeaD;product=Putative glucose-6-phosphate 1-epimerase

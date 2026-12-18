@@ -1,0 +1,121 @@
+##gff-version 3
+##sequence-region 2_D2_36774_1_70_hflu_rpoe_rearrangement_locus 1 132679
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	1	254	.	+	0	ID=KABNFO_00756;locus_tag=KABNFO_00756;gene=yeaD;product=Putative glucose-6-phosphate 1-epimerase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	522	929	.	+	0	ID=KABNFO_00757;locus_tag=KABNFO_00757;gene=infC;product=translation initiation factor IF-3
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	1068	1337	.	+	0	ID=KABNFO_00758;locus_tag=KABNFO_00758;gene=rpmI;product=50S ribosomal protein L35
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	1403	1756	.	+	0	ID=KABNFO_00759;locus_tag=KABNFO_00759;gene=rplT;product=50S ribosomal protein L20
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	1866	5501	.	+	0	ID=KABNFO_00760;locus_tag=KABNFO_00760;gene=recB;product=exodeoxyribonuclease V subunit beta
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	5501	7423	.	+	0	ID=KABNFO_00761;locus_tag=KABNFO_00761;gene=recD;product=exodeoxyribonuclease V subunit alpha
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	7469	7945	.	-	0	ID=KABNFO_00762;locus_tag=KABNFO_00762;gene=ybaK;product=Cys-tRNA(Pro) deacylase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	8004	8957	.	+	0	ID=KABNFO_00763;locus_tag=KABNFO_00763;gene=usg;product=oxidoreductase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	9014	9313	.	+	0	ID=KABNFO_00764;locus_tag=KABNFO_00764;gene=DsrE/DsrF-like family protein;product=DsrE/DsrF-like family protein
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	9364	10170	.	-	0	ID=KABNFO_00765;locus_tag=KABNFO_00765;gene=trpA;product=tryptophan synthase subunit alpha
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	10170	11363	.	-	0	ID=KABNFO_00766;locus_tag=KABNFO_00766;gene=trpB;product=tryptophan synthase subunit beta
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	11382	12140	.	-	0	ID=KABNFO_00767;locus_tag=KABNFO_00767;gene=ydfG;product=putative NADP-dependent dehydrogenase HI_1430
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	12320	13354	.	+	0	ID=KABNFO_00768;locus_tag=KABNFO_00768;gene=purM;product=Phosphoribosylformylglycinamidine cyclo-ligase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	13409	14047	.	+	0	ID=KABNFO_00769;locus_tag=KABNFO_00769;gene=purN;product=phosphoribosylglycinamide formyltransferase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	14131	14967	.	-	0	ID=KABNFO_00770;locus_tag=KABNFO_00770;gene=Uncharacterized protein HI_1427;product=Uncharacterized protein HI_1427
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	15167	16096	.	-	0	ID=KABNFO_00771;locus_tag=KABNFO_00771;gene=uspE;product=universal stress protein UspE
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	16872	18410	.	+	0	ID=KABNFO_00772;locus_tag=KABNFO_00772;gene=pntA;product=Re/Si-specific NAD(P)(+) transhydrogenase subunit alpha
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	18421	19845	.	+	0	ID=KABNFO_00773;locus_tag=KABNFO_00773;gene=pntB;product=Re/Si-specific NAD(P)(+) transhydrogenase subunit beta
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	19906	20802	.	-	0	ID=KABNFO_00774;locus_tag=KABNFO_00774;gene=lysR;product=Uncharacterized HTH-type transcriptional regulator HI_1364
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	20911	23535	.	+	0	ID=KABNFO_00775;locus_tag=KABNFO_00775;gene=topA;product=type I DNA topoisomerase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	23584	24168	.	-	0	ID=KABNFO_00776;locus_tag=KABNFO_00776;gene=azoR;product=FMN-dependent NADH:quinone oxidoreductase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	24453	26384	.	+	0	ID=KABNFO_00777;locus_tag=KABNFO_00777;gene=thrS;product=threonine--tRNA ligase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	26507	29287	.	-	0	ID=KABNFO_00778;locus_tag=KABNFO_00778;gene=pqqL;product=putative zinc protease PqqL
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	29391	31784	.	-	0	ID=KABNFO_00779;locus_tag=KABNFO_00779;gene=Uncharacterized protein HI_1369;product=Uncharacterized protein HI_1369
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	31939	32148	.	-	0	ID=KABNFO_00780;locus_tag=KABNFO_00780;gene=mopI;product=putative molybdenum-pterin-binding protein
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	32256	32585	.	-	0	ID=KABNFO_00781;locus_tag=KABNFO_00781;gene=tusE;product=Sulfurtransferase TusE-like protein
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	32587	33519	.	-	0	ID=KABNFO_00782;locus_tag=KABNFO_00782;gene=ttcA;product=tRNA 2-thiocytidine(32) synthetase TtcA
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	33669	35003	.	+	0	ID=KABNFO_00783;locus_tag=KABNFO_00783;gene=mukF;product=chromosome partition protein MukF
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	35152	35886	.	+	0	ID=KABNFO_00784;locus_tag=KABNFO_00784;gene=mukE;product=chromosome partition protein MukE
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	35886	40418	.	+	0	ID=KABNFO_00785;locus_tag=KABNFO_00785;gene=mukB;product=chromosome partition protein MukB
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	40489	41397	.	+	0	ID=KABNFO_00786;locus_tag=KABNFO_00786;gene=Uncharacterized protein HI_1375;product=Uncharacterized protein HI_1375
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	41400	42275	.	+	0	ID=KABNFO_00787;locus_tag=KABNFO_00787;gene=Uncharacterized protein HI_1376;product=Uncharacterized protein HI_1376
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	42288	43709	.	+	0	ID=KABNFO_00788;locus_tag=KABNFO_00788;gene=sbcB;product=exodeoxyribonuclease I
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	44406	45683	.	-	0	ID=KABNFO_00789;locus_tag=KABNFO_00789;gene=phoR;product=phosphate regulon sensor histidine kinase PhoR
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	45680	46375	.	-	0	ID=KABNFO_00790;locus_tag=KABNFO_00790;gene=phoB;product=phosphate regulon transcriptional regulator PhoB
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	46452	47219	.	-	0	ID=KABNFO_00791;locus_tag=KABNFO_00791;gene=pstB;product=phosphate ABC transporter ATP-binding protein PstB
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	47229	48077	.	-	0	ID=KABNFO_00792;locus_tag=KABNFO_00792;gene=pstA;product=phosphate ABC transporter permease PstA
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	48079	49026	.	-	0	ID=KABNFO_00793;locus_tag=KABNFO_00793;gene=pstC;product=phosphate ABC transporter permease subunit PstC
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	49116	50135	.	-	0	ID=KABNFO_00794;locus_tag=KABNFO_00794;gene=pstS;product=phosphate ABC transporter substrate-binding protein PstS
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	50638	51126	.	+	0	ID=KABNFO_00795;locus_tag=KABNFO_00795;gene=ftnA;product=non-heme ferritin
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	51142	51639	.	+	0	ID=KABNFO_00796;locus_tag=KABNFO_00796;gene=ftnA;product=non-heme ferritin
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	51827	52015	.	+	0	ID=KABNFO_00797;locus_tag=KABNFO_00797;gene=PT domain-containing protein;product=PT domain-containing protein
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	52181	53737	.	+	0	ID=KABNFO_00798;locus_tag=KABNFO_00798;gene=trpE;product=anthranilate synthase component I
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	53749	54330	.	+	0	ID=KABNFO_00799;locus_tag=KABNFO_00799;gene=trpG;product=Anthranilate synthase component 2
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	54379	54765	.	+	0	ID=KABNFO_00800;locus_tag=KABNFO_00800;gene=Uncharacterized protein HI_1388-1;product=Uncharacterized protein HI_1388-1
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	54818	55819	.	+	0	ID=KABNFO_00801;locus_tag=KABNFO_00801;gene=Anthranilate phosphoribosyltransferase;product=Anthranilate phosphoribosyltransferase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	55850	57280	.	+	0	ID=KABNFO_00802;locus_tag=KABNFO_00802;gene=trpF;product=bifunctional indole-3-glycerol-phosphate synthase TrpC/phosphoribosylanthranilate isomerase TrpF
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	57411	57686	.	+	0	ID=KABNFO_00803;locus_tag=KABNFO_00803;gene=hybG;product=hydrogenase maturation factor HybG
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	57720	60584	.	-	0	ID=KABNFO_00804;locus_tag=KABNFO_00804;gene=valS;product=valine--tRNA ligase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	60615	61358	.	-	0	ID=KABNFO_00805;locus_tag=KABNFO_00805;gene=R-HinP1I restriction endonuclease;product=R-HinP1I restriction endonuclease
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	61360	62328	.	-	0	ID=KABNFO_00806;locus_tag=KABNFO_00806;gene=DNA (cytosine-5-)-methyltransferase;product=DNA (cytosine-5-)-methyltransferase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	62576	63082	.	-	0	ID=KABNFO_00807;locus_tag=KABNFO_00807;gene=Zeta toxin domain-containing protein;product=Zeta toxin domain-containing protein
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	63095	63265	.	-	0	ID=KABNFO_00808;locus_tag=KABNFO_00808;gene=Uncharacterized protein HI_1396;product=Uncharacterized protein HI_1396
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	63350	63784	.	-	0	ID=KABNFO_00809;locus_tag=KABNFO_00809;gene=holC;product=DNA polymerase III subunit chi
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	64036	65430	.	+	0	ID=KABNFO_00810;locus_tag=KABNFO_00810;gene=fumC;product=class II fumarate hydratase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	65558	66166	.	+	0	ID=KABNFO_00811;locus_tag=KABNFO_00811;gene=Uncharacterized protein HI_1399;product=Uncharacterized protein HI_1399
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	66262	67086	.	-	0	ID=KABNFO_00812;locus_tag=KABNFO_00812;gene=rnm;product=RNase RNM
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	67086	68105	.	-	0	ID=KABNFO_00813;locus_tag=KABNFO_00813;gene=pyrD;product=quinone-dependent dihydroorotate dehydrogenase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	68521	68613	.	-	0	ID=KABNFO_00815;locus_tag=KABNFO_00815;gene=hypothetical protein;product=hypothetical protein
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	68705	69478	.	+	0	ID=KABNFO_00816;locus_tag=KABNFO_00816;gene=fnr;product=fumarate/nitrate reduction transcriptional regulator Fnr
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	70323	72788	.	-	0	ID=KABNFO_00817;locus_tag=KABNFO_00817;gene=glgP;product=Glycogen phosphorylase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	73016	74446	.	-	0	ID=KABNFO_00818;locus_tag=KABNFO_00818;gene=glgA;product=glycogen synthase GlgA
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	74554	75855	.	-	0	ID=KABNFO_00819;locus_tag=KABNFO_00819;gene=glgC;product=glucose-1-phosphate adenylyltransferase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	75878	77857	.	-	0	ID=KABNFO_00820;locus_tag=KABNFO_00820;gene=glgX;product=glycogen debranching protein GlgX
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	77956	80148	.	-	0	ID=KABNFO_00821;locus_tag=KABNFO_00821;gene=glgB;product=1%2C4-alpha-glucan branching protein GlgB
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	80158	82254	.	-	0	ID=KABNFO_00822;locus_tag=KABNFO_00822;gene=malQ;product=4-alpha-glucanotransferase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	82325	82777	.	-	0	ID=KABNFO_00823;locus_tag=KABNFO_00823;gene=ycgN;product=YcgN family cysteine cluster protein
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	82855	84522	.	-	0	ID=KABNFO_00824;locus_tag=KABNFO_00824;gene=glnS;product=glutamine--tRNA ligase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	85240	86604	.	+	0	ID=KABNFO_00825;locus_tag=KABNFO_00825;gene=tdeA;product=toxin/drug exporter TdeA
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	86681	87232	.	-	0	ID=KABNFO_00826;locus_tag=KABNFO_00826;gene=histone;product=histone
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	87445	87939	.	-	0	ID=KABNFO_00827;locus_tag=KABNFO_00827;gene=sixA;product=phosphohistidine phosphatase SixA
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	87998	89335	.	-	0	ID=KABNFO_00828;locus_tag=KABNFO_00828;gene=glmM;product=phosphoglucosamine mutase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	89368	90198	.	-	0	ID=KABNFO_00829;locus_tag=KABNFO_00829;gene=folP;product=dihydropteroate synthase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	90310	92217	.	-	0	ID=KABNFO_00830;locus_tag=KABNFO_00830;gene=ftsH;product=ATP-dependent zinc metalloprotease FtsH
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	92308	92937	.	-	0	ID=KABNFO_00831;locus_tag=KABNFO_00831;gene=rlmE;product=23S rRNA (uridine(2552)-2'-O)-methyltransferase RlmE
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	93064	93363	.	+	0	ID=KABNFO_00832;locus_tag=KABNFO_00832;gene=yhbY;product=ribosome assembly RNA-binding protein YhbY
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	93402	93878	.	-	0	ID=KABNFO_00833;locus_tag=KABNFO_00833;gene=greA;product=transcription elongation factor GreA
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	94042	95481	.	+	0	ID=KABNFO_00835;locus_tag=KABNFO_00835;gene=dacB;product=serine-type D-Ala-D-Ala carboxypeptidase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	95690	97906	.	+	0	ID=KABNFO_00836;locus_tag=KABNFO_00836;gene=TonB-dependent siderophore receptor;product=TonB-dependent siderophore receptor
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	97964	99724	.	+	0	ID=KABNFO_00837;locus_tag=KABNFO_00837;gene=Uncharacterized ABC transporter ATP-binding protein HI_1467;product=Uncharacterized ABC transporter ATP-binding protein HI_1467
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	99852	100121	.	-	0	ID=KABNFO_00838;locus_tag=KABNFO_00838;gene=rpsO;product=30S ribosomal protein S15
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	100257	100391	.	-	0	ID=KABNFO_00839;locus_tag=KABNFO_00839;gene=Uncharacterized protein HI_1327;product=Uncharacterized protein HI_1327
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	100388	101113	.	-	0	ID=KABNFO_00840;locus_tag=KABNFO_00840;gene=Uncharacterized protein HI_1326;product=Uncharacterized protein HI_1326
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	101352	101885	.	-	0	ID=KABNFO_00841;locus_tag=KABNFO_00841;gene=fabA;product=bifunctional 3-hydroxydecanoyl-ACP dehydratase/trans-2-decenoyl-ACP isomerase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	102054	103829	.	-	0	ID=KABNFO_00842;locus_tag=KABNFO_00842;gene=lonB;product=Putative Lon protease-like protein
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	103956	104402	.	+	0	ID=KABNFO_00843;locus_tag=KABNFO_00843;gene=matP;product=macrodomain Ter protein MatP
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	104467	104685	.	-	0	ID=KABNFO_00844;locus_tag=KABNFO_00844;gene=cspD;product=cold shock domain-containing protein CspD
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	104832	104990	.	-	0	ID=KABNFO_00845;locus_tag=KABNFO_00845;gene=yoaH;product=YoaH family protein
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	104983	105702	.	-	0	ID=KABNFO_00846;locus_tag=KABNFO_00846;gene=truC;product=tRNA pseudouridine(65) synthase TruC
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	105696	106016	.	-	0	ID=KABNFO_00847;locus_tag=KABNFO_00847;gene=yqcC;product=Uncharacterized protein HI_1436
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	106031	107488	.	-	0	ID=KABNFO_00848;locus_tag=KABNFO_00848;gene=thiI;product=tRNA uracil 4-sulfurtransferase ThiI
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	107636	107890	.	+	0	ID=KABNFO_00849;locus_tag=KABNFO_00849;gene=xseB;product=exodeoxyribonuclease VII small subunit
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	107890	108780	.	+	0	ID=KABNFO_00850;locus_tag=KABNFO_00850;gene=ispA;product=(2E%2C6E)-farnesyl diphosphate synthase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	108822	110699	.	+	0	ID=KABNFO_00851;locus_tag=KABNFO_00851;gene=dxs;product=1-deoxy-D-xylulose-5-phosphate synthase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	110735	111187	.	-	0	ID=KABNFO_00852;locus_tag=KABNFO_00852;gene=sspB;product=ClpXP protease specificity-enhancing factor
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	111187	111825	.	-	0	ID=KABNFO_00853;locus_tag=KABNFO_00853;gene=sspA;product=Stringent starvation A-like protein
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	112007	112399	.	-	0	ID=KABNFO_00854;locus_tag=KABNFO_00854;gene=rpsI;product=30S ribosomal protein S9
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	112416	112844	.	-	0	ID=KABNFO_00855;locus_tag=KABNFO_00855;gene=rplM;product=50S ribosomal protein L13
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	113308	114186	.	+	0	ID=KABNFO_00856;locus_tag=KABNFO_00856;gene=metF;product=methylenetetrahydrofolate reductase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	114275	115003	.	-	0	ID=KABNFO_00857;locus_tag=KABNFO_00857;gene=bioD;product=dethiobiotin synthase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	115106	115372	.	-	0	ID=KABNFO_00858;locus_tag=KABNFO_00858;gene=ycgL;product=YcgL domain-containing protein NTHI1684
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	115433	116089	.	-	0	ID=KABNFO_00859;locus_tag=KABNFO_00859;gene=folE;product=GTP cyclohydrolase I FolE
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	116227	117441	.	+	0	ID=KABNFO_00860;locus_tag=KABNFO_00860;gene=moeA;product=molybdopterin molybdotransferase MoeA
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	117445	118176	.	+	0	ID=KABNFO_00861;locus_tag=KABNFO_00861;gene=moeB;product=molybdopterin-synthase adenylyltransferase MoeB
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	118243	118566	.	+	0	ID=KABNFO_00862;locus_tag=KABNFO_00862;gene=yciU;product=HI1450 family dsDNA-mimic protein
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	118681	119151	.	-	0	ID=KABNFO_00863;locus_tag=KABNFO_00863;gene=trxA;product=Uncharacterized protein HI_1453
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	119193	119834	.	-	0	ID=KABNFO_00864;locus_tag=KABNFO_00864;gene=ccdA;product=Putative cytochrome c-type biogenesis protein HI_1454
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	119846	120907	.	-	0	ID=KABNFO_00865;locus_tag=KABNFO_00865;gene=msrB;product=bifunctional peptide-methionine (S)-S-oxide reductase MsrA/peptide-methionine (R)-S-oxide reductase MsrB
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	121082	121945	.	+	0	ID=KABNFO_00866;locus_tag=KABNFO_00866;gene=eamA;product=EamA domain-containing protein
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	122040	122213	.	-	0	ID=KABNFO_00867;locus_tag=KABNFO_00867;gene=RNA polymerase sigma factor;product=RNA polymerase sigma factor
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	122222	122767	.	-	0	ID=KABNFO_00868;locus_tag=KABNFO_00868;gene=rpoE;product=putative RNA polymerase sigma factor HI_1459
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	122812	123771	.	-	0	ID=KABNFO_00869;locus_tag=KABNFO_00869;gene=tabD1;product=tabD1 trimeric autotransporter adhesin (320 aa)
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	124075	125550	.	-	0	ID=KABNFO_00870;locus_tag=KABNFO_00870;gene=rng;product=ribonuclease G
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	125665	127179	.	+	0	ID=KABNFO_00871;locus_tag=KABNFO_00871;gene=putP;product=sodium/proline symporter PutP
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	127176	128141	.	+	0	ID=KABNFO_00872;locus_tag=KABNFO_00872;gene=cmoB;product=tRNA 5-methoxyuridine(34)/uridine 5-oxyacetic acid(34) synthase CmoB
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	128186	129064	.	-	0	ID=KABNFO_00873;locus_tag=KABNFO_00873;gene=cdd;product=cytidine deaminase
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	129339	129821	.	+	0	ID=KABNFO_00874;locus_tag=KABNFO_00874;gene=dps;product=Uncharacterized protein HI_1349
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	130366	131604	.	-	0	ID=KABNFO_00875;locus_tag=KABNFO_00875;gene=pepT;product=peptidase T
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	131873	132679	.	+	0	ID=KABNFO_00876;locus_tag=KABNFO_00876;gene=potA;product=spermidine/putrescine ABC transporter ATP-binding protein PotA
