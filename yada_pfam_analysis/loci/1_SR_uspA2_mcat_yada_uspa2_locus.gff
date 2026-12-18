@@ -1,0 +1,13 @@
+##gff-version 3
+##sequence-region 1_SR_uspA2_mcat_yada_uspa2_locus 1 12560
+1_SR_uspA2_mcat_yada_uspa2_locus	annotation	CDS	1	176	.	+	0	ID=46321_2_205_gene_01308;locus_tag=46321_2_205_gene_01308;product=hypothetical protein
+1_SR_uspA2_mcat_yada_uspa2_locus	annotation	CDS	173	979	.	+	0	ID=46321_2_205_gene_01309;locus_tag=46321_2_205_gene_01309;product=hypothetical protein
+1_SR_uspA2_mcat_yada_uspa2_locus	annotation	CDS	1147	3372	.	-	0	ID=46321_2_205_gene_01310;locus_tag=46321_2_205_gene_01310;gene=icd2;product=Isocitrate dehydrogenase [NADP] 2
+1_SR_uspA2_mcat_yada_uspa2_locus	annotation	CDS	3759	4805	.	+	0	ID=46321_2_205_gene_01311;locus_tag=46321_2_205_gene_01311;gene=tsaD;product=tRNA N6-adenosine threonylcarbamoyltransferase
+1_SR_uspA2_mcat_yada_uspa2_locus	annotation	CDS	5201	7360	.	+	0	ID=46321_2_205_gene_01312;locus_tag=46321_2_205_gene_01312;product=hypothetical protein;gene=uspA2
+1_SR_uspA2_mcat_yada_uspa2_locus	annotation	CDS	7506	8393	.	-	0	ID=46321_2_205_gene_01313;locus_tag=46321_2_205_gene_01313;gene=metR;product=HTH-type transcriptional regulator MetR
+1_SR_uspA2_mcat_yada_uspa2_locus	annotation	CDS	8659	9297	.	+	0	ID=46321_2_205_gene_01314;locus_tag=46321_2_205_gene_01314;gene=dedA;product=Protein DedA
+1_SR_uspA2_mcat_yada_uspa2_locus	annotation	CDS	9361	9729	.	-	0	ID=46321_2_205_gene_01315;locus_tag=46321_2_205_gene_01315;gene=bamE;product=Outer membrane protein assembly factor BamE
+1_SR_uspA2_mcat_yada_uspa2_locus	annotation	CDS	9963	10403	.	+	0	ID=46321_2_205_gene_01316;locus_tag=46321_2_205_gene_01316;gene=fur;product=Ferric uptake regulation protein
+1_SR_uspA2_mcat_yada_uspa2_locus	annotation	CDS	10568	11617	.	-	0	ID=46321_2_205_gene_01317;locus_tag=46321_2_205_gene_01317;gene=pilT;product=Twitching mobility protein
+1_SR_uspA2_mcat_yada_uspa2_locus	annotation	CDS	11912	12560	.	+	0	ID=46321_2_205_gene_01318;locus_tag=46321_2_205_gene_01318;product=Pyridoxal phosphate homeostasis protein

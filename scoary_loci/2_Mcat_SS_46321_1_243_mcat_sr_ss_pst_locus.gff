@@ -1,0 +1,11 @@
+##gff-version 3
+##sequence-region 2_Mcat_SS_46321_1_243_mcat_sr_ss_pst_locus 1 9501
+2_Mcat_SS_46321_1_243_mcat_sr_ss_pst_locus	annotation	CDS	817	1137	.	-	0	ID=46321_1_243_gene_01544;locus_tag=46321_1_243_gene_01544;gene=trxA;product=Thioredoxin
+2_Mcat_SS_46321_1_243_mcat_sr_ss_pst_locus	annotation	CDS	1335	2063	.	+	0	ID=46321_1_243_gene_01545;locus_tag=46321_1_243_gene_01545;gene=rluA;product=Dual-specificity RNA pseudouridine synthase RluA
+2_Mcat_SS_46321_1_243_mcat_sr_ss_pst_locus	annotation	CDS	2112	2438	.	-	0	ID=46321_1_243_gene_01546;locus_tag=46321_1_243_gene_01546;gene=blh_1;product=Beta-lactamase hydrolase-like protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_pst_locus	annotation	CDS	2597	4306	.	-	0	ID=46321_1_243_gene_01547;locus_tag=46321_1_243_gene_01547;product=putative sulfate transporter
+2_Mcat_SS_46321_1_243_mcat_sr_ss_pst_locus	annotation	CDS	4494	4814	.	-	0	ID=46321_1_243_gene_01548;locus_tag=46321_1_243_gene_01548;gene=bolA;product=DNA-binding transcriptional regulator BolA
+2_Mcat_SS_46321_1_243_mcat_sr_ss_pst_locus	annotation	CDS	4858	5685	.	-	0	ID=46321_1_243_gene_01549;locus_tag=46321_1_243_gene_01549;gene=loiP;product=Metalloprotease LoiP
+2_Mcat_SS_46321_1_243_mcat_sr_ss_pst_locus	annotation	CDS	6065	6757	.	+	0	ID=46321_1_243_gene_01550;locus_tag=46321_1_243_gene_01550;gene=phoB;product=Phosphate regulon transcriptional regulatory protein PhoB
+2_Mcat_SS_46321_1_243_mcat_sr_ss_pst_locus	annotation	CDS	6754	7803	.	+	0	ID=46321_1_243_gene_01551;locus_tag=46321_1_243_gene_01551;gene=rcsC_3;product=Sensor histidine kinase RcsC
+2_Mcat_SS_46321_1_243_mcat_sr_ss_pst_locus	annotation	CDS	7816	9306	.	+	0	ID=46321_1_243_gene_01552;locus_tag=46321_1_243_gene_01552;gene=ppx_1;product=Exopolyphosphatase

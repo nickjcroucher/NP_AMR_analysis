@@ -1,0 +1,39 @@
+##gff-version 3
+##sequence-region 1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus 1 39582
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	296	1381	.	-	0	ID=46321_2_205_gene_01713;locus_tag=46321_2_205_gene_01713;gene=moaA;product=GTP 3'%2C8-cyclase
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	1534	2190	.	-	0	ID=46321_2_205_gene_01714;locus_tag=46321_2_205_gene_01714;gene=narL;product=Nitrate/nitrite response regulator protein NarL
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	2198	4168	.	-	0	ID=46321_2_205_gene_01715;locus_tag=46321_2_205_gene_01715;gene=narX;product=Nitrate/nitrite sensor protein NarX
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	4477	5748	.	+	0	ID=46321_2_205_gene_01716;locus_tag=46321_2_205_gene_01716;gene=narT;product=putative nitrate transporter NarT
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	5769	7115	.	+	0	ID=46321_2_205_gene_01717;locus_tag=46321_2_205_gene_01717;gene=narK;product=Nitrate/nitrite transporter NarK
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	7530	8324	.	-	0	ID=46321_2_205_gene_01718;locus_tag=46321_2_205_gene_01718;gene=moeB_2;product=Molybdopterin-synthase adenylyltransferase
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	8594	9580	.	-	0	ID=46321_2_205_gene_01719;locus_tag=46321_2_205_gene_01719;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	9633	10166	.	-	0	ID=46321_2_205_gene_01720;locus_tag=46321_2_205_gene_01720;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	10304	10621	.	-	0	ID=46321_2_205_gene_01721;locus_tag=46321_2_205_gene_01721;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	10639	11016	.	-	0	ID=46321_2_205_gene_01722;locus_tag=46321_2_205_gene_01722;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	11013	11426	.	-	0	ID=46321_2_205_gene_01723;locus_tag=46321_2_205_gene_01723;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	11493	11957	.	-	0	ID=46321_2_205_gene_01724;locus_tag=46321_2_205_gene_01724;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	12313	12723	.	-	0	ID=46321_2_205_gene_01725;locus_tag=46321_2_205_gene_01725;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	12747	13259	.	-	0	ID=46321_2_205_gene_01726;locus_tag=46321_2_205_gene_01726;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	13975	14121	.	+	0	ID=46321_2_205_gene_00001;locus_tag=46321_2_205_gene_00001;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	14479	17706	.	-	0	ID=46321_2_205_gene_00002;locus_tag=46321_2_205_gene_00002;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	18071	18355	.	+	0	ID=46321_2_205_gene_00003;locus_tag=46321_2_205_gene_00003;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	18626	18958	.	+	0	ID=46321_2_205_gene_00004;locus_tag=46321_2_205_gene_00004;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	19683	19904	.	+	0	ID=46321_2_205_gene_00005;locus_tag=46321_2_205_gene_00005;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	19940	21979	.	-	0	ID=46321_2_205_gene_00006;locus_tag=46321_2_205_gene_00006;gene=fhaC;product=Filamentous hemagglutinin transporter protein FhaC
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	22124	25351	.	+	0	ID=46321_2_205_gene_00007;locus_tag=46321_2_205_gene_00007;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	25311	27182	.	+	0	ID=46321_2_205_gene_00008;locus_tag=46321_2_205_gene_00008;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	27179	27706	.	+	0	ID=46321_2_205_gene_00009;locus_tag=46321_2_205_gene_00009;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	27796	28548	.	+	0	ID=46321_2_205_gene_00010;locus_tag=46321_2_205_gene_00010;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	28550	28972	.	+	0	ID=46321_2_205_gene_00011;locus_tag=46321_2_205_gene_00011;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	29208	29990	.	+	0	ID=46321_2_205_gene_00012;locus_tag=46321_2_205_gene_00012;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	29987	30499	.	+	0	ID=46321_2_205_gene_00013;locus_tag=46321_2_205_gene_00013;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	30399	30803	.	-	0	ID=46321_2_205_gene_00014;locus_tag=46321_2_205_gene_00014;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	30879	31247	.	+	0	ID=46321_2_205_gene_00015;locus_tag=46321_2_205_gene_00015;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	31413	31784	.	+	0	ID=46321_2_205_gene_00016;locus_tag=46321_2_205_gene_00016;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	32374	32964	.	+	0	ID=46321_2_205_gene_00017;locus_tag=46321_2_205_gene_00017;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	33514	34014	.	+	0	ID=46321_2_205_gene_00018;locus_tag=46321_2_205_gene_00018;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	34143	34820	.	-	0	ID=46321_2_205_gene_00019;locus_tag=46321_2_205_gene_00019;gene=hchA;product=Protein/nucleic acid deglycase HchA
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	35354	35998	.	+	0	ID=46321_2_205_gene_00020;locus_tag=46321_2_205_gene_00020;gene=opuCD;product=Carnitine transport permease protein OpuCD
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	35991	36872	.	+	0	ID=46321_2_205_gene_00021;locus_tag=46321_2_205_gene_00021;gene=opuCC;product=Carnitine transport binding protein OpuCC
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	37191	37442	.	-	0	ID=46321_2_205_gene_00022;locus_tag=46321_2_205_gene_00022;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus	annotation	CDS	37729	39225	.	+	0	ID=46321_2_205_gene_00023;locus_tag=46321_2_205_gene_00023;gene=gabD;product=Succinate-semialdehyde dehydrogenase [NADP(+)] GabD

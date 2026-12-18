@@ -1,0 +1,14 @@
+##gff-version 3
+##sequence-region 1_SR_lpd_empty_mcat_at_sr_rocFD_translocation_locus 1 16740
+1_SR_lpd_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	15272	16504	.	+	0	ID=46472_2_60_gene_00643;locus_tag=46472_2_60_gene_00643;product=hypothetical protein
+1_SR_lpd_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	13956	15173	.	+	0	ID=46472_2_60_gene_00644;locus_tag=46472_2_60_gene_00644;product=hypothetical protein
+1_SR_lpd_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	13592	13687	.	+	0	ID=46472_2_60_gene_00645;locus_tag=46472_2_60_gene_00645;product=hypothetical protein
+1_SR_lpd_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	10799	13540	.	+	0	ID=46472_2_60_gene_00646;locus_tag=46472_2_60_gene_00646;gene=btuB_2;product=Vitamin B12 transporter BtuB
+1_SR_lpd_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	10436	10618	.	+	0	ID=46472_2_60_gene_00647;locus_tag=46472_2_60_gene_00647;product=hypothetical protein
+1_SR_lpd_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	8259	10391	.	-	0	ID=46472_2_60_gene_00648;locus_tag=46472_2_60_gene_00648;gene=fhuA;product=Ferrichrome outer membrane transporter/phage receptor
+1_SR_lpd_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	7100	8188	.	-	0	ID=46472_2_60_gene_00649;locus_tag=46472_2_60_gene_00649;product=hypothetical protein
+1_SR_lpd_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	6155	6928	.	-	0	ID=46472_2_60_gene_00650;locus_tag=46472_2_60_gene_00650;gene=fhuC;product=Iron(3+)-hydroxamate import ATP-binding protein FhuC
+1_SR_lpd_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	5196	6158	.	-	0	ID=46472_2_60_gene_00651;locus_tag=46472_2_60_gene_00651;gene=fpuA;product=Petrobactin-binding protein FpuA
+1_SR_lpd_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	3149	5206	.	-	0	ID=46472_2_60_gene_00652;locus_tag=46472_2_60_gene_00652;gene=fhuB;product=Iron(3+)-hydroxamate import system permease protein FhuB
+1_SR_lpd_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	1623	3071	.	+	0	ID=46472_2_60_gene_00653;locus_tag=46472_2_60_gene_00653;gene=lpd;product=Dihydrolipoyl dehydrogenase
+1_SR_lpd_empty_mcat_at_sr_rocFD_translocation_locus	annotation	CDS	301	1533	.	+	0	ID=46472_2_60_gene_00654;locus_tag=46472_2_60_gene_00654;gene=sucB;product=Dihydrolipoyllysine-residue succinyltransferase component of 2-oxoglutarate dehydrogenase complex

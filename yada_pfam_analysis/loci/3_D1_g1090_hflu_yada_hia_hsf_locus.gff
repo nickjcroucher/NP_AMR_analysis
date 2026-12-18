@@ -1,0 +1,11 @@
+##gff-version 3
+##sequence-region 3_D1_g1090_hflu_yada_hia_hsf_locus 1 12915
+3_D1_g1090_hflu_yada_hia_hsf_locus	annotation	CDS	11946	12915	.	-	0	ID=DNELIC_00912;locus_tag=DNELIC_00912;gene=argG;product=argininosuccinate synthase
+3_D1_g1090_hflu_yada_hia_hsf_locus	annotation	CDS	10682	11875	.	+	0	ID=DNELIC_00913;locus_tag=DNELIC_00913;gene=mntH;product=Uncharacterized membrane protein HI_1728
+3_D1_g1090_hflu_yada_hia_hsf_locus	annotation	CDS	9901	10638	.	+	0	ID=DNELIC_00914;locus_tag=DNELIC_00914;gene=pxpA;product=5-oxoprolinase subunit PxpA
+3_D1_g1090_hflu_yada_hia_hsf_locus	annotation	CDS	8985	9914	.	+	0	ID=DNELIC_00915;locus_tag=DNELIC_00915;gene=pxpC;product=5-oxoprolinase subunit C
+3_D1_g1090_hflu_yada_hia_hsf_locus	annotation	CDS	8347	8988	.	+	0	ID=DNELIC_00916;locus_tag=DNELIC_00916;gene=pxpB;product=5-oxoprolinase subunit PxpB
+3_D1_g1090_hflu_yada_hia_hsf_locus	annotation	CDS	4801	8115	.	+	0	ID=DNELIC_00917;locus_tag=DNELIC_00917;product=Hia/Hsf adhesin N-terminal domain-containing;gene=hiaV1
+3_D1_g1090_hflu_yada_hia_hsf_locus	annotation	CDS	2452	4431	.	+	0	ID=DNELIC_00918;locus_tag=DNELIC_00918;gene=rnb;product=exoribonuclease II
+3_D1_g1090_hflu_yada_hia_hsf_locus	annotation	CDS	1567	2355	.	+	0	ID=DNELIC_00919;locus_tag=DNELIC_00919;gene=fabI;product=Enoyl-[acyl-carrier-protein] reductase [NADH]
+3_D1_g1090_hflu_yada_hia_hsf_locus	annotation	CDS	1	1388	.	-	0	ID=DNELIC_00920;locus_tag=DNELIC_00920;gene=prfC;product=peptide chain release factor 3

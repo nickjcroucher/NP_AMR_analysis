@@ -1,0 +1,11 @@
+##gff-version 3
+##sequence-region 5_D1_hsf_hflu_yada_hia_hsf_locus 1 17721
+5_D1_hsf_hflu_yada_hia_hsf_locus	annotation	CDS	16758	17721	.	-	0	ID=DOIBLL_01170;locus_tag=DOIBLL_01170;gene=argG;product=argininosuccinate synthase
+5_D1_hsf_hflu_yada_hia_hsf_locus	annotation	CDS	15494	16687	.	+	0	ID=DOIBLL_01171;locus_tag=DOIBLL_01171;gene=mntH;product=Uncharacterized membrane protein HI_1728
+5_D1_hsf_hflu_yada_hia_hsf_locus	annotation	CDS	14713	15450	.	+	0	ID=DOIBLL_01172;locus_tag=DOIBLL_01172;gene=pxpA;product=5-oxoprolinase subunit PxpA
+5_D1_hsf_hflu_yada_hia_hsf_locus	annotation	CDS	13797	14726	.	+	0	ID=DOIBLL_01173;locus_tag=DOIBLL_01173;gene=pxpC;product=5-oxoprolinase subunit C
+5_D1_hsf_hflu_yada_hia_hsf_locus	annotation	CDS	13159	13800	.	+	0	ID=DOIBLL_01174;locus_tag=DOIBLL_01174;gene=pxpB;product=5-oxoprolinase subunit PxpB
+5_D1_hsf_hflu_yada_hia_hsf_locus	annotation	CDS	4801	12921	.	+	0	ID=DOIBLL_01175;locus_tag=DOIBLL_01175;gene=hsfV1;product=Hsf
+5_D1_hsf_hflu_yada_hia_hsf_locus	annotation	CDS	2433	4412	.	+	0	ID=DOIBLL_01176;locus_tag=DOIBLL_01176;gene=rnb;product=exoribonuclease II
+5_D1_hsf_hflu_yada_hia_hsf_locus	annotation	CDS	1547	2335	.	+	0	ID=DOIBLL_01177;locus_tag=DOIBLL_01177;gene=fabI;product=Enoyl-[acyl-carrier-protein] reductase [NADH] FabI
+5_D1_hsf_hflu_yada_hia_hsf_locus	annotation	CDS	1	1368	.	-	0	ID=DOIBLL_01178;locus_tag=DOIBLL_01178;gene=prfC;product=peptide chain release factor 3

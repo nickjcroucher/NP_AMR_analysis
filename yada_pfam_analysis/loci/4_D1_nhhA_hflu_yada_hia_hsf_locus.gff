@@ -1,0 +1,11 @@
+##gff-version 3
+##sequence-region 4_D1_nhhA_hflu_yada_hia_hsf_locus 1 11580
+4_D1_nhhA_hflu_yada_hia_hsf_locus	annotation	CDS	1	1404	.	-	0	ID=FGGCOC_00226;locus_tag=FGGCOC_00226;gene=prfC;product=peptide chain release factor 3
+4_D1_nhhA_hflu_yada_hia_hsf_locus	annotation	CDS	1583	2371	.	+	0	ID=FGGCOC_00227;locus_tag=FGGCOC_00227;gene=fabI;product=Enoyl-[acyl-carrier-protein] reductase [NADH]
+4_D1_nhhA_hflu_yada_hia_hsf_locus	annotation	CDS	2453	4432	.	+	0	ID=FGGCOC_00228;locus_tag=FGGCOC_00228;gene=rnb;product=exoribonuclease II
+4_D1_nhhA_hflu_yada_hia_hsf_locus	annotation	CDS	4801	6780	.	+	0	ID=FGGCOC_00229;locus_tag=FGGCOC_00229;gene=hiaV2;product=YadA family autotransporter adhesin
+4_D1_nhhA_hflu_yada_hia_hsf_locus	annotation	CDS	7013	7654	.	+	0	ID=FGGCOC_00230;locus_tag=FGGCOC_00230;gene=pxpB;product=5-oxoprolinase subunit PxpB
+4_D1_nhhA_hflu_yada_hia_hsf_locus	annotation	CDS	7651	8580	.	+	0	ID=FGGCOC_00231;locus_tag=FGGCOC_00231;gene=pxpC;product=5-oxoprolinase subunit C
+4_D1_nhhA_hflu_yada_hia_hsf_locus	annotation	CDS	8567	9304	.	+	0	ID=FGGCOC_00232;locus_tag=FGGCOC_00232;gene=pxpA;product=5-oxoprolinase subunit PxpA
+4_D1_nhhA_hflu_yada_hia_hsf_locus	annotation	CDS	9348	10541	.	+	0	ID=FGGCOC_00233;locus_tag=FGGCOC_00233;product=NRAMP family divalent metal transporter
+4_D1_nhhA_hflu_yada_hia_hsf_locus	annotation	CDS	10612	11580	.	-	0	ID=FGGCOC_00234;locus_tag=FGGCOC_00234;gene=argG;product=argininosuccinate synthase

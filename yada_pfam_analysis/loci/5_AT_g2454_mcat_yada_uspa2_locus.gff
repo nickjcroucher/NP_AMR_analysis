@@ -1,0 +1,13 @@
+##gff-version 3
+##sequence-region 5_AT_g2454_mcat_yada_uspa2_locus 1 12254
+5_AT_g2454_mcat_yada_uspa2_locus	annotation	CDS	1	1004	.	+	0	ID=46472_2_146_gene_00682;locus_tag=46472_2_146_gene_00682;product=hypothetical protein
+5_AT_g2454_mcat_yada_uspa2_locus	annotation	CDS	1171	3396	.	-	0	ID=46472_2_146_gene_00683;locus_tag=46472_2_146_gene_00683;gene=icd;product=Isocitrate dehydrogenase [NADP]
+5_AT_g2454_mcat_yada_uspa2_locus	annotation	CDS	3725	4771	.	+	0	ID=46472_2_146_gene_00684;locus_tag=46472_2_146_gene_00684;gene=tsaD;product=tRNA N6-adenosine threonylcarbamoyltransferase
+5_AT_g2454_mcat_yada_uspa2_locus	annotation	CDS	5201	7054	.	+	0	ID=46472_2_146_gene_00685;locus_tag=46472_2_146_gene_00685;gene=uspA2a3;product=Chromosome partition protein Smc
+5_AT_g2454_mcat_yada_uspa2_locus	annotation	CDS	7051	7407	.	+	0	ID=46472_2_146_gene_00686;locus_tag=46472_2_146_gene_00686;product=hypothetical protein
+5_AT_g2454_mcat_yada_uspa2_locus	annotation	CDS	7539	8426	.	-	0	ID=46472_2_146_gene_00687;locus_tag=46472_2_146_gene_00687;gene=metR;product=HTH-type transcriptional regulator MetR
+5_AT_g2454_mcat_yada_uspa2_locus	annotation	CDS	8690	9328	.	+	0	ID=46472_2_146_gene_00688;locus_tag=46472_2_146_gene_00688;gene=dedA;product=Protein DedA
+5_AT_g2454_mcat_yada_uspa2_locus	annotation	CDS	9373	9741	.	-	0	ID=46472_2_146_gene_00689;locus_tag=46472_2_146_gene_00689;gene=bamE;product=Outer membrane protein assembly factor BamE
+5_AT_g2454_mcat_yada_uspa2_locus	annotation	CDS	9978	10418	.	+	0	ID=46472_2_146_gene_00690;locus_tag=46472_2_146_gene_00690;gene=fur;product=Ferric uptake regulation protein
+5_AT_g2454_mcat_yada_uspa2_locus	annotation	CDS	10550	11599	.	-	0	ID=46472_2_146_gene_00691;locus_tag=46472_2_146_gene_00691;gene=pilT;product=Twitching mobility protein
+5_AT_g2454_mcat_yada_uspa2_locus	annotation	CDS	11798	12254	.	+	0	ID=46472_2_146_gene_00692;locus_tag=46472_2_146_gene_00692;product=Pyridoxal phosphate homeostasis protein

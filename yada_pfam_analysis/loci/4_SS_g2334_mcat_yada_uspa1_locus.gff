@@ -1,0 +1,12 @@
+##gff-version 3
+##sequence-region 4_SS_g2334_mcat_yada_uspa1_locus 1 11929
+4_SS_g2334_mcat_yada_uspa1_locus	annotation	CDS	11447	11923	.	+	0	ID=FMLJBO_00184;locus_tag=FMLJBO_00184;gene=lrp;product=Transcriptional regulator%2C AsnC family
+4_SS_g2334_mcat_yada_uspa1_locus	annotation	CDS	9540	11252	.	-	0	ID=FMLJBO_00185;locus_tag=FMLJBO_00185;gene=leuA;product=2-isopropylmalate synthase
+4_SS_g2334_mcat_yada_uspa1_locus	annotation	CDS	6871	9177	.	-	0	ID=FMLJBO_00186;locus_tag=FMLJBO_00186;gene=hypothetical protein;product=hypothetical protein
+4_SS_g2334_mcat_yada_uspa1_locus	annotation	CDS	5001	6929	.	-	0	ID=FMLJBO_00187;locus_tag=FMLJBO_00187;gene=uspA1V3;product=hypothetical protein
+4_SS_g2334_mcat_yada_uspa1_locus	annotation	CDS	4399	4860	.	+	0	ID=FMLJBO_00188;locus_tag=FMLJBO_00188;gene=yjjB;product=Threonine/Serine exporter ThrE domain-containing protein
+4_SS_g2334_mcat_yada_uspa1_locus	annotation	CDS	3500	4399	.	+	0	ID=FMLJBO_00189;locus_tag=FMLJBO_00189;gene=yjjP;product=Putative membrane protein
+4_SS_g2334_mcat_yada_uspa1_locus	annotation	CDS	3248	3496	.	+	0	ID=FMLJBO_00190;locus_tag=FMLJBO_00190;gene=argD;product=Acetylornithine/succinyldiaminopimelate/putrescine aminotransferase
+4_SS_g2334_mcat_yada_uspa1_locus	annotation	CDS	1226	2719	.	-	0	ID=FMLJBO_00191;locus_tag=FMLJBO_00191;gene=DUF3360 domain-containing protein;product=DUF3360 domain-containing protein
+4_SS_g2334_mcat_yada_uspa1_locus	annotation	CDS	892	1059	.	-	0	ID=FMLJBO_00192;locus_tag=FMLJBO_00192;gene=copG;product=Ribbon-helix-helix protein CopG domain-containing protein
+4_SS_g2334_mcat_yada_uspa1_locus	annotation	CDS	101	823	.	-	0	ID=FMLJBO_00193;locus_tag=FMLJBO_00193;gene=nfnB;product=Putative nitroreductase

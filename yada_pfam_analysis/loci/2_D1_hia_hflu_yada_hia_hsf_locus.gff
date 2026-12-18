@@ -1,0 +1,11 @@
+##gff-version 3
+##sequence-region 2_D1_hia_hflu_yada_hia_hsf_locus 1 12936
+2_D1_hia_hflu_yada_hia_hsf_locus	annotation	CDS	1	1409	.	-	0	ID=KOFPIN_00012;locus_tag=KOFPIN_00012;gene=prfC;product=peptide chain release factor 3
+2_D1_hia_hflu_yada_hia_hsf_locus	annotation	CDS	1588	2376	.	+	0	ID=KOFPIN_00013;locus_tag=KOFPIN_00013;gene=fabI;product=Enoyl-[acyl-carrier-protein] reductase [NADH]
+2_D1_hia_hflu_yada_hia_hsf_locus	annotation	CDS	2457	4436	.	+	0	ID=KOFPIN_00014;locus_tag=KOFPIN_00014;gene=rnb;product=exoribonuclease II
+2_D1_hia_hflu_yada_hia_hsf_locus	annotation	CDS	4801	8136	.	+	0	ID=KOFPIN_00015;locus_tag=KOFPIN_00015;product=Adhesin;gene=hia
+2_D1_hia_hflu_yada_hia_hsf_locus	annotation	CDS	8373	9014	.	+	0	ID=KOFPIN_00016;locus_tag=KOFPIN_00016;gene=pxpB;product=5-oxoprolinase subunit PxpB
+2_D1_hia_hflu_yada_hia_hsf_locus	annotation	CDS	9011	9940	.	+	0	ID=KOFPIN_00017;locus_tag=KOFPIN_00017;gene=pxpC;product=5-oxoprolinase subunit C
+2_D1_hia_hflu_yada_hia_hsf_locus	annotation	CDS	9927	10664	.	+	0	ID=KOFPIN_00018;locus_tag=KOFPIN_00018;gene=pxpA;product=5-oxoprolinase subunit PxpA
+2_D1_hia_hflu_yada_hia_hsf_locus	annotation	CDS	10708	11901	.	+	0	ID=KOFPIN_00019;locus_tag=KOFPIN_00019;product=NRAMP family divalent metal transporter
+2_D1_hia_hflu_yada_hia_hsf_locus	annotation	CDS	11972	12936	.	-	0	ID=KOFPIN_00020;locus_tag=KOFPIN_00020;gene=argG;product=argininosuccinate synthase

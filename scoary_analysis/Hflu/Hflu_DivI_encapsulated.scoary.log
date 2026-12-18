@@ -1,0 +1,26 @@
+12/15/2026 11:35:19 AM    ==== Scoary started ====
+12/15/2026 11:35:19 AM    Command: /Users/nc3/miniconda3/envs/scoary_env/bin/scoary -g scoary_analysis/inputs/Hflu_DivI_gene_presence_absence.csv -t scoary_analysis/Hflu_DivI_encapsulated_traits.csv -s 4 --no_pairwise -c I -p 1.0 --no-time --threads 4 -o scoary_analysis/Hflu_DivI_encapsulated
+12/15/2026 11:35:19 AM    Performing no pairwise comparisons. Ignoring all tree related options (user tree, population aware-correction, permutations).
+12/15/2026 11:35:19 AM    Reading gene presence absence file
+12/15/2026 11:35:22 AM    Ignoring relatedness among input sample and performing only population structure-naive analysis.
+12/15/2026 11:35:22 AM    Reading traits file
+12/15/2026 11:35:22 AM    Finished loading files into memory.
+
+
+12/15/2026 11:35:22 AM    ==== Performing statistics ====
+12/15/2026 11:35:22 AM    -- Filtration options --
+12/15/2026 11:35:22 AM    Individual (Naive):    1.0
+12/15/2026 11:35:22 AM    Collapse genes:    False
+
+
+12/15/2026 11:35:22 AM    Tallying genes and performing statistical analyses
+12/15/2026 11:35:22 AM    Gene-wise counting and Fisher's exact tests for trait: Hflu_DivI_encapsulated
+12/15/2026 11:35:29 AM    Adding p-values adjusted for testing multiple hypotheses
+12/15/2026 11:35:29 AM    Storing results: Hflu_DivI_encapsulated
+12/15/2026 11:35:29 AM    Skipping population structure-aware analyses.
+12/15/2026 11:35:29 AM    Storing results to file
+12/15/2026 11:35:29 AM    
+
+12/15/2026 11:35:29 AM    ==== Finished ====
+12/15/2026 11:35:29 AM    Checked a total of 5612 genes for associations to 1 trait(s). Total time used: 9 seconds.
+12/15/2026 11:35:29 AM    No warnings were recorded.

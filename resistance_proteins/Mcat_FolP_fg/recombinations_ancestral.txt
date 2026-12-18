@@ -1,0 +1,5 @@
+RECOMBINATIONS IN LINEAGES
+Start     End       Lineage1        Lineage2         log(BF)
+113       122       4               2                5.2       
+565       891       4               2                9.9       
+117       162       4               3                4.9       

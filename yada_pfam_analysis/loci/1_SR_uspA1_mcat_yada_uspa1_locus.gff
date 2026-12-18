@@ -1,0 +1,13 @@
+##gff-version 3
+##sequence-region 1_SR_uspA1_mcat_yada_uspa1_locus 1 12691
+1_SR_uspA1_mcat_yada_uspa1_locus	annotation	CDS	101	823	.	-	0	ID=46321_2_205_gene_00375;locus_tag=46321_2_205_gene_00375;gene=mhqN;product=Putative NAD(P)H nitroreductase MhqN
+1_SR_uspA1_mcat_yada_uspa1_locus	annotation	CDS	891	1058	.	-	0	ID=46321_2_205_gene_00376;locus_tag=46321_2_205_gene_00376;product=hypothetical protein
+1_SR_uspA1_mcat_yada_uspa1_locus	annotation	CDS	1224	2717	.	-	0	ID=46321_2_205_gene_00377;locus_tag=46321_2_205_gene_00377;product=hypothetical protein
+1_SR_uspA1_mcat_yada_uspa1_locus	annotation	CDS	3246	3494	.	+	0	ID=46321_2_205_gene_00378;locus_tag=46321_2_205_gene_00378;gene=argD;product=Acetylornithine/succinyldiaminopimelate aminotransferase
+1_SR_uspA1_mcat_yada_uspa1_locus	annotation	CDS	3499	4398	.	+	0	ID=46321_2_205_gene_00379;locus_tag=46321_2_205_gene_00379;gene=yjjP;product=Inner membrane protein YjjP
+1_SR_uspA1_mcat_yada_uspa1_locus	annotation	CDS	4395	4859	.	+	0	ID=46321_2_205_gene_00380;locus_tag=46321_2_205_gene_00380;product=hypothetical protein
+1_SR_uspA1_mcat_yada_uspa1_locus	annotation	CDS	5001	7691	.	-	0	ID=46321_2_205_gene_00381;locus_tag=46321_2_205_gene_00381;product=hypothetical protein;gene=uspA1
+1_SR_uspA1_mcat_yada_uspa1_locus	annotation	CDS	8080	9792	.	-	0	ID=46321_2_205_gene_00382;locus_tag=46321_2_205_gene_00382;gene=leuA;product=2-isopropylmalate synthase
+1_SR_uspA1_mcat_yada_uspa1_locus	annotation	CDS	9987	10463	.	+	0	ID=46321_2_205_gene_00383;locus_tag=46321_2_205_gene_00383;gene=lrp;product=Leucine-responsive regulatory protein
+1_SR_uspA1_mcat_yada_uspa1_locus	annotation	CDS	10621	11412	.	-	0	ID=46321_2_205_gene_00384;locus_tag=46321_2_205_gene_00384;gene=gloB;product=Hydroxyacylglutathione hydrolase
+1_SR_uspA1_mcat_yada_uspa1_locus	annotation	CDS	11507	12598	.	-	0	ID=46321_2_205_gene_00385;locus_tag=46321_2_205_gene_00385;gene=serC;product=Phosphoserine aminotransferase

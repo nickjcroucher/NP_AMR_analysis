@@ -1,0 +1,13 @@
+##gff-version 3
+##sequence-region 7_SS_g2498_mcat_yada_uspa1_locus 1 14497
+7_SS_g2498_mcat_yada_uspa1_locus	annotation	CDS	13343	14434	.	-	0	ID=MOGICM_00184;locus_tag=MOGICM_00184;gene=serC;product=3-phosphoserine/phosphohydroxythreonine transaminase
+7_SS_g2498_mcat_yada_uspa1_locus	annotation	CDS	12410	13225	.	-	0	ID=MOGICM_00185;locus_tag=MOGICM_00185;gene=gloB;product=hydroxyacylglutathione hydrolase
+7_SS_g2498_mcat_yada_uspa1_locus	annotation	CDS	11769	12245	.	+	0	ID=MOGICM_00186;locus_tag=MOGICM_00186;gene=lrp;product=Transcriptional regulator%2C AsnC family
+7_SS_g2498_mcat_yada_uspa1_locus	annotation	CDS	9862	11574	.	-	0	ID=MOGICM_00187;locus_tag=MOGICM_00187;gene=leuA;product=2-isopropylmalate synthase
+7_SS_g2498_mcat_yada_uspa1_locus	annotation	CDS	5001	9497	.	-	0	ID=MOGICM_00188;locus_tag=MOGICM_00188;gene=uspA1V6;product=hypothetical protein
+7_SS_g2498_mcat_yada_uspa1_locus	annotation	CDS	4406	4867	.	+	0	ID=MOGICM_00189;locus_tag=MOGICM_00189;gene=yjjB;product=Threonine/Serine exporter ThrE domain-containing protein
+7_SS_g2498_mcat_yada_uspa1_locus	annotation	CDS	3507	4406	.	+	0	ID=MOGICM_00190;locus_tag=MOGICM_00190;gene=yjjP;product=Putative membrane protein
+7_SS_g2498_mcat_yada_uspa1_locus	annotation	CDS	3254	3502	.	+	0	ID=MOGICM_00191;locus_tag=MOGICM_00191;gene=argD;product=Acetylornithine/succinyldiaminopimelate/putrescine aminotransferase
+7_SS_g2498_mcat_yada_uspa1_locus	annotation	CDS	1232	2725	.	-	0	ID=MOGICM_00192;locus_tag=MOGICM_00192;gene=DUF3360 domain-containing protein;product=DUF3360 domain-containing protein
+7_SS_g2498_mcat_yada_uspa1_locus	annotation	CDS	898	1065	.	-	0	ID=MOGICM_00193;locus_tag=MOGICM_00193;gene=copG;product=Ribbon-helix-helix protein CopG domain-containing protein
+7_SS_g2498_mcat_yada_uspa1_locus	annotation	CDS	107	829	.	-	0	ID=MOGICM_00194;locus_tag=MOGICM_00194;gene=nfnB;product=Putative nitroreductase

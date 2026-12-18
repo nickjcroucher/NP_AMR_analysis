@@ -1,0 +1,28 @@
+##gff-version 3
+##sequence-region 3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus 1 37714
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	142	570	.	+	0	ID=HFPLOI_00367;locus_tag=HFPLOI_00367;gene=hypothetical protein;product=hypothetical protein
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	601	1776	.	+	0	ID=HFPLOI_00368;locus_tag=HFPLOI_00368;gene=srmB;product=ATP-dependent RNA helicase RhlB
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	1763	2965	.	+	0	ID=HFPLOI_00369;locus_tag=HFPLOI_00369;gene=hemW;product=radical SAM family heme chaperone HemW
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	3047	3187	.	-	0	ID=HFPLOI_00370;locus_tag=HFPLOI_00370;gene=ecnA;product=Bacteriolytic lipoprotein entericidin B
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	3435	3980	.	+	0	ID=HFPLOI_00371;locus_tag=HFPLOI_00371;gene=trmL;product=tRNA (cytidine(34)-2'-O)-methyltransferase
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	4907	6007	.	-	0	ID=HFPLOI_00372;locus_tag=HFPLOI_00372;gene=Multidrug ABC transporter permease;product=Multidrug ABC transporter permease
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	6007	7185	.	-	0	ID=HFPLOI_00373;locus_tag=HFPLOI_00373;gene=Multidrug ABC transporter permease;product=Multidrug ABC transporter permease
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	7213	8376	.	-	0	ID=HFPLOI_00374;locus_tag=HFPLOI_00374;gene=emrA;product=RND transporter
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	8461	9957	.	-	0	ID=HFPLOI_00375;locus_tag=HFPLOI_00375;gene=tolC;product=Type I secretion outer membrane protein%2C TolC family
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	10222	14394	.	-	0	ID=HFPLOI_00376;locus_tag=HFPLOI_00376;gene=hrpA;product=ATP-dependent RNA helicase HrpA
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	14670	15359	.	+	0	ID=HFPLOI_00377;locus_tag=HFPLOI_00377;gene=tolQ;product=Protein TolQ
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	15390	15824	.	+	0	ID=HFPLOI_00378;locus_tag=HFPLOI_00378;gene=tolR;product=Protein TolR
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	15855	16631	.	+	0	ID=HFPLOI_00379;locus_tag=HFPLOI_00379;gene=tonB;product=Energy transducer TonB
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	16648	17910	.	+	0	ID=HFPLOI_00380;locus_tag=HFPLOI_00380;gene=tolB;product=Translocation protein TolB
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	18176	21730	.	-	0	ID=HFPLOI_00381;locus_tag=HFPLOI_00381;gene=mfd;product=transcription-repair coupling factor
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	21735	22397	.	-	0	ID=HFPLOI_00382;locus_tag=HFPLOI_00382;gene=thiE;product=Thiamin-phosphate pyrophosphorylase
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	22552	22989	.	-	0	ID=HFPLOI_00383;locus_tag=HFPLOI_00383;gene=hinT;product=Diadenosine tetraphosphate Ap4A hydrolase and other HIT family hydrolase
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	23575	23772	.	+	0	ID=HFPLOI_00384;locus_tag=HFPLOI_00384;gene=copG;product=Ribbon-helix-helix protein%2C CopG family
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	23794	24096	.	-	0	ID=HFPLOI_00385;locus_tag=HFPLOI_00385;gene=hypothetical protein;product=hypothetical protein
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	24047	25813	.	-	0	ID=HFPLOI_00386;locus_tag=HFPLOI_00386;gene=hypothetical protein;product=hypothetical protein
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	27078	28214	.	+	0	ID=HFPLOI_00388;locus_tag=HFPLOI_00388;gene=ppk2;product=polyphosphate kinase 2
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	28366	29919	.	+	0	ID=HFPLOI_00389;locus_tag=HFPLOI_00389;gene=xseA;product=exodeoxyribonuclease VII large subunit
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	29916	30938	.	-	0	ID=HFPLOI_00390;locus_tag=HFPLOI_00390;gene=dusB;product=tRNA dihydrouridine synthase DusB
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	31062	33119	.	-	0	ID=HFPLOI_00391;locus_tag=HFPLOI_00391;gene=recD;product=exodeoxyribonuclease V subunit alpha
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	33167	37114	.	-	0	ID=HFPLOI_00392;locus_tag=HFPLOI_00392;gene=recB;product=RecBCD enzyme subunit RecB
+3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus	annotation	CDS	37178	37714	.	-	0	ID=HFPLOI_00393;locus_tag=HFPLOI_00393;gene=mug;product=Uracil DNA glycosylase superfamily protein

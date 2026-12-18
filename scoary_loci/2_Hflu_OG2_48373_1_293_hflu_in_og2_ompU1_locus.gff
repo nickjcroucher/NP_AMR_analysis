@@ -1,0 +1,11 @@
+##gff-version 3
+##sequence-region 2_Hflu_OG2_48373_1_293_hflu_in_og2_ompU1_locus 1 10301
+2_Hflu_OG2_48373_1_293_hflu_in_og2_ompU1_locus	annotation	CDS	494	1594	.	-	0	ID=JDEAMH_00408;locus_tag=JDEAMH_00408;gene=dnaN;product=DNA polymerase III subunit beta
+2_Hflu_OG2_48373_1_293_hflu_in_og2_ompU1_locus	annotation	CDS	1608	2972	.	-	0	ID=JDEAMH_00409;locus_tag=JDEAMH_00409;gene=dnaA;product=chromosomal replication initiator protein DnaA
+2_Hflu_OG2_48373_1_293_hflu_in_og2_ompU1_locus	annotation	CDS	3225	3359	.	+	0	ID=JDEAMH_00410;locus_tag=JDEAMH_00410;gene=rpmH;product=50S ribosomal protein L34
+2_Hflu_OG2_48373_1_293_hflu_in_og2_ompU1_locus	annotation	CDS	3372	3731	.	+	0	ID=JDEAMH_00411;locus_tag=JDEAMH_00411;gene=rnpA;product=ribonuclease P protein component
+2_Hflu_OG2_48373_1_293_hflu_in_og2_ompU1_locus	annotation	CDS	3695	3955	.	+	0	ID=JDEAMH_00412;locus_tag=JDEAMH_00412;gene=yidD;product=membrane protein insertion efficiency factor YidD
+2_Hflu_OG2_48373_1_293_hflu_in_og2_ompU1_locus	annotation	CDS	3955	5580	.	+	0	ID=JDEAMH_00413;locus_tag=JDEAMH_00413;gene=yidC;product=membrane protein insertase YidC
+2_Hflu_OG2_48373_1_293_hflu_in_og2_ompU1_locus	annotation	CDS	5988	7346	.	+	0	ID=JDEAMH_00414;locus_tag=JDEAMH_00414;gene=mnmE;product=tRNA uridine-5-carboxymethylaminomethyl(34) synthesis GTPase MnmE
+2_Hflu_OG2_48373_1_293_hflu_in_og2_ompU1_locus	annotation	CDS	7535	9403	.	+	0	ID=JDEAMH_00415;locus_tag=JDEAMH_00415;gene=ppiD;product=Periplasmic chaperone PpiD
+2_Hflu_OG2_48373_1_293_hflu_in_og2_ompU1_locus	annotation	CDS	9490	10301	.	+	0	ID=JDEAMH_00416;locus_tag=JDEAMH_00416;gene=yhbX;product=phosphoethanolamine transferase

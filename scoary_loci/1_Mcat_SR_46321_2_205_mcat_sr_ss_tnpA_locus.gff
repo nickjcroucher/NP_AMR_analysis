@@ -1,0 +1,15 @@
+##gff-version 3
+##sequence-region 1_Mcat_SR_46321_2_205_mcat_sr_ss_tnpA_locus 1 12701
+1_Mcat_SR_46321_2_205_mcat_sr_ss_tnpA_locus	annotation	CDS	1	629	.	+	0	ID=46321_2_205_gene_01601;locus_tag=46321_2_205_gene_01601;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_tnpA_locus	annotation	CDS	673	1548	.	-	0	ID=46321_2_205_gene_01602;locus_tag=46321_2_205_gene_01602;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_tnpA_locus	annotation	CDS	1581	2474	.	-	0	ID=46321_2_205_gene_01603;locus_tag=46321_2_205_gene_01603;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_tnpA_locus	annotation	CDS	2711	3382	.	+	0	ID=46321_2_205_gene_01604;locus_tag=46321_2_205_gene_01604;gene=estB;product=Carboxylesterase 2
+1_Mcat_SR_46321_2_205_mcat_sr_ss_tnpA_locus	annotation	CDS	3467	4444	.	-	0	ID=46321_2_205_gene_01605;locus_tag=46321_2_205_gene_01605;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_tnpA_locus	annotation	CDS	4739	6001	.	+	0	ID=46321_2_205_gene_01606;locus_tag=46321_2_205_gene_01606;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_tnpA_locus	annotation	CDS	6136	6546	.	-	0	ID=46321_2_205_gene_01607;locus_tag=46321_2_205_gene_01607;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_tnpA_locus	annotation	CDS	6594	7013	.	+	0	ID=46321_2_205_gene_01608;locus_tag=46321_2_205_gene_01608;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_tnpA_locus	annotation	CDS	7776	9275	.	-	0	ID=46321_2_205_gene_01609;locus_tag=46321_2_205_gene_01609;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_tnpA_locus	annotation	CDS	9444	9953	.	-	0	ID=46321_2_205_gene_01610;locus_tag=46321_2_205_gene_01610;product=hypothetical protein
+1_Mcat_SR_46321_2_205_mcat_sr_ss_tnpA_locus	annotation	CDS	10266	11510	.	+	0	ID=46321_2_205_gene_01611;locus_tag=46321_2_205_gene_01611;gene=lolE;product=Lipoprotein-releasing system transmembrane protein LolE
+1_Mcat_SR_46321_2_205_mcat_sr_ss_tnpA_locus	annotation	CDS	11519	12196	.	+	0	ID=46321_2_205_gene_01612;locus_tag=46321_2_205_gene_01612;gene=lolD;product=Lipoprotein-releasing system ATP-binding protein LolD
+1_Mcat_SR_46321_2_205_mcat_sr_ss_tnpA_locus	annotation	CDS	12261	12605	.	-	0	ID=46321_2_205_gene_01613;locus_tag=46321_2_205_gene_01613;product=hypothetical protein

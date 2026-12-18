@@ -1,0 +1,15 @@
+##gff-version 3
+##sequence-region 2_D2_g722_hflu_yada_rpoe_rng_locus 1 11360
+2_D2_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	1	565	.	+	0	ID=KABNFO_00861;locus_tag=KABNFO_00861;gene=moeB;product=molybdopterin-synthase adenylyltransferase MoeB
+2_D2_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	632	955	.	+	0	ID=KABNFO_00862;locus_tag=KABNFO_00862;gene=yciU;product=HI1450 family dsDNA-mimic protein
+2_D2_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	1070	1540	.	-	0	ID=KABNFO_00863;locus_tag=KABNFO_00863;gene=trxA;product=Uncharacterized protein HI_1453
+2_D2_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	1582	2223	.	-	0	ID=KABNFO_00864;locus_tag=KABNFO_00864;gene=ccdA;product=Putative cytochrome c-type biogenesis protein HI_1454
+2_D2_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	2235	3296	.	-	0	ID=KABNFO_00865;locus_tag=KABNFO_00865;gene=msrB;product=bifunctional peptide-methionine (S)-S-oxide reductase MsrA/peptide-methionine (R)-S-oxide reductase MsrB
+2_D2_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	3471	4334	.	+	0	ID=KABNFO_00866;locus_tag=KABNFO_00866;gene=eamA;product=EamA domain-containing protein
+2_D2_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	4429	4602	.	-	0	ID=KABNFO_00867;locus_tag=KABNFO_00867;gene=RNA polymerase sigma factor;product=RNA polymerase sigma factor
+2_D2_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	4611	5156	.	-	0	ID=KABNFO_00868;locus_tag=KABNFO_00868;gene=rpoE;product=putative RNA polymerase sigma factor HI_1459
+2_D2_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	5201	6160	.	-	0	ID=KABNFO_00869;locus_tag=KABNFO_00869;gene=tabD1;product=hypothetical protein
+2_D2_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	6464	7939	.	-	0	ID=KABNFO_00870;locus_tag=KABNFO_00870;gene=rng;product=ribonuclease G
+2_D2_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	8054	9568	.	+	0	ID=KABNFO_00871;locus_tag=KABNFO_00871;gene=putP;product=sodium/proline symporter PutP
+2_D2_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	9565	10530	.	+	0	ID=KABNFO_00872;locus_tag=KABNFO_00872;gene=cmoB;product=tRNA 5-methoxyuridine(34)/uridine 5-oxyacetic acid(34) synthase CmoB
+2_D2_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	10575	11360	.	-	0	ID=KABNFO_00873;locus_tag=KABNFO_00873;gene=cdd;product=cytidine deaminase

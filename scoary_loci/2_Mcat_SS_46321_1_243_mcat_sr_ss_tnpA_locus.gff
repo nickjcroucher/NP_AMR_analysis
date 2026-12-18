@@ -1,0 +1,12 @@
+##gff-version 3
+##sequence-region 2_Mcat_SS_46321_1_243_mcat_sr_ss_tnpA_locus 1 10301
+2_Mcat_SS_46321_1_243_mcat_sr_ss_tnpA_locus	annotation	CDS	293	628	.	+	0	ID=46321_1_243_gene_00788;locus_tag=46321_1_243_gene_00788;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_tnpA_locus	annotation	CDS	671	1348	.	-	0	ID=46321_1_243_gene_00789;locus_tag=46321_1_243_gene_00789;gene=lolD;product=Lipoprotein-releasing system ATP-binding protein LolD
+2_Mcat_SS_46321_1_243_mcat_sr_ss_tnpA_locus	annotation	CDS	1357	2601	.	-	0	ID=46321_1_243_gene_00790;locus_tag=46321_1_243_gene_00790;gene=lolE;product=Lipoprotein-releasing system transmembrane protein LolE
+2_Mcat_SS_46321_1_243_mcat_sr_ss_tnpA_locus	annotation	CDS	2881	3402	.	+	0	ID=46321_1_243_gene_00791;locus_tag=46321_1_243_gene_00791;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_tnpA_locus	annotation	CDS	3571	5070	.	+	0	ID=46321_1_243_gene_00792;locus_tag=46321_1_243_gene_00792;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_tnpA_locus	annotation	CDS	5206	6468	.	-	0	ID=46321_1_243_gene_00793;locus_tag=46321_1_243_gene_00793;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_tnpA_locus	annotation	CDS	6765	7742	.	+	0	ID=46321_1_243_gene_00794;locus_tag=46321_1_243_gene_00794;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_tnpA_locus	annotation	CDS	7826	8497	.	-	0	ID=46321_1_243_gene_00795;locus_tag=46321_1_243_gene_00795;gene=estB;product=Carboxylesterase 2
+2_Mcat_SS_46321_1_243_mcat_sr_ss_tnpA_locus	annotation	CDS	8736	9629	.	+	0	ID=46321_1_243_gene_00796;locus_tag=46321_1_243_gene_00796;product=hypothetical protein
+2_Mcat_SS_46321_1_243_mcat_sr_ss_tnpA_locus	annotation	CDS	9662	10301	.	+	0	ID=46321_1_243_gene_00797;locus_tag=46321_1_243_gene_00797;product=hypothetical protein

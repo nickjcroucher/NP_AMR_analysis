@@ -1,0 +1,16 @@
+2_SS_g900_mcat_yada_uspa1_locus	13618	17	5405	+	1_SR_uspA1_mcat_yada_uspa1_locus	12691	11	5405	5182	5403	60	de:f:0.0409
+2_SS_g900_mcat_yada_uspa1_locus	13618	8547	13606	+	1_SR_uspA1_mcat_yada_uspa1_locus	12691	7620	12691	4866	5097	60	de:f:0.0454
+3_SS_g2258_mcat_yada_uspa1_locus	12850	25	5804	+	2_SS_g900_mcat_yada_uspa1_locus	13618	23	5804	5685	5796	60	de:f:0.0192
+3_SS_g2258_mcat_yada_uspa1_locus	12850	8667	12844	+	2_SS_g900_mcat_yada_uspa1_locus	13618	8229	12410	4013	4187	60	de:f:0.0416
+4_SS_g2334_mcat_yada_uspa1_locus	11929	0	5405	+	3_SS_g2258_mcat_yada_uspa1_locus	12850	8	5405	5308	5406	60	de:f:0.0181
+4_SS_g2334_mcat_yada_uspa1_locus	11929	9102	11928	+	3_SS_g2258_mcat_yada_uspa1_locus	12850	8977	11803	2742	2830	60	de:f:0.0311
+4_SS_g2334_mcat_yada_uspa1_locus	11929	5781	6544	+	3_SS_g2258_mcat_yada_uspa1_locus	12850	5400	6100	720	768	60	de:f:0.0630
+5_SS_g2424_mcat_yada_uspa1_locus	14719	7	5405	+	4_SS_g2334_mcat_yada_uspa1_locus	11929	0	5405	5344	5418	60	de:f:0.0137
+5_SS_g2424_mcat_yada_uspa1_locus	14719	9575	12467	+	4_SS_g2334_mcat_yada_uspa1_locus	11929	9033	11929	2820	2900	60	de:f:0.0276
+5_SS_g2424_mcat_yada_uspa1_locus	14719	6478	7192	+	4_SS_g2334_mcat_yada_uspa1_locus	11929	6382	7130	709	756	60	de:f:0.0621
+6_SS_g2501_mcat_yada_uspa1_locus	13651	0	5405	+	5_SS_g2424_mcat_yada_uspa1_locus	14719	28	5405	5312	5406	60	de:f:0.0173
+6_SS_g2501_mcat_yada_uspa1_locus	13651	8504	13610	+	5_SS_g2424_mcat_yada_uspa1_locus	14719	9572	14719	5019	5156	60	de:f:0.0265
+6_SS_g2501_mcat_yada_uspa1_locus	13651	6040	7276	+	5_SS_g2424_mcat_yada_uspa1_locus	14719	6229	7519	1236	1334	60	de:f:0.0735
+7_SS_g2498_mcat_yada_uspa1_locus	14497	27	5598	+	6_SS_g2501_mcat_yada_uspa1_locus	13651	0	5598	5510	5600	60	de:f:0.0161
+7_SS_g2498_mcat_yada_uspa1_locus	14497	9351	14497	+	6_SS_g2501_mcat_yada_uspa1_locus	13651	8505	13561	5021	5149	60	de:f:0.0249
+7_SS_g2498_mcat_yada_uspa1_locus	14497	5756	6689	+	6_SS_g2501_mcat_yada_uspa1_locus	13651	6281	7271	901	998	60	de:f:0.0967
