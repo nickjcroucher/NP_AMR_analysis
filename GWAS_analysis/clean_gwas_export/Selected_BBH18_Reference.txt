@@ -1,0 +1,1 @@
+/nfs/users/nfs_s/ss58/apps/datasets/genomes/Moraxella_catarrhalis/ncbi_dataset/data/GCF_000092265.1/GCF_000092265.1_ASM9226v1_genomic.fna	/nfs/users/nfs_s/ss58/apps/datasets/Moraxella_catarrhalis_gff/ncbi_dataset/data/GCF_000092265.1/genomic.gff	ref

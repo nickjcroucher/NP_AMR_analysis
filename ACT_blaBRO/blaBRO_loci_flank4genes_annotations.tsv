@@ -1,0 +1,45 @@
+locus_id	orig_contig	orig_start	orig_end	rel_start	rel_end	strand	type	locus_tag	gene	product	is_blaBRO
+GCA_000740455.1_BROneg	CP008804.1	387870	388544	1	675	+	CDS	DR90_351		glycine zipper family protein	0
+GCA_000740455.1_BROneg	CP008804.1	389173	389697	1304	1828	+	CDS	DR90_352		cytochrome C oxidase, cbb3-type, subunit III family protein	0
+GCA_000740455.1_BROneg	CP008804.1	389966	390042	2097	2173	-	tRNA	DR90_353		tRNA-Pro	0
+GCA_000740455.1_BROneg	CP008804.1	390256	391728	2387	3859	-	CDS	DR90_354	gatB	aspartyl/glutamyl-tRNA(Asn/Gln) amidotransferase, B subunit	0
+GCA_000740455.1_BROneg	CP008804.1	391795	393270	3926	5401	-	CDS	DR90_355	gatA	aspartyl/glutamyl-tRNA(Asn/Gln) amidotransferase, A subunit	0
+GCA_000740455.1_BROneg	CP008804.1	393364	393651	5495	5782	-	CDS	DR90_356	gatC	aspartyl/glutamyl-tRNA(Asn/Gln) amidotransferase, C subunit	0
+GCA_000740455.1_BROneg	CP008804.1	393968	394579	6099	6710	+	CDS	DR90_357	maf	septum formation protein Maf	0
+GCA_000740455.1_BROneg	CP008804.1	394768	396396	6899	8527	+	CDS	DR90_358		ribonuclease, Rne/Rng family domain protein	0
+46321_1#20_BRO1	contig_1	104673	105347	1	675	+	CDS	KJLNDK_00445	ompA	Outer membrane protein OmpA and related peptidoglycan-associated (lipo)proteins	0
+46321_1#20_BRO1	contig_1	105976	106500	1304	1828	+	CDS	KJLNDK_00450		Cytochrome c5	0
+46321_1#20_BRO1	contig_1	106771	106847	2099	2175	-	tRNA	KJLNDK_00455	trnP	tRNA-Pro(ggg)	0
+46321_1#20_BRO1	contig_1	107062	108534	2390	3862	-	CDS	KJLNDK_00460	gatB	Asp-tRNA(Asn)/Glu-tRNA(Gln) amidotransferase subunit GatB	0
+46321_1#20_BRO1	contig_1	108568	109509	3896	4837	-	CDS	KJLNDK_00465	blaBRO-1	class A beta-lactamase BRO-1	1
+46321_1#20_BRO1	contig_1	109585	111063	4913	6391	-	CDS	KJLNDK_00470	gatA	Asp-tRNA(Asn)/Glu-tRNA(Gln) amidotransferase subunit GatA	0
+46321_1#20_BRO1	contig_1	111157	111444	6485	6772	-	CDS	KJLNDK_00475	gatC	Asp-tRNA(Asn)/Glu-tRNA(Gln) amidotransferase subunit GatC	0
+46321_1#20_BRO1	contig_1	111761	112372	7089	7700	+	CDS	KJLNDK_00480	maf	7-methyl-GTP pyrophosphatase and related NTP pyrophosphatases, Maf/HAM1 superfamily	0
+46321_1#20_BRO1	contig_1	112561	114189	7889	9517	+	CDS	KJLNDK_00485	rng	ribonuclease G	0
+46321_2#9_BRO2	contig_1	138548	140176	1	1629	-	CDS	FDKGNJ_00730	rng	ribonuclease G	0
+46321_2#9_BRO2	contig_1	140363	140974	1816	2427	-	CDS	FDKGNJ_00735	maf	7-methyl-GTP pyrophosphatase and related NTP pyrophosphatases, Maf/HAM1 superfamily	0
+46321_2#9_BRO2	contig_1	141291	141578	2744	3031	+	CDS	FDKGNJ_00740	gatC	Asp-tRNA(Asn)/Glu-tRNA(Gln) amidotransferase subunit GatC	0
+46321_2#9_BRO2	contig_1	141672	143150	3125	4603	+	CDS	FDKGNJ_00745	gatA	Asp-tRNA(Asn)/Glu-tRNA(Gln) amidotransferase subunit GatA	0
+46321_2#9_BRO2	contig_1	143205	144146	4658	5599	+	CDS	FDKGNJ_00750	blaBRO-2	class A beta-lactamase BRO-2	1
+46321_2#9_BRO2	contig_1	144180	145652	5633	7105	+	CDS	FDKGNJ_00755	gatB	Asp-tRNA(Asn)/Glu-tRNA(Gln) amidotransferase subunit GatB	0
+46321_2#9_BRO2	contig_1	145854	145930	7307	7383	+	tRNA	FDKGNJ_00760	trnP	tRNA-Pro(ggg)	0
+46321_2#9_BRO2	contig_1	146201	146725	7654	8178	-	CDS	FDKGNJ_00765		Cytochrome c5	0
+46321_2#9_BRO2	contig_1	147354	148028	8807	9481	-	CDS	FDKGNJ_00770	ompA	Outer membrane protein OmpA and related peptidoglycan-associated (lipo)proteins	0
+46321_2#325_BRO2	contig_1	1782391	1783065	1	675	+	CDS	ONJAIJ_08100	ompA	Outer membrane protein OmpA and related peptidoglycan-associated (lipo)proteins	0
+46321_2#325_BRO2	contig_1	1783690	1784214	1300	1824	+	CDS	ONJAIJ_08105		Cytochrome c domain-containing protein	0
+46321_2#325_BRO2	contig_1	1784477	1784553	2087	2163	-	tRNA	ONJAIJ_08110	trnP	tRNA-Pro(ggg)	0
+46321_2#325_BRO2	contig_1	1784761	1786233	2371	3843	-	CDS	ONJAIJ_08115	gatB	Asp-tRNA(Asn)/Glu-tRNA(Gln) amidotransferase subunit GatB	0
+46321_2#325_BRO2	contig_1	1786267	1787208	3877	4818	-	CDS	ONJAIJ_08120	blaBRO-2	class A beta-lactamase BRO-2	1
+46321_2#325_BRO2	contig_1	1787263	1788741	4873	6351	-	CDS	ONJAIJ_08125	gatA	Asp-tRNA(Asn)/Glu-tRNA(Gln) amidotransferase subunit GatA	0
+46321_2#325_BRO2	contig_1	1788835	1789122	6445	6732	-	CDS	ONJAIJ_08130	gatC	Asp-tRNA(Asn)/Glu-tRNA(Gln) amidotransferase subunit GatC	0
+46321_2#325_BRO2	contig_1	1789447	1790058	7057	7668	+	CDS	ONJAIJ_08135	maf	7-methyl-GTP pyrophosphatase and related NTP pyrophosphatases, Maf/HAM1 superfamily	0
+46321_2#325_BRO2	contig_1	1790247	1791875	7857	9485	+	CDS	ONJAIJ_08140	rng	ribonuclease G	0
+46472_2#146_BRO2	contig_1	119365	120993	1	1629	-	CDS	NMNEGG_00630	rng	ribonuclease G	0
+46472_2#146_BRO2	contig_1	121199	121810	1835	2446	-	CDS	NMNEGG_00635	maf	7-methyl-GTP pyrophosphatase and related NTP pyrophosphatases, Maf/HAM1 superfamily	0
+46472_2#146_BRO2	contig_1	122134	122421	2770	3057	+	CDS	NMNEGG_00640	gatC	Asp-tRNA(Asn)/Glu-tRNA(Gln) amidotransferase subunit GatC	0
+46472_2#146_BRO2	contig_1	122515	123993	3151	4629	+	CDS	NMNEGG_00645	gatA	Asp-tRNA(Asn)/Glu-tRNA(Gln) amidotransferase subunit GatA	0
+46472_2#146_BRO2	contig_1	124069	125010	4705	5646	+	CDS	NMNEGG_00650	blaBRO-2	class A beta-lactamase BRO-2	1
+46472_2#146_BRO2	contig_1	125044	126516	5680	7152	+	CDS	NMNEGG_00655	gatB	Asp-tRNA(Asn)/Glu-tRNA(Gln) amidotransferase subunit GatB	0
+46472_2#146_BRO2	contig_1	126727	126803	7363	7439	+	tRNA	NMNEGG_00660	trnP	tRNA-Pro(ggg)	0
+46472_2#146_BRO2	contig_1	127073	127597	7709	8233	-	CDS	NMNEGG_00665		Cytochrome c domain-containing protein	0
+46472_2#146_BRO2	contig_1	128321	128995	8957	9631	-	CDS	NMNEGG_00670	ompA	Outer membrane protein OmpA and related peptidoglycan-associated (lipo)proteins	0
