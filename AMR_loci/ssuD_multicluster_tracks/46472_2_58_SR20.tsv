@@ -1,0 +1,25 @@
+Sequence_Id	Type	Start	Stop	Strand	Locus_Tag	Gene	Product
+46472_2_58_SR20	CDS	1	1140	+	LLMFBJ_01249	pstS	phosphate ABC transporter substrate-binding protein PstS
+46472_2_58_SR20	CDS	1248	2210	+	LLMFBJ_01248	pstC	phosphate ABC transporter permease subunit PstC
+46472_2_58_SR20	CDS	2221	3093	+	LLMFBJ_01247	pstA	phosphate ABC transporter permease PstA
+46472_2_58_SR20	CDS	3162	4001	+	LLMFBJ_01246	pstB	phosphate ABC transporter ATP-binding protein PstB
+46472_2_58_SR20	CDS	4232	4924	+	LLMFBJ_01245	phoB	phosphate regulon transcriptional regulator PhoB
+46472_2_58_SR20	CDS	4921	5970	+	LLMFBJ_01244	phoR	phosphate regulon sensor histidine kinase PhoR
+46472_2_58_SR20	CDS	5983	7473	+	LLMFBJ_01243	gppA	Exopolyphosphatase
+46472_2_58_SR20	tRNA	7622	7697	+	LLMFBJ_01242	trnG	tRNA-Gly(gcc)
+46472_2_58_SR20	CDS	8326	9432	+	LLMFBJ_01241	afuA	ABC transporter substrate-binding protein
+46472_2_58_SR20	CDS	9502	9786	+	LLMFBJ_01240		hypothetical protein
+46472_2_58_SR20	CDS	9728	10798	-	LLMFBJ_01239	gltS	sodium/glutamate symporter
+46472_2_58_SR20	CDS	11242	11562	+	LLMFBJ_01238	hmoA	Antibiotic biosynthesis monooxygenase
+46472_2_58_SR20	CDS	11555	11941	+	LLMFBJ_01237	aCTx2	ACT domain-containing protein
+46472_2_58_SR20	CDS	12012	12635	+	LLMFBJ_01236	arsR	Transcriptional regulator
+46472_2_58_SR20	CDS	12613	13236	-	LLMFBJ_01235	tetR(B)	tetracycline resistance transcriptional repressor TetR(B)
+46472_2_58_SR20	CDS	13318	14523	+	LLMFBJ_01234	tet(B)	tetracycline efflux MFS transporter Tet(B)
+46472_2_58_SR20	CDS	14636	15229	-	LLMFBJ_01233	tetC	tetracyline resistance-associated transcriptional repressor TetC
+46472_2_58_SR20	CDS	15317	15733	+	LLMFBJ_01232	tetD	Transposon Tn10 TetD protein
+46472_2_58_SR20	CDS	15709	16341	+	LLMFBJ_01231		Metalloenzyme domain-containing protein
+46472_2_58_SR20	CDS	16338	17255	+	LLMFBJ_01230		Polyamine ABC transporter permease
+46472_2_58_SR20	CDS	17271	18116	+	LLMFBJ_01229	potC	ABC transporter permease
+46472_2_58_SR20	CDS	18113	19108	+	LLMFBJ_01228	potA	ABC transporter ATP-binding protein
+46472_2_58_SR20	CDS	19182	19883	+	LLMFBJ_01227	serB	Hydrolase
+46472_2_58_SR20	CDS	20450	21442	+	LLMFBJ_01226	ssuD	Luciferase oxidoreductase, group 1 family protein

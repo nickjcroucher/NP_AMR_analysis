@@ -19,6 +19,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 LR_DIR = Path("/Users/nc3/Documents/NP_colonisation/genomes/long_read_genomes/annotations")
+SR_DIR = Path("/Users/nc3/Documents/NP_colonisation/genomes/short_read_genomes")
 OUT_VAR_DIR = REPO_ROOT / "plasmid_annotations" / "ICEHin1056_lr_variants"
 OUT_VAR_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -36,6 +37,9 @@ if not os.path.exists(MINIMAP2):
 # 7. Hflu_1617-2 (run_2_barcode64, 64.8 kb) - 3 AMR genes (tet(B), catA2, blaTEM-1; non-inv)
 # 8. Hflu_0762-2 (run_1_barcode55, 64.3 kb) - 2 AMR genes (tet(B), blaTEM-1; -catA2)
 # 9. Hflu_1737-2 (run_2_barcode93, 52.5 kb) - 1 AMR gene (blaTEM-1 only)
+# 10. Hflu_46358_2_26 (46358_2#26 / PCV-C-1442-2, SR chr., 55.7 kb) - 1 AMR gene (blaTEM-33 only)
+# 11. Hflu_1262-2 (run_1_barcode24 / 46321_1#350, 60.6 kb) - 3 AMR genes (blaTEM-1 + Tn916-like mef(A)/msr(D))
+# 12. Hflu_36774_1_33 (36774_1#33 / HINTVAC9414203, SR chr., 62.7 kb) - 1 AMR gene (catP only)
 
 LR_VARIANTS = [
     ("Hflu_0632-2_ICEHin", "run_1_barcode39"),
@@ -45,6 +49,12 @@ LR_VARIANTS = [
     ("Hflu_1617-2_ICEHin", "run_2_barcode64"),
     ("Hflu_0762-2_ICEHin", "run_1_barcode55"),
     ("Hflu_1737-2_ICEHin", "run_2_barcode93"),
+    ("Hflu_1262-2_ICEHin", "run_1_barcode24"),
+]
+
+SR_VARIANTS = [
+    ("Hflu_46358_2_26_ICEHin", "46358_2#26"),
+    ("Hflu_36774_1_33_ICEHin", "36774_1#33"),
 ]
 
 TRACK_ORDER = [
@@ -56,7 +66,10 @@ TRACK_ORDER = [
     ("ICEHin1056_NC_011409_rot", REPO_ROOT / "plasmid_annotations" / "ICEHin1056_NC_011409_rot.fa"),
     ("Hflu_1617-2_ICEHin",       OUT_VAR_DIR / "Hflu_1617-2_ICEHin.fa"),
     ("Hflu_0762-2_ICEHin",       OUT_VAR_DIR / "Hflu_0762-2_ICEHin.fa"),
+    ("Hflu_36774_1_33_ICEHin",   OUT_VAR_DIR / "Hflu_36774_1_33_ICEHin.fa"),
     ("Hflu_1737-2_ICEHin",       OUT_VAR_DIR / "Hflu_1737-2_ICEHin.fa"),
+    ("Hflu_46358_2_26_ICEHin",   OUT_VAR_DIR / "Hflu_46358_2_26_ICEHin.fa"),
+    ("Hflu_1262-2_ICEHin",       OUT_VAR_DIR / "Hflu_1262-2_ICEHin.fa"),
 ]
 
 
@@ -120,11 +133,20 @@ def normalise_gene_name(ft: str, gene: str, prod: str) -> str:
     if ft == "tRNA" and gene == "trnL":
         return "trnL"
     if gene in (
-        "tet(B)", "tetC", "tetD", "tetR(B)", "dfrA4", "catA2", "sul2",
-        "aph(3')-Ia", "aph(3'')-Ib", "aph(6)-Id", "blaTEM-1", "blaTEM-2",
+        "tet(B)", "tetC", "tetD", "tetR(B)", "dfrA4", "catA2", "catP", "sul2",
+        "aph(3')-Ia", "aph(3'')-Ib", "aph(6)-Id", "blaTEM-1", "blaTEM-2", "blaTEM-33",
+        "mef(A)", "msr(D)",
         "topB", "traX", "traD", "traG", "traC", "mobH", "trnL", "dnaB", "ssb", "tnp"
     ):
         return gene
+    if "catp" in pl or "type a-11 chloramphenicol" in pl:
+        return "catP"
+    if "tem-33" in pl:
+        return "blaTEM-33"
+    if "macrolide efflux" in pl or "mef(a)" in pl:
+        return "mef(A)"
+    if "msr(d)" in pl or "abc-f type ribosomal protection" in pl:
+        return "msr(D)"
     if "aph(3')-ia" in pl:
         return "aph(3')-Ia"
     if "aph(3'')-ib" in pl:
@@ -157,7 +179,7 @@ def normalise_gene_name(ft: str, gene: str, prod: str) -> str:
         return "traD"
     if "trag n-terminal" in pl or "conjugal transfer protein trag" in pl:
         return "traG"
-    if "transposase" in pl or gene in ("tnpA", "tnpR"):
+    if "transposase" in pl or "excisionase" in pl or gene in ("tnpA", "tnpR", "int-Tn", "xis"):
         return "tnp"
     return gene
 
@@ -240,7 +262,7 @@ def extract_variant(track_id: str, stem: str):
 
         amrs = sorted(set(x[5] for x in out_feats if x[5] in (
             "tet(B)", "catA2", "blaTEM-1", "blaTEM-2", "sul2", "dfrA4",
-            "aph(3')-Ia", "aph(3'')-Ib", "aph(6)-Id"
+            "aph(3')-Ia", "aph(3'')-Ib", "aph(6)-Id", "mef(A)", "msr(D)"
         )))
         print(f"Extracted {track_id:20s} ({stem}): {span:6,d} bp, rc={str(do_rc):5s}, {len(out_feats):3d} feats, AMR={amrs}")
         return
@@ -317,9 +339,115 @@ def split_paf_on_indels(paf_lines, min_indel=500, min_block=500):
     return out
 
 
+def extract_sr_variant(track_id: str, stem: str):
+    """Extract a complete linear trnL..trnL chromosomal ICEHin1056 from a short-read GFF (+ embedded FASTA)."""
+    gff_path = SR_DIR / f"{stem}.gff"
+    fa_path = SR_DIR / f"{stem}.fa"
+
+    feats_by_c = {}
+    seqs = {}
+    in_fasta = False
+    cur_id = None
+    buf = []
+    with open(gff_path) as fh:
+        for line in fh:
+            if line.startswith("##FASTA"):
+                in_fasta = True
+                continue
+            if in_fasta:
+                if line.startswith(">"):
+                    if cur_id is not None:
+                        seqs[cur_id] = "".join(buf)
+                    cur_id = line[1:].strip().split()[0]
+                    buf = []
+                else:
+                    buf.append(line.strip())
+                continue
+            if line.startswith("#") or not line.strip():
+                continue
+            cols = line.rstrip("\n").split("\t")
+            if len(cols) < 9 or cols[2] not in ("CDS", "tRNA"):
+                continue
+            attrs = dict(kv.split("=", 1) for kv in cols[8].split(";") if "=" in kv)
+            feats_by_c.setdefault(cols[0], []).append((
+                cols[2], cols[6], int(cols[3]), int(cols[4]),
+                attrs.get("gene", ""), attrs.get("product", ""),
+                attrs.get("locus_tag", attrs.get("ID", ""))
+            ))
+    if cur_id is not None:
+        seqs[cur_id] = "".join(buf)
+    if not seqs:
+        seqs = read_fna(fa_path)
+
+    for cid, feats in feats_by_c.items():
+        mobhs = [f for f in feats if "mobh" in (f[4] + " " + f[5]).lower()]
+        if not mobhs:
+            continue
+        mobh = mobhs[0]
+        seq_full = seqs[cid]
+        trnls = [f for f in feats if f[0] == "tRNA" and ("trnl" in f[4].lower() or "trna-leu(taa)" in f[5].lower())]
+        best = None
+        for i in range(len(trnls)):
+            for j in range(i + 1, len(trnls)):
+                s1_c, e2_c = trnls[i][2], trnls[j][3]
+                span_c = e2_c - s1_c + 1
+                if 40000 <= span_c <= 95000 and s1_c <= mobh[2] <= e2_c:
+                    best = (s1_c, e2_c, span_c)
+        if best is None:
+            continue
+        s1, e2, span = best
+        subseq = seq_full[s1 - 1 : e2]
+        assert len(subseq) == span
+
+        # Orient so dnaB is near start (left) and mobH is near end (right)
+        rel_mob = mobh[2] - s1
+        do_rc = rel_mob < (span // 2)
+        if do_rc:
+            subseq = revcomp(subseq)
+
+        out_feats = []
+        for ft, strand, st, en, g, pr, lt in feats:
+            if st < s1 or en > e2:
+                continue
+            rel_s = st - s1 + 1
+            rel_e = en - s1 + 1
+            if do_rc:
+                new_s = span - rel_e + 1
+                new_e = span - rel_s + 1
+                new_strand = "-" if strand == "+" else "+"
+            else:
+                new_s, new_e, new_strand = rel_s, rel_e, strand
+            ng = normalise_gene_name(ft, g, pr)
+            out_feats.append((new_s, new_e, new_strand, ft, lt or f"{track_id}_{len(out_feats)+1}", ng, pr))
+
+        out_feats.sort(key=lambda x: x[0])
+
+        fa_out = OUT_VAR_DIR / f"{track_id}.fa"
+        with open(fa_out, "w") as fout:
+            fout.write(f">{track_id}\n")
+            for pos in range(0, len(subseq), 80):
+                fout.write(subseq[pos : pos + 80] + "\n")
+
+        tsv_out = OUT_VAR_DIR / f"{track_id}.tsv"
+        with open(tsv_out, "w") as fout:
+            fout.write("Sequence_Id\tType\tStart\tStop\tStrand\tLocus_Tag\tGene\tProduct\n")
+            for st, en, strd, ft, lt, ng, pr in out_feats:
+                fout.write(f"{track_id}\t{ft}\t{st}\t{en}\t{strd}\t{lt}\t{ng}\t{pr}\n")
+
+        amrs = sorted(set(x[5] for x in out_feats if x[5] in (
+            "tet(B)", "catA2", "catP", "blaTEM-1", "blaTEM-2", "blaTEM-33", "sul2", "dfrA4",
+            "aph(3')-Ia", "aph(3'')-Ib", "aph(6)-Id", "mef(A)", "msr(D)"
+        )))
+        print(f"Extracted {track_id:24s} ({stem}): {span:6,d} bp, rc={str(do_rc):5s}, {len(out_feats):3d} feats, AMR={amrs}")
+        return
+    raise RuntimeError(f"Could not extract ICEHin1056 from {stem}")
+
+
 def main():
     for track_id, stem in LR_VARIANTS:
         extract_variant(track_id, stem)
+    for track_id, stem in SR_VARIANTS:
+        extract_sr_variant(track_id, stem)
 
     # Concatenate all 9 tracks into AMR_loci/ICEHin1056_vs_pAF100_sequences.fna
     seq_fna = REPO_ROOT / "AMR_loci" / "ICEHin1056_vs_pAF100_sequences.fna"

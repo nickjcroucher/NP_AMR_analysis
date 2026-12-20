@@ -1,0 +1,77 @@
+Sequence_Id	Type	Start	Stop	Strand	Locus_Tag	Gene	Product
+Hflu_36774_1_33_ICEHin	tRNA	1	87	+	JGEAIH_01084	trnL	tRNA-Leu(taa)
+Hflu_36774_1_33_ICEHin	CDS	163	999	+	JGEAIH_01083		Atpase involved in chromosome partitioning
+Hflu_36774_1_33_ICEHin	CDS	1001	2356	+	JGEAIH_01082	dnaB	replicative DNA helicase
+Hflu_36774_1_33_ICEHin	CDS	2349	4049	+	JGEAIH_01081		ParB/Sulfiredoxin domain-containing protein
+Hflu_36774_1_33_ICEHin	CDS	4049	4600	+	JGEAIH_01080		DUF2857 domain-containing protein
+Hflu_36774_1_33_ICEHin	CDS	4750	5973	+	JGEAIH_01079		STY4528 family pathogenicity island replication protein
+Hflu_36774_1_33_ICEHin	CDS	6203	6958	+	JGEAIH_01078		PFL_4669 family integrating conjugative element protein
+Hflu_36774_1_33_ICEHin	CDS	6973	7446	+	JGEAIH_01077		DUF3158 domain-containing protein
+Hflu_36774_1_33_ICEHin	CDS	7693	8115	+	JGEAIH_01076	ssb	Single-stranded DNA-binding protein
+Hflu_36774_1_33_ICEHin	CDS	8142	8660	+	JGEAIH_01075	virB7	Type IV secretion system putative lipoprotein virB7
+Hflu_36774_1_33_ICEHin	CDS	8878	9435	-	JGEAIH_01074		hypothetical protein
+Hflu_36774_1_33_ICEHin	CDS	9526	11568	+	JGEAIH_01073	topB	DNA topoisomerase
+Hflu_36774_1_33_ICEHin	CDS	12453	12881	+	JGEAIH_01072		STY4534 family ICE replication protein
+Hflu_36774_1_33_ICEHin	CDS	12996	13637	+	JGEAIH_01071		DUF3560 domain-containing protein
+Hflu_36774_1_33_ICEHin	CDS	13777	14247	+	JGEAIH_01070		DNA repair protein
+Hflu_36774_1_33_ICEHin	CDS	14340	14699	+	JGEAIH_01069		hypothetical protein
+Hflu_36774_1_33_ICEHin	CDS	14759	15967	+	JGEAIH_01067	tnp	IS4 family IS10R transposase
+Hflu_36774_1_33_ICEHin	CDS	15977	16102	-	JGEAIH_01066	lysR	LysR family transcriptional regulator
+Hflu_36774_1_33_ICEHin	CDS	16333	17538	-	JGEAIH_01065	gltS	sodium/glutamate symporter
+Hflu_36774_1_33_ICEHin	CDS	17982	18302	+	JGEAIH_01064	hmoA	Antibiotic biosynthesis monooxygenase
+Hflu_36774_1_33_ICEHin	CDS	18295	18681	+	JGEAIH_01063	aCTx2	ACT domain-containing protein
+Hflu_36774_1_33_ICEHin	CDS	18752	19375	+	JGEAIH_01062	arsR	Transcriptional regulator
+Hflu_36774_1_33_ICEHin	CDS	19353	19568	-	JGEAIH_01061	tetR(B)	Tetracycline repressor protein 1
+Hflu_36774_1_33_ICEHin	CDS	19595	19975	-	JGEAIH_01060	tetR(B)	Tetracycline repressor protein 2
+Hflu_36774_1_33_ICEHin	CDS	20057	21262	+	JGEAIH_01059	tet(B)	tetracycline efflux MFS transporter Tet(B)
+Hflu_36774_1_33_ICEHin	CDS	21375	21968	-	JGEAIH_01058	tetC	tetracyline resistance-associated transcriptional repressor TetC
+Hflu_36774_1_33_ICEHin	CDS	22056	22472	+	JGEAIH_01057	tetD	Transposon Tn10 TetD protein
+Hflu_36774_1_33_ICEHin	CDS	22482	23690	-	JGEAIH_01056	tnp	IS4 family IS10R transposase
+Hflu_36774_1_33_ICEHin	CDS	23888	24091	+	JGEAIH_01054		hypothetical protein
+Hflu_36774_1_33_ICEHin	CDS	24182	24694	+	JGEAIH_01053		hypothetical protein
+Hflu_36774_1_33_ICEHin	CDS	24517	25704	-	JGEAIH_01052		Plasmid recombination protein
+Hflu_36774_1_33_ICEHin	CDS	25886	26908	-	JGEAIH_01051		AAA+ ATPase domain-containing protein
+Hflu_36774_1_33_ICEHin	CDS	27157	27780	-	JGEAIH_01050	catP	type A-11 chloramphenicol O-acetyltransferase CatP
+Hflu_36774_1_33_ICEHin	CDS	27962	28219	-	JGEAIH_01049	tnpV	TnpV protein
+Hflu_36774_1_33_ICEHin	CDS	28258	30393	-	JGEAIH_01048	spoIVCA	DUF4368 domain-containing protein
+Hflu_36774_1_33_ICEHin	CDS	30899	31528	+	JGEAIH_01047	virB7	Type IV secretion system putative lipoprotein virB7
+Hflu_36774_1_33_ICEHin	CDS	31532	32272	+	JGEAIH_01046		Conj_TIGR03759: integrating conjugative element protein
+Hflu_36774_1_33_ICEHin	CDS	32251	33009	+	JGEAIH_01045		Transglycosylase SLT domain-containing protein
+Hflu_36774_1_33_ICEHin	CDS	33025	33531	+	JGEAIH_01044		Integrating conjugative element protein
+Hflu_36774_1_33_ICEHin	CDS	33528	35777	+	JGEAIH_01043	traD	type IV conjugative transfer system coupling protein TraD
+Hflu_36774_1_33_ICEHin	CDS	35761	36096	+	JGEAIH_01042		Hemophilus-specific protein
+Hflu_36774_1_33_ICEHin	CDS	36096	36782	+	JGEAIH_01041		Integrating conjugative element membrane protein%2C PFL_4697 family
+Hflu_36774_1_33_ICEHin	CDS	36943	37263	+	JGEAIH_01040		RAQPRD family integrative conjugative element protein
+Hflu_36774_1_33_ICEHin	CDS	37267	37512	+	JGEAIH_01039		DUF3262 domain-containing protein
+Hflu_36774_1_33_ICEHin	CDS	37532	37933	+	JGEAIH_01038		Integrating conjugative element membrane protein%2C PFL_4702 family
+Hflu_36774_1_33_ICEHin	CDS	37953	38324	+	JGEAIH_01037		Conjugative transfer region protein
+Hflu_36774_1_33_ICEHin	CDS	38336	38980	+	JGEAIH_01036		PFL_4703 family integrating conjugative element protein
+Hflu_36774_1_33_ICEHin	CDS	38980	39849	+	JGEAIH_01035		Integrating conjugative element protein%2C PFL_4704 family
+Hflu_36774_1_33_ICEHin	CDS	39860	41260	+	JGEAIH_01034		Conj_TIGR03752: integrating conjugative element protein
+Hflu_36774_1_33_ICEHin	CDS	41270	41677	+	JGEAIH_01033		Conjugative transfer region lipoprotein
+Hflu_36774_1_33_ICEHin	CDS	41693	44563	+	JGEAIH_01032		conjugative transfer ATPase
+Hflu_36774_1_33_ICEHin	CDS	44535	44978	+	JGEAIH_01031		DUF5655 domain-containing protein
+Hflu_36774_1_33_ICEHin	CDS	44988	45311	+	JGEAIH_01030		Hemophilus-specific protein
+Hflu_36774_1_33_ICEHin	CDS	45320	46816	+	JGEAIH_01029	traG	TraG N-terminal Proteobacteria domain-containing protein
+Hflu_36774_1_33_ICEHin	CDS	46843	47199	-	JGEAIH_01028		hypothetical protein
+Hflu_36774_1_33_ICEHin	CDS	47396	47575	+	JGEAIH_01027		hypothetical protein
+Hflu_36774_1_33_ICEHin	CDS	47620	48027	-	JGEAIH_01026		C-type lysozyme inhibitor domain-containing protein
+Hflu_36774_1_33_ICEHin	CDS	48043	50043	-	JGEAIH_01025		integrating conjugative element protein
+Hflu_36774_1_33_ICEHin	CDS	50058	50999	-	JGEAIH_01024		Exported protein
+Hflu_36774_1_33_ICEHin	CDS	50996	51433	-	JGEAIH_01023		Integrating conjugative element protein%2C PFL_4709 family
+Hflu_36774_1_33_ICEHin	CDS	51814	52170	+	JGEAIH_01022		hypothetical protein
+Hflu_36774_1_33_ICEHin	CDS	52255	52488	+	JGEAIH_01021		Hemophilus-specific protein
+Hflu_36774_1_33_ICEHin	CDS	52491	52739	+	JGEAIH_01020		hypothetical protein
+Hflu_36774_1_33_ICEHin	CDS	52743	52901	+	JGEAIH_01019		hypothetical protein
+Hflu_36774_1_33_ICEHin	CDS	53032	53985	+	JGEAIH_01018		Antirestriction protein
+Hflu_36774_1_33_ICEHin	CDS	54089	54850	+	JGEAIH_01017		site-specific DNA-methyltransferase (adenine-specific)
+Hflu_36774_1_33_ICEHin	CDS	54927	55370	-	JGEAIH_01016		hypothetical protein
+Hflu_36774_1_33_ICEHin	CDS	55453	56043	-	JGEAIH_01015		E14 prophage site-specific DNA recombinase
+Hflu_36774_1_33_ICEHin	CDS	56058	56249	-	JGEAIH_01014		hypothetical protein
+Hflu_36774_1_33_ICEHin	CDS	56469	56783	+	JGEAIH_01013		hypothetical protein
+Hflu_36774_1_33_ICEHin	CDS	56855	57868	-	JGEAIH_01012		nucleotidyl transferase AbiEii/AbiGii toxin family protein
+Hflu_36774_1_33_ICEHin	CDS	57852	58472	-	JGEAIH_01011		DUF6088 domain-containing protein
+Hflu_36774_1_33_ICEHin	CDS	58781	60688	+	JGEAIH_01010	mobH	MobH family relaxase
+Hflu_36774_1_33_ICEHin	CDS	61292	61591	+	JGEAIH_01009		Site-specific recombinase
+Hflu_36774_1_33_ICEHin	CDS	61586	62362	-	JGEAIH_01008		HNH endonuclease
+Hflu_36774_1_33_ICEHin	tRNA	62612	62742	+	JGEAIH_01007	trnL	tRNA-Leu(taa)

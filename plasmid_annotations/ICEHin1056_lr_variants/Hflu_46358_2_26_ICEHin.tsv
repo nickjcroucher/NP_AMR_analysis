@@ -1,0 +1,69 @@
+Sequence_Id	Type	Start	Stop	Strand	Locus_Tag	Gene	Product
+Hflu_46358_2_26_ICEHin	tRNA	1	87	+	EEEEKG_01081	trnL	tRNA-Leu(taa)
+Hflu_46358_2_26_ICEHin	CDS	163	999	+	EEEEKG_01080		Atpase involved in chromosome partitioning
+Hflu_46358_2_26_ICEHin	CDS	1001	2356	+	EEEEKG_01079	dnaB	replicative DNA helicase
+Hflu_46358_2_26_ICEHin	CDS	2349	4049	+	EEEEKG_01078		ParB/Sulfiredoxin domain-containing protein
+Hflu_46358_2_26_ICEHin	CDS	4049	4600	+	EEEEKG_01077		DUF2857 domain-containing protein
+Hflu_46358_2_26_ICEHin	CDS	4750	5973	+	EEEEKG_01076		STY4528 family pathogenicity island replication protein
+Hflu_46358_2_26_ICEHin	CDS	6162	6917	+	EEEEKG_01075		PFL_4669 family integrating conjugative element protein
+Hflu_46358_2_26_ICEHin	CDS	6932	7405	+	EEEEKG_01074		DUF3158 domain-containing protein
+Hflu_46358_2_26_ICEHin	CDS	7650	8072	+	EEEEKG_01073	ssb	Single-stranded DNA-binding protein
+Hflu_46358_2_26_ICEHin	CDS	8099	8617	+	EEEEKG_01072	virB7	Type IV secretion system putative lipoprotein virB7
+Hflu_46358_2_26_ICEHin	CDS	8827	9384	-	EEEEKG_01071		plasmid fertility inhibition factor family protein
+Hflu_46358_2_26_ICEHin	CDS	9475	11520	+	EEEEKG_01070	topB	DNA topoisomerase
+Hflu_46358_2_26_ICEHin	CDS	11588	12718	+	EEEEKG_01069		AAA family ATPase
+Hflu_46358_2_26_ICEHin	CDS	12711	13157	+	EEEEKG_01068		PIN domain-containing protein
+Hflu_46358_2_26_ICEHin	CDS	14004	14432	+	EEEEKG_01067		STY4534 family ICE replication protein
+Hflu_46358_2_26_ICEHin	CDS	14547	15188	+	EEEEKG_01066		DUF3560 domain-containing protein
+Hflu_46358_2_26_ICEHin	CDS	15328	15798	+	EEEEKG_01065		DNA repair protein
+Hflu_46358_2_26_ICEHin	CDS	15891	16487	+	EEEEKG_01064		hypothetical protein
+Hflu_46358_2_26_ICEHin	CDS	16578	17309	+	EEEEKG_01063	traX	Conjugal transfer protein TraX
+Hflu_46358_2_26_ICEHin	CDS	17408	18037	+	EEEEKG_01062	virB7	Type IV secretion system putative lipoprotein virB7
+Hflu_46358_2_26_ICEHin	CDS	18041	18781	+	EEEEKG_01061		Conj_TIGR03759: integrating conjugative element protein
+Hflu_46358_2_26_ICEHin	CDS	18760	19518	+	EEEEKG_01060		Transglycosylase SLT domain-containing protein
+Hflu_46358_2_26_ICEHin	CDS	19534	20040	+	EEEEKG_01059		Integrating conjugative element protein
+Hflu_46358_2_26_ICEHin	CDS	20037	22286	+	EEEEKG_01058	traD	type IV conjugative transfer system coupling protein TraD
+Hflu_46358_2_26_ICEHin	CDS	22270	22605	+	EEEEKG_01057		Hemophilus-specific protein
+Hflu_46358_2_26_ICEHin	CDS	22605	23291	+	EEEEKG_01056		Integrating conjugative element membrane protein%2C PFL_4697 family
+Hflu_46358_2_26_ICEHin	CDS	23452	23772	+	EEEEKG_01055		RAQPRD family integrative conjugative element protein
+Hflu_46358_2_26_ICEHin	CDS	23776	24021	+	EEEEKG_01054		DUF3262 domain-containing protein
+Hflu_46358_2_26_ICEHin	CDS	24041	24442	+	EEEEKG_01053		Integrating conjugative element membrane protein%2C PFL_4702 family
+Hflu_46358_2_26_ICEHin	CDS	24462	24833	+	EEEEKG_01052		Conjugative transfer region protein
+Hflu_46358_2_26_ICEHin	CDS	24845	25489	+	EEEEKG_01051		PFL_4703 family integrating conjugative element protein
+Hflu_46358_2_26_ICEHin	CDS	25489	26358	+	EEEEKG_01050		Integrating conjugative element protein%2C PFL_4704 family
+Hflu_46358_2_26_ICEHin	CDS	26369	27775	+	EEEEKG_01049		Conj_TIGR03752: integrating conjugative element protein
+Hflu_46358_2_26_ICEHin	CDS	27785	28192	+	EEEEKG_01048		Conjugative transfer region lipoprotein
+Hflu_46358_2_26_ICEHin	CDS	28208	31078	+	EEEEKG_01047		conjugative transfer ATPase
+Hflu_46358_2_26_ICEHin	CDS	31050	31493	+	EEEEKG_01046		DUF5655 domain-containing protein
+Hflu_46358_2_26_ICEHin	CDS	31503	31826	+	EEEEKG_01045		Hemophilus-specific protein
+Hflu_46358_2_26_ICEHin	CDS	31835	33328	+	EEEEKG_01044	traG	TraG N-terminal Proteobacteria domain-containing protein
+Hflu_46358_2_26_ICEHin	CDS	33384	33713	-	EEEEKG_01043		hypothetical protein
+Hflu_46358_2_26_ICEHin	CDS	33871	37005	-	EEEEKG_01042	tnp	Tn3-like element Tn3 family transposase
+Hflu_46358_2_26_ICEHin	CDS	37040	37597	+	EEEEKG_01041	tnp	Transposon Tn1331 resolvase
+Hflu_46358_2_26_ICEHin	CDS	37645	38505	+	EEEEKG_01040	blaTEM-33	inhibitor-resistant broad-spectrum class A beta-lactamase TEM-33
+Hflu_46358_2_26_ICEHin	CDS	38729	38908	+	EEEEKG_01039		hypothetical protein
+Hflu_46358_2_26_ICEHin	CDS	38953	39360	-	EEEEKG_01038		C-type lysozyme inhibitor domain-containing protein
+Hflu_46358_2_26_ICEHin	CDS	39376	41376	-	EEEEKG_01037		integrating conjugative element protein
+Hflu_46358_2_26_ICEHin	CDS	41391	42332	-	EEEEKG_01036		Exported protein
+Hflu_46358_2_26_ICEHin	CDS	42329	42766	-	EEEEKG_01035		Integrating conjugative element protein%2C PFL_4709 family
+Hflu_46358_2_26_ICEHin	CDS	43147	43503	+	EEEEKG_01034		hypothetical protein
+Hflu_46358_2_26_ICEHin	CDS	43588	43821	+	EEEEKG_01033		Hemophilus-specific protein
+Hflu_46358_2_26_ICEHin	CDS	43827	44072	+	EEEEKG_01032		hypothetical protein
+Hflu_46358_2_26_ICEHin	CDS	44076	44234	+	EEEEKG_01031		hypothetical protein
+Hflu_46358_2_26_ICEHin	CDS	44364	45317	+	EEEEKG_01030		Antirestriction protein
+Hflu_46358_2_26_ICEHin	CDS	45537	46298	+	EEEEKG_01029		site-specific DNA-methyltransferase (adenine-specific)
+Hflu_46358_2_26_ICEHin	CDS	46333	46779	-	EEEEKG_01028		hypothetical protein
+Hflu_46358_2_26_ICEHin	CDS	46853	47443	-	EEEEKG_01027		E14 prophage site-specific DNA recombinase
+Hflu_46358_2_26_ICEHin	CDS	47682	48026	+	EEEEKG_01026		Type II toxin-antitoxin system RelB/DinJ family antitoxin
+Hflu_46358_2_26_ICEHin	CDS	47974	48276	+	EEEEKG_01025	yafQ	Type II toxin-antitoxin system YafQ family toxin
+Hflu_46358_2_26_ICEHin	CDS	48625	48981	-	EEEEKG_01024		hypothetical protein
+Hflu_46358_2_26_ICEHin	CDS	49007	49216	-	EEEEKG_01023		hypothetical protein
+Hflu_46358_2_26_ICEHin	CDS	49242	49373	-	EEEEKG_01022		hypothetical protein
+Hflu_46358_2_26_ICEHin	CDS	49399	49875	-	EEEEKG_01021		hypothetical protein
+Hflu_46358_2_26_ICEHin	CDS	50124	50411	+	EEEEKG_01020		Secreted protein
+Hflu_46358_2_26_ICEHin	CDS	50578	50739	+	EEEEKG_01019		hypothetical protein
+Hflu_46358_2_26_ICEHin	CDS	50718	51398	+	EEEEKG_01018	arsR	ArsR family transcriptional regulator
+Hflu_46358_2_26_ICEHin	CDS	51701	52405	-	EEEEKG_01017		Phosphoribosyltransferase
+Hflu_46358_2_26_ICEHin	CDS	52642	54546	+	EEEEKG_01016	mobH	MobH family relaxase
+Hflu_46358_2_26_ICEHin	CDS	54964	55449	+	EEEEKG_01015		Site-specific recombinase
+Hflu_46358_2_26_ICEHin	tRNA	55659	55748	+	EEEEKG_01014	trnL	tRNA-Leu(taa)

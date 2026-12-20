@@ -4376,6 +4376,213 @@ unsampled_rows <- tidyr::expand_grid(
 
 ```
 
+To compare prevalence and statistical uncertainty across cohorts directly, the same determinants are displayed as grouped cohort bar charts on a square-root prevalence scale with **95% Wilson score binomial confidence intervals** (as above, zero-count cohorts retain an upper whisker corresponding to the 95% Wilson upper bound given cohort sample size): first for all **AMRFinder resistance genes** (`*`/`^` suffixes collapsed per isolate) on a consistent shared gene axis faceted vertically by species, and second as a separate stacked panel for the species-specific chromosomal target-site resistance mutations in ***ftsI* (PBP3)**, ***folP* (DHPS)**, and ***folA* (DHFR)**.
+
+```{r Barplot of AMRFinder genes across cohorts, fig.width=14.5, fig.height=6.8, message=FALSE, warning=FALSE}
+
+amr_wilson_ci <- function(k, n, z = 1.959964) {
+  p <- k / n
+  denom <- 1 + z^2 / n
+  centre <- (p + z^2 / (2 * n)) / denom
+  half <- (z * sqrt((p * (1 - p) + z^2 / (4 * n)) / n)) / denom
+  tibble::tibble(freq = p, ci_low = pmax(0, centre - half), ci_high = pmin(1, centre + half))
+}
+
+n_hflu_amr_bar <- nrow(Hflu_microreact_df)
+n_mcat_amr_bar <- nrow(Mcat_microreact_df)
+
+amr_genes_present_any <- combined_amr_by_country_df %>%
+  dplyr::filter(Category == "AMR genes") %>%
+  dplyr::group_by(Determinant) %>%
+  dplyr::summarise(tot = sum(Present, na.rm = TRUE), .groups = "drop") %>%
+  dplyr::filter(tot > 0) %>%
+  dplyr::pull(Determinant) %>%
+  as.character()
+
+sp_cohort_denoms_amr <- combined_amr_by_country_df %>%
+  dplyr::filter(!is.na(Cohort)) %>%
+  dplyr::distinct(Species, Cohort, Total)
+
+hflu_strip_lbl <- sprintf("atop(bolditalic('H. influenzae'), '(n = %s; 4 cohorts)')", scales::comma(n_hflu_amr_bar))
+mcat_strip_lbl <- sprintf("atop(bolditalic('M. catarrhalis'), '(n = %s; 5 cohorts)')", scales::comma(n_mcat_amr_bar))
+
+amr_genes_bar_df <- sp_cohort_denoms_amr %>%
+  tidyr::crossing(Determinant = amr_genes_present_any) %>%
+  dplyr::left_join(
+    combined_amr_by_country_df %>%
+      dplyr::filter(Category == "AMR genes") %>%
+      dplyr::transmute(Species, Cohort, Determinant = as.character(Determinant), Present),
+    by = c("Species", "Cohort", "Determinant")
+  ) %>%
+  dplyr::mutate(Present = tidyr::replace_na(Present, 0L)) %>%
+  dplyr::bind_cols(amr_wilson_ci(.$Present, .$Total)) %>%
+  dplyr::mutate(
+    Cohort       = factor(as.character(Cohort), levels = names(cohort_palette)),
+    Determinant  = factor(Determinant, levels = intersect(levels(combined_amr_by_country_df$Determinant), amr_genes_present_any)),
+    Species_expr = factor(
+      dplyr::if_else(Species == "Haemophilus influenzae", hflu_strip_lbl, mcat_strip_lbl),
+      levels = c(hflu_strip_lbl, mcat_strip_lbl)
+    )
+  )
+
+(amr_genes_by_cohort_barplot <- ggplot2::ggplot(
+  amr_genes_bar_df,
+  ggplot2::aes(x = Determinant, y = freq, fill = Cohort)
+) +
+  ggplot2::geom_col(
+    position  = ggplot2::position_dodge2(width = 0.84, preserve = "single", padding = 0.05),
+    width     = 0.82,
+    colour    = "grey25",
+    linewidth = 0.22
+  ) +
+  ggplot2::geom_errorbar(
+    ggplot2::aes(ymin = ci_low, ymax = ci_high),
+    position  = ggplot2::position_dodge2(width = 0.84, preserve = "single", padding = 0.55),
+    width     = 0.82,
+    linewidth = 0.28,
+    colour    = "grey15"
+  ) +
+  ggplot2::facet_grid(Species_expr ~ ., labeller = ggplot2::label_parsed) +
+  ggplot2::scale_y_continuous(
+    trans  = "sqrt",
+    labels = scales::percent_format(accuracy = 1),
+    limits = c(0, 1.05),
+    breaks = c(0, 0.01, 0.05, 0.10, 0.25, 0.50, 0.75, 1.00),
+    expand = ggplot2::expansion(mult = c(0, 0.02))
+  ) +
+  ggplot2::scale_fill_manual(values = cohort_palette, name = "Cohort", drop = FALSE) +
+  ggplot2::labs(
+    title    = "Prevalence of AMRFinder resistance genes across cohorts",
+    subtitle = "Shared gene axis across both species; within-cohort proportions on a square-root scale with 95% Wilson score binomial confidence intervals (Drakenstein sampled for M. catarrhalis only)",
+    x        = "AMRFinder resistance gene",
+    y        = "Within-cohort prevalence (%, sqrt scale)"
+  ) +
+  ggplot2::theme_bw(base_size = 10.5) +
+  ggplot2::theme(
+    strip.background   = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.text.y       = ggplot2::element_text(size = 9.6, angle = 0),
+    axis.text.x        = ggplot2::element_text(angle = 38, hjust = 1, vjust = 1, size = 9.2),
+    panel.grid.minor   = ggplot2::element_blank(),
+    panel.grid.major.x = ggplot2::element_blank(),
+    panel.spacing.y    = grid::unit(0.75, "lines"),
+    legend.position    = "bottom",
+    plot.title         = ggplot2::element_text(face = "bold", size = 12.0),
+    plot.subtitle      = ggplot2::element_text(size = 8.8, colour = "grey30")
+  ))
+
+```
+
+```{r Barplot of chromosomal resistance mutations across cohorts, fig.width=14.5, fig.height=8.2, message=FALSE, warning=FALSE}
+
+mut_cat_levels <- c("ftsI (PBP3)", "folP", "folA")
+mut_cat_exprs <- c(
+  "ftsI (PBP3)" = "bolditalic('ftsI')~bold('(PBP3)')",
+  "folP"        = "bolditalic('folP')",
+  "folA"        = "bolditalic('folA')"
+)
+
+chrom_muts_bar_df <- combined_amr_by_country_df %>%
+  dplyr::filter(!is.na(Cohort), Category %in% mut_cat_levels) %>%
+  dplyr::group_by(Species, Category, Determinant) %>%
+  dplyr::filter(sum(Present, na.rm = TRUE) > 0) %>%
+  dplyr::ungroup() %>%
+  dplyr::bind_cols(amr_wilson_ci(.$Present, .$Total)) %>%
+  dplyr::mutate(
+    Cohort   = factor(as.character(Cohort), levels = names(cohort_palette)),
+    Category = factor(as.character(Category), levels = mut_cat_levels),
+    Cat_expr = factor(unname(mut_cat_exprs[as.character(Category)]), levels = unname(mut_cat_exprs[mut_cat_levels]))
+  )
+
+make_chrom_mut_row <- function(sp_name, sp_title_expr, show_legend = FALSE) {
+  sub_df <- chrom_muts_bar_df %>% dplyr::filter(Species == sp_name)
+  ggplot2::ggplot(sub_df, ggplot2::aes(x = Determinant, y = freq, fill = Cohort)) +
+    ggplot2::geom_col(
+      position  = ggplot2::position_dodge2(width = 0.84, preserve = "single", padding = 0.05),
+      width     = 0.82,
+      colour    = "grey25",
+      linewidth = 0.22
+    ) +
+    ggplot2::geom_errorbar(
+      ggplot2::aes(ymin = ci_low, ymax = ci_high),
+      position  = ggplot2::position_dodge2(width = 0.84, preserve = "single", padding = 0.55),
+      width     = 0.82,
+      linewidth = 0.28,
+      colour    = "grey15"
+    ) +
+    ggplot2::facet_grid(~ Cat_expr, scales = "free_x", space = "free_x", labeller = ggplot2::label_parsed) +
+    ggplot2::scale_y_continuous(
+      trans  = "sqrt",
+      labels = scales::percent_format(accuracy = 1),
+      limits = c(0, 0.65),
+      breaks = c(0, 0.01, 0.05, 0.10, 0.25, 0.50),
+      expand = ggplot2::expansion(mult = c(0, 0.02))
+    ) +
+    ggplot2::scale_fill_manual(values = cohort_palette, name = "Cohort", drop = FALSE) +
+    ggplot2::labs(
+      title = sp_title_expr,
+      x     = NULL,
+      y     = "Within-cohort prevalence (%, sqrt scale)"
+    ) +
+    ggplot2::theme_bw(base_size = 10.5) +
+    ggplot2::theme(
+      strip.background   = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+      strip.text         = ggplot2::element_text(size = 10.0),
+      axis.text.x        = ggplot2::element_text(angle = 35, hjust = 1, vjust = 1, size = 9.0),
+      axis.title.y       = ggplot2::element_text(size = 9.8),
+      panel.grid.minor   = ggplot2::element_blank(),
+      panel.grid.major.x = ggplot2::element_blank(),
+      panel.spacing.x    = grid::unit(0.75, "lines"),
+      legend.position    = if (show_legend) "bottom" else "none",
+      plot.title         = ggplot2::element_text(size = 11.2, margin = ggplot2::margin(b = 4)),
+      plot.margin        = ggplot2::margin(6, 10, 4, 8)
+    )
+}
+
+p_hflu_muts_bar <- make_chrom_mut_row(
+  "Haemophilus influenzae",
+  bquote(bolditalic("H. influenzae") ~ bold(.(sprintf("(n = %s; 4 cohorts)", scales::comma(n_hflu_amr_bar))))),
+  show_legend = FALSE
+)
+p_mcat_muts_bar_leg <- make_chrom_mut_row(
+  "Moraxella catarrhalis",
+  bquote(bolditalic("M. catarrhalis") ~ bold(.(sprintf("(n = %s; 5 cohorts)", scales::comma(n_mcat_amr_bar))))),
+  show_legend = TRUE
+)
+
+extract_mut_legend <- function(p) {
+  gt <- ggplot2::ggplotGrob(p + ggplot2::theme(legend.position = "bottom"))
+  idx <- which(vapply(gt$grobs, function(g) grepl("^guide-box", g$name), logical(1)))
+  for (i in idx) if (!inherits(gt$grobs[[i]], "zeroGrob")) return(gt$grobs[[i]])
+  NULL
+}
+leg_chrom_muts <- extract_mut_legend(p_mcat_muts_bar_leg)
+p_mcat_muts_bar <- p_mcat_muts_bar_leg + ggplot2::theme(legend.position = "none")
+
+mcat_muts_row <- cowplot::plot_grid(p_mcat_muts_bar, NULL, ncol = 2, rel_widths = c(0.46, 0.54))
+
+chrom_muts_header <- cowplot::ggdraw() +
+  cowplot::draw_label(
+    "Prevalence of chromosomal resistance-associated mutations (ftsI, folP, folA) across cohorts",
+    fontface = "bold", size = 12.0, x = 0.01, hjust = 0, y = 0.68
+  ) +
+  cowplot::draw_label(
+    "Species-specific mutation axes; within-cohort proportions on a square-root scale with 95% Wilson score binomial confidence intervals (Drakenstein sampled for M. catarrhalis only)",
+    size = 8.8, colour = "grey30", x = 0.01, hjust = 0, y = 0.24
+  )
+
+chrom_muts_panels <- cowplot::plot_grid(
+  p_hflu_muts_bar, mcat_muts_row,
+  ncol = 1, rel_heights = c(1.12, 1.0),
+  labels = c("A", "B"), label_size = 13
+)
+
+(amr_chrom_muts_by_cohort_barplot <- cowplot::plot_grid(
+  chrom_muts_header, chrom_muts_panels, leg_chrom_muts,
+  ncol = 1, rel_heights = c(0.08, 1.0, 0.07)
+))
+
+```
+
 ### Phylogeny of *M. catarrhalis* *blaBRO* promoter sequences
 
 Upstream promoter sequences (`250 bp` upstream + `3 bp` start codon) were extracted for all `blaBRO~~~blaBRO1` Panaroo genes (`n = 2,423`) using `get_panaroo_upstream.py` and aligned with MAFFT (`276 bp` alignment, `resistance_proteins/Mcat_blaBRO_upstream250.aln`). Because polymorphism upstream of `-50 bp` reflects variation in the distal coding end of the adjacent upstream gene (the four most common `250-bp` upstream sequences, comprising `71.8%` of all isolates, are `100%` identical across the proximal `146 bp` immediately upstream of `blaBRO`), the alignment was trimmed to the **50 nt immediately upstream of the `ATG` start codon** (`alignment columns 222–271`, preserving homology across the canonical 21-bp deletion; `resistance_proteins/Mcat_blaBRO_upstream50.aln`), and the promoter phylogeny was reconstructed on the `2,421` full-length 50-nt promoters with FastTree (`resistance_proteins/Mcat_blaBRO_upstream50.tre`):
@@ -10140,6 +10347,132 @@ ssuD_af100_names <- list(
 
 The antibiotic resistance cassette inserts into the *ataC* gene. The cassette appears to be found in many gram-negative bacteria, including *Haemophilus seminalis*, *Escherichia coli*, *Klebsiella pneumoniae* and *Enterobacter hormaechei*.
 
+Auditing all 58 `tet(B)`-positive *M. catarrhalis* isolates across the collection shows that the remaining 40 isolates lacking the `recB`-linked MDR island (`sul2`-negative, `catA2`-negative) all carry this `ssuD`/`ataC` cassette (`12` distinct Seroresistant PopPUNK clusters across Maela [`n = 20`], Drakenstein [`n = 15`], and Siem Reap [`n = 5`]), and **100% (`40/40`)** share the exact same chromosomal insertion site inside *ataC* (with *gltS* identically truncated to `1,071 bp` and the 3' *ataC* fragment identically `633 bp`). Comparing six representative clusters spanning all three cohorts against the uninserted *ataC* reference (`PCV-C-0245-2`, `Seroresistant_22`) confirms an identical `21,442 bp` *pstS*–*ssuD* span and an exact `6,024 bp` insertion at nucleotide `230` of *ataC* with zero target-site duplication or deletion, carrying only `0–2` SNPs across the `6,024 bp` cassette (`99.97–100.00%` nucleotide identity; five of six clusters `100.00%` identical) embedded within polymorphic flanking chromosomes (`99.74–99.95%` identity), consistent with dissemination of a single ancestral insertion across Seroresistant lineages via homologous recombination:
+
+```{bash Build Mcat ssuD multicluster comparison, eval=FALSE}
+
+# Extract the pstS-ataC-ssuD locus (oriented 5'->3' pstS -> ssuD) from six tet(B)+
+# Seroresistant clusters across Siem Reap, Maela, and Drakenstein plus the uninserted
+# reference (PCV-C-0245-2) and run adjacent-track minimap2 (-g 200 -r 200,200 --eqx -c):
+python3 ./AMR_loci/build_ssuD_multicluster_comparison.py
+
+```
+
+```{r Plot ssuD multicluster comparison, fig.width=12.5, fig.height=7.0}
+
+ssud_mc_ids <- c(
+  "PCV-C-0760-2_SR16",
+  "46472_2_58_SR20",
+  "46472_2_115_SR38",
+  "46321_1_221_SR44",
+  "SAMEA4620526_SR25",
+  "SAMEA4620554_SR11",
+  "PCV-C-0245-2_empty"
+)
+
+ssud_mc_seqs <- purrr::map_dfr(ssud_mc_ids, function(tid) {
+  gggenomes::read_seqs(
+    file.path("./AMR_loci/ssuD_multicluster_tracks", paste0(tid, ".fa")),
+    .id = "bin_id"
+  )
+})
+
+ssud_mc_feats <- purrr::map_dfr(ssud_mc_ids, function(tid) {
+  readr::read_tsv(
+    file.path("./AMR_loci/ssuD_multicluster_tracks", paste0(tid, ".tsv")),
+    show_col_types = FALSE
+  ) |>
+    dplyr::filter(Type %in% c("CDS", "tRNA")) |>
+    dplyr::transmute(
+      bin_id  = tid,
+      seq_id  = tid,
+      start   = as.integer(Start),
+      end     = as.integer(Stop),
+      strand  = Strand,
+      feat_id = Locus_Tag,
+      type    = Type,
+      gene    = dplyr::na_if(Gene, ""),
+      product = Product
+    )
+}) |>
+  dplyr::mutate(
+    is_ataC = (!is.na(gene) & gene == "ataC") |
+      (bin_id != "PCV-C-0245-2_empty" &
+         ((start == 9502L & end == 9786L) | (start == 15709L & end == 16341L))),
+    gene_class = dplyr::if_else(
+      is_ataC,
+      "Target site (ataC)",
+      classify_plasmid_gene(gene, product)
+    )
+  )
+
+ssud_mc_colours <- ssud_mc_feats |>
+  dplyr::mutate(
+    fill = dplyr::recode(
+      gene_class,
+      "Resistance"         = "blue",
+      "Target site (ataC)" = "gold",
+      "Other"              = "white",
+      .default             = "white"
+    )
+  ) |>
+  dplyr::select(feat_id, fill) |>
+  tibble::deframe()
+
+ssud_mc_legend <- c(
+  blue  = "Resistance",
+  gold  = "Target gene (ataC)",
+  white = "Other"
+)
+
+ssud_mc_links <- gggenomes::read_paf("./AMR_loci/ssuD_multicluster_comp.paf") |>
+  dplyr::filter(seq_id != seq_id2, map_length >= 400)
+
+ssud_mc_labels <- list(
+  # Top track (PCV-C-0760-2, Seroresistant_16): chromosomal flanks + inserted cassette
+  MEGIMD_04365 = "italic(pstS)",
+  MEGIMD_04385 = "italic(phoB)",
+  MEGIMD_04395 = "italic(ppx)",
+  MEGIMD_04405 = "italic(afuA)",
+  MEGIMD_04415 = "italic(gltS)",
+  MEGIMD_04435 = "italic(tetR)",
+  MEGIMD_04440 = "italic(tetB)",
+  MEGIMD_04445 = "italic(tetC)",
+  MEGIMD_04450 = "italic(tetD)",
+  MEGIMD_04465 = "italic(potC)",
+  MEGIMD_04475 = "italic(serB)",
+  MEGIMD_04480 = "italic(ssuD)",
+  # Bottom uninserted reference track: intact ataC insertion target
+  AKNDGP_00110 = "italic(ataC)"
+)
+
+ssud_mc_names <- list(
+  "PCV-C-0760-2_SR16"  = "atop(bold('PCV-C-0760-2')~'(Siem Reap)', 'Seroresistant_16 (n = 14)')",
+  "46472_2_58_SR20"    = "atop(bold('46472_2#58')~'(Siem Reap)', 'Seroresistant_20 (n = 1)')",
+  "46472_2_115_SR38"   = "atop(bold('46472_2#115')~'(Maela)', 'Seroresistant_38 (n = 3)')",
+  "46321_1_221_SR44"   = "atop(bold('46321_1#221')~'(Maela)', 'Seroresistant_44 (n = 2)')",
+  "SAMEA4620526_SR25"  = "atop(bold('SAMEA4620526')~'(Drakenstein)', 'Seroresistant_25 (n = 8)')",
+  "SAMEA4620554_SR11"  = "atop(bold('SAMEA4620554')~'(Drakenstein)', 'Seroresistant_11 (n = 5)')",
+  "PCV-C-0245-2_empty" = "atop(bold('PCV-C-0245-2')~'(Siem Reap)', 'Seroresistant_22 (empty '*italic(ataC)*')')"
+)
+
+(ssuD_multicluster_comparison_plot <- plot_locus_comparison(
+  ssud_mc_seqs,
+  ssud_mc_feats,
+  ssud_mc_links,
+  min_identity = 0.90,
+  gene_annotations = ssud_mc_labels,
+  gene_colours = ssud_mc_colours,
+  gene_legend_labels = ssud_mc_legend,
+  sequence_names = ssud_mc_names,
+  fasta_files = "./AMR_loci/ssuD_multicluster_tracks/PCV-C-0760-2_SR16.fa",
+  gc_window = 500L,
+  gc_nudge_y = 0.90,
+  sync = FALSE
+))
+
+```
+
 #### Analysis of the *recB* locus
 
 Run comparison of *recB* loci:
@@ -10183,6 +10516,112 @@ recB_locus_names[["PCV-C-0760-2_recB_locus"]] = "atop(italic(M.~catarrhalis),PCV
 ```
 
 The antibiotic resistance cassette inserts adjacent to a PRCI-type element.
+
+Aligning the `42.6 kb` *M. catarrhalis* `PCV-C-0245-2` *recB*/PRCI chromosomal resistance locus against all 12 *H. influenzae* `ICEHin1056` variants demonstrates that the entire `13.9 kb` chromosomal MDR island (`18.6–32.4 kb`) is a composite of three modules shared at **95.9–99.9%** nucleotide identity with *H. influenzae* `ICEHin1056`: (i) a `3.35 kb` `Tn3` transposase (`tnpA`, **99.88%** identity to `Hflu_1453-2`), (ii) a `7.46 kb` `IS10R`–`gltS`–`hmoA`–`aCTx2`–`arsR`–`tetR(B)`–`tet(B)`–`tetC` cassette (**99.84%** colinear identity to non-inverted `Hflu_0762-2`, and **99.91%** across the inverted `hmoA`–`tetC` core of `Hflu_1453-2`), and (iii) a `2.74 kb` `sul2`–`aph(3'')-Ib`–`aph(6)-Id` cassette (**95.88%** identity to `Hflu_1453-2`). Among complete closed ONT `ICEHin1056` elements, `Hflu_1453-2` (`73.6 kb`) shares the greatest total overlap (`11.79 kb` at `98.98%` weighted identity across all three modules), while `Hflu_0762-2` (`64.3 kb`) preserves the intact non-inverted `gltS`–`tet(B)` configuration:
+
+```{bash Build Mcat recB vs Hflu ICEHin1056 comparison, eval=FALSE}
+
+# Slice Hflu_0762-2 (1..48,000) and Hflu_1453-2 (13,000..61,000) ICEHin1056 resistance
+# regions alongside M. catarrhalis PCV-C-0245-2 recB (42.6 kb) and run adjacent-track minimap2:
+python3 ./AMR_loci/build_recB_vs_ICEHin1056_comparison.py
+
+```
+
+```{r Plot recB locus vs ICEHin1056 comparison, fig.width=13.5, fig.height=6.2}
+
+recb_ice_ids <- c("Hflu_0762-2_ICE_48kb", "Mcat_0245-2_recB", "Hflu_1453-2_ICE_48kb")
+
+recb_ice_seqs <- purrr::map_dfr(recb_ice_ids, function(tid) {
+  gggenomes::read_seqs(
+    file.path("./AMR_loci/recB_vs_ICEHin1056_tracks", paste0(tid, ".fa")),
+    .id = "bin_id"
+  )
+})
+
+recb_ice_feats <- purrr::map_dfr(recb_ice_ids, function(tid) {
+  readr::read_tsv(
+    file.path("./AMR_loci/recB_vs_ICEHin1056_tracks", paste0(tid, ".tsv")),
+    show_col_types = FALSE
+  ) |>
+    dplyr::filter(Type %in% c("CDS", "tRNA")) |>
+    dplyr::transmute(
+      bin_id  = tid,
+      seq_id  = tid,
+      start   = as.integer(Start),
+      end     = as.integer(Stop),
+      strand  = Strand,
+      feat_id = Locus_Tag,
+      type    = Type,
+      gene    = dplyr::na_if(Gene, ""),
+      product = Product
+    )
+}) |>
+  dplyr::mutate(gene_class = classify_plasmid_gene(gene, product))
+
+recb_ice_colours <- recb_ice_feats |>
+  dplyr::mutate(
+    fill = dplyr::recode(
+      gene_class,
+      "Resistance"          = "blue",
+      "Mobility & transfer" = "pink",
+      "Transposon"          = "hotpink",
+      "Other"               = "white"
+    )
+  ) |>
+  dplyr::select(feat_id, fill) |>
+  tibble::deframe()
+
+recb_ice_links <- gggenomes::read_paf("./AMR_loci/recB_vs_ICEHin1056_comp.paf") |>
+  dplyr::filter(seq_id != seq_id2, map_length >= 500)
+
+recb_ice_labels <- list(
+  # Top track (Hflu_0762-2 ICEHin1056: all key landmarks)
+  OMLEIJ_01248 = "italic(dnaB)",
+  OMLEIJ_01260 = "italic(topB)",
+  OMLEIJ_01266 = "italic(IS10R)",
+  OMLEIJ_01268 = "italic(gltS)",
+  OMLEIJ_01274 = "italic(tetB)",
+  OMLEIJ_01280 = "italic(traX)",
+  OMLEIJ_01299 = "italic(traG)",
+  OMLEIJ_01303 = "italic(bla)[TEM-1]",
+  # Middle track (Mcat PCV-C-0245-2 recB locus: chromosomal flanks & MDR island)
+  PMFBMI_04940 = "italic(recB)",
+  PMFBMI_05040 = "italic(tnpA)",
+  PMFBMI_05045 = "italic(spoIVCA)",
+  PMFBMI_05090 = "italic(tetB)",
+  PMFBMI_05100 = "italic(sul2)",
+  PMFBMI_05110 = "italic(aph)~\"(6)-Id\"",
+  PMFBMI_05130 = "italic(emrA)",
+  PMFBMI_05135 = "italic(tolC)",
+  PMFBMI_05140 = "italic(hrpA)",
+  # Bottom track (Hflu_1453-2 ICEHin1056: divergent MDR loci in clear space)
+  HONOBL_00914 = "italic(catA2)",
+  HONOBL_00885 = "italic(dfrA4)",
+  HONOBL_00878 = "italic(aph)~\"(6)-Id\""
+)
+
+recb_ice_names <- list(
+  "Hflu_0762-2_ICE_48kb" = "atop(bolditalic('H. influenzae')~bold('Hflu_0762-2'), 'ICEHin1056 (48.0 kb)')",
+  "Mcat_0245-2_recB"     = "atop(bolditalic('M. catarrhalis')~bold('PCV-C-0245-2'), italic('recB')*' locus (42.6 kb)')",
+  "Hflu_1453-2_ICE_48kb" = "atop(bolditalic('H. influenzae')~bold('Hflu_1453-2'), 'ICEHin1056 (48.0 kb)')"
+)
+
+(recB_vs_ICEHin1056_plot <- plot_locus_comparison(
+  recb_ice_seqs,
+  recb_ice_feats,
+  recb_ice_links,
+  min_identity = 0.90,
+  gene_annotations = recb_ice_labels,
+  gene_colours = recb_ice_colours,
+  gene_legend_labels = plasmid_gene_legend,
+  sequence_names = recb_ice_names,
+  fasta_files = "./AMR_loci/recB_vs_ICEHin1056_tracks/Hflu_0762-2_ICE_48kb.fa",
+  gc_window = 500L,
+  gc_nudge_y = 1.20,
+  sync = FALSE
+))
+
+```
 
 #### Analysis of the distribution of these AMR genes
 
@@ -10518,22 +10957,25 @@ paf100_vs_5_names <- list(
 
 ```
 
-Across our 22 closed ONT long-read *H. influenzae* genomes, 15 carry an **`ICEHin1056`-family element**: 14 are **chromosomally integrated** between duplicated `tRNA-Leu` (`trnL`) direct repeats on the ~1.9–2.05 Mb circular chromosome, while only one (`PCV-C-0707-2_pAF100`, `run_1_barcode47`, 74.7 kb) assembled as an excised circular intermediate. Comparing all 8 non-redundant long-read antimicrobial-resistance architectures alongside the archetypal **`ICEHin1056`** reference (`NC_011409.1` / `AJ627386`, 59.4 kb; excluding 7 redundant copies with identical AMR cargo: 4 additional ~74.7 kb 8-gene MDR copies, 2 additional ~65–67 kb 3-gene copies, and 1 additional `blaTEM-1`-only copy) reveals progressive modular gain, loss, and inversion of resistance transposons across the conserved `trnL`–`dnaB`–`topB`–`traX`–`traG`–`mobH` backbone:
+Across our 22 closed ONT long-read *H. influenzae* genomes, 15 carry an **`ICEHin1056`-family element**: 14 are **chromosomally integrated** between duplicated `tRNA-Leu` (`trnL`) direct repeats on the ~1.9–2.05 Mb circular chromosome, while only one (`PCV-C-0707-2_pAF100`, `run_1_barcode47`, 74.7 kb) assembled as an excised circular intermediate. Comparing all **9** non-redundant long-read antimicrobial-resistance architectures alongside the archetypal **`ICEHin1056`** reference (`NC_011409.1` / `AJ627386`, 59.4 kb; excluding 6 redundant ONT copies with identical AMR cargo: 4 additional ~74.7 kb 8-gene MDR copies and 2 additional ~65–67 kb 3-gene copies) plus **2** intact, single-contig chromosomal short-read `ICEHin1056` elements carrying the rare resistance alleles `blaTEM-33` (`46358_2#26`) and `catP` (`36774_1#33`) resolves progressive modular gain, loss, and inversion of resistance transposons across the conserved `trnL`–`dnaB`–`topB`–`traX`–`traG`–`mobH` backbone:
 
 - **Full 8-gene MDR (`PCV-C-0707-2`, `pAF100`, 74.7 kb)** and its three 7-gene single-locus loss derivatives (**`Hflu_0632-2`**, 73.7 kb, `−blaTEM-1`; **`Hflu_1453-2`**, 73.6 kb, `−aph(3')-Ia`; **`Hflu_1403-2`**, 71.0 kb, `−dfrA4`, plus a 2.5 kb inversion of `catA2`) carry an inverted 12.0 kb `ISVsa5`/`IS10R`-flanked `tet(B)`–`catA2` transposon together with the ~14.8 kb `aph(3')-Ia`–`dfrA4`–`sul2`–`aph(3'')-Ib`–`aph(6)-Id` MDR insertion downstream of `traG`.
 - **Degraded T4SS / `pAF098` derivative (`Hflu_1793-2` / `46321_2#12`, `run_2_barcode96`, 53.2 kb):** Integrated directly into the single circular chromosome (`2.03 Mb`, 0 plasmids), carrying 6 AMR genes (`tet(B)`, `catA2`, `sul2`, `aph(3'')-Ib`, `aph(6)-Id`, `blaTEM-1`) with an ~18 kb deletion removing `traG`/T4SS, `aph(3')-Ia`, and `dfrA4` — explaining why short-read MOB-suite failed to call `pAF100` and instead misclassified its IS-detached `tet(B)`/`catA2` contigs as `pAF098_29`.
-- **Canonical 3-gene `ICEHin1056` (`NC_011409.1`, 59.4 kb) and non-inverted chromosomal variants (`Hflu_1617-2`, 64.8 kb; `Hflu_0762-2`, 64.3 kb; `Hflu_1737-2`, 52.5 kb):** Lack the 14.8 kb `aph`–`dfrA4`–`sul2` insertion and retain the ancestral `catA2`–`tet(B)` orientation, with sequential loss of `catA2` (`Hflu_0762-2`) and the entire `tet(B)` `Tn10` cassette (`Hflu_1737-2`, `blaTEM-1` only), alongside translocation/inversion of the `Tn3`–`blaTEM-1` transposon to immediately downstream of `traG` in the three contemporary chromosomal elements.
+- **Canonical 3-gene `ICEHin1056` (`NC_011409.1`, 59.4 kb) and non-inverted chromosomal variants (`Hflu_1617-2`, 64.8 kb; `Hflu_0762-2`, 64.3 kb; `Hflu_1737-2`, 52.5 kb):** Lack the 14.8 kb `aph`–`dfrA4`–`sul2` insertion and retain the ancestral `catA2`–`tet(B)` orientation, with sequential loss of `catA2` (`Hflu_0762-2`) and the entire `tet(B)` `Tn10` cassette (`Hflu_1737-2`, `blaTEM-1` only), alongside translocation/inversion of the `Tn3`–`blaTEM-1` transposon to immediately downstream of `traG` in the contemporary chromosomal elements.
+- **Inhibitor-resistant `blaTEM-33` variant (`46358_2#26` / `PCV-C-1442-2`, short-read chr., 55.7 kb):** Representative of the 5 Cluster 260 isolates (Maela 3, Siem Reap 2) carrying `blaTEM-33` as their sole acquired resistance gene; assembled contiguously between `thrC`–`trnL` and `trnL`–`metB` with `traG`–`tnpA`–`tnpR`–`blaTEM-33` in the exact same `Tn3` insertion site downstream of `traG` as `Hflu_1737-2`.
+- **Macrolide-resistant `mef(A)`/`msr(D)` variant (`Hflu_1262-2` / `46321_1#350`, `run_1_barcode24`, 60.6 kb):** The sole single-colony isolate carrying `mef(A)` and `msr(D)` across the entire 6,681-genome collection (Siem Reap, Cambodia; Division I NTHi, PopPUNK Cluster 266; single closed 1.89 Mb chromosome with 0 plasmids). It shares **98.2%** identity across the `dnaB`–`traG`–`blaTEM-1` backbone with `Hflu_1737-2` and `46358_2#26` while carrying a 12.3 kb insertion/replacement between `blaTEM-1` and `mobH` encoding a `Tn916`/`Tn1545`-like (`int-Tn`/`xis`) macrolide-resistance cassette (`msr(D)` + `mef(A)`).
+- **Chloramphenicol-resistant `catP` + `tet(B)` variant (`36774_1#33` / `HINTVAC9414203`, short-read chr., 62.7 kb):** Representative of the 3 Maela Cluster 291 isolates carrying `catP`; assembled contiguously across `trnL..trnL` on `contig_3` with an `IS10R`-flanked `tet(B)`–`catP` insertion occupying the `topB`–`traX` resistance slot and lacking `blaTEM`. *(The remaining two ICE-associated *H. influenzae* AMR genes—`blaTEM-2` [`n = 8`, Maela] on the 11.3 kb `pAF098_3` `tet(B)`–`blaTEM-2` contig shown in the `pAF098` comparison above, and `tet(C)` [`n = 74`, Maela 73 / Siem Reap 1] on a repeat-flanked 2-CDS `tetR(C)`–`tet(C)` contig in MDR `ICEHin1056` carriers—do not span `trnL..trnL` on a single short-read contig.)*
 
 ```{bash Extract and align non-redundant long-read ICEHin1056 variants, eval=FALSE}
 
-# Extract the 7 additional non-redundant chromosomal ICEHin1056 variants (trnL..trnL,
-# oriented dnaB -> mobH to match PCV-C-0707-2_pAF100_rot and ICEHin1056_NC_011409_rot)
-# and run adjacent-track CIGAR-split minimap2 (--eqx -g 500 -p 0.02) alignments:
+# Extract all 8 additional non-redundant ONT chromosomal ICEHin1056 variants plus
+# 2 complete short-read chromosomal ICEs (46358_2#26 [blaTEM-33] and 36774_1#33 [catP]),
+# oriented dnaB -> mobH across trnL..trnL, and run adjacent-track CIGAR-split minimap2:
 python3 ./AMR_loci/extract_long_read_ICEHin1056_variants.py
 
 ```
 
-```{r Plot ICEHin1056 vs long-read pAF100 comparison, fig.width=14, fig.height=10.5}
+```{r Plot ICEHin1056 vs long-read pAF100 comparison, fig.width=14, fig.height=13.2}
 
 icehin1056_seqs <- gggenomes::read_seqs(
   "./plasmid_annotations/ICEHin1056_NC_011409_rot.fa",
@@ -10566,7 +11008,10 @@ lr_ice_ids <- c(
   "Hflu_1793-2_ICEHin",
   "Hflu_1617-2_ICEHin",
   "Hflu_0762-2_ICEHin",
-  "Hflu_1737-2_ICEHin"
+  "Hflu_36774_1_33_ICEHin",
+  "Hflu_1737-2_ICEHin",
+  "Hflu_46358_2_26_ICEHin",
+  "Hflu_1262-2_ICEHin"
 )
 
 lr_ice_seqs <- purrr::map_dfr(lr_ice_ids, function(tid) {
@@ -10603,7 +11048,10 @@ ice_track_order <- c(
   "ICEHin1056_NC_011409_rot",
   "Hflu_1617-2_ICEHin",
   "Hflu_0762-2_ICEHin",
-  "Hflu_1737-2_ICEHin"
+  "Hflu_36774_1_33_ICEHin",
+  "Hflu_1737-2_ICEHin",
+  "Hflu_46358_2_26_ICEHin",
+  "Hflu_1262-2_ICEHin"
 )
 
 paf100_vs_ice_seqs <- dplyr::bind_rows(paf100_rot_seqs, lr_ice_seqs, icehin1056_seqs) |>
@@ -10613,9 +11061,17 @@ paf100_vs_ice_seqs <- dplyr::bind_rows(paf100_rot_seqs, lr_ice_seqs, icehin1056_
 
 paf100_vs_ice_feats <- dplyr::bind_rows(paf100_rot_feats, lr_ice_feats, icehin1056_feats)
 
+ice_comp_palette <- c(
+  pAF100_palette,
+  "mef(A)"    = "blue",
+  "msr(D)"    = "blue",
+  "blaTEM-33" = "blue",
+  "catP"      = "blue"
+)
+
 paf100_vs_ice_colours <- paf100_vs_ice_feats |>
-  dplyr::filter(!is.na(gene), gene %in% names(pAF100_palette)) |>
-  dplyr::mutate(fill = unname(pAF100_palette[gene])) |>
+  dplyr::filter(!is.na(gene), gene %in% names(ice_comp_palette)) |>
+  dplyr::mutate(fill = unname(ice_comp_palette[gene])) |>
   dplyr::select(feat_id, fill) |>
   tibble::deframe()
 
@@ -10636,7 +11092,9 @@ paf100_vs_ice_labels <- list(
   JEOCPL_10175 = "italic(aph)~\"(3'')-Ib\"",
   JEOCPL_10180 = "italic(aph)~\"(6)-Id\"",
   JEOCPL_10235 = "italic(bla)[TEM-1]",
-  JEOCPL_10265 = "italic(mobH)"
+  JEOCPL_10265 = "italic(mobH)",
+  HCPMNG_00325 = "atop(italic(msr)*'(D)',italic(mef)*'(A)')",
+  JGEAIH_01050 = "italic(catP)"
 )
 
 paf100_vs_ice_names <- list(
@@ -10648,7 +11106,10 @@ paf100_vs_ice_names <- list(
   "ICEHin1056_NC_011409_rot" = "atop(bold('ICEHin1056 (NC_011409)'), '59.4 kb | '*italic(tetB)*', '*italic(catA2)*', '*italic(bla)[TEM-1])",
   "Hflu_1617-2_ICEHin"       = "atop(bold('Hflu_1617-2 (chr.)'), '64.8 kb | '*italic(tetB)*', '*italic(catA2)*', '*italic(bla)[TEM-1])",
   "Hflu_0762-2_ICEHin"       = "atop(bold('Hflu_0762-2 (chr.)'), '64.3 kb | '*italic(tetB)*', '*italic(bla)[TEM-1])",
-  "Hflu_1737-2_ICEHin"       = "atop(bold('Hflu_1737-2 (chr.)'), '52.5 kb | '*italic(bla)[TEM-1]*' only')"
+  "Hflu_1737-2_ICEHin"       = "atop(bold('Hflu_1737-2 (chr.)'), '52.5 kb | '*italic(bla)[TEM-1]*' only')",
+  "Hflu_46358_2_26_ICEHin"   = "atop(bold('46358_2#26 (SR chr.)'), '55.7 kb | '*italic(bla)[TEM-33]*' only')",
+  "Hflu_1262-2_ICEHin"       = "atop(bold('Hflu_1262-2 (chr.)'), '60.6 kb | '*italic(bla)[TEM-1]*', '*italic(mef)*'(A), '*italic(msr)*'(D)')",
+  "Hflu_36774_1_33_ICEHin"   = "atop(bold('36774_1#33 (SR chr.)'), '62.7 kb | '*italic(tetB)*', '*italic(catP))"
 )
 
 (icehin1056_vs_pAF100_plot <- plot_locus_comparison(

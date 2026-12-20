@@ -1,0 +1,25 @@
+Sequence_Id	Type	Start	Stop	Strand	Locus_Tag	Gene	Product
+46321_1_221_SR44	CDS	1	1140	+	NPBCAB_01631	pstS	phosphate ABC transporter substrate-binding protein PstS
+46321_1_221_SR44	CDS	1248	2210	+	NPBCAB_01632	pstC	phosphate ABC transporter permease subunit PstC
+46321_1_221_SR44	CDS	2221	3093	+	NPBCAB_01633	pstA	phosphate ABC transporter permease PstA
+46321_1_221_SR44	CDS	3162	4001	+	NPBCAB_01634	pstB	phosphate ABC transporter ATP-binding protein PstB
+46321_1_221_SR44	CDS	4232	4924	+	NPBCAB_01635	phoB	phosphate regulon transcriptional regulator PhoB
+46321_1_221_SR44	CDS	4921	5970	+	NPBCAB_01636	phoR	phosphate regulon sensor histidine kinase PhoR
+46321_1_221_SR44	CDS	5983	7473	+	NPBCAB_01637	gppA	Exopolyphosphatase
+46321_1_221_SR44	tRNA	7622	7697	+	NPBCAB_01638	trnG	tRNA-Gly(gcc)
+46321_1_221_SR44	CDS	8326	9432	+	NPBCAB_01639	afuA	ABC transporter substrate-binding protein
+46321_1_221_SR44	CDS	9502	9786	+	NPBCAB_01640		hypothetical protein
+46321_1_221_SR44	CDS	9728	10798	-	NPBCAB_01641	gltS	sodium/glutamate symporter
+46321_1_221_SR44	CDS	11242	11562	+	NPBCAB_01642	hmoA	Antibiotic biosynthesis monooxygenase
+46321_1_221_SR44	CDS	11555	11941	+	NPBCAB_01643	aCTx2	ACT domain-containing protein
+46321_1_221_SR44	CDS	12012	12635	+	NPBCAB_01644	arsR	Transcriptional regulator
+46321_1_221_SR44	CDS	12613	13236	-	NPBCAB_01645	tetR(B)	tetracycline resistance transcriptional repressor TetR(B)
+46321_1_221_SR44	CDS	13318	14523	+	NPBCAB_01646	tet(B)	tetracycline efflux MFS transporter Tet(B)
+46321_1_221_SR44	CDS	14636	15229	-	NPBCAB_01647	tetC	tetracyline resistance-associated transcriptional repressor TetC
+46321_1_221_SR44	CDS	15317	15733	+	NPBCAB_01648	tetD	Transposon Tn10 TetD protein
+46321_1_221_SR44	CDS	15709	16341	+	NPBCAB_01649		Metalloenzyme domain-containing protein
+46321_1_221_SR44	CDS	16338	17255	+	NPBCAB_01650		Polyamine ABC transporter permease
+46321_1_221_SR44	CDS	17271	18116	+	NPBCAB_01651	potC	ABC transporter permease
+46321_1_221_SR44	CDS	18113	19108	+	NPBCAB_01652	potA	ABC transporter ATP-binding protein
+46321_1_221_SR44	CDS	19182	19883	+	NPBCAB_01653	serB	Hydrolase
+46321_1_221_SR44	CDS	20450	21442	+	NPBCAB_01654	ssuD	Luciferase oxidoreductase, group 1 family protein

@@ -1,0 +1,16 @@
+Sequence_Id	Type	Start	Stop	Strand	Locus_Tag	Gene	Product
+PCV-C-0245-2_empty	CDS	1	1140	+	AKNDGP_00155	pstS	phosphate ABC transporter substrate-binding protein PstS
+PCV-C-0245-2_empty	CDS	1248	2210	+	AKNDGP_00150	pstC	phosphate ABC transporter permease subunit PstC
+PCV-C-0245-2_empty	CDS	2221	3093	+	AKNDGP_00145	pstA	phosphate ABC transporter permease PstA
+PCV-C-0245-2_empty	CDS	3162	4001	+	AKNDGP_00140	pstB	phosphate ABC transporter ATP-binding protein PstB
+PCV-C-0245-2_empty	CDS	4232	4924	+	AKNDGP_00135	phoB	phosphate regulon transcriptional regulator PhoB
+PCV-C-0245-2_empty	CDS	4921	5970	+	AKNDGP_00130	phoR	phosphate regulon sensor histidine kinase PhoR
+PCV-C-0245-2_empty	CDS	5983	7473	+	AKNDGP_00125	ppx	Exopolyphosphatase/pppGpp-phosphohydrolase
+PCV-C-0245-2_empty	tRNA	7622	7697	+	AKNDGP_00120		tRNA-Gly(gcc)
+PCV-C-0245-2_empty	CDS	8326	9432	+	AKNDGP_00115	afuA	ABC-type Fe3+ transport system, periplasmic component
+PCV-C-0245-2_empty	CDS	9502	10317	+	AKNDGP_00110	ataC	c-di-AMP phosphodiesterase AtaC or nucleotide pyrophosphatase, AlkP superfamily
+PCV-C-0245-2_empty	CDS	10314	11231	+	AKNDGP_00105		ABC-type uncharacterized transport system, permease component
+PCV-C-0245-2_empty	CDS	11247	12092	+	AKNDGP_00100	potC	ABC-type spermidine/putrescine transport system, permease component II
+PCV-C-0245-2_empty	CDS	12089	13084	+	AKNDGP_00095	ccmA	ABC-type Fe3+/spermidine/putrescine transport systems, ATPase component
+PCV-C-0245-2_empty	CDS	13158	13859	+	AKNDGP_00090	serB	Phosphoserine phosphatase
+PCV-C-0245-2_empty	CDS	14426	15418	+	AKNDGP_00085	ssuD	Flavin-dependent oxidoreductase, luciferase family (includes alkanesulfonate monooxygenase SsuD and methylene tetrahydromethanopterin reductase)

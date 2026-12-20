@@ -1,0 +1,25 @@
+Sequence_Id	Type	Start	Stop	Strand	Locus_Tag	Gene	Product
+SAMEA4620554_SR11	CDS	1	1140	+	AIGOMM_01662	pstS	phosphate ABC transporter substrate-binding protein PstS
+SAMEA4620554_SR11	CDS	1248	2210	+	AIGOMM_01663	pstC	phosphate ABC transporter permease subunit PstC
+SAMEA4620554_SR11	CDS	2221	3093	+	AIGOMM_01664	pstA	phosphate ABC transporter permease PstA
+SAMEA4620554_SR11	CDS	3162	4001	+	AIGOMM_01665	pstB	phosphate ABC transporter ATP-binding protein PstB
+SAMEA4620554_SR11	CDS	4232	4924	+	AIGOMM_01666	phoB	phosphate regulon transcriptional regulator PhoB
+SAMEA4620554_SR11	CDS	4921	5970	+	AIGOMM_01667	phoR	phosphate regulon sensor histidine kinase PhoR
+SAMEA4620554_SR11	CDS	5983	7473	+	AIGOMM_01668	gppA	Exopolyphosphatase
+SAMEA4620554_SR11	tRNA	7622	7697	+	AIGOMM_01669	trnG	tRNA-Gly(gcc)
+SAMEA4620554_SR11	CDS	8326	9432	+	AIGOMM_01670	afuA	ABC transporter substrate-binding protein
+SAMEA4620554_SR11	CDS	9502	9786	+	AIGOMM_01671		hypothetical protein
+SAMEA4620554_SR11	CDS	9728	10798	-	AIGOMM_01672	gltS	sodium/glutamate symporter
+SAMEA4620554_SR11	CDS	11242	11562	+	AIGOMM_01673	hmoA	Antibiotic biosynthesis monooxygenase
+SAMEA4620554_SR11	CDS	11555	11941	+	AIGOMM_01674	aCTx2	ACT domain-containing protein
+SAMEA4620554_SR11	CDS	12012	12635	+	AIGOMM_01675	arsR	Transcriptional regulator
+SAMEA4620554_SR11	CDS	12613	13236	-	AIGOMM_01676	tetR(B)	tetracycline resistance transcriptional repressor TetR(B)
+SAMEA4620554_SR11	CDS	13318	14523	+	AIGOMM_01677	tet(B)	tetracycline efflux MFS transporter Tet(B)
+SAMEA4620554_SR11	CDS	14636	15229	-	AIGOMM_01678	tetC	tetracyline resistance-associated transcriptional repressor TetC
+SAMEA4620554_SR11	CDS	15317	15733	+	AIGOMM_01679	tetD	Transposon Tn10 TetD protein
+SAMEA4620554_SR11	CDS	15709	16341	+	AIGOMM_01680		Metalloenzyme domain-containing protein
+SAMEA4620554_SR11	CDS	16338	17255	+	AIGOMM_01681		Polyamine ABC transporter permease
+SAMEA4620554_SR11	CDS	17271	18116	+	AIGOMM_01682	potC	ABC transporter permease
+SAMEA4620554_SR11	CDS	18113	19108	+	AIGOMM_01683	potA	ABC transporter ATP-binding protein
+SAMEA4620554_SR11	CDS	19182	19883	+	AIGOMM_01684	serB	Hydrolase
+SAMEA4620554_SR11	CDS	20450	21442	+	AIGOMM_01685	ssuD	Luciferase oxidoreductase, group 1 family protein
