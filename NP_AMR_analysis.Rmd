@@ -6068,8 +6068,8 @@ mcat_sr_ss_tnpA_locus_plot <- plot_amr_locus_comparison(
   locus = "mcat_sr_ss_tnpA",
   amr_dir = "./scoary_loci/",
   sequence_names = list(
-    "1_Mcat_SR_46321_2_205_mcat_sr_ss_tnpA_locus" = "atop(italic(M.~catarrhalis)~'(SR)', 'PCV-C-1526-2')",
-    "2_Mcat_SS_46321_1_243_mcat_sr_ss_tnpA_locus" = "atop(italic(M.~catarrhalis)~'(SS)', 'PCV-C-0867-3')"
+    "1_Mcat_SR_46321_2_205_mcat_sr_ss_tnpA_locus" = "atop(bold('PCV-C-1526-2'), '(' * italic('M. catarrhalis') * ', SR)')",
+    "2_Mcat_SS_46321_1_243_mcat_sr_ss_tnpA_locus" = "atop(bold('PCV-C-0867-3'), '(' * italic('M. catarrhalis') * ', SS)')"
   ),
   gene_annotations = list(
     "46321_2_205_gene_01604" = "italic(estB)",
@@ -6096,8 +6096,8 @@ mcat_sr_ss_pst_locus_plot <- plot_amr_locus_comparison(
   locus = "mcat_sr_ss_pst",
   amr_dir = "./scoary_loci/",
   sequence_names = list(
-    "1_Mcat_SR_46321_2_205_mcat_sr_ss_pst_locus" = "atop(italic(M.~catarrhalis)~'(SR)', 'PCV-C-1526-2')",
-    "2_Mcat_SS_46321_1_243_mcat_sr_ss_pst_locus" = "atop(italic(M.~catarrhalis)~'(SS)', 'PCV-C-0867-3')"
+    "1_Mcat_SR_46321_2_205_mcat_sr_ss_pst_locus" = "atop(bold('PCV-C-1526-2'), '(' * italic('M. catarrhalis') * ', SR)')",
+    "2_Mcat_SS_46321_1_243_mcat_sr_ss_pst_locus" = "atop(bold('PCV-C-0867-3'), '(' * italic('M. catarrhalis') * ', SS)')"
   ),
   gene_annotations = list(
     "46321_2_205_gene_00847" = "italic(ppx)",
@@ -6133,8 +6133,8 @@ mcat_sr_ss_group_471_locus_plot <- plot_amr_locus_comparison(
   locus = "mcat_sr_ss_group_471",
   amr_dir = "./scoary_loci/",
   sequence_names = list(
-    "1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus" = "atop(italic(M.~catarrhalis)~'(SR)', 'PCV-C-1526-2')",
-    "2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus" = "atop(italic(M.~catarrhalis)~'(SS)', 'PCV-C-0867-3')"
+    "1_Mcat_SR_46321_2_205_mcat_sr_ss_group_471_locus" = "atop(bold('PCV-C-1526-2'), '(' * italic('M. catarrhalis') * ', SR)')",
+    "2_Mcat_SS_46321_1_243_mcat_sr_ss_group_471_locus" = "atop(bold('PCV-C-0867-3'), '(' * italic('M. catarrhalis') * ', SS)')"
   ),
   gene_annotations = list(
     "46321_2_205_gene_01713" = "italic(moaA)",
@@ -6173,8 +6173,8 @@ mcat_sr_ss_yjiH_locus_plot <- plot_amr_locus_comparison(
   locus = "mcat_sr_ss_yjiH",
   amr_dir = "./scoary_loci/",
   sequence_names = list(
-    "1_Mcat_SR_46321_2_205_mcat_sr_ss_yjiH_locus" = "atop(italic(M.~catarrhalis)~'(SR)', 'PCV-C-1526-2')",
-    "2_Mcat_SS_46321_1_243_mcat_sr_ss_yjiH_locus" = "atop(italic(M.~catarrhalis)~'(SS)', 'PCV-C-0867-3')"
+    "1_Mcat_SR_46321_2_205_mcat_sr_ss_yjiH_locus" = "atop(bold('PCV-C-1526-2'), '(' * italic('M. catarrhalis') * ', SR)')",
+    "2_Mcat_SS_46321_1_243_mcat_sr_ss_yjiH_locus" = "atop(bold('PCV-C-0867-3'), '(' * italic('M. catarrhalis') * ', SS)')"
   ),
   gene_annotations = list(
     "46321_2_205_gene_01376" = "italic(rplS)",
@@ -6254,8 +6254,8 @@ mcat_sr_ss_legend <- build_comparison_legend(
   locus = "mcat_sr_og_wzb",
   amr_dir = "./scoary_loci/",
   sequence_names = list(
-    "1_Mcat_SR_46321_2_205_mcat_sr_og_wzb_locus" = "atop(italic(M.~catarrhalis)~'(SR)', 'PCV-C-1526-2')",
-    "2_Mcat_OG_46358_2_356_mcat_sr_og_wzb_locus" = "atop(italic(M.~catarrhalis)~'(Outgroup)', 'PCV-C-0157-2')"
+    "1_Mcat_SR_46321_2_205_mcat_sr_og_wzb_locus" = "atop(bold('PCV-C-1526-2'), '(' * italic('M. catarrhalis') * ', SR)')",
+    "2_Mcat_OG_46358_2_356_mcat_sr_og_wzb_locus" = "atop(bold('PCV-C-0157-2'), '(' * italic('M. catarrhalis') * ', Atypical)')"
   ),
   gene_annotations = list(
     "46321_2_205_gene_01672" = "italic(pGdx)",
@@ -6292,8 +6292,8 @@ mcat_sr_ss_legend <- build_comparison_legend(
   locus = "mcat_sr_og_yiiM",
   amr_dir = "./scoary_loci/",
   sequence_names = list(
-    "1_Mcat_SR_46321_2_205_mcat_sr_og_yiiM_locus" = "atop(italic(M.~catarrhalis)~'(SR)', 'PCV-C-1526-2')",
-    "2_Mcat_OG_46358_2_356_mcat_sr_og_yiiM_locus" = "atop(italic(M.~catarrhalis)~'(Outgroup)', 'PCV-C-0157-2')"
+    "1_Mcat_SR_46321_2_205_mcat_sr_og_yiiM_locus" = "atop(bold('PCV-C-1526-2'), '(' * italic('M. catarrhalis') * ', SR)')",
+    "2_Mcat_OG_46358_2_356_mcat_sr_og_yiiM_locus" = "atop(bold('PCV-C-0157-2'), '(' * italic('M. catarrhalis') * ', Atypical)')"
   ),
   gene_annotations = list(
     "46321_2_205_gene_01702" = "italic(moeA)",
@@ -6327,8 +6327,8 @@ mcat_sr_ss_legend <- build_comparison_legend(
   locus = "mcat_sr_og_argC",
   amr_dir = "./scoary_loci/",
   sequence_names = list(
-    "1_Mcat_SR_46321_2_205_mcat_sr_og_argC_locus" = "atop(italic(M.~catarrhalis)~'(SR)', 'PCV-C-1526-2')",
-    "2_Mcat_OG_46358_2_356_mcat_sr_og_argC_locus" = "atop(italic(M.~catarrhalis)~'(Outgroup)', 'PCV-C-0157-2')"
+    "1_Mcat_SR_46321_2_205_mcat_sr_og_argC_locus" = "atop(bold('PCV-C-1526-2'), '(' * italic('M. catarrhalis') * ', SR)')",
+    "2_Mcat_OG_46358_2_356_mcat_sr_og_argC_locus" = "atop(bold('PCV-C-0157-2'), '(' * italic('M. catarrhalis') * ', Atypical)')"
   ),
   gene_annotations = list(
     "46321_2_205_gene_00388" = "italic(rlpA)",
@@ -6422,10 +6422,10 @@ mcat_trmL_xseA_inversion_plot <- plot_amr_locus_comparison(
   locus = "mcat_trmL_xseA_inversion",
   amr_dir = "./scoary_loci/",
   sequence_names = list(
-    "1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus" = "atop(bold('Atypical 1 (ancestral)'), 'PCV-C-1072-2 (ONT)')",
-    "2_SR_46472_2_60_mcat_trmL_xseA_inversion_locus"  = "atop(bold('Seroresistant (ancestral)'), 'PCV-C-0760-2 (ONT)')",
-    "3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus" = "atop(bold('Serosensitive (inverted, no phage)'), 'MCAT3238UHS')",
-    "4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus" = "atop(bold('Serosensitive (inverted, +phage)'), 'PCV-C-0867-3 (ONT)')"
+    "1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus" = "atop(bold('PCV-C-1072-2'), '(Atypical 1, ancestral)')",
+    "2_SR_46472_2_60_mcat_trmL_xseA_inversion_locus"  = "atop(bold('PCV-C-0760-2'), '(SR, ancestral)')",
+    "3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus" = "atop(bold('MCAT3238UHS'), '(SS, inverted, no phage)')",
+    "4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus" = "atop(bold('PCV-C-0867-3'), '(SS, inverted, +phage)')"
   ),
   gene_annotations = list(
     "46472_2_146_gene_01303" = "italic(rhlB)",
@@ -6493,10 +6493,10 @@ rocfd_gene_colours <- list(
   locus = "mcat_at_sr_rocFD_translocation",
   amr_dir = "./scoary_loci/",
   sequence_names = list(
-    "1_SR_lpd_empty_mcat_at_sr_rocFD_translocation_locus"  = "atop(bold('Seroresistant: lpd-btuB site'), 'PCV-C-0760-2 (no rocF-rocD2)')",
-    "2_AT_lpd_rocFD_mcat_at_sr_rocFD_translocation_locus"  = "atop(bold('Atypical 1: lpd-btuB site'), 'PCV-C-1072-2 (+rocF-rocD2)')",
-    "3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus" = "atop(bold('Seroresistant: anmK-rarA site'), 'PCV-C-0760-2 (+rocD2-rocF, inverted)')",
-    "4_AT_anmK_empty_mcat_at_sr_rocFD_translocation_locus" = "atop(bold('Atypical 1: anmK-rarA site'), 'PCV-C-1072-2 (no rocD2-rocF)')"
+    "1_SR_lpd_empty_mcat_at_sr_rocFD_translocation_locus"  = "atop(bold('PCV-C-0760-2'), '(SR, '*italic('lpd')*'–'*italic('btuB')*', empty)')",
+    "2_AT_lpd_rocFD_mcat_at_sr_rocFD_translocation_locus"  = "atop(bold('PCV-C-1072-2'), '(Atypical 1, '*italic('lpd')*'–'*italic('btuB')*', +'*italic('rocFD')*')')",
+    "3_SR_anmK_rocFD_mcat_at_sr_rocFD_translocation_locus" = "atop(bold('PCV-C-0760-2'), '(SR, '*italic('anmK')*'–'*italic('rarA')*', +'*italic('rocFD')*')')",
+    "4_AT_anmK_empty_mcat_at_sr_rocFD_translocation_locus" = "atop(bold('PCV-C-1072-2'), '(Atypical 1, '*italic('anmK')*'–'*italic('rarA')*', empty)')"
   ),
   gene_annotations = list(
     "46472_2_60_gene_00654"  = "italic(sucB)",
@@ -6551,10 +6551,10 @@ Extending the comparison across both boundaries of the *queC*–*queD*–*queE* 
   locus = "hflu_in_og1_que_group_624",
   amr_dir = "./scoary_loci/",
   sequence_names = list(
-    "1_Hflu_OG1_ctg1_hflu_in_og1_que_group_624_locus" = "atop(bold('Div II: left boundary (') * bolditalic('queC') * bold('/') * bolditalic('nIF3') * bold(')'), 'HINF14431SOL ctg1: 511.5–530.0 kb')",
-    "2_Hflu_IN_que_hflu_in_og1_que_group_624_locus"   = "atop(bold('Div I: intact ') * bolditalic('queC–E') * bold('–') * bolditalic('pabA'), 'PCV-C-0029-2: 754.5–786.5 kb')",
-    "3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus" = "atop(bold('Div II: right boundary (') * bolditalic('metK') * bold('–') * bolditalic('pabA') * bold(')'), 'HINF14431SOL ctg3: 10.5–45.5 kb')",
-    "4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus"  = "atop(bold('Div I: donor ') * bolditalic('nIF3') * bold('–') * bolditalic('htpG') * bold('–') * bolditalic('fbpA'), 'PCV-C-0029-2: 9.8–44.8 kb')"
+    "1_Hflu_OG1_ctg1_hflu_in_og1_que_group_624_locus" = "atop(bold('HINF14431SOL'), '(Div II, left boundary '*italic('queC')*'/'*italic('nIF3')*')')",
+    "2_Hflu_IN_que_hflu_in_og1_que_group_624_locus"   = "atop(bold('PCV-C-0029-2'), '(Div I, intact '*italic('queC')*'–'*italic('queE')*'–'*italic('pabA')*')')",
+    "3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus" = "atop(bold('HINF14431SOL'), '(Div II, right boundary '*italic('metK')*'–'*italic('pabA')*')')",
+    "4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus"  = "atop(bold('PCV-C-0029-2'), '(Div I, donor '*italic('nIF3')*'–'*italic('htpG')*'–'*italic('fbpA')*')')"
   ),
   gene_annotations = list(
     # Track 1: Div II ctg1 (left boundary at queC / nIF3)
@@ -6663,8 +6663,8 @@ Extending the comparison across both boundaries of the *queC*–*queD*–*queE* 
   locus = "hflu_in_og2_group_3767",
   amr_dir = "./scoary_loci/",
   sequence_names = list(
-    "1_Hflu_IN_46321_2_144_hflu_in_og2_group_3767_locus"  = "atop(italic(H.~influenzae)~'(Division I)', 'PCV-C-0029-2')",
-    "2_Hflu_OG2_48373_1_293_hflu_in_og2_group_3767_locus" = "atop(italic(H.~influenzae)~'(Atypical)', 'HINF4139UHS')"
+    "1_Hflu_IN_46321_2_144_hflu_in_og2_group_3767_locus"  = "atop(bold('PCV-C-0029-2'), '(' * italic('H. influenzae') * ', Division I)')",
+    "2_Hflu_OG2_48373_1_293_hflu_in_og2_group_3767_locus" = "atop(bold('HINF4139UHS'), '(' * italic('H. influenzae') * ', Atypical)')"
   ),
   gene_annotations = list(
     "FGGCOC_01854" = "italic(dcd)",
@@ -6695,8 +6695,8 @@ Extending the comparison across both boundaries of the *queC*–*queD*–*queE* 
   locus = "hflu_in_og2_ompU1",
   amr_dir = "./scoary_loci/",
   sequence_names = list(
-    "1_Hflu_IN_46321_2_144_hflu_in_og2_ompU1_locus"  = "atop(italic(H.~influenzae)~'(Division I)', 'PCV-C-0029-2')",
-    "2_Hflu_OG2_48373_1_293_hflu_in_og2_ompU1_locus" = "atop(italic(H.~influenzae)~'(Atypical)', 'HINF4139UHS')"
+    "1_Hflu_IN_46321_2_144_hflu_in_og2_ompU1_locus"  = "atop(bold('PCV-C-0029-2'), '(' * italic('H. influenzae') * ', Division I)')",
+    "2_Hflu_OG2_48373_1_293_hflu_in_og2_ompU1_locus" = "atop(bold('HINF4139UHS'), '(' * italic('H. influenzae') * ', Atypical)')"
   ),
   gene_annotations = list(
     "FGGCOC_00928" = "italic(ppiD)",
@@ -7541,9 +7541,9 @@ mcat_yada_mid_locus_plot <- plot_amr_locus_comparison(
   locus = "mcat_yada_mid",
   amr_dir = "./yada_pfam_analysis/loci/",
   sequence_names = list(
-    "1_SR_g887_mcat_yada_mid_locus"  = "atop(bold('SR: ') * bolditalic('mid2'), 'PCV-C-0266-2 (1,970 aa)')",
-    "2_SR_g1145_mcat_yada_mid_locus" = "atop(bold('SR: ') * bolditalic('mid1'), 'PCV-C-1526-2 (2,310 aa)')",
-    "3_SS_g1145_mcat_yada_mid_locus" = "atop(bold('SS: ') * bolditalic('mid1'), 'PCV-C-0867-3 (5,122 aa)')"
+    "1_SR_g887_mcat_yada_mid_locus"  = "atop(bold('PCV-C-0266-2'), '(SR, ' * italic('mid2') * ', 1,970 aa)')",
+    "2_SR_g1145_mcat_yada_mid_locus" = "atop(bold('PCV-C-1526-2'), '(SR, ' * italic('mid1') * ', 2,310 aa)')",
+    "3_SS_g1145_mcat_yada_mid_locus" = "atop(bold('PCV-C-0867-3'), '(SS, ' * italic('mid1') * ', 5,122 aa)')"
   ),
   gene_annotations = list(
     "46321_2_99_gene_01605"  = "italic(iscR)",
@@ -7579,12 +7579,12 @@ mcat_yada_uspa2_locus_plot <- plot_amr_locus_comparison(
   locus = "mcat_yada_uspa2",
   amr_dir = "./yada_pfam_analysis/loci/",
   sequence_names = list(
-    "1_SR_uspA2_mcat_yada_uspa2_locus"  = "atop(bold('SR: ') * bolditalic('uspA2'), 'PCV-C-1526-2 (720 aa)')",
-    "2_SS_g1017_mcat_yada_uspa2_locus"  = "atop(bold('SS: ') * bolditalic('uspA2V'), 'PCV-C-0867-3 (736 aa)')",
-    "3_SS_yadA_mcat_yada_uspa2_locus"   = "atop(bold('SS: ') * bolditalic('uspA2a1'), '10B06053 (681 aa)')",
-    "4_SS_g2487_mcat_yada_uspa2_locus"  = "atop(bold('SS: ') * bolditalic('uspA2a2'), 'PCV-C-0988-3 (659 aa)')",
-    "5_AT_g2454_mcat_yada_uspa2_locus"  = "atop(bold('Atypical: ') * bolditalic('uspA2a3'), 'PCV-C-1072-2 (618 aa)')",
-    "6_SS_UspA2H_mcat_yada_uspa2_locus" = "atop(bold('SS: ') * bolditalic('uspA2H'), 'SAMEA4621689 (1,008 aa)')"
+    "1_SR_uspA2_mcat_yada_uspa2_locus"  = "atop(bold('PCV-C-1526-2'), '(SR, ' * italic('uspA2') * ', 720 aa)')",
+    "2_SS_g1017_mcat_yada_uspa2_locus"  = "atop(bold('PCV-C-0867-3'), '(SS, ' * italic('uspA2V') * ', 736 aa)')",
+    "3_SS_yadA_mcat_yada_uspa2_locus"   = "atop(bold('10B06053_Mcat'), '(SS, ' * italic('uspA2a1') * ', 681 aa)')",
+    "4_SS_g2487_mcat_yada_uspa2_locus"  = "atop(bold('PCV-C-0988-3'), '(SS, ' * italic('uspA2a2') * ', 659 aa)')",
+    "5_AT_g2454_mcat_yada_uspa2_locus"  = "atop(bold('PCV-C-1072-2'), '(Atypical, ' * italic('uspA2a3') * ', 618 aa)')",
+    "6_SS_UspA2H_mcat_yada_uspa2_locus" = "atop(bold('SAMEA4621689'), '(SS, ' * italic('uspA2H') * ', 1,008 aa)')"
   ),
   gene_annotations = list(
     "46321_2_205_gene_01310" = "italic(icd)",
@@ -7624,13 +7624,13 @@ mcat_yada_uspa1_locus_plot <- plot_amr_locus_comparison(
   locus = "mcat_yada_uspa1",
   amr_dir = "./yada_pfam_analysis/loci/",
   sequence_names = list(
-    "1_SR_uspA1_mcat_yada_uspa1_locus" = "atop(bold('SR: ') * bolditalic('uspA1'), 'PCV-C-1526-2 (897 aa)')",
-    "2_SS_g900_mcat_yada_uspa1_locus"  = "atop(bold('SS: ') * bolditalic('uspA1V1'), 'PCV-C-0867-3 (1,206 aa)')",
-    "3_SS_g2258_mcat_yada_uspa1_locus" = "atop(bold('SS: ') * bolditalic('uspA1V2') * bold('*'), '09B11913 (950 aa)')",
-    "4_SS_g2334_mcat_yada_uspa1_locus" = "atop(bold('SS: ') * bolditalic('uspA1V3') * bold('*'), 'SAMEA4620326 (643 aa)')",
-    "5_SS_g2424_mcat_yada_uspa1_locus" = "atop(bold('SS: ') * bolditalic('uspA1V4') * bold('*'), 'SAMEA4621689 (1,573 aa)')",
-    "6_SS_g2501_mcat_yada_uspa1_locus" = "atop(bold('SS: ') * bolditalic('uspA1V5'), 'PCV-C-0988-3 (1,217 aa)')",
-    "7_SS_g2498_mcat_yada_uspa1_locus" = "atop(bold('SS: ') * bolditalic('uspA1V6') * bold('*'), '10B06053 (1,499 aa)')"
+    "1_SR_uspA1_mcat_yada_uspa1_locus" = "atop(bold('PCV-C-1526-2'), '(SR, ' * italic('uspA1') * ', 897 aa)')",
+    "2_SS_g900_mcat_yada_uspa1_locus"  = "atop(bold('PCV-C-0867-3'), '(SS, ' * italic('uspA1V1') * ', 1,206 aa)')",
+    "3_SS_g2258_mcat_yada_uspa1_locus" = "atop(bold('09B11913_Mcat'), '(SS, ' * italic('uspA1V2') * '*, 950 aa)')",
+    "4_SS_g2334_mcat_yada_uspa1_locus" = "atop(bold('SAMEA4620326'), '(SS, ' * italic('uspA1V3') * '*, 643 aa)')",
+    "5_SS_g2424_mcat_yada_uspa1_locus" = "atop(bold('SAMEA4621689'), '(SS, ' * italic('uspA1V4') * '*, 1,573 aa)')",
+    "6_SS_g2501_mcat_yada_uspa1_locus" = "atop(bold('PCV-C-0988-3'), '(SS, ' * italic('uspA1V5') * ', 1,217 aa)')",
+    "7_SS_g2498_mcat_yada_uspa1_locus" = "atop(bold('10B06053_Mcat'), '(SS, ' * italic('uspA1V6') * '*, 1,499 aa)')"
   ),
   gene_annotations = list(
     "46321_2_205_gene_00375" = "italic(mhqN)",
@@ -7713,13 +7713,13 @@ hflu_yada_hia_hsf_locus_plot <- plot_amr_locus_comparison(
   locus = "hflu_yada_hia_hsf",
   amr_dir = "./yada_pfam_analysis/loci/",
   sequence_names = list(
-    "1_D1_Empty_hflu_yada_hia_hsf_locus" = "atop(bold('Div I: Empty site'), 'PCV-C-1403-2 (NTHi)')",
-    "2_D1_hia_hflu_yada_hia_hsf_locus"   = "atop(bold('Div I: ') * bolditalic('hia'), 'PCV-C-1482-2 (1,112 aa)')",
-    "3_D1_g1090_hflu_yada_hia_hsf_locus" = "atop(bold('Div I: ') * bolditalic('hiaV1'), 'PCV-C-0385-2 (1,105 aa)')",
-    "4_D1_nhhA_hflu_yada_hia_hsf_locus"  = "atop(bold('Div I: ') * bolditalic('hiaV2'), 'PCV-C-0029-2 (660 aa)')",
-    "5_D1_hsf_hflu_yada_hia_hsf_locus"   = "atop(bold('Div I (b): ') * bolditalic('hsfV1'), 'HINTVAC9414987 (2,707 aa)')",
-    "6_D2_g1089_hflu_yada_hia_hsf_locus" = "atop(bold('Div II (f): ') * bolditalic('hsfV2'), 'PCV-C-0439-2 (2,402 aa)')",
-    "7_AT_g1088_hflu_yada_hia_hsf_locus" = "atop(bold('Atypical: ') * bolditalic('hsfV3'), 'HINF4139UHS (4,002 aa)')"
+    "1_D1_Empty_hflu_yada_hia_hsf_locus" = "atop(bold('PCV-C-1403-2'), '(Div I, empty site)')",
+    "2_D1_hia_hflu_yada_hia_hsf_locus"   = "atop(bold('PCV-C-1482-2'), '(Div I, ' * italic('hia') * ', 1,112 aa)')",
+    "3_D1_g1090_hflu_yada_hia_hsf_locus" = "atop(bold('PCV-C-0385-2'), '(Div I, ' * italic('hiaV1') * ', 1,105 aa)')",
+    "4_D1_nhhA_hflu_yada_hia_hsf_locus"  = "atop(bold('PCV-C-0029-2'), '(Div I, ' * italic('hiaV2') * ', 660 aa)')",
+    "5_D1_hsf_hflu_yada_hia_hsf_locus"   = "atop(bold('HINTVAC9414987'), '(Div I type b, ' * italic('hsfV1') * ', 2,707 aa)')",
+    "6_D2_g1089_hflu_yada_hia_hsf_locus" = "atop(bold('PCV-C-0439-2'), '(Div II type f, ' * italic('hsfV2') * ', 2,402 aa)')",
+    "7_AT_g1088_hflu_yada_hia_hsf_locus" = "atop(bold('HINF4139UHS'), '(Atypical, ' * italic('hsfV3') * ', 4,002 aa)')"
   ),
   gene_annotations = list(
     "CHBAEA_01434" = "italic(metR)",
@@ -7762,12 +7762,12 @@ hflu_yada_taca_srmb_locus_plot <- plot_amr_locus_comparison(
   locus = "hflu_yada_taca_srmb",
   amr_dir = "./yada_pfam_analysis/loci/",
   sequence_names = list(
-    "1_D1_yadA_hflu_yada_taca_srmb_locus"  = "atop(bold('Div I: ') * bolditalic('tapC2'), 'PCV-C-1482-2 (201 aa)')",
-    "2_D2_g2245_hflu_yada_taca_srmb_locus" = "atop(bold('Div II: ') * bolditalic('tapC1'), 'PCV-C-0439-2 (377 aa)')",
-    "3_D2_g2244_hflu_yada_taca_srmb_locus" = "atop(bold('Div II: ') * bolditalic('tapC3'), 'HINTVAC9414317 (323 aa)')",
-    "4_D1_g2744_hflu_yada_taca_srmb_locus" = "atop(bold('Div I: ') * bolditalic('tapC4'), 'HINTVAC9417265 (536 aa)')",
-    "5_D1_g2243_hflu_yada_taca_srmb_locus" = "atop(bold('Div I: ') * bolditalic('tapC5') * bold('*'), 'HINTVAC9417787 (343 aa)')",
-    "6_D1_Empty_hflu_yada_taca_srmb_locus" = "atop(bold('Div I: Empty site'), 'PCV-C-0029-2 (NTHi)')"
+    "1_D1_yadA_hflu_yada_taca_srmb_locus"  = "atop(bold('PCV-C-1482-2'), '(Div I, ' * italic('tapC2') * ', 201 aa)')",
+    "2_D2_g2245_hflu_yada_taca_srmb_locus" = "atop(bold('PCV-C-0439-2'), '(Div II, ' * italic('tapC1') * ', 377 aa)')",
+    "3_D2_g2244_hflu_yada_taca_srmb_locus" = "atop(bold('HINTVAC9414317'), '(Div II, ' * italic('tapC3') * ', 323 aa)')",
+    "4_D1_g2744_hflu_yada_taca_srmb_locus" = "atop(bold('HINTVAC9417265'), '(Div I, ' * italic('tapC4') * ', 536 aa)')",
+    "5_D1_g2243_hflu_yada_taca_srmb_locus" = "atop(bold('HINTVAC9417787'), '(Div I, ' * italic('tapC5') * '*, 343 aa)')",
+    "6_D1_Empty_hflu_yada_taca_srmb_locus" = "atop(bold('PCV-C-0029-2'), '(Div I, empty site)')"
   ),
   gene_annotations = list(
     "KOFPIN_01373" = "italic(pssA)",
@@ -7806,9 +7806,9 @@ hflu_yada_artm_lomr_locus_plot <- plot_amr_locus_comparison(
   locus = "hflu_yada_artm_lomr",
   amr_dir = "./yada_pfam_analysis/loci/",
   sequence_names = list(
-    "1_D1_g2662_hflu_yada_artm_lomr_locus" = "atop(bold('Div I: ') * bolditalic('tapB_trunc1'), 'PCV-C-0029-2 (104 aa)')",
-    "2_D1_g1289_hflu_yada_artm_lomr_locus" = "atop(bold('Div I: ') * bolditalic('tapB_trunc2'), 'HINTVAC9417265 (94 aa)')",
-    "3_D2_g1042_hflu_yada_artm_lomr_locus" = "atop(bold('Div II: ') * bolditalic('tapB1'), 'PCV-C-0439-2 (651 aa)')"
+    "1_D1_g2662_hflu_yada_artm_lomr_locus" = "atop(bold('PCV-C-0029-2'), '(Div I, ' * italic('tapB_trunc1') * ', 104 aa)')",
+    "2_D1_g1289_hflu_yada_artm_lomr_locus" = "atop(bold('HINTVAC9417265'), '(Div I, ' * italic('tapB_trunc2') * ', 94 aa)')",
+    "3_D2_g1042_hflu_yada_artm_lomr_locus" = "atop(bold('PCV-C-0439-2'), '(Div II, ' * italic('tapB1') * ', 651 aa)')"
   ),
   gene_annotations = list(
     "FGGCOC_00754" = "italic(ligA)",
@@ -7846,10 +7846,10 @@ hflu_yada_rpoe_rng_locus_plot <- plot_amr_locus_comparison(
   locus = "hflu_yada_rpoe_rng",
   amr_dir = "./yada_pfam_analysis/loci/",
   sequence_names = list(
-    "1_D1_g713_hflu_yada_rpoe_rng_locus" = "atop(bold('Div I: ') * bolditalic('tapD_trunc2'), 'PCV-C-1243-2 (42 aa)')",
-    "2_D2_g722_hflu_yada_rpoe_rng_locus" = "atop(bold('Div II: ') * bolditalic('tapD1'), 'HINTVAC9414317 (320 aa)')",
-    "3_AT_g722_hflu_yada_rpoe_rng_locus" = "atop(bold('Atypical: ') * bolditalic('tapD1'), 'HINTVAC9416990 (601 aa)')",
-    "4_D1_g727_hflu_yada_rpoe_rng_locus" = "atop(bold('Div I: ') * bolditalic('tapD_trunc1'), 'PCV-C-1482-2 (124 aa)')"
+    "1_D1_g713_hflu_yada_rpoe_rng_locus" = "atop(bold('PCV-C-1243-2'), '(Div I, ' * italic('tapD_trunc2') * ', 42 aa)')",
+    "2_D2_g722_hflu_yada_rpoe_rng_locus" = "atop(bold('HINTVAC9414317'), '(Div II, ' * italic('tapD1') * ', 320 aa)')",
+    "3_AT_g722_hflu_yada_rpoe_rng_locus" = "atop(bold('HINTVAC9416990'), '(Atypical, ' * italic('tapD1') * ', 601 aa)')",
+    "4_D1_g727_hflu_yada_rpoe_rng_locus" = "atop(bold('PCV-C-1482-2'), '(Div I, ' * italic('tapD_trunc1') * ', 124 aa)')"
   ),
   gene_annotations = list(
     "GMMNJJ_00701" = "italic(malQ)",
@@ -8002,10 +8002,10 @@ for (sp in rpoe_gff_specs) {
   locus = "hflu_rpoe_rearrangement",
   amr_dir = "./scoary_loci/",
   sequence_names = list(
-    "1_AT_36984_2_14_hflu_rpoe_rearrangement_locus"   = "atop(bold('Atypical (ancestral)'), 'HINTVAC9416990')",
-    "2_D2_36774_1_70_hflu_rpoe_rearrangement_locus"   = "atop(bold('Division II (ancestral)'), 'HINTVAC9414317')",
-    "3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus" = "atop(bold('Division I (rearranged)'), 'PCV-C-1737-2 (ONT)')",
-    "4_AT_48373_1_293_hflu_rpoe_rearrangement_locus"  = "atop(bold('Atypical (rearranged)'), 'HINF4139UHS')"
+    "1_AT_36984_2_14_hflu_rpoe_rearrangement_locus"   = "atop(bold('HINTVAC9416990'), '(Atypical, ancestral)')",
+    "2_D2_36774_1_70_hflu_rpoe_rearrangement_locus"   = "atop(bold('HINTVAC9414317'), '(Division II, ancestral)')",
+    "3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus" = "atop(bold('PCV-C-1737-2'), '(Division I, rearranged)')",
+    "4_AT_48373_1_293_hflu_rpoe_rearrangement_locus"  = "atop(bold('HINF4139UHS'), '(Atypical, rearranged)')"
   ),
   gene_annotations = list(
     # Track 1 (Ancestral landmarks across recB-recD | X | tapD_dup | B1 | B2 | tapD1 | rng-putP)
@@ -9489,9 +9489,9 @@ ab778_comp_labels <- list(
 )
 
 ab778_comp_names <- list(
-  "SAMEA4622826_plasmid_AB778_rot" = "atop(italic(M.~catarrhalis)~\"SS_16\",\"SAMEA4622826 (13.2 kb)\")",
-  "SAMEA4620300_plasmid_AB778_rot" = "atop(italic(M.~catarrhalis)~\"SR_12\",\"SAMEA4620300 (12.1 kb)\")",
-  "pLQ510_NC_011131_rot"           = "atop(italic(M.~catarrhalis)~\"E22\",\"pLQ510 (12.1 kb)\")"
+  "SAMEA4622826_plasmid_AB778_rot" = "atop(bold('SAMEA4622826'), '(SS_16, 13.2 kb)')",
+  "SAMEA4620300_plasmid_AB778_rot" = "atop(bold('SAMEA4620300'), '(SR_12, 12.1 kb)')",
+  "pLQ510_NC_011131_rot"           = "atop(bold('E22'), '(pLQ510, 12.1 kb)')"
 )
 
 (pLQ510_vs_pAB778_plot <- plot_locus_comparison(
@@ -9707,13 +9707,13 @@ ag261_comp_labels <- list(
 )
 
 ag261_comp_names <- list(
-  "46321_1_343_plasmid_AG261_rot"  = "atop(italic(M.~catarrhalis),\"pAG261_9 (40.5 kb; n=22)\")",
-  "p195ME_CP018060_rot"            = "atop(italic(M.~catarrhalis)~\"195ME\",\"CP018060 (39.8 kb; ref)\")",
-  "46321_2_278_plasmid_AG261_rot"  = "atop(italic(M.~catarrhalis),\"pAG261_10 (39.7 kb; n=29)\")",
-  "SAMEA4620371_plasmid_AG261_rot" = "atop(italic(M.~catarrhalis),\"pAG261_14 (39.8 kb; n=63)\")",
-  "SAMEA4620430_plasmid_AG261_rot" = "atop(italic(M.~catarrhalis),\"pAG261_17 (40.0 kb; n=54)\")",
-  "SAMEA4621056_plasmid_AG261_rot" = "atop(italic(M.~catarrhalis),\"pAG261_20 (39.7 kb; n=33)\")",
-  "46321_1_151_plasmid_AG261_rot"  = "atop(italic(M.~catarrhalis),\"pAG261_11 (40.7 kb; n=12)\")"
+  "46321_1_343_plasmid_AG261_rot"  = "atop(bold('PCV-C-1545-2'), '(pAG261_9, 40.5 kb)')",
+  "p195ME_CP018060_rot"            = "atop(bold('195ME'), '(CP018060, 39.8 kb)')",
+  "46321_2_278_plasmid_AG261_rot"  = "atop(bold('PCV-C-1044-2'), '(pAG261_10, 39.7 kb)')",
+  "SAMEA4620371_plasmid_AG261_rot" = "atop(bold('SAMEA4620371'), '(pAG261_14, 39.8 kb)')",
+  "SAMEA4620430_plasmid_AG261_rot" = "atop(bold('SAMEA4620430'), '(pAG261_17, 40.0 kb)')",
+  "SAMEA4621056_plasmid_AG261_rot" = "atop(bold('SAMEA4621056'), '(pAG261_20, 39.7 kb)')",
+  "46321_1_151_plasmid_AG261_rot"  = "atop(bold('09B06010_Mcat'), '(pAG261_11, 40.7 kb)')"
 )
 
 (pAG261_vs_CP018060_plot <- plot_locus_comparison(
@@ -9973,9 +9973,9 @@ af098_comp_labels <- list(
 )
 
 af098_comp_names <- list(
-  "36812_1_12_plasmid_AF098_c1"     = "atop(italic(H.~influenzae)~\"(blaTEM+)\",\"pAF098_3 (11.3 kb)\")",
-  "36774_1_134_plasmid_AF098_named" = "atop(italic(H.~influenzae)~\"(catA2+)\",\"pAF098_29 (7.3 kb)\")",
-  "pTetBVA1_KM189195_rot"           = "atop(italic(V.~parahaemolyticus),\"pTetB-VA1 (5.2 kb)\")"
+  "36812_1_12_plasmid_AF098_c1"     = "atop(bold('HINTVAC9414718'), '(pAF098_3, 11.3 kb)')",
+  "36774_1_134_plasmid_AF098_named" = "atop(bold('HINTVAC9414333'), '(pAF098_29, 7.3 kb)')",
+  "pTetBVA1_KM189195_rot"           = "atop(bold('pTetB-VA1'), '(' * italic('V. parahaemolyticus') * ', 5.2 kb)')"
 )
 
 (pAF098_vs_KM189195_plot <- plot_locus_comparison(
@@ -10075,11 +10075,11 @@ paf098_chr_labels <- list(
 )
 
 paf098_chr_names <- list(
-  "Hflu_1793-2_ICE_pAF098" = "atop(bolditalic('H. influenzae')~bold('Hflu_1793-2'), 'chr. ICEHin1056 (16.2 kb)')",
-  "Hflu_36774_pAF098_29"   = "atop(bolditalic('H. influenzae')~bold('36774_1#134'), 'pAF098_29 SR (7.5 kb)')",
-  "Hflu_36812_pAF098_3"    = "atop(bolditalic('H. influenzae')~bold('36812_1#12'), 'pAF098_3 + Tn3-blaTEM-2 (11.3 kb)')",
-  "Mcat_0760_chr_ssuD"     = "atop(bolditalic('M. catarrhalis')~bold('PCV-C-0760-2'), 'chr. ssuD/ataC, no ICE (21.4 kb)')",
-  "Mcat_0245_chr_recB"     = "atop(bolditalic('M. catarrhalis')~bold('PCV-C-0245-2'), 'chr. recB/PRCI, no ICE (25.1 kb)')"
+  "Hflu_1793-2_ICE_pAF098" = "atop(bold('PCV-C-1793-2'), '(' * italic('H. inf.') * ', chr. ICE, 16.2 kb)')",
+  "Hflu_36774_pAF098_29"   = "atop(bold('HINTVAC9414333'), '(' * italic('H. inf.') * ', pAF098_29, 7.5 kb)')",
+  "Hflu_36812_pAF098_3"    = "atop(bold('HINTVAC9414718'), '(' * italic('H. inf.') * ', pAF098_3, 11.3 kb)')",
+  "Mcat_0760_chr_ssuD"     = "atop(bold('PCV-C-0760-2'), '(' * italic('M. cat.') * ', chr. ' * italic('ssuD') * ', 21.4 kb)')",
+  "Mcat_0245_chr_recB"     = "atop(bold('PCV-C-0245-2'), '(' * italic('M. cat.') * ', chr. ' * italic('recB') * ', 25.1 kb)')"
 )
 
 (pAF098_chromosomal_comparison_plot <- plot_locus_comparison(
@@ -10234,9 +10234,9 @@ ab946_comp_labels <- list(
 )
 
 ab946_comp_names <- list(
-  "46321_2_221_plasmid_AB946_rot" = "atop(italic(H.~influenzae),\"46321_2#221 (5.5 kb)\")",
-  "Hparainf72322_KC292503_rot"    = "atop(italic(H.~parainfluenzae),\"KC292503 (5.5 kb)\")",
-  "pJ612_JQ783056_rot"            = "atop(italic(H.~influenzae),\"pJ612 (5.0 kb)\")"
+  "46321_2_221_plasmid_AB946_rot" = "atop(bold('PCV-C-0937-2'), '(' * italic('H. influenzae') * ', 5.5 kb)')",
+  "Hparainf72322_KC292503_rot"    = "atop(bold('KC292503'), '(' * italic('H. parainfluenzae') * ', 5.5 kb)')",
+  "pJ612_JQ783056_rot"            = "atop(bold('pJ612'), '(' * italic('H. influenzae') * ', 5.0 kb)')"
 )
 
 (pAB946_vs_pJ612_KC292503_plot <- plot_locus_comparison(
@@ -10252,7 +10252,7 @@ ab946_comp_names <- list(
   gc_window = 150L,
   gc_nudge_y = 0.90,
   sync = FALSE
-))
+) + ggplot2::theme(plot.margin = ggplot2::margin(5.5, 24, 5.5, 14)))
 
 ```
 
@@ -10346,8 +10346,8 @@ pb1000_comp_labels <- list(
 )
 
 pb1000_comp_names <- list(
-  "36812_1_239_plasmid_AB621_rot" = "atop(italic(H.~influenzae),\"36812_1#239 (4.6 kb)\")",
-  "pB1000_NC_014813_rot"          = "atop(italic(H.~influenzae),\"pB1000 (4.6 kb)\")"
+  "36812_1_239_plasmid_AB621_rot" = "atop(bold('HINTVAC9414679'), '(' * italic('H. influenzae') * ', 4.6 kb)')",
+  "pB1000_NC_014813_rot"          = "atop(bold('pB1000'), '(' * italic('H. influenzae') * ', 4.6 kb)')"
 )
 
 (pB1000_vs_pAB621_plot <- plot_locus_comparison(
@@ -10468,8 +10468,8 @@ ae169_comp_labels <- list(
 )
 
 ae169_comp_names <- list(
-  "36773_2_35_plasmid_AE169_rot" = "atop(italic(H.~influenzae),\"36773_2#35 (3.5 kb)\")",
-  "pEMCJH03_NC_005325_rot"       = "atop(italic(M.~catarrhalis),\"pEMCJH03 (3.5 kb)\")"
+  "36773_2_35_plasmid_AE169_rot" = "atop(bold('HINTVAC9413343'), '(' * italic('H. influenzae') * ', 3.5 kb)')",
+  "pEMCJH03_NC_005325_rot"       = "atop(bold('pEMCJH03'), '(' * italic('M. catarrhalis') * ', 3.5 kb)')"
 )
 
 (pEMCJH03_vs_pAE169_plot <- plot_locus_comparison(
@@ -10568,7 +10568,7 @@ pAB947_panel_labels <- list(
 
 pAB947_panel_plot <- plot_plasmid_function(
   "46321_2_70_plasmid_AB947.tsv",
-  title_str = "atop(bold('pAB947_24')~'(4.1 kb)', '46321_2#70')",
+  title_str = "atop(bold('PCV-C-0682-2'), '(pAB947_24, 4.1 kb)')",
   show_legend = FALSE,
   gene_annotations = pAB947_panel_labels,
   parse_bin_label = TRUE,
@@ -10598,7 +10598,7 @@ pAE025_panel_labels <- list(
 
 pAE025_panel_plot <- plot_plasmid_function(
   "48373_1_159_plasmid_AE025.tsv",
-  title_str = "atop(bold('pAE025')~'(35.4 kb)', '48373_1#159')",
+  title_str = "atop(bold('HINF13266SOL'), '(pAE025, 35.4 kb)')",
   show_legend = FALSE,
   gene_annotations = pAE025_panel_labels,
   parse_bin_label = TRUE,
@@ -10680,9 +10680,9 @@ ac497_comp_labels <- list(
 )
 
 ac497_comp_names <- list(
-  "46358_2_52_plasmid_AC497"      = "atop(bold('pAC497_18')~'(34.1 kb)', '46358_2#52')",
-  "36774_1_56_plasmid_AC497"      = "atop(bold('pAC497_2')~'(32.4 kb)', '36774_1#56')",
-  "36773_2_239_plasmid_AC497_rot" = "atop(bold('pAC497_21')~'(35.4 kb)', '36773_2#239')"
+  "46358_2_52_plasmid_AC497"      = "atop(bold('PCV-C-1344-2'), '(pAC497_18, 34.1 kb)')",
+  "36774_1_56_plasmid_AC497"      = "atop(bold('HINTVAC9414520'), '(pAC497_2, 32.4 kb)')",
+  "36773_2_239_plasmid_AC497_rot" = "atop(bold('HINTVAC9413446'), '(pAC497_21, 35.4 kb)')"
 )
 
 pAC497_comparison_plot <- plot_locus_comparison(
@@ -10836,8 +10836,8 @@ ac497_bot_labels <- tibble::tibble(
   dplyr::mutate(x_mid = (start + end) / 2, y_pos = 1 - 0.14)
 
 ag261_vs_ac497_names <- list(
-  "46321_1_343_plasmid_AG261_rot" = "atop(italic(M.~catarrhalis)~bold('pAG261_9'), '46321_1#343 (40.5 kb; F-type)')",
-  "46358_2_52_plasmid_AC497"      = "atop(italic(H.~influenzae)~bold('pAC497_18'), '46358_2#52 (34.1 kb; P-type)')"
+  "46321_1_343_plasmid_AG261_rot" = "atop(bold('PCV-C-1545-2'), '(' * italic('M. catarrhalis') * ', pAG261_9, 40.5 kb)')",
+  "46358_2_52_plasmid_AC497"      = "atop(bold('PCV-C-1344-2'), '(' * italic('H. influenzae') * ', pAC497_18, 34.1 kb)')"
 )
 
 (pAG261_vs_pAC497_plot <- plot_locus_comparison(
@@ -10909,8 +10909,8 @@ ssuD_locus_labels[["MEGIMD_04415"]] = "italic(gltS)"
 ssuD_locus_labels[["MEGIMD_04365"]] = "italic(pstS)"
 
 ssuD_locus_names = list()
-ssuD_locus_names[["PCV-C-0245-2_ssuD_locus"]] = "atop(italic(M.~catarrhalis),PCV-C-0245-2)"
-ssuD_locus_names[["PCV-C-0760-2_ssuD_locus"]] = "atop(italic(M.~catarrhalis),PCV-C-0760-2)"
+ssuD_locus_names[["PCV-C-0245-2_ssuD_locus"]] = "atop(bold('PCV-C-0245-2'), '(' * italic('M. catarrhalis') * ', intact ' * italic('ataC') * ')')"
+ssuD_locus_names[["PCV-C-0760-2_ssuD_locus"]] = "atop(bold('PCV-C-0760-2'), '(' * italic('M. catarrhalis') * ', ' * italic('tetB') * ' insertion)')"
 
 (ssuD_locus_comparison_plot <- plot_amr_locus_comparison(
   locus = "ssuD",
@@ -10991,8 +10991,8 @@ ssuD_af100_labels <- c(
 )
 
 ssuD_af100_names <- list(
-  "PCV-C-0760-2_ssuD_locus" = "atop(italic(M.~catarrhalis),PCV-C-0760-2)",
-  "36774_1#266_plasmid_AF100" = "atop(italic(H.~influenzae),\"36774_1#266 (pAF100)\")"
+  "PCV-C-0760-2_ssuD_locus" = "atop(bold('PCV-C-0760-2'), '(' * italic('M. catarrhalis') * ', ' * italic('ssuD') * ' locus)')",
+  "36774_1#266_plasmid_AF100" = "atop(bold('HINTVAC9414373'), '(' * italic('H. influenzae') * ', pAF100)')"
 )
 
 (ssuD_vs_pAF100_plot <- plot_locus_comparison(
@@ -11105,13 +11105,13 @@ ssud_mc_labels <- list(
 )
 
 ssud_mc_names <- list(
-  "PCV-C-0760-2_SR16"  = "atop(bold('PCV-C-0760-2')~'(Siem Reap)', 'Seroresistant_16 (n = 14)')",
-  "46472_2_58_SR20"    = "atop(bold('46472_2#58')~'(Siem Reap)', 'Seroresistant_20 (n = 1)')",
-  "46472_2_115_SR38"   = "atop(bold('46472_2#115')~'(Maela)', 'Seroresistant_38 (n = 3)')",
-  "46321_1_221_SR44"   = "atop(bold('46321_1#221')~'(Maela)', 'Seroresistant_44 (n = 2)')",
-  "SAMEA4620526_SR25"  = "atop(bold('SAMEA4620526')~'(Drakenstein)', 'Seroresistant_25 (n = 8)')",
-  "SAMEA4620554_SR11"  = "atop(bold('SAMEA4620554')~'(Drakenstein)', 'Seroresistant_11 (n = 5)')",
-  "PCV-C-0245-2_empty" = "atop(bold('PCV-C-0245-2')~'(Siem Reap)', 'Seroresistant_22 (intact '*italic(ataC)*')')"
+  "PCV-C-0760-2_SR16"  = "atop(bold('PCV-C-0760-2'), '(Siem Reap, SR_16)')",
+  "46472_2_58_SR20"    = "atop(bold('PCV-C-0423-2'), '(Siem Reap, SR_20)')",
+  "46472_2_115_SR38"   = "atop(bold('08B01398_Mcat'), '(Maela, SR_38)')",
+  "46321_1_221_SR44"   = "atop(bold('09B04206_Mcat'), '(Maela, SR_44)')",
+  "SAMEA4620526_SR25"  = "atop(bold('SAMEA4620526'), '(Drakenstein, SR_25)')",
+  "SAMEA4620554_SR11"  = "atop(bold('SAMEA4620554'), '(Drakenstein, SR_11)')",
+  "PCV-C-0245-2_empty" = "atop(bold('PCV-C-0245-2'), '(Siem Reap, SR_22, intact ' * italic('ataC') * ')')"
 )
 
 ssuD_multicluster_comparison_plot <- plot_locus_comparison(
@@ -11191,8 +11191,8 @@ recB_locus_labels <- list(
 )
 
 recB_locus_names <- list(
-  "PCV-C-0245-2_recB_locus" = "atop(bold('PCV-C-0245-2')~'(Siem Reap)', 'Seroresistant_22 (MDR island)')",
-  "PCV-C-0760-2_recB_locus" = "atop(bold('PCV-C-0760-2')~'(Siem Reap)', 'Seroresistant_16 (no MDR insertion)')"
+  "PCV-C-0245-2_recB_locus" = "atop(bold('PCV-C-0245-2'), '(Siem Reap, SR_22, MDR island)')",
+  "PCV-C-0760-2_recB_locus" = "atop(bold('PCV-C-0760-2'), '(Siem Reap, SR_16, no island)')"
 )
 
 recB_locus_comparison_plot <- plot_amr_locus_comparison(
@@ -11333,9 +11333,9 @@ recb_ice_labels <- list(
 )
 
 recb_ice_names <- list(
-  "Hflu_0762-2_ICE_48kb" = "atop(bolditalic('H. influenzae')~bold('Hflu_0762-2'), 'ICEHin1056 (48.0 kb)')",
-  "Mcat_0245-2_recB"     = "atop(bolditalic('M. catarrhalis')~bold('PCV-C-0245-2'), italic('recB')*' locus (42.6 kb)')",
-  "Hflu_1453-2_ICE_48kb" = "atop(bolditalic('H. influenzae')~bold('Hflu_1453-2'), 'ICEHin1056 (48.0 kb)')"
+  "Hflu_0762-2_ICE_48kb" = "atop(bold('PCV-C-0762-2'), '(' * italic('H. influenzae') * ', ICEHin1056, 48.0 kb)')",
+  "Mcat_0245-2_recB"     = "atop(bold('PCV-C-0245-2'), '(' * italic('M. catarrhalis') * ', ' * italic('recB') * ' locus, 42.6 kb)')",
+  "Hflu_1453-2_ICE_48kb" = "atop(bold('PCV-C-1453-2'), '(' * italic('H. influenzae') * ', ICEHin1056, 48.0 kb)')"
 )
 
 (recB_vs_ICEHin1056_plot <- plot_locus_comparison(
@@ -11669,8 +11669,8 @@ paf100_vs_5_labels <- list(
 )
 
 paf100_vs_5_names <- list(
-  "PCV-C-0707-2_pAF100_rot" = "atop(italic(H.~influenzae),\"PCV-C-0707-2 (pAF100)\")",
-  "36982_2_124_plasmid_AF100" = "atop(italic(H.~influenzae),\"36982_2#124 (pAF100_5)\")"
+  "PCV-C-0707-2_pAF100_rot" = "atop(bold('PCV-C-0707-2'), '(' * italic('H. influenzae') * ', pAF100)')",
+  "36982_2_124_plasmid_AF100" = "atop(bold('HINTVAC9416024'), '(' * italic('H. influenzae') * ', pAF100_5)')"
 )
 
 (pAF100_vs_pAF100_5_plot <- plot_locus_comparison(
@@ -11685,7 +11685,7 @@ paf100_vs_5_names <- list(
   fasta_files = "./plasmid_annotations/PCV-C-0707-2_pAF100_rot.fa",
   gc_nudge_y = 0.9,
   sync = TRUE
-))
+) + ggplot2::theme(plot.margin = ggplot2::margin(5.5, 24, 5.5, 14)))
 
 ```
 
@@ -11830,18 +11830,18 @@ paf100_vs_ice_labels <- list(
 )
 
 paf100_vs_ice_names <- list(
-  "PCV-C-0707-2_pAF100_rot"  = "atop(bold('PCV-C-0707-2 (pAF100)'), '74.7 kb | 8 AMR genes')",
-  "Hflu_0632-2_ICEHin"       = "atop(bold('Hflu_0632-2 (chr.)'), '73.7 kb | -'*italic(bla)[TEM-1])",
-  "Hflu_1453-2_ICEHin"       = "atop(bold('Hflu_1453-2 (chr.)'), '73.6 kb | -'*italic(aph)*\"(3')-Ia\")",
-  "Hflu_1403-2_ICEHin"       = "atop(bold('Hflu_1403-2 (chr.)'), '71.0 kb | -'*italic(dfrA4))",
-  "Hflu_1793-2_ICEHin"       = "atop(bold('Hflu_1793-2 (chr., pAF098)'), '53.2 kb | -'*italic(traG)*', -'*italic(aph)*', -'*italic(dfrA4))",
-  "ICEHin1056_NC_011409_rot" = "atop(bold('ICEHin1056 (NC_011409)'), '59.4 kb | '*italic(tetB)*', '*italic(catA2)*', '*italic(bla)[TEM-1])",
-  "Hflu_1617-2_ICEHin"       = "atop(bold('Hflu_1617-2 (chr.)'), '64.8 kb | '*italic(tetB)*', '*italic(catA2)*', '*italic(bla)[TEM-1])",
-  "Hflu_0762-2_ICEHin"       = "atop(bold('Hflu_0762-2 (chr.)'), '64.3 kb | '*italic(tetB)*', '*italic(bla)[TEM-1])",
-  "Hflu_1737-2_ICEHin"       = "atop(bold('Hflu_1737-2 (chr.)'), '52.5 kb | '*italic(bla)[TEM-1]*' only')",
-  "Hflu_46358_2_26_ICEHin"   = "atop(bold('46358_2#26 (SR chr.)'), '55.7 kb | '*italic(bla)[TEM-33]*' only')",
-  "Hflu_1262-2_ICEHin"       = "atop(bold('Hflu_1262-2 (chr.)'), '60.6 kb | '*italic(bla)[TEM-1]*', '*italic(mef)*'(A), '*italic(msr)*'(D)')",
-  "Hflu_36774_1_33_ICEHin"   = "atop(bold('36774_1#33 (SR chr.)'), '62.7 kb | '*italic(tetB)*', '*italic(catP))"
+  "PCV-C-0707-2_pAF100_rot"  = "atop(bold('PCV-C-0707-2'), '(pAF100, 74.7 kb)')",
+  "Hflu_0632-2_ICEHin"       = "atop(bold('PCV-C-0632-2'), '(chr., 73.7 kb, -' * italic(bla)[TEM-1] * ')')",
+  "Hflu_1453-2_ICEHin"       = "atop(bold('PCV-C-1453-2'), '(chr., 73.6 kb, -' * italic(aph) * \"(3')-Ia)\")",
+  "Hflu_1403-2_ICEHin"       = "atop(bold('PCV-C-1403-2'), '(chr., 71.0 kb, -' * italic(dfrA4) * ')')",
+  "Hflu_1793-2_ICEHin"       = "atop(bold('PCV-C-1793-2'), '(chr., pAF098, 53.2 kb)')",
+  "ICEHin1056_NC_011409_rot" = "atop(bold('ICEHin1056'), '(NC_011409, 59.4 kb)')",
+  "Hflu_1617-2_ICEHin"       = "atop(bold('PCV-C-1617-2'), '(64.8 kb, ' * italic(tetB) * ', ' * italic(catA2) * ', ' * italic(bla)[TEM-1] * ')')",
+  "Hflu_0762-2_ICEHin"       = "atop(bold('PCV-C-0762-2'), '(chr., 64.3 kb, ' * italic(tetB) * ', ' * italic(bla)[TEM-1] * ')')",
+  "Hflu_1737-2_ICEHin"       = "atop(bold('PCV-C-1737-2'), '(chr., 52.5 kb, ' * italic(bla)[TEM-1] * ' only)')",
+  "Hflu_46358_2_26_ICEHin"   = "atop(bold('PCV-C-1442-2'), '(chr., 55.7 kb, ' * italic(bla)[TEM-33] * ' only)')",
+  "Hflu_1262-2_ICEHin"       = "atop(bold('PCV-C-1262-2'), '(60.6 kb, ' * italic(bla)[TEM-1] * ', ' * italic(mef) * '(A)/' * italic(msr) * '(D))')",
+  "Hflu_36774_1_33_ICEHin"   = "atop(bold('HINTVAC9414203'), '(chr., 62.7 kb, ' * italic(tetB) * ', ' * italic(catP) * ')')"
 )
 
 (icehin1056_vs_pAF100_plot <- plot_locus_comparison(
@@ -11856,7 +11856,7 @@ paf100_vs_ice_names <- list(
   fasta_files = "./plasmid_annotations/PCV-C-0707-2_pAF100_rot.fa",
   gc_nudge_y = 0.95,
   sync = FALSE
-))
+) + ggplot2::theme(plot.margin = ggplot2::margin(5.5, 16, 5.5, 22)))
 
 ```
 
@@ -16514,11 +16514,11 @@ feats_hinf <- readr::read_tsv(
   )
 
 sequence_names_hinf <- list(
-  "46321_1#350" = "bold('46321_1#350')",
-  "46472_2#372" = "bold('46472_2#372')",
-  "46321_1#160" = "bold('46321_1#160')",
-  "46321_2#12"  = "bold('46321_2#12')",
-  "46321_2#232" = "bold('46321_2#232')"
+  "46321_1#350" = "bold('PCV-C-1262-2')",
+  "46472_2#372" = "bold('PCV-C-0632-2')",
+  "46321_1#160" = "bold('PCV-C-1487-2')",
+  "46321_2#12"  = "bold('PCV-C-1793-2')",
+  "46321_2#232" = "bold('PCV-C-1243-2')"
 )
 
 gene_annotations_hinf <- list(
@@ -16660,14 +16660,14 @@ links_all <- links_raw %>%
   dplyr::select(-L1, -L2, -flip1, -flip2, -s1_new, -e1_new, -s2_new, -e2_new, -max1, -max2)
 
 sequence_names_all <- list(
-  "46321_1#20_DpnI"                = "bold('46321_1#20') ~ ' ' ~ italic('(DpnI)')",
-  "46321_1#247_DpnI"               = "bold('46321_1#247') ~ ' ' ~ italic('(DpnI)')",
-  "46321_1#313_DpnI"               = "bold('46321_1#313') ~ ' ' ~ italic('(DpnI)')",
-  "46321_1#317_DpnII"              = "bold('46321_1#317') ~ ' ' ~ italic('(DpnII)')",
-  "46321_2#99_DpnII"               = "bold('46321_2#99') ~ ' ' ~ italic('(DpnII)')",
-  "46321_2#352_DpnII"              = "bold('46321_2#352') ~ ' ' ~ italic('(DpnII)')",
-  "46321_2#81_DpnII"               = "bold('46321_2#81') ~ ' ' ~ italic('(DpnII)')",
-  "46472_2#312_day1_colony1_DpnII" = "bold('312_d1_c1') ~ ' ' ~ italic('(DpnII)')"
+  "46321_1#20_DpnI"                = "atop(bold('PCV-C-0522-2'), '(' * italic('DpnI') * ')')",
+  "46321_1#247_DpnI"               = "atop(bold('PCV-C-0905-2'), '(' * italic('DpnI') * ')')",
+  "46321_1#313_DpnI"               = "atop(bold('PCV-C-0045-2'), '(' * italic('DpnI') * ')')",
+  "46321_1#317_DpnII"              = "atop(bold('PCV-C-1447-3'), '(' * italic('DpnII') * ')')",
+  "46321_2#99_DpnII"               = "atop(bold('PCV-C-0266-2'), '(' * italic('DpnII') * ')')",
+  "46321_2#352_DpnII"              = "atop(bold('PCV-C-0901-2'), '(' * italic('DpnII') * ')')",
+  "46321_2#81_DpnII"               = "atop(bold('PCV-C-0657-3'), '(' * italic('DpnII') * ')')",
+  "46472_2#312_day1_colony1_DpnII" = "atop(bold('PCV-C-0267-2'), '(' * italic('DpnII') * ')')"
 )
 
 gene_annotations_all <- list(
@@ -16803,14 +16803,14 @@ feats_5mc <- readr::read_tsv(
   dplyr::mutate(gene = gene_label)
 
 sequence_names_5mc <- list(
-  "46321_2#205_Cluster_6"       = "bold('46321_2#205') ~ ' ' ~ italic('(C6)')",
-  "46321_2#325_Cluster_7"       = "bold('46321_2#325') ~ ' ' ~ italic('(C7)')",
-  "46321_2#352_Cluster_0"       = "bold('46321_2#352') ~ ' ' ~ italic('(C0)')",
-  "46321_2#69_Cluster_1"        = "bold('46321_2#69') ~ ' ' ~ italic('(C1)')",
-  "46321_1#243_Cluster_2"       = "bold('46321_1#243') ~ ' ' ~ italic('(C2)')",
-  "46472_2#146_Cluster_3"       = "bold('46472_2#146') ~ ' ' ~ italic('(C3)')",
-  "46321_1#345_d1_c1_Cluster_4" = "bold('345_d1_c1') ~ ' ' ~ italic('(C4)')",
-  "46321_1#241_Cluster_5"       = "bold('46321_1#241') ~ ' ' ~ italic('(C5)')"
+  "46321_2#205_Cluster_6"       = "atop(bold('PCV-C-1526-2'), '(Cluster 6)')",
+  "46321_2#325_Cluster_7"       = "atop(bold('PCV-C-0153-3'), '(Cluster 7)')",
+  "46321_2#352_Cluster_0"       = "atop(bold('PCV-C-0901-2'), '(Cluster 0)')",
+  "46321_2#69_Cluster_1"        = "atop(bold('PCV-C-1540-3'), '(Cluster 1)')",
+  "46321_1#243_Cluster_2"       = "atop(bold('PCV-C-0867-3'), '(Cluster 2)')",
+  "46472_2#146_Cluster_3"       = "atop(bold('PCV-C-1072-2'), '(Cluster 3)')",
+  "46321_1#345_d1_c1_Cluster_4" = "atop(bold('PCV-C-1212-2'), '(Cluster 4)')",
+  "46321_1#241_Cluster_5"       = "atop(bold('PCV-C-1005-2'), '(Cluster 5)')"
 )
 
 gene_annotations_5mc <- list(
@@ -19254,8 +19254,8 @@ print(mcat_chromosomal_amr_loci_composite_plot)
 
 ## *H. influenzae* cryptic and P-type conjugative plasmids (`pAB947`, `pAE025`, and `pAC497`)
 
-- **A**: Gene annotation of the `4.1 kb` mobilisable cryptic plasmid `pAB947_24` (`46321_2#70`), encoding `mobA`/`mobL`, a second mobilization protein, `rep`, and a `vbhA` antitoxin domain-containing protein.
-- **B**: Gene annotation of the `35.4 kb` P-type conjugative plasmid `pAE025` (`48373_1#159`), encoding the VirB/Tra type IV secretion apparatus, `ssb`, `topA`, `parA`, resolvase/integrase, and toxin–antitoxin modules (`chpS`–`pemK`, `vbhA`).
+- **A**: Gene annotation of the `4.1 kb` mobilisable cryptic plasmid `pAB947_24` (`PCV-C-0682-2`), encoding `mobA`/`mobL`, a second mobilization protein, `rep`, and a `vbhA` antitoxin domain-containing protein.
+- **B**: Gene annotation of the `35.4 kb` P-type conjugative plasmid `pAE025` (`HINF13266SOL`), encoding the VirB/Tra type IV secretion apparatus, `ssb`, `topA`, `parA`, resolvase/integrase, and toxin–antitoxin modules (`chpS`–`pemK`, `vbhA`).
 - **C**: Three-way nucleotide comparison across the `pAC497` P-type conjugative plasmid family (`pAC497_18`, `pAC497_2`, and reverse-complemented/rotated `pAC497_21`), highlighting the conserved `rep`–VirB/Trb–`topA`–`parA`–`mob` backbone alongside entry exclusion (`trbK` vs. `eexN`) and accessory cargo (`rhuM`) turnover.
 
 ```{r supp_fig_hflu_cryptic_conjugative_plasmids, message=FALSE, warning=FALSE, fig.width=13.5, fig.height=10.8}
