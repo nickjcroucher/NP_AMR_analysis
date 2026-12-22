@@ -136,7 +136,7 @@ version = "v1.6.1"
 ### ~ Commandline arguments ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ###
 defaults = list(busco="busco.fofn",sequences="sequences.fofn",order="",
                 regdata="",cndata="",restrict="",regmirror=TRUE,
-                invdata="",invopacity=0.65,plottitle="",plotsubtitle="",
+                invdata="",invopacity=0.65,loci="",plottitle="",plotsubtitle="",
                 minregion=50000,maxregions=0,
                 align="justify",ygap=4,ypad=0.1,ybleed=0.0,synbad="",
                 seqorder="",orient="auto",seqsort="auto",chromfill="Genome",qcmode=FALSE,
@@ -1726,6 +1726,38 @@ chromSynPlot <- function(gendb,seqdb,regdb,linkages=c()){
                             colour = "#084594", fill = alpha("white", 0.82),
                             linewidth = 0, label.padding = unit(0.14, "lines"),
                             size = 3.2, hjust = 0.5, vjust = 0, parse = TRUE)
+  }
+  #i# Optional landmark gene/locus markers (loci=TSV: Genome, SeqName, Start, End, Col, Label)
+  if(settings$loci != "" && file.exists(settings$loci)){
+    locdb <- read.table(settings$loci, sep="\t", header=TRUE, quote="", comment.char="", stringsAsFactors=FALSE)
+    if(nrow(locdb) > 0){
+      if(! "Col" %in% colnames(locdb)){ locdb$Col <- "#111827" }
+      locdb <- inner_join(locdb, seqdb %>% select(Genome, SeqName, SeqLen, xshift, yshift, Rev), by=c("Genome","SeqName"))
+      if(nrow(locdb) > 0){
+        locdb <- locdb %>% mutate(
+          s_eff = if_else(Rev, SeqLen - End + revshift, Start),
+          e_eff = if_else(Rev, SeqLen - Start + revshift, End),
+          mid_x = (xshift + (s_eff + e_eff)/2) / rescale,
+          ymin = yshift,
+          ymax = yshift + 1
+        )
+        loc_exprs <- vapply(locdb$Label, function(lb) {
+          ep <- tryCatch(parse(text = lb), error = function(e) NULL)
+          if (length(ep) == 1L && is.call(ep[[1L]])) lb else encodeString(lb, quote = '"')
+        }, character(1))
+        loc_df <- data.frame(x = locdb$mid_x, ymin = locdb$ymin, ymax = locdb$ymax,
+                             col = locdb$Col, lab = loc_exprs, stringsAsFactors = FALSE)
+        plt <- plt +
+          geom_segment(data = loc_df, aes(x = x, xend = x, y = ymin, yend = ymax),
+                       colour = loc_df$col, linewidth = 1.3) +
+          geom_segment(data = loc_df, aes(x = x, xend = x, y = ymax, yend = ymax + 0.45),
+                       colour = loc_df$col, linewidth = 0.45) +
+          geom_label(data = loc_df, aes(x = x, y = ymax + 0.45, label = lab),
+                     colour = loc_df$col, fill = alpha("white", 0.85),
+                     linewidth = 0, label.padding = unit(0.14, "lines"),
+                     size = 3.2, hjust = 0.5, vjust = 0, parse = TRUE)
+      }
+    }
   }
 
   #i# Add genome labels (centred vertically on each chromosome bar)

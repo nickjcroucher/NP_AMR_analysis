@@ -50,20 +50,20 @@ HFLU_MAP = {
     "yadA~~~hsf":  ("hsfV1",       "Locus 1 (hia/hsf)", "rnb-pxpB",   "Full-length", "Giant Hsf variant (St. Geme et al., 1996; Division I, mainly serotype b; 2,707 aa)"),
     "group_1089":  ("hsfV2",       "Locus 1 (hia/hsf)", "rnb-pxpB",   "Full-length", "Giant Hsf variant (Division II, serotypes e/f; 2,402 aa)"),
     "group_1088":  ("hsfV3",       "Locus 1 (hia/hsf)", "rnb-pxpB",   "Full-length", "Giant Hsf variant (Atypical/encapsulated; up to 4,002 aa)"),
-    # Locus 2: artM-lomR (tabB; Rd KW20 HI1176)
-    "group_1042":  ("tabB1",       "Locus 2 (tabB)",    "artM-lomR",  "Full-length", "Intact Division II TAA (651 aa, N-terminal signal peptide + PF03895)"),
-    "group_2662":  ("tabB_trunc1", "Locus 2 (tabB)",    "artM-lomR",  "Truncated",   "Division I C-terminal anchor remnant of tabB1 (Rd KW20 HI_1176; 104-111 aa)"),
-    "group_1289":  ("tabB_trunc2", "Locus 2 (tabB)",    "artM-lomR",  "Truncated",   "Divergent C-terminal anchor remnant of tabB1 (93-94 aa)"),
-    # Locus 3: srmB-tacA (tabC; HadA / Adhesion A family)
-    "group_2245":  ("tabC1",       "Locus 3 (tabC)",    "srmB-tacA",  "Full-length", "Short HadA-like TAA (358-377 aa; conserved Sec SP + PF03895)"),
-    "yadA":        ("tabC2",       "Locus 3 (tabC)",    "srmB-tacA",  "Full-length", "Short HadA-like TAA (201-205 aa; conserved Sec SP + PF03895)"),
-    "group_2244":  ("tabC3",       "Locus 3 (tabC)",    "srmB-tacA",  "Full-length", "Short HadA-like TAA (323-336 aa; annotated Adhesion A)"),
-    "group_2744":  ("tabC4",       "Locus 3 (tabC)",    "srmB-tacA",  "Full-length", "Short HadA-like TAA (up to 536 aa; adjacent IS1595)"),
-    "group_2243":  ("tabC5",       "Locus 3 (tabC)",    "srmB-tacA",  "Full-length", "Short HadA-like TAA (310-343 aa; Pfam-discovered Adhesion A)"),
-    # Locus 4: rpoE-rng (tabD; chromosomal breakpoint in Division I)
-    "group_722":   ("tabD1",       "Locus 4 (tabD)",    "rpoE-rng",   "Full-length", "Intact ancestral TAA in Division II (320 aa) & Atypical (601 aa)"),
-    "group_727":   ("tabD_trunc1", "Locus 4 (tabD)",    "rpoE-tdeA",  "Truncated",   "Division I C-terminal anchor remnant on rpoE breakpoint flank (123-124 aa)"),
-    "group_713":   ("tabD_trunc2", "Locus 4 (tabD)",    "rng-malQ",   "Truncated",   "Division I C-terminal anchor remnant on rng breakpoint flank (41-42 aa)"),
+    # Locus 2: artM-lomR (tapB; Rd KW20 HI1176)
+    "group_1042":  ("tapB1",       "Locus 2 (tapB)",    "artM-lomR",  "Full-length", "Intact Division II TAA (651 aa, N-terminal signal peptide + PF03895)"),
+    "group_2662":  ("tapB_trunc1", "Locus 2 (tapB)",    "artM-lomR",  "Truncated",   "Division I C-terminal anchor remnant of tapB1 (Rd KW20 HI_1176; 104-111 aa)"),
+    "group_1289":  ("tapB_trunc2", "Locus 2 (tapB)",    "artM-lomR",  "Truncated",   "Divergent C-terminal anchor remnant of tapB1 (93-94 aa)"),
+    # Locus 3: srmB-tacA (tapC; HadA / Adhesion A family)
+    "group_2245":  ("tapC1",       "Locus 3 (tapC)",    "srmB-tacA",  "Full-length", "Short HadA-like TAA (358-377 aa; conserved Sec SP + PF03895)"),
+    "yadA":        ("tapC2",       "Locus 3 (tapC)",    "srmB-tacA",  "Full-length", "Short HadA-like TAA (201-205 aa; conserved Sec SP + PF03895)"),
+    "group_2244":  ("tapC3",       "Locus 3 (tapC)",    "srmB-tacA",  "Full-length", "Short HadA-like TAA (323-336 aa; annotated Adhesion A)"),
+    "group_2744":  ("tapC4",       "Locus 3 (tapC)",    "srmB-tacA",  "Full-length", "Short HadA-like TAA (up to 536 aa; adjacent IS1595)"),
+    "group_2243":  ("tapC5",       "Locus 3 (tapC)",    "srmB-tacA",  "Full-length", "Short HadA-like TAA (310-343 aa; Pfam-discovered Adhesion A)"),
+    # Locus 4: rpoE-rng (tapD; chromosomal breakpoint in Division I)
+    "group_722":   ("tapD1",       "Locus 4 (tapD)",    "rpoE-rng",   "Full-length", "Intact ancestral TAA in Division II (320 aa) & Atypical (601 aa)"),
+    "group_727":   ("tapD_trunc1", "Locus 4 (tapD)",    "rpoE-tdeA",  "Truncated",   "Division I C-terminal anchor remnant on rpoE breakpoint flank (123-124 aa)"),
+    "group_713":   ("tapD_trunc2", "Locus 4 (tapD)",    "rng-malQ",   "Truncated",   "Division I C-terminal anchor remnant on rng breakpoint flank (41-42 aa)"),
     # Accessory Division II / Atypical TAAs outside Loci 1-4 (retained with explicit locus status)
     "ehaG~~~yadA": ("ehaG_yadA",   "Accessory (Div I/II)", "other",   "Variable",    "EhaG-like TAA (19.5% Div I, 94.1% Div II; median 158 aa)"),
     "nhhA":        ("DivII_nhhA",  "Accessory (Div II)",   "other",   "Variable",    "Division II-specific TAA (100% Div II; Bakta nhhA transfer)"),
@@ -134,7 +134,7 @@ write_tsv(YADA / "yada_nomenclature_mapping.tsv", master_flds, master_rows)
 print(f"Wrote yada_nomenclature_mapping.tsv ({len(master_rows)} canonical alleles)")
 
 # 2. Build per-genome cluster presence from Hflu_Mcat_yada_pfam_dna_nr_map.tsv
-#    so we can add missing Locus 2/3 clusters (tabB_trunc2, tabC2..tabC5) into hflu_yada_per_genome.tsv & Hflu_microreact.csv!
+#    so we can add missing Locus 2/3 clusters (tapB_trunc2, tapC2..tapC5) into hflu_yada_per_genome.tsv & Hflu_microreact.csv!
 genome_cl_state = {"Hflu": defaultdict(lambda: defaultdict(int)), "Mcat": defaultdict(lambda: defaultdict(int))}
 with open(YADA / "Hflu_Mcat_yada_pfam_dna_nr_map.tsv") as fh:
     rdr = csv.DictReader(fh, delimiter="\t")
@@ -182,13 +182,13 @@ hflu_cl_order = [
     # Locus 1: hia / hsf
     ("yadA~~~hia", "hia"), ("group_1090", "hiaV1"), ("yadA~~~nhhA", "hiaV2"),
     ("yadA~~~hsf", "hsfV1"), ("group_1089", "hsfV2"), ("group_1088", "hsfV3"),
-    # Locus 2: tabB
-    ("group_1042", "tabB1"), ("group_2662", "tabB_trunc1"), ("group_1289", "tabB_trunc2"),
-    # Locus 3: tabC
-    ("group_2245", "tabC1"), ("yadA", "tabC2"), ("group_2244", "tabC3"),
-    ("group_2744", "tabC4"), ("group_2243", "tabC5"),
-    # Locus 4: tabD
-    ("group_722", "tabD1"), ("group_727", "tabD_trunc1"), ("group_713", "tabD_trunc2"),
+    # Locus 2: tapB
+    ("group_1042", "tapB1"), ("group_2662", "tapB_trunc1"), ("group_1289", "tapB_trunc2"),
+    # Locus 3: tapC
+    ("group_2245", "tapC1"), ("yadA", "tapC2"), ("group_2244", "tapC3"),
+    ("group_2744", "tapC4"), ("group_2243", "tapC5"),
+    # Locus 4: tapD
+    ("group_722", "tapD1"), ("group_727", "tapD_trunc1"), ("group_713", "tapD_trunc2"),
     # Accessory Div II / Atypical
     ("ehaG~~~yadA", "ehaG_yadA"), ("nhhA", "DivII_nhhA"), ("group_2600", "DivII_g2600"),
     ("group_2508", "DivII_g2508"), ("group_3767", "AT_g3767"), ("group_3830", "AT_g3830"),
@@ -239,7 +239,7 @@ with open(hflu_mr_p) as fh:
     hm_flds = list(hrdr.fieldnames)
     hm_rows = list(hrdr)
 
-add_cols = ["YadA_Locus1_Hia_Hsf", "YadA_Locus2_tabB", "YadA_Locus3_tabC", "YadA_Locus4_tabD"]
+add_cols = ["YadA_Locus1_Hia_Hsf", "YadA_Locus2_tapB", "YadA_Locus3_tapC", "YadA_Locus4_tapD"]
 hm_new_flds = [c for c in hm_flds if c not in add_cols]
 # insert right after YadA_head_stalk_only (before YadA_Hia)
 ins_idx = hm_new_flds.index("YadA_Hia") if "YadA_Hia" in hm_new_flds else len(hm_new_flds)
@@ -252,9 +252,9 @@ for r in hm_rows:
         pres = [n for n in names if int(pg.get(n, 0)) > 0]
         return "+".join(pres) if pres else "Absent"
     r["YadA_Locus1_Hia_Hsf"] = fmt_alleles(["hia", "hiaV1", "hiaV2", "hsfV1", "hsfV2", "hsfV3"])
-    r["YadA_Locus2_tabB"]    = fmt_alleles(["tabB1", "tabB_trunc1", "tabB_trunc2"])
-    r["YadA_Locus3_tabC"]    = fmt_alleles(["tabC1", "tabC2", "tabC3", "tabC4", "tabC5"])
-    r["YadA_Locus4_tabD"]    = fmt_alleles(["tabD1", "tabD_trunc1", "tabD_trunc2"])
+    r["YadA_Locus2_tapB"]    = fmt_alleles(["tapB1", "tapB_trunc1", "tapB_trunc2"])
+    r["YadA_Locus3_tapC"]    = fmt_alleles(["tapC1", "tapC2", "tapC3", "tapC4", "tapC5"])
+    r["YadA_Locus4_tapD"]    = fmt_alleles(["tapD1", "tapD_trunc1", "tapD_trunc2"])
 with open(hflu_mr_p, "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=hm_new_flds, lineterminator="\n")
     w.writeheader()
@@ -336,18 +336,18 @@ GFF_GENE_RENAMES = {
     "DOIBLL_01175":           "hsfV1",
     "DMFGDL_01180":           "hsfV2",
     "JDEAMH_00666":           "hsfV3",
-    "FGGCOC_00760":           "tabB_trunc1",
-    "IPNLIP_00514":           "tabB_trunc2",
-    "DMFGDL_01526":           "tabB1",
-    "KOFPIN_01377":           "tabC2",
-    "DMFGDL_01238":           "tabC1",
-    "KABNFO_01372":           "tabC3",
-    "IPNLIP_01227":           "tabC4",
-    "OPILPO_00694":           "tabC5",
-    "GMMNJJ_00704":           "tabD_trunc2",
-    "KABNFO_00869":           "tabD1",
-    "OLFKCL_00074":           "tabD1",
-    "KOFPIN_00221":           "tabD_trunc1",
+    "FGGCOC_00760":           "tapB_trunc1",
+    "IPNLIP_00514":           "tapB_trunc2",
+    "DMFGDL_01526":           "tapB1",
+    "KOFPIN_01377":           "tapC2",
+    "DMFGDL_01238":           "tapC1",
+    "KABNFO_01372":           "tapC3",
+    "IPNLIP_01227":           "tapC4",
+    "OPILPO_00694":           "tapC5",
+    "GMMNJJ_00704":           "tapD_trunc2",
+    "KABNFO_00869":           "tapD1",
+    "OLFKCL_00074":           "tapD1",
+    "KOFPIN_00221":           "tapD_trunc1",
 }
 n_gff_hits = 0
 for gff in sorted(LOCI.glob("*.gff")):

@@ -3,7 +3,7 @@
 1_D1_g713_hflu_yada_rpoe_rng_locus	annotation	CDS	639	2729	.	-	0	ID=GMMNJJ_00701;locus_tag=GMMNJJ_00701;gene=malQ;product=4-alpha-glucanotransferase
 1_D1_g713_hflu_yada_rpoe_rng_locus	annotation	CDS	2800	3252	.	-	0	ID=GMMNJJ_00702;locus_tag=GMMNJJ_00702;gene=ycgN;product=YcgN family cysteine cluster protein
 1_D1_g713_hflu_yada_rpoe_rng_locus	annotation	CDS	3330	5003	.	-	0	ID=GMMNJJ_00703;locus_tag=GMMNJJ_00703;gene=glnS;product=glutamine--tRNA ligase
-1_D1_g713_hflu_yada_rpoe_rng_locus	annotation	CDS	5201	5326	.	-	0	ID=GMMNJJ_00704;locus_tag=GMMNJJ_00704;product=Trimeric autotransporter adhesin YadA-like;gene=tabD_trunc2
+1_D1_g713_hflu_yada_rpoe_rng_locus	annotation	CDS	5201	5326	.	-	0	ID=GMMNJJ_00704;locus_tag=GMMNJJ_00704;product=Trimeric autotransporter adhesin YadA-like;gene=tapD_trunc2
 1_D1_g713_hflu_yada_rpoe_rng_locus	annotation	CDS	5525	7000	.	-	0	ID=GMMNJJ_00705;locus_tag=GMMNJJ_00705;gene=rng;product=ribonuclease G
 1_D1_g713_hflu_yada_rpoe_rng_locus	annotation	CDS	7116	8630	.	+	0	ID=GMMNJJ_00706;locus_tag=GMMNJJ_00706;gene=putP;product=sodium/proline symporter PutP
 1_D1_g713_hflu_yada_rpoe_rng_locus	annotation	CDS	8627	9592	.	+	0	ID=GMMNJJ_00707;locus_tag=GMMNJJ_00707;gene=cmoB;product=tRNA 5-methoxyuridine(34)/uridine 5-oxyacetic

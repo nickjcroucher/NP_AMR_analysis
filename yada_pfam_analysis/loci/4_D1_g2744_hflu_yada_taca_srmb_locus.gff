@@ -5,7 +5,7 @@
 4_D1_g2744_hflu_yada_taca_srmb_locus	annotation	CDS	1990	2637	.	-	0	ID=IPNLIP_01224;locus_tag=IPNLIP_01224;gene=trmN6;product=tRNA1(Val) (adenine(37)-N6)-methyltransferase
 4_D1_g2744_hflu_yada_taca_srmb_locus	annotation	CDS	2758	4077	.	+	0	ID=IPNLIP_01225;locus_tag=IPNLIP_01225;gene=srmB;product=ATP-dependent RNA helicase SrmB
 4_D1_g2744_hflu_yada_taca_srmb_locus	annotation	CDS	4153	4737	.	-	0	ID=IPNLIP_01226;locus_tag=IPNLIP_01226;gene=IS1595 family transposase;product=IS1595 family transposase
-4_D1_g2744_hflu_yada_taca_srmb_locus	annotation	CDS	5001	6608	.	+	0	ID=IPNLIP_01227;locus_tag=IPNLIP_01227;gene=tabC4;product=YadA C-terminal domain-containing protein
+4_D1_g2744_hflu_yada_taca_srmb_locus	annotation	CDS	5001	6608	.	+	0	ID=IPNLIP_01227;locus_tag=IPNLIP_01227;gene=tapC4;product=YadA C-terminal domain-containing protein
 4_D1_g2744_hflu_yada_taca_srmb_locus	annotation	CDS	6755	7273	.	-	0	ID=IPNLIP_01228;locus_tag=IPNLIP_01228;gene=Mycothiol acetyltransferase;product=Mycothiol acetyltransferase
 4_D1_g2744_hflu_yada_taca_srmb_locus	annotation	CDS	7263	7562	.	-	0	ID=IPNLIP_01229;locus_tag=IPNLIP_01229;gene=tacA;product=Orphan antixoxin protein TacA
 4_D1_g2744_hflu_yada_taca_srmb_locus	annotation	CDS	7819	9201	.	-	0	ID=IPNLIP_01230;locus_tag=IPNLIP_01230;gene=yegQ;product=tRNA 5-hydroxyuridine modification protein YegQ

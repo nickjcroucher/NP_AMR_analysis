@@ -5,7 +5,7 @@
 3_AT_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	9016	10530	.	+	0	ID=OLFKCL_00071;locus_tag=OLFKCL_00071;gene=putP;product=sodium/proline symporter PutP
 3_AT_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	7425	8900	.	-	0	ID=OLFKCL_00072;locus_tag=OLFKCL_00072;gene=rng;product=ribonuclease G
 3_AT_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	7131	7283	.	-	0	ID=OLFKCL_00073;locus_tag=OLFKCL_00073;gene=hypothetical protein;product=hypothetical protein
-3_AT_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	5201	7003	.	-	0	ID=OLFKCL_00074;locus_tag=OLFKCL_00074;gene=tabD1;product=Putative trimeric autotransporter adhesin
+3_AT_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	5201	7003	.	-	0	ID=OLFKCL_00074;locus_tag=OLFKCL_00074;gene=tapD1;product=Putative trimeric autotransporter adhesin
 3_AT_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	4399	4944	.	-	0	ID=OLFKCL_00075;locus_tag=OLFKCL_00075;gene=rpoE;product=putative RNA polymerase sigma factor HI_1459
 3_AT_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	4217	4390	.	-	0	ID=OLFKCL_00076;locus_tag=OLFKCL_00076;gene=Putative zinc-finger domain-containing protein;product=Putative zinc-finger domain-containing protein
 3_AT_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	3258	4121	.	+	0	ID=OLFKCL_00077;locus_tag=OLFKCL_00077;gene=eamA;product=EamA domain-containing protein

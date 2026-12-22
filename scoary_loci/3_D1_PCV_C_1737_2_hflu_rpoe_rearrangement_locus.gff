@@ -7,7 +7,7 @@
 3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	141918	142883	.	+	0	ID=HDODFG_01324;locus_tag=HDODFG_01324;gene=cmoB;product=tRNA 5-methoxyuridine(34)/uridine 5-oxyacetic
 3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	140407	141921	.	+	0	ID=HDODFG_01325;locus_tag=HDODFG_01325;gene=putP;product=sodium/proline symporter PutP
 3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	138816	140291	.	-	0	ID=HDODFG_01326;locus_tag=HDODFG_01326;gene=rng;product=ribonuclease G
-3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	138492	138617	.	-	0	ID=HDODFG_01327;locus_tag=HDODFG_01327;gene=tabD_trunc2;product=Trimeric autotransporter adhesin YadA-like
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	138492	138617	.	-	0	ID=HDODFG_01327;locus_tag=HDODFG_01327;gene=tapD_trunc2;product=Trimeric autotransporter adhesin YadA-like
 3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	136621	138294	.	-	0	ID=HDODFG_01328;locus_tag=HDODFG_01328;gene=glnS;product=glutamine--tRNA ligase
 3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	136091	136543	.	-	0	ID=HDODFG_01329;locus_tag=HDODFG_01329;gene=ycgN;product=YcgN family cysteine cluster protein
 3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	135658	136020	.	-	0	ID=HDODFG_01330;locus_tag=HDODFG_01330;product=4-alpha-glucanotransferase
@@ -134,7 +134,7 @@
 3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	24738	24911	.	+	0	ID=HDODFG_01453;locus_tag=HDODFG_01453;product=RNA polymerase sigma factor
 3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	24460	24729	.	+	0	ID=HDODFG_01454;locus_tag=HDODFG_01454;product=sigma-70 family RNA polymerase sigma factor
 3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	24183	24500	.	+	0	ID=HDODFG_01455;locus_tag=HDODFG_01455;gene=rpoE;product=putative RNA polymerase sigma factor HI_1459
-3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	23714	24037	.	+	0	ID=HDODFG_01456;locus_tag=HDODFG_01456;gene=tabD_trunc1;product=Trimeric autotransporter adhesin YadA-like
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	23714	24037	.	+	0	ID=HDODFG_01456;locus_tag=HDODFG_01456;gene=tapD_trunc1;product=Trimeric autotransporter adhesin YadA-like
 3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	21592	22956	.	-	0	ID=HDODFG_01457;locus_tag=HDODFG_01457;gene=tdeA;product=toxin/drug exporter TdeA
 3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	21083	21514	.	+	0	ID=HDODFG_01458;locus_tag=HDODFG_01458;product=Uncharacterized protein HI_1339/HI_1462-1
 3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	20375	20869	.	+	0	ID=HDODFG_01459;locus_tag=HDODFG_01459;gene=sixA;product=phosphohistidine phosphatase SixA

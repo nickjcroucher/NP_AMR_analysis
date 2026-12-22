@@ -5,7 +5,7 @@
 5_D1_g2243_hflu_yada_taca_srmb_locus	annotation	CDS	7126	8508	.	-	0	ID=OPILPO_00691;locus_tag=OPILPO_00691;gene=yegQ;product=tRNA 5-hydroxyuridine modification protein YegQ
 5_D1_g2243_hflu_yada_taca_srmb_locus	annotation	CDS	6683	6982	.	-	0	ID=OPILPO_00692;locus_tag=OPILPO_00692;gene=tacA;product=Orphan antixoxin protein TacA
 5_D1_g2243_hflu_yada_taca_srmb_locus	annotation	CDS	6175	6693	.	-	0	ID=OPILPO_00693;locus_tag=OPILPO_00693;gene=Mycothiol acetyltransferase;product=Mycothiol acetyltransferase
-5_D1_g2243_hflu_yada_taca_srmb_locus	annotation	CDS	5001	6029	.	+	0	ID=OPILPO_00694;locus_tag=OPILPO_00694;gene=tabC5;product=Adhesion A
+5_D1_g2243_hflu_yada_taca_srmb_locus	annotation	CDS	5001	6029	.	+	0	ID=OPILPO_00694;locus_tag=OPILPO_00694;gene=tapC5;product=Adhesion A
 5_D1_g2243_hflu_yada_taca_srmb_locus	annotation	CDS	3497	4816	.	+	0	ID=OPILPO_00695;locus_tag=OPILPO_00695;gene=srmB;product=ATP-dependent RNA helicase SrmB
 5_D1_g2243_hflu_yada_taca_srmb_locus	annotation	CDS	2729	3427	.	-	0	ID=OPILPO_00696;locus_tag=OPILPO_00696;gene=trmN6;product=tRNA1(Val) (adenine(37)-N6)-methyltransferase
 5_D1_g2243_hflu_yada_taca_srmb_locus	annotation	CDS	1642	2697	.	+	0	ID=OPILPO_00697;locus_tag=OPILPO_00697;gene=tRNA/rRNA methyltransferase;product=tRNA/rRNA methyltransferase

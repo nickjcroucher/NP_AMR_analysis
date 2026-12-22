@@ -1,0 +1,41 @@
+##gff-version 3
+##sequence-region 3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus 1 35001
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	527	1312	.	-	0	ID=PJOADJ_01351;locus_tag=PJOADJ_01351;gene=cof;product=Putative phosphatase HI_0003
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	1330	1794	.	-	0	ID=PJOADJ_01352;locus_tag=PJOADJ_01352;gene=ybeY;product=rRNA maturation RNase YbeY
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	2305	3459	.	+	0	ID=PJOADJ_01353;locus_tag=PJOADJ_01353;gene=metK;product=methionine adenosyltransferase
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	3753	4268	.	+	0	ID=PJOADJ_01354;locus_tag=PJOADJ_01354;gene=sprT;product=SprT family zinc-dependent metalloprotease
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	4319	4831	.	+	0	ID=PJOADJ_01355;locus_tag=PJOADJ_01355;gene=lomR;product=Porin opacity type domain-containing protein
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	4867	5172	.	-	0	ID=PJOADJ_01356;locus_tag=PJOADJ_01356;gene=yadA;product=YadA C-terminal domain-containing protein
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	5378	6061	.	-	0	ID=PJOADJ_01357;locus_tag=PJOADJ_01357;gene=artM;product=arginine ABC transporter permease ArtM
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	6061	6726	.	-	0	ID=PJOADJ_01358;locus_tag=PJOADJ_01358;gene=artQ;product=arginine ABC transporter permease ArtQ
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	6730	7449	.	-	0	ID=PJOADJ_01359;locus_tag=PJOADJ_01359;gene=artI;product=ABC transporter arginine-binding protein
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	7467	8198	.	-	0	ID=PJOADJ_01360;locus_tag=PJOADJ_01360;gene=artP;product=arginine ABC transporter ATP-binding protein ArtP
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	8325	8909	.	-	0	ID=PJOADJ_01361;locus_tag=PJOADJ_01361;gene=gmhA;product=phosphoheptose isomerase
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	9226	9921	.	+	0	ID=PJOADJ_01362;locus_tag=PJOADJ_01362;product=DNA ligase
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	9950	10933	.	-	0	ID=PJOADJ_01363;locus_tag=PJOADJ_01363;gene=dppF;product=Dipeptide transport ATP-binding protein DppF
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	10936	11928	.	-	0	ID=PJOADJ_01364;locus_tag=PJOADJ_01364;gene=dppD;product=dipeptide ABC transporter ATP-binding protein
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	11938	12825	.	-	0	ID=PJOADJ_01365;locus_tag=PJOADJ_01365;gene=dppC;product=Dipeptide transport system permease protein DppC
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	12840	13841	.	-	0	ID=PJOADJ_01366;locus_tag=PJOADJ_01366;gene=dppB;product=Dipeptide transport system permease protein DppB
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	13933	16113	.	-	0	ID=PJOADJ_01367;locus_tag=PJOADJ_01367;gene=uvrD;product=DNA helicase II
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	16376	17437	.	+	0	ID=PJOADJ_01368;locus_tag=PJOADJ_01368;product=Iron ABC transporter substrate-binding protein
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	17559	19439	.	+	0	ID=PJOADJ_01369;locus_tag=PJOADJ_01369;gene=htpG;product=molecular chaperone HtpG
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	19471	19710	.	-	0	ID=PJOADJ_01370;locus_tag=PJOADJ_01370;gene=relE;product=Addiction module toxin RelE
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	19835	20002	.	-	0	ID=PJOADJ_01371;locus_tag=PJOADJ_01371;product=Toxin-antitoxin system%2C antitoxin component%2C ribbon-helix-helix domain protein
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	20135	20479	.	+	0	ID=PJOADJ_01372;locus_tag=PJOADJ_01372;gene=arsC;product=ArsC family reductase
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	20507	21640	.	+	0	ID=PJOADJ_01373;locus_tag=PJOADJ_01373;gene=dapE;product=succinyl-diaminopimelate desuccinylase
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	21642	22322	.	+	0	ID=PJOADJ_01374;locus_tag=PJOADJ_01374;gene=ldcB;product=Bifunctional aspartokinase I/homeserine dehydrogenase I
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	22357	23427	.	-	0	ID=PJOADJ_01375;locus_tag=PJOADJ_01375;gene=fbpC;product=Fe(3+) ABC transporter ATP-binding protein FbpC
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	23414	24934	.	-	0	ID=PJOADJ_01376;locus_tag=PJOADJ_01376;gene=fbpB2;product=iron ABC transporter permease
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	25052	26050	.	-	0	ID=PJOADJ_01377;locus_tag=PJOADJ_01377;gene=fbpA;product=Iron-utilization periplasmic protein
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	26202	26360	.	-	0	ID=PJOADJ_01378;locus_tag=PJOADJ_01378;product=hypothetical protein
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	26575	26700	.	+	0	ID=PJOADJ_01379;locus_tag=PJOADJ_01379;product=hypothetical protein
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	26643	27050	.	-	0	ID=PJOADJ_01380;locus_tag=PJOADJ_01380;product=Methyltransferase regulatory domain protein
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	27155	27289	.	-	0	ID=PJOADJ_01381;locus_tag=PJOADJ_01381;product=hypothetical protein
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	27556	28128	.	-	0	ID=PJOADJ_01382;locus_tag=PJOADJ_01382;gene=pabA;product=anthranilate synthase component II
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	28170	29162	.	+	0	ID=PJOADJ_01383;locus_tag=PJOADJ_01383;gene=trpE;product=aminodeoxychorismate synthase component I
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	29302	29868	.	+	0	ID=PJOADJ_01384;locus_tag=PJOADJ_01384;gene=ilvE;product=Uncharacterized protein HI_1169
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	29908	30252	.	-	0	ID=PJOADJ_01385;locus_tag=PJOADJ_01385;gene=yeeX;product=DUF496 domain-containing protein
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	30443	31531	.	+	0	ID=PJOADJ_01386;locus_tag=PJOADJ_01386;gene=serC;product=3-phosphoserine/phosphohydroxythreonine transaminase
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	31616	32716	.	+	0	ID=PJOADJ_01387;locus_tag=PJOADJ_01387;gene=hisC;product=histidinol-phosphate transaminase
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	32790	33113	.	-	0	ID=PJOADJ_01388;locus_tag=PJOADJ_01388;gene=grxD;product=Grx4 family monothiol glutaredoxin
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	annotation	CDS	33261	34337	.	-	0	ID=PJOADJ_01389;locus_tag=PJOADJ_01389;gene=ompA;product=porin OmpA

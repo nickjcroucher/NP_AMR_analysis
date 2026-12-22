@@ -1,0 +1,37 @@
+##gff-version 3
+##sequence-region 2_Hflu_IN_que_hflu_in_og1_que_group_624_locus 1 32001
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	1	624	.	-	0	ID=FGGCOC_00736;locus_tag=FGGCOC_00736;gene=cysB;product=HTH-type transcriptional regulator CysB
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	635	1708	.	-	0	ID=FGGCOC_00737;locus_tag=FGGCOC_00737;gene=rluB;product=23S rRNA pseudouridine(2605) synthase RluB
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	1756	2379	.	-	0	ID=FGGCOC_00738;locus_tag=FGGCOC_00738;gene=tsaC;product=L-threonylcarbamoyladenylate synthase
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	2500	3381	.	-	0	ID=FGGCOC_00739;locus_tag=FGGCOC_00739;gene=sucD;product=succinate--CoA ligase subunit alpha
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	3381	4550	.	-	0	ID=FGGCOC_00740;locus_tag=FGGCOC_00740;gene=sucC;product=ADP-forming succinate--CoA ligase subunit beta
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	4586	5677	.	-	0	ID=FGGCOC_00741;locus_tag=FGGCOC_00741;gene=rlmM;product=23S rRNA (cytidine(2498)-2'-O)-methyltransferase
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	5670	6563	.	-	0	ID=FGGCOC_00742;locus_tag=FGGCOC_00742;gene=gcvA;product=Glycine cleavage system transcriptional
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	7037	8068	.	+	0	ID=FGGCOC_00744;locus_tag=FGGCOC_00744;gene=ilvE;product=branched-chain amino acid aminotransferase
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	8119	8262	.	-	0	ID=FGGCOC_00745;locus_tag=FGGCOC_00745;product=Uncharacterized protein HI_1192
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	8419	9102	.	+	0	ID=FGGCOC_00746;locus_tag=FGGCOC_00746;gene=queC;product=7-cyano-7-deazaguanine synthase QueC
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	9095	9520	.	+	0	ID=FGGCOC_00747;locus_tag=FGGCOC_00747;gene=queD;product=6-carboxytetrahydropterin synthase QueD
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	9527	10156	.	+	0	ID=FGGCOC_00748;locus_tag=FGGCOC_00748;gene=queE;product=7-carboxy-7-deazaguanine synthase
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	10768	12951	.	+	0	ID=FGGCOC_00749;locus_tag=FGGCOC_00749;gene=uvrD;product=DNA helicase II
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	13041	14042	.	+	0	ID=FGGCOC_00750;locus_tag=FGGCOC_00750;gene=dppB;product=Dipeptide transport system permease protein DppB
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	14057	14944	.	+	0	ID=FGGCOC_00751;locus_tag=FGGCOC_00751;gene=dppC;product=Dipeptide transport system permease protein DppC
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	14954	15946	.	+	0	ID=FGGCOC_00752;locus_tag=FGGCOC_00752;gene=dppD;product=dipeptide ABC transporter ATP-binding protein
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	15949	16932	.	+	0	ID=FGGCOC_00753;locus_tag=FGGCOC_00753;gene=dppF;product=Dipeptide transport ATP-binding protein DppF
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	16961	17878	.	-	0	ID=FGGCOC_00754;locus_tag=FGGCOC_00754;gene=ligA;product=DNA ligase
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	17975	18559	.	+	0	ID=FGGCOC_00755;locus_tag=FGGCOC_00755;gene=gmhA;product=phosphoheptose isomerase
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	18686	19417	.	+	0	ID=FGGCOC_00756;locus_tag=FGGCOC_00756;gene=artP;product=arginine ABC transporter ATP-binding protein
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	19435	20154	.	+	0	ID=FGGCOC_00757;locus_tag=FGGCOC_00757;gene=artI;product=ABC transporter arginine-binding protein
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	20158	20823	.	+	0	ID=FGGCOC_00758;locus_tag=FGGCOC_00758;gene=artQ;product=arginine ABC transporter permease ArtQ
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	20823	21506	.	+	0	ID=FGGCOC_00759;locus_tag=FGGCOC_00759;gene=artM;product=arginine ABC transporter permease ArtM
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	21712	22023	.	+	0	ID=FGGCOC_00760;locus_tag=FGGCOC_00760;gene=yadA;product=YadA C-terminal domain-containing protein
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	22121	22633	.	-	0	ID=FGGCOC_00761;locus_tag=FGGCOC_00761;gene=lomR;product=Porin opacity type domain-containing protein
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	22684	23160	.	-	0	ID=FGGCOC_00762;locus_tag=FGGCOC_00762;gene=sprT;product=SprT family zinc-dependent metalloprotease
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	23488	24642	.	-	0	ID=FGGCOC_00763;locus_tag=FGGCOC_00763;gene=metK;product=methionine adenosyltransferase
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	24727	25308	.	-	0	ID=FGGCOC_00764;locus_tag=FGGCOC_00764;gene=pabA;product=anthranilate synthase component II
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	25365	26336	.	+	0	ID=FGGCOC_00765;locus_tag=FGGCOC_00765;gene=trpE;product=aminodeoxychorismate synthase component I
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	26336	26902	.	+	0	ID=FGGCOC_00766;locus_tag=FGGCOC_00766;gene=ilvE;product=Uncharacterized protein HI_1169
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	26943	27287	.	-	0	ID=FGGCOC_00767;locus_tag=FGGCOC_00767;gene=yeeX;product=DUF496 domain-containing protein
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	27478	28566	.	+	0	ID=FGGCOC_00768;locus_tag=FGGCOC_00768;gene=serC;product=3-phosphoserine/phosphohydroxythreonine
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	28651	29751	.	+	0	ID=FGGCOC_00769;locus_tag=FGGCOC_00769;gene=hisC;product=histidinol-phosphate transaminase
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	29827	30150	.	-	0	ID=FGGCOC_00770;locus_tag=FGGCOC_00770;gene=grxD;product=Grx4 family monothiol glutaredoxin
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	annotation	CDS	30301	31380	.	-	0	ID=FGGCOC_00771;locus_tag=FGGCOC_00771;gene=ompA;product=porin OmpA

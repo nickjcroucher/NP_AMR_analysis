@@ -1,2 +1,5 @@
-1_Hflu_IN_46321_2_144_hflu_in_og1_que_group_624_locus	31501	10270	24233	-	2_Hflu_OG1_48373_1_284_hflu_in_og1_que_group_624_locus	33001	213	14113	13162	13974	0	de:f:0.0581
-1_Hflu_IN_46321_2_144_hflu_in_og1_que_group_624_locus	31501	24246	31495	+	2_Hflu_OG1_48373_1_284_hflu_in_og1_que_group_624_locus	33001	25566	32937	7026	7398	0	de:f:0.0503
+2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	32001	0	9059	+	1_Hflu_OG1_ctg1_hflu_in_og1_que_group_624_locus	18501	183	9265	8614	9085	60	de:f:0.0518
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	35001	2213	16113	-	2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	32001	10770	24733	13165	13976	60	de:f:0.0580
+3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	35001	27566	34937	+	2_Hflu_IN_que_hflu_in_og1_que_group_624_locus	32001	24746	31995	7026	7398	60	de:f:0.0503
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	35001	15019	17046	+	3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	35001	17486	19520	1948	2043	60	de:f:0.0466
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	35001	17046	23271	+	3_Hflu_OG1_ctg3_hflu_in_og1_que_group_624_locus	35001	20130	26355	5935	6225	60	de:f:0.0466

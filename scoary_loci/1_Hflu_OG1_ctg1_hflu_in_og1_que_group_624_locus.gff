@@ -1,0 +1,21 @@
+##gff-version 3
+##sequence-region 1_Hflu_OG1_ctg1_hflu_in_og1_que_group_624_locus 1 18501
+1_Hflu_OG1_ctg1_hflu_in_og1_que_group_624_locus	annotation	CDS	1	807	.	-	0	ID=PJOADJ_00489;locus_tag=PJOADJ_00489;gene=cysB;product=HTH-type transcriptional regulator CysB
+1_Hflu_OG1_ctg1_hflu_in_og1_que_group_624_locus	annotation	CDS	818	1891	.	-	0	ID=PJOADJ_00490;locus_tag=PJOADJ_00490;gene=rluB;product=23S rRNA pseudouridine(2605) synthase RluB
+1_Hflu_OG1_ctg1_hflu_in_og1_que_group_624_locus	annotation	CDS	1953	2576	.	-	0	ID=PJOADJ_00491;locus_tag=PJOADJ_00491;gene=tsaC;product=L-threonylcarbamoyladenylate synthase
+1_Hflu_OG1_ctg1_hflu_in_og1_que_group_624_locus	annotation	CDS	2711	3580	.	-	0	ID=PJOADJ_00492;locus_tag=PJOADJ_00492;gene=sucD;product=succinate--CoA ligase subunit alpha
+1_Hflu_OG1_ctg1_hflu_in_og1_que_group_624_locus	annotation	CDS	3580	4749	.	-	0	ID=PJOADJ_00493;locus_tag=PJOADJ_00493;gene=sucC;product=ADP-forming succinate--CoA ligase subunit beta
+1_Hflu_OG1_ctg1_hflu_in_og1_que_group_624_locus	annotation	CDS	4785	5876	.	-	0	ID=PJOADJ_00494;locus_tag=PJOADJ_00494;gene=rlmM;product=23S rRNA (cytidine(2498)-2'-O)-methyltransferase RlmM
+1_Hflu_OG1_ctg1_hflu_in_og1_que_group_624_locus	annotation	CDS	5869	6762	.	-	0	ID=PJOADJ_00495;locus_tag=PJOADJ_00495;gene=gcvA;product=Glycine cleavage system transcriptional activator-like protein
+1_Hflu_OG1_ctg1_hflu_in_og1_que_group_624_locus	annotation	CDS	7237	8268	.	+	0	ID=PJOADJ_00497;locus_tag=PJOADJ_00497;gene=ilvE;product=branched-chain amino acid aminotransferase
+1_Hflu_OG1_ctg1_hflu_in_og1_que_group_624_locus	annotation	CDS	8319	8462	.	-	0	ID=PJOADJ_00498;locus_tag=PJOADJ_00498;product=Uncharacterized protein HI_1192
+1_Hflu_OG1_ctg1_hflu_in_og1_que_group_624_locus	annotation	CDS	8619	9317	.	+	0	ID=PJOADJ_00499;locus_tag=PJOADJ_00499;gene=queC;product=7-cyano-7-deazaguanine synthase QueC
+1_Hflu_OG1_ctg1_hflu_in_og1_que_group_624_locus	annotation	CDS	9518	10273	.	+	0	ID=PJOADJ_00500;locus_tag=PJOADJ_00500;gene=nIF3;product=Nif3-like dinuclear metal center hexameric protein
+1_Hflu_OG1_ctg1_hflu_in_og1_que_group_624_locus	annotation	CDS	10330	11718	.	-	0	ID=PJOADJ_00501;locus_tag=PJOADJ_00501;gene=ffh;product=signal recognition particle protein
+1_Hflu_OG1_ctg1_hflu_in_og1_que_group_624_locus	annotation	CDS	11997	13259	.	+	0	ID=PJOADJ_00502;locus_tag=PJOADJ_00502;product=Hemolysin C
+1_Hflu_OG1_ctg1_hflu_in_og1_que_group_624_locus	annotation	CDS	13388	14158	.	+	0	ID=PJOADJ_00503;locus_tag=PJOADJ_00503;product=Threonine/serine exporter-like N-terminal domain-containing protein
+1_Hflu_OG1_ctg1_hflu_in_og1_que_group_624_locus	annotation	CDS	14160	14639	.	+	0	ID=PJOADJ_00504;locus_tag=PJOADJ_00504;gene=thrE;product=Threonine/Serine exporter ThrE domain-containing protein
+1_Hflu_OG1_ctg1_hflu_in_og1_que_group_624_locus	annotation	CDS	14686	14904	.	-	0	ID=PJOADJ_00505;locus_tag=PJOADJ_00505;product=DUF465 domain-containing protein
+1_Hflu_OG1_ctg1_hflu_in_og1_que_group_624_locus	annotation	CDS	15025	15306	.	-	0	ID=PJOADJ_00506;locus_tag=PJOADJ_00506;product=NIP30 family protein
+1_Hflu_OG1_ctg1_hflu_in_og1_que_group_624_locus	annotation	CDS	15465	16754	.	+	0	ID=PJOADJ_00507;locus_tag=PJOADJ_00507;gene=serS;product=serine--tRNA ligase
+1_Hflu_OG1_ctg1_hflu_in_og1_que_group_624_locus	annotation	CDS	16806	17777	.	-	0	ID=PJOADJ_00508;locus_tag=PJOADJ_00508;gene=selD;product=selenide%2C water dikinase SelD

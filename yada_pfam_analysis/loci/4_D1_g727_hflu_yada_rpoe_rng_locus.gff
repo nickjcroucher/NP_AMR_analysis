@@ -4,7 +4,7 @@
 4_D1_g727_hflu_yada_rpoe_rng_locus	annotation	CDS	8516	9010	.	-	0	ID=KOFPIN_00218;locus_tag=KOFPIN_00218;gene=sixA;product=phosphohistidine phosphatase SixA
 4_D1_g727_hflu_yada_rpoe_rng_locus	annotation	CDS	7772	8302	.	-	0	ID=KOFPIN_00219;locus_tag=KOFPIN_00219;product=Late embryogenesis abundant protein
 4_D1_g727_hflu_yada_rpoe_rng_locus	annotation	CDS	6330	7694	.	+	0	ID=KOFPIN_00220;locus_tag=KOFPIN_00220;gene=tdeA;product=toxin/drug exporter TdeA
-4_D1_g727_hflu_yada_rpoe_rng_locus	annotation	CDS	5201	5572	.	-	0	ID=KOFPIN_00221;locus_tag=KOFPIN_00221;product=YadA-like family protein;gene=tabD_trunc1
+4_D1_g727_hflu_yada_rpoe_rng_locus	annotation	CDS	5201	5572	.	-	0	ID=KOFPIN_00221;locus_tag=KOFPIN_00221;product=YadA-like family protein;gene=tapD_trunc1
 4_D1_g727_hflu_yada_rpoe_rng_locus	annotation	CDS	4398	4943	.	-	0	ID=KOFPIN_00222;locus_tag=KOFPIN_00222;gene=rpoE;product=putative RNA polymerase sigma factor HI_1459
 4_D1_g727_hflu_yada_rpoe_rng_locus	annotation	CDS	4216	4389	.	-	0	ID=KOFPIN_00223;locus_tag=KOFPIN_00223;product=RNA polymerase sigma factor
 4_D1_g727_hflu_yada_rpoe_rng_locus	annotation	CDS	3258	4121	.	+	0	ID=KOFPIN_00224;locus_tag=KOFPIN_00224;gene=eamA;product=EamA domain-containing protein

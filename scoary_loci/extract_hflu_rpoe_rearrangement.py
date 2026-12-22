@@ -4,9 +4,9 @@ Extract the full ~130-145 kb chromosomal region spanning the H. influenzae
 recD -> rng rearrangement (distinguishing ancestral Division II / Atypical
 from rearranged Division I / Atypical) across 4 contiguous genomes:
 
-  1. Atypical (ancestral):   HINTVAC9416990 (36984_2#14)  - intact tabD1 + 2nd TAA at glnS-tdeA
-  2. Division II (ancestral): HINTVAC9414317 (36774_1#70) - intact tabD1 at rpoE-rng
-  3. Division I (rearranged): PCV-C-1737-2 (run_2_barcode93, ONT) - carries BOTH tabD_trunc1 & tabD_trunc2
+  1. Atypical (ancestral):   HINTVAC9416990 (36984_2#14)  - intact tapD1 + 2nd TAA at glnS-tdeA
+  2. Division II (ancestral): HINTVAC9414317 (36774_1#70) - intact tapD1 at rpoE-rng
+  3. Division I (rearranged): PCV-C-1737-2 (run_2_barcode93, ONT) - carries BOTH tapD_trunc1 & tapD_trunc2
   4. Atypical (rearranged):   HINF4139UHS (48373_1#293)   - rearranged like Div I, retains TAA at glnS-rng
 
 All 4 tracks are oriented identically with recB/recD(+) on the left and rng(-)/putP(+) on the right,
@@ -241,16 +241,16 @@ for prefix, fa_path, ann_path, fmt in TRACKS:
         is_taa = any(k in prod.lower() for k in ("trimeric autotransporter", "yada-like"))
         if prefix == "2_D2_36774_1_70" and 175800 <= g["start"] <= 177000 and prod.lower() == "hypothetical protein":
             is_taa = True
-            gname = "tabD1"
-            prod = "tabD1 trimeric autotransporter adhesin (320 aa)"
+            gname = "tapD1"
+            prod = "tapD1 trimeric autotransporter adhesin (320 aa)"
         elif is_taa:
             if not gname:
                 if prefix in ("1_AT_36984_2_14",):
-                    gname = "tabD1" if abs(g["start"] - 86294) < 5000 else "tabD_dup"
+                    gname = "tapD1" if abs(g["start"] - 86294) < 5000 else "tapD_dup"
                 elif prefix == "3_D1_PCV_C_1737_2":
-                    gname = "tabD_trunc1" if aa_len > 60 else "tabD_trunc2"
+                    gname = "tapD_trunc1" if aa_len > 60 else "tapD_trunc2"
                 elif prefix == "4_AT_48373_1_293":
-                    gname = "tabD_AT"
+                    gname = "tapD_AT"
 
         attrs = [f"ID={gid}", f"locus_tag={gid}"]
         if gname:
@@ -260,7 +260,7 @@ for prefix, fa_path, ann_path, fmt in TRACKS:
         gff_lines.append(f"{seq_name}\tannotation\tCDS\t{s1}\t{e1}\t.\t{st}\t0\t" + ";".join(attrs))
         if gname in ("recB", "recD", "ybaK", "trpB", "uspE", "fnr", "pstS", "malQ", "glnS",
                      "tdeA", "glmM", "folP", "matP", "cspD", "dxs", "msrB", "rpoE",
-                     "tabD1", "tabD_dup", "tabD_trunc1", "tabD_trunc2", "tabD_AT", "rng", "putP", "cdd"):
+                     "tapD1", "tapD_dup", "tapD_trunc1", "tapD_trunc2", "tapD_AT", "rng", "putP", "cdd"):
             landmarks[gname] = {"id": gid, "start": s1, "end": e1, "strand": st, "aa": aa_len}
 
     gff_out.write_text("\n".join(gff_lines) + "\n")

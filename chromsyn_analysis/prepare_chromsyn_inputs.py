@@ -343,6 +343,15 @@ def build_dataset(name: str, entries: list, ref_label: str, min_block: int = 200
     for r in inv_rows:
         print(f"  {r[0]:<16} {r[2]:>7}-{r[3]:<7} ({(r[3]-r[2]+1)/1000:5.1f} kb)  {r[5]}")
 
+    if name == "Hflu":
+        # Landmark operon queC-queD-queE (Division I-fixed queuosine biosynthesis locus) on top sequence PCV-C-1650-2
+        loci_tsv = out_dir / "loci.tsv"
+        loci_tsv.write_text(
+            "Genome\tSeqName\tStart\tEnd\tCol\tLabel\n"
+            "PCV-C-1650-2\tChr1\t1674825\t1676562\t#111827\titalic(\"queC\")*\"\u2013\"*italic(\"queE\")\n"
+        )
+        print(f"Wrote {loci_tsv}")
+
 
 def main():
     # 1. M. catarrhalis (all 9 complete ONT genomes)

@@ -111,7 +111,7 @@
 2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	121082	121945	.	+	0	ID=KABNFO_00866;locus_tag=KABNFO_00866;gene=eamA;product=EamA domain-containing protein
 2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	122040	122213	.	-	0	ID=KABNFO_00867;locus_tag=KABNFO_00867;gene=RNA polymerase sigma factor;product=RNA polymerase sigma factor
 2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	122222	122767	.	-	0	ID=KABNFO_00868;locus_tag=KABNFO_00868;gene=rpoE;product=putative RNA polymerase sigma factor HI_1459
-2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	122812	123771	.	-	0	ID=KABNFO_00869;locus_tag=KABNFO_00869;gene=tabD1;product=tabD1 trimeric autotransporter adhesin (320 aa)
+2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	122812	123771	.	-	0	ID=KABNFO_00869;locus_tag=KABNFO_00869;gene=tapD1;product=tapD1 trimeric autotransporter adhesin (320 aa)
 2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	124075	125550	.	-	0	ID=KABNFO_00870;locus_tag=KABNFO_00870;gene=rng;product=ribonuclease G
 2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	125665	127179	.	+	0	ID=KABNFO_00871;locus_tag=KABNFO_00871;gene=putP;product=sodium/proline symporter PutP
 2_D2_36774_1_70_hflu_rpoe_rearrangement_locus	annotation	CDS	127176	128141	.	+	0	ID=KABNFO_00872;locus_tag=KABNFO_00872;gene=cmoB;product=tRNA 5-methoxyuridine(34)/uridine 5-oxyacetic acid(34) synthase CmoB
