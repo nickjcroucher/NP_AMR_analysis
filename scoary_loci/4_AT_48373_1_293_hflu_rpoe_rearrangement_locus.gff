@@ -1,0 +1,126 @@
+##gff-version 3
+##sequence-region 4_AT_48373_1_293_hflu_rpoe_rearrangement_locus 1 143319
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	1	270	.	+	0	ID=JDEAMH_00856;locus_tag=JDEAMH_00856;gene=Sel1 repeat family protein;product=Sel1 repeat family protein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	284	886	.	+	0	ID=JDEAMH_00857;locus_tag=JDEAMH_00857;gene=RiboL-PSP-HEPN domain-containing protein;product=RiboL-PSP-HEPN domain-containing protein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	1005	1772	.	+	0	ID=JDEAMH_00858;locus_tag=JDEAMH_00858;gene=Sel1 repeat family protein;product=Sel1 repeat family protein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	1866	5501	.	+	0	ID=JDEAMH_00859;locus_tag=JDEAMH_00859;gene=recB;product=exodeoxyribonuclease V subunit beta
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	5501	7423	.	+	0	ID=JDEAMH_00860;locus_tag=JDEAMH_00860;gene=recD;product=exodeoxyribonuclease V subunit alpha
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	7492	7938	.	-	0	ID=JDEAMH_00861;locus_tag=JDEAMH_00861;gene=matP;product=macrodomain Ter protein MatP
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	8065	9840	.	+	0	ID=JDEAMH_00862;locus_tag=JDEAMH_00862;gene=lonB;product=Putative Lon protease-like protein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	10008	10541	.	+	0	ID=JDEAMH_00863;locus_tag=JDEAMH_00863;gene=fabA;product=bifunctional 3-hydroxydecanoyl-ACP dehydratase/trans-2-decenoyl-ACP isomerase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	10787	11512	.	+	0	ID=JDEAMH_00864;locus_tag=JDEAMH_00864;gene=Uncharacterized protein HI_1326;product=Uncharacterized protein HI_1326
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	11509	11646	.	+	0	ID=JDEAMH_00865;locus_tag=JDEAMH_00865;gene=Uncharacterized protein HI_1327;product=Uncharacterized protein HI_1327
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	11782	12051	.	+	0	ID=JDEAMH_00866;locus_tag=JDEAMH_00866;gene=rpsO;product=30S ribosomal protein S15
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	12779	14218	.	-	0	ID=JDEAMH_00867;locus_tag=JDEAMH_00867;gene=dacB;product=serine-type D-Ala-D-Ala carboxypeptidase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	14382	14858	.	+	0	ID=JDEAMH_00869;locus_tag=JDEAMH_00869;gene=greA;product=transcription elongation factor GreA
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	14898	15197	.	-	0	ID=JDEAMH_00870;locus_tag=JDEAMH_00870;gene=yhbY;product=ribosome assembly RNA-binding protein YhbY
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	15324	15953	.	+	0	ID=JDEAMH_00871;locus_tag=JDEAMH_00871;gene=rlmE;product=23S rRNA (uridine(2552)-2'-O)-methyltransferase RlmE
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	16044	17951	.	+	0	ID=JDEAMH_00872;locus_tag=JDEAMH_00872;gene=ftsH;product=ATP-dependent zinc metalloprotease FtsH
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	18063	18893	.	+	0	ID=JDEAMH_00873;locus_tag=JDEAMH_00873;gene=folP;product=dihydropteroate synthase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	18931	20265	.	+	0	ID=JDEAMH_00874;locus_tag=JDEAMH_00874;gene=glmM;product=phosphoglucosamine mutase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	20328	20822	.	+	0	ID=JDEAMH_00875;locus_tag=JDEAMH_00875;gene=sixA;product=phosphohistidine phosphatase SixA
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	21037	21630	.	+	0	ID=JDEAMH_00876;locus_tag=JDEAMH_00876;gene=hypothetical protein;product=hypothetical protein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	21705	23072	.	-	0	ID=JDEAMH_00877;locus_tag=JDEAMH_00877;gene=tdeA;product=toxin/drug exporter TdeA
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	23414	24454	.	+	0	ID=JDEAMH_00878;locus_tag=JDEAMH_00878;gene=hypothetical protein;product=hypothetical protein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	24714	25259	.	+	0	ID=JDEAMH_00879;locus_tag=JDEAMH_00879;gene=rpoE;product=putative RNA polymerase sigma factor HI_1459
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	25269	25442	.	+	0	ID=JDEAMH_00880;locus_tag=JDEAMH_00880;gene=RNA polymerase sigma factor;product=RNA polymerase sigma factor
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	25537	26400	.	-	0	ID=JDEAMH_00881;locus_tag=JDEAMH_00881;gene=eamA;product=EamA domain-containing protein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	26575	27636	.	+	0	ID=JDEAMH_00882;locus_tag=JDEAMH_00882;gene=msrB;product=bifunctional peptide-methionine (S)-S-oxide reductase MsrA/peptide-methionine (R)-S-oxide reductase MsrB
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	27648	28289	.	+	0	ID=JDEAMH_00883;locus_tag=JDEAMH_00883;gene=ccdA;product=Putative cytochrome c-type biogenesis protein HI_1454
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	28332	28802	.	+	0	ID=JDEAMH_00884;locus_tag=JDEAMH_00884;gene=trxA;product=Uncharacterized protein HI_1453
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	29043	29960	.	+	0	ID=JDEAMH_00885;locus_tag=JDEAMH_00885;gene=lysO;product=Lysine exporter LysO family protein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	30028	30351	.	-	0	ID=JDEAMH_00886;locus_tag=JDEAMH_00886;gene=yciU;product=HI1450 family dsDNA-mimic protein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	30418	31149	.	-	0	ID=JDEAMH_00887;locus_tag=JDEAMH_00887;gene=moeB;product=molybdopterin-synthase adenylyltransferase MoeB
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	31153	32367	.	-	0	ID=JDEAMH_00888;locus_tag=JDEAMH_00888;gene=moeA;product=molybdopterin molybdotransferase MoeA
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	32504	33160	.	+	0	ID=JDEAMH_00889;locus_tag=JDEAMH_00889;gene=folE;product=GTP cyclohydrolase I FolE
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	33221	33487	.	+	0	ID=JDEAMH_00890;locus_tag=JDEAMH_00890;gene=ycgL;product=YcgL domain-containing protein NTHI1684
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	33589	34317	.	+	0	ID=JDEAMH_00891;locus_tag=JDEAMH_00891;gene=bioD;product=dethiobiotin synthase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	34406	35284	.	-	0	ID=JDEAMH_00892;locus_tag=JDEAMH_00892;gene=metF;product=methylenetetrahydrofolate reductase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	35749	36177	.	+	0	ID=JDEAMH_00893;locus_tag=JDEAMH_00893;gene=rplM;product=50S ribosomal protein L13
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	36194	36586	.	+	0	ID=JDEAMH_00894;locus_tag=JDEAMH_00894;gene=rpsI;product=30S ribosomal protein S9
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	36768	37406	.	+	0	ID=JDEAMH_00895;locus_tag=JDEAMH_00895;gene=sspA;product=Stringent starvation A-like protein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	37406	37858	.	+	0	ID=JDEAMH_00896;locus_tag=JDEAMH_00896;gene=sspB;product=ClpXP protease specificity-enhancing factor
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	37894	39771	.	-	0	ID=JDEAMH_00897;locus_tag=JDEAMH_00897;gene=dxs;product=1-deoxy-D-xylulose-5-phosphate synthase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	39813	40703	.	-	0	ID=JDEAMH_00898;locus_tag=JDEAMH_00898;gene=ispA;product=(2E%2C6E)-farnesyl diphosphate synthase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	40703	40957	.	-	0	ID=JDEAMH_00899;locus_tag=JDEAMH_00899;gene=xseB;product=exodeoxyribonuclease VII small subunit
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	41116	42573	.	+	0	ID=JDEAMH_00900;locus_tag=JDEAMH_00900;gene=tRNA sulfurtransferase;product=tRNA sulfurtransferase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	42588	42908	.	+	0	ID=JDEAMH_00901;locus_tag=JDEAMH_00901;gene=yqcC;product=Uncharacterized protein HI_1436
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	42902	43621	.	+	0	ID=JDEAMH_00902;locus_tag=JDEAMH_00902;gene=truC;product=tRNA pseudouridine(65) synthase TruC
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	43614	43772	.	+	0	ID=JDEAMH_00903;locus_tag=JDEAMH_00903;gene=yoaH;product=YoaH family protein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	43917	44135	.	+	0	ID=JDEAMH_00904;locus_tag=JDEAMH_00904;gene=cspD;product=cold shock domain-containing protein CspD
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	44298	44774	.	-	0	ID=JDEAMH_00905;locus_tag=JDEAMH_00905;gene=ybaK;product=Cys-tRNA(Pro) deacylase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	44833	45786	.	+	0	ID=JDEAMH_00906;locus_tag=JDEAMH_00906;gene=usg;product=oxidoreductase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	45806	46162	.	+	0	ID=JDEAMH_00907;locus_tag=JDEAMH_00907;gene=dsrE;product=Phosphoribosylglycinamide formyltransferase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	46256	47212	.	-	0	ID=JDEAMH_00908;locus_tag=JDEAMH_00908;gene=bgcI;product=Restriction enzyme BgcI subunit beta
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	47416	49476	.	-	0	ID=JDEAMH_00909;locus_tag=JDEAMH_00909;gene=site-specific DNA-methyltransferase (adenine-specific);product=site-specific DNA-methyltransferase (adenine-specific)
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	49720	50529	.	-	0	ID=JDEAMH_00910;locus_tag=JDEAMH_00910;gene=trpA;product=tryptophan synthase subunit alpha
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	50529	51722	.	-	0	ID=JDEAMH_00911;locus_tag=JDEAMH_00911;gene=trpB;product=tryptophan synthase subunit beta
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	51742	52500	.	-	0	ID=JDEAMH_00912;locus_tag=JDEAMH_00912;gene=ydfG;product=putative NADP-dependent dehydrogenase HI_1430
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	52680	53714	.	+	0	ID=JDEAMH_00913;locus_tag=JDEAMH_00913;gene=purM;product=Phosphoribosylformylglycinamidine cyclo-ligase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	53769	54407	.	+	0	ID=JDEAMH_00914;locus_tag=JDEAMH_00914;gene=purN;product=phosphoribosylglycinamide formyltransferase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	54491	55327	.	-	0	ID=JDEAMH_00915;locus_tag=JDEAMH_00915;gene=Uncharacterized protein HI_1427;product=Uncharacterized protein HI_1427
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	55527	56456	.	-	0	ID=JDEAMH_00916;locus_tag=JDEAMH_00916;gene=uspE;product=universal stress protein UspE
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	56579	57352	.	-	0	ID=JDEAMH_00917;locus_tag=JDEAMH_00917;gene=fnr;product=fumarate/nitrate reduction transcriptional regulator Fnr
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	57444	57536	.	+	0	ID=JDEAMH_00918;locus_tag=JDEAMH_00918;gene=hypothetical protein;product=hypothetical protein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	57950	58969	.	+	0	ID=JDEAMH_00920;locus_tag=JDEAMH_00920;gene=pyrD;product=quinone-dependent dihydroorotate dehydrogenase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	58969	59793	.	+	0	ID=JDEAMH_00921;locus_tag=JDEAMH_00921;gene=rnm;product=RNase RNM
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	59894	60502	.	-	0	ID=JDEAMH_00922;locus_tag=JDEAMH_00922;gene=Uncharacterized protein HI_1399;product=Uncharacterized protein HI_1399
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	60630	62024	.	-	0	ID=JDEAMH_00923;locus_tag=JDEAMH_00923;gene=fumC;product=class II fumarate hydratase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	62259	62693	.	+	0	ID=JDEAMH_00924;locus_tag=JDEAMH_00924;gene=holC;product=DNA polymerase III subunit chi
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	62709	63200	.	+	0	ID=JDEAMH_00925;locus_tag=JDEAMH_00925;gene=Lipoprotein;product=Lipoprotein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	63282	63452	.	+	0	ID=JDEAMH_00926;locus_tag=JDEAMH_00926;gene=Uncharacterized protein HI_1396;product=Uncharacterized protein HI_1396
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	63442	63696	.	+	0	ID=JDEAMH_00927;locus_tag=JDEAMH_00927;gene=Zeta toxin domain-containing protein;product=Zeta toxin domain-containing protein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	63693	64013	.	+	0	ID=JDEAMH_00928;locus_tag=JDEAMH_00928;gene=hypothetical protein;product=hypothetical protein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	64220	65188	.	+	0	ID=JDEAMH_00929;locus_tag=JDEAMH_00929;gene=DNA (cytosine-5-)-methyltransferase;product=DNA (cytosine-5-)-methyltransferase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	65190	65933	.	+	0	ID=JDEAMH_00930;locus_tag=JDEAMH_00930;gene=R-HinP1I restriction endonuclease;product=R-HinP1I restriction endonuclease
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	65964	68828	.	+	0	ID=JDEAMH_00931;locus_tag=JDEAMH_00931;gene=valS;product=valine--tRNA ligase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	68863	69138	.	-	0	ID=JDEAMH_00932;locus_tag=JDEAMH_00932;gene=hybG;product=hydrogenase maturation factor HybG
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	69240	70670	.	-	0	ID=JDEAMH_00933;locus_tag=JDEAMH_00933;gene=trpF;product=bifunctional indole-3-glycerol-phosphate synthase TrpC/phosphoribosylanthranilate isomerase TrpF
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	70695	71696	.	-	0	ID=JDEAMH_00934;locus_tag=JDEAMH_00934;gene=Anthranilate phosphoribosyltransferase;product=Anthranilate phosphoribosyltransferase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	71820	72206	.	-	0	ID=JDEAMH_00935;locus_tag=JDEAMH_00935;gene=Uncharacterized protein HI_1388-1;product=Uncharacterized protein HI_1388-1
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	72255	72836	.	-	0	ID=JDEAMH_00936;locus_tag=JDEAMH_00936;gene=trpG;product=Anthranilate synthase component 2
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	72848	74404	.	-	0	ID=JDEAMH_00937;locus_tag=JDEAMH_00937;gene=trpE;product=anthranilate synthase component I
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	74509	75378	.	-	0	ID=JDEAMH_00938;locus_tag=JDEAMH_00938;gene=Putative glycosyltransferase 1;product=Putative glycosyltransferase 1
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	75569	76066	.	-	0	ID=JDEAMH_00939;locus_tag=JDEAMH_00939;gene=ftnA;product=non-heme ferritin
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	76082	76570	.	-	0	ID=JDEAMH_00940;locus_tag=JDEAMH_00940;gene=ftnA;product=non-heme ferritin
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	77255	78676	.	-	0	ID=JDEAMH_00941;locus_tag=JDEAMH_00941;gene=sbcB;product=exodeoxyribonuclease I
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	78689	79564	.	-	0	ID=JDEAMH_00942;locus_tag=JDEAMH_00942;gene=Uncharacterized protein HI_1376;product=Uncharacterized protein HI_1376
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	79633	84165	.	-	0	ID=JDEAMH_00943;locus_tag=JDEAMH_00943;gene=mukB;product=chromosome partition protein MukB
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	84165	84899	.	-	0	ID=JDEAMH_00944;locus_tag=JDEAMH_00944;gene=mukE;product=chromosome partition protein MukE
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	85048	86382	.	-	0	ID=JDEAMH_00945;locus_tag=JDEAMH_00945;gene=mukF;product=chromosome partition protein MukF
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	86532	87473	.	+	0	ID=JDEAMH_00946;locus_tag=JDEAMH_00946;gene=ttcA;product=tRNA 2-thiocytidine(32) synthetase TtcA
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	87475	87804	.	+	0	ID=JDEAMH_00947;locus_tag=JDEAMH_00947;gene=tusE;product=Sulfurtransferase TusE-like protein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	87923	88132	.	+	0	ID=JDEAMH_00948;locus_tag=JDEAMH_00948;gene=mopI;product=putative molybdenum-pterin-binding protein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	88294	90738	.	+	0	ID=JDEAMH_00949;locus_tag=JDEAMH_00949;gene=fepA;product=TonB-dependent receptor plug domain-containing protein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	90842	93622	.	+	0	ID=JDEAMH_00950;locus_tag=JDEAMH_00950;gene=pqqL;product=putative zinc protease PqqL
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	93745	95676	.	-	0	ID=JDEAMH_00951;locus_tag=JDEAMH_00951;gene=thrS;product=threonine--tRNA ligase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	95960	96544	.	+	0	ID=JDEAMH_00952;locus_tag=JDEAMH_00952;gene=azoR;product=FMN-dependent NADH:quinone oxidoreductase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	96620	99226	.	-	0	ID=JDEAMH_00953;locus_tag=JDEAMH_00953;gene=topA;product=type I DNA topoisomerase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	99322	100239	.	+	0	ID=JDEAMH_00954;locus_tag=JDEAMH_00954;gene=lysR;product=Uncharacterized HTH-type transcriptional regulator HI_1364
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	100313	101737	.	-	0	ID=JDEAMH_00955;locus_tag=JDEAMH_00955;gene=pntB;product=Re/Si-specific NAD(P)(+) transhydrogenase subunit beta
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	101748	103286	.	-	0	ID=JDEAMH_00956;locus_tag=JDEAMH_00956;gene=pntA;product=Re/Si-specific NAD(P)(+) transhydrogenase subunit alpha
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	103928	104287	.	-	0	ID=JDEAMH_00957;locus_tag=JDEAMH_00957;gene=Lipoprotein;product=Lipoprotein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	104289	104513	.	-	0	ID=JDEAMH_00958;locus_tag=JDEAMH_00958;gene=hypothetical protein;product=hypothetical protein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	104676	105035	.	-	0	ID=JDEAMH_00959;locus_tag=JDEAMH_00959;gene=Lipoprotein;product=Lipoprotein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	105037	113028	.	-	0	ID=JDEAMH_00960;locus_tag=JDEAMH_00960;gene=Filamentous hemagglutinin outer membrane protein;product=Filamentous hemagglutinin outer membrane protein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	113098	114870	.	-	0	ID=JDEAMH_00961;locus_tag=JDEAMH_00961;gene=tpsB;product=TpsB transporter
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	115051	117516	.	-	0	ID=JDEAMH_00962;locus_tag=JDEAMH_00962;gene=glgP;product=Glycogen phosphorylase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	117911	119341	.	-	0	ID=JDEAMH_00963;locus_tag=JDEAMH_00963;gene=Glycogen synthase;product=Glycogen synthase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	119540	120841	.	-	0	ID=JDEAMH_00964;locus_tag=JDEAMH_00964;gene=glgC;product=glucose-1-phosphate adenylyltransferase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	120864	122843	.	-	0	ID=JDEAMH_00965;locus_tag=JDEAMH_00965;gene=glgX;product=glycogen debranching protein GlgX
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	122990	125185	.	-	0	ID=JDEAMH_00966;locus_tag=JDEAMH_00966;gene=glgB;product=1%2C4-alpha-glucan branching protein GlgB
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	125195	127285	.	-	0	ID=JDEAMH_00967;locus_tag=JDEAMH_00967;gene=malQ;product=4-alpha-glucanotransferase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	127463	129304	.	-	0	ID=JDEAMH_00968;locus_tag=JDEAMH_00968;gene=HMW1C%2C putative glycosyltransferase involved in glycosylation of HMW1A and HMW2A;product=HMW1C%2C putative glycosyltransferase involved in glycosylation of HMW1A and HMW2A
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	129444	129875	.	-	0	ID=JDEAMH_00969;locus_tag=JDEAMH_00969;gene=ycgN;product=YcgN family cysteine cluster protein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	129942	131609	.	-	0	ID=JDEAMH_00970;locus_tag=JDEAMH_00970;gene=glnS;product=glutamine--tRNA ligase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	131807	133381	.	-	0	ID=JDEAMH_00971;locus_tag=JDEAMH_00971;gene=Putative trimeric autotransporter adhesin;product=Putative trimeric autotransporter adhesin
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	133483	133617	.	-	0	ID=JDEAMH_00972;locus_tag=JDEAMH_00972;gene=hypothetical protein;product=hypothetical protein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	133979	134371	.	-	0	ID=JDEAMH_00973;locus_tag=JDEAMH_00973;gene=PIN domain-containing protein;product=PIN domain-containing protein
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	134372	134632	.	-	0	ID=JDEAMH_00974;locus_tag=JDEAMH_00974;gene=vapB1;product=Antitoxin VapB1
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	134715	136190	.	-	0	ID=JDEAMH_00975;locus_tag=JDEAMH_00975;gene=rng;product=ribonuclease G
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	136305	137819	.	+	0	ID=JDEAMH_00976;locus_tag=JDEAMH_00976;gene=putP;product=sodium/proline symporter PutP
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	137816	138781	.	+	0	ID=JDEAMH_00977;locus_tag=JDEAMH_00977;gene=cmoB;product=tRNA 5-methoxyuridine(34)/uridine 5-oxyacetic acid(34) synthase CmoB
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	138825	139703	.	-	0	ID=JDEAMH_00978;locus_tag=JDEAMH_00978;gene=cdd;product=cytidine deaminase
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	139978	140460	.	+	0	ID=JDEAMH_00979;locus_tag=JDEAMH_00979;gene=dps;product=Uncharacterized protein HI_1349
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	140960	142198	.	-	0	ID=JDEAMH_00980;locus_tag=JDEAMH_00980;gene=pepT;product=peptidase T
+4_AT_48373_1_293_hflu_rpoe_rearrangement_locus	annotation	CDS	142495	143319	.	+	0	ID=JDEAMH_00981;locus_tag=JDEAMH_00981;gene=potA;product=spermidine/putrescine ABC transporter ATP-binding protein PotA

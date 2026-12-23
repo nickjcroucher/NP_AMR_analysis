@@ -8,7 +8,7 @@
 2_D2_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	3471	4334	.	+	0	ID=KABNFO_00866;locus_tag=KABNFO_00866;gene=eamA;product=EamA domain-containing protein
 2_D2_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	4429	4602	.	-	0	ID=KABNFO_00867;locus_tag=KABNFO_00867;gene=RNA polymerase sigma factor;product=RNA polymerase sigma factor
 2_D2_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	4611	5156	.	-	0	ID=KABNFO_00868;locus_tag=KABNFO_00868;gene=rpoE;product=putative RNA polymerase sigma factor HI_1459
-2_D2_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	5201	6160	.	-	0	ID=KABNFO_00869;locus_tag=KABNFO_00869;gene=tabD1;product=hypothetical protein
+2_D2_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	5201	6160	.	-	0	ID=KABNFO_00869;locus_tag=KABNFO_00869;gene=tapD1;product=hypothetical protein
 2_D2_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	6464	7939	.	-	0	ID=KABNFO_00870;locus_tag=KABNFO_00870;gene=rng;product=ribonuclease G
 2_D2_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	8054	9568	.	+	0	ID=KABNFO_00871;locus_tag=KABNFO_00871;gene=putP;product=sodium/proline symporter PutP
 2_D2_g722_hflu_yada_rpoe_rng_locus	annotation	CDS	9565	10530	.	+	0	ID=KABNFO_00872;locus_tag=KABNFO_00872;gene=cmoB;product=tRNA 5-methoxyuridine(34)/uridine 5-oxyacetic acid(34) synthase CmoB

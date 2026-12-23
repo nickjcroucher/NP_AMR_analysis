@@ -1,0 +1,65 @@
+Sequence_Id	Type	Start	Stop	Strand	Locus_Tag	Gene	Product
+Hflu_1793-2_ICEHin	tRNA	1	87	+	LKPECM_00062	trnL	tRNA-Leu(taa)
+Hflu_1793-2_ICEHin	CDS	163	999	+	LKPECM_00061		Atpase involved in chromosome partitioning
+Hflu_1793-2_ICEHin	CDS	1001	2356	+	LKPECM_00060	dnaB	replicative DNA helicase
+Hflu_1793-2_ICEHin	CDS	2349	4037	+	LKPECM_00059		ParB/Sulfiredoxin domain-containing protein
+Hflu_1793-2_ICEHin	CDS	4037	4588	+	LKPECM_00058		DUF2857 domain-containing protein
+Hflu_1793-2_ICEHin	CDS	4738	5961	+	LKPECM_00057		STY4528 family pathogenicity island replication protein
+Hflu_1793-2_ICEHin	CDS	6186	6941	+	LKPECM_00056		PFL_4669 family integrating conjugative element protein
+Hflu_1793-2_ICEHin	CDS	6956	7429	+	LKPECM_00055		DUF3158 domain-containing protein
+Hflu_1793-2_ICEHin	CDS	7676	8098	+	LKPECM_00054	ssb	Single-stranded DNA-binding protein
+Hflu_1793-2_ICEHin	CDS	8125	8643	+	LKPECM_00053	virB7	Type IV secretion system putative lipoprotein virB7
+Hflu_1793-2_ICEHin	CDS	8859	9416	-	LKPECM_00052		hypothetical protein
+Hflu_1793-2_ICEHin	CDS	9507	11552	+	LKPECM_00051	topB	DNA topoisomerase
+Hflu_1793-2_ICEHin	CDS	12437	12865	+	LKPECM_00050		STY4534 family ICE replication protein
+Hflu_1793-2_ICEHin	CDS	12980	13621	+	LKPECM_00049		DUF3560 domain-containing protein
+Hflu_1793-2_ICEHin	CDS	13760	14230	+	LKPECM_00048		DNA repair protein
+Hflu_1793-2_ICEHin	CDS	14323	14802	+	LKPECM_00046		hypothetical protein
+Hflu_1793-2_ICEHin	CDS	14742	15950	+	LKPECM_00045	tnp	IS4 family IS10R transposase
+Hflu_1793-2_ICEHin	CDS	15960	16376	-	LKPECM_00044	tetD	Transposon Tn10 TetD protein
+Hflu_1793-2_ICEHin	CDS	16389	17057	+	LKPECM_00043	tetC	tetracyline resistance-associated transcriptional repressor TetC
+Hflu_1793-2_ICEHin	CDS	17170	18375	-	LKPECM_00042	tet(B)	tetracycline efflux MFS transporter Tet(B)
+Hflu_1793-2_ICEHin	CDS	18457	19080	+	LKPECM_00041	tetR(B)	tetracycline resistance transcriptional repressor TetR(B)
+Hflu_1793-2_ICEHin	CDS	19058	19681	-	LKPECM_00040	arsR	Transcriptional regulator
+Hflu_1793-2_ICEHin	CDS	19752	20138	-	LKPECM_00039	aCTx2	ACT domain-containing protein
+Hflu_1793-2_ICEHin	CDS	20131	20451	-	LKPECM_00038	hmoA	Antibiotic biosynthesis monooxygenase
+Hflu_1793-2_ICEHin	CDS	20835	21767	-	LKPECM_00037	tnp	IS5 family ISKpn13 transposase
+Hflu_1793-2_ICEHin	CDS	21952	22899	+	LKPECM_00036	tnp	IS30 family ISAeca1 transposase
+Hflu_1793-2_ICEHin	CDS	23062	23703	+	LKPECM_00035	catA2	type A-2 chloramphenicol O-acetyltransferase CatII
+Hflu_1793-2_ICEHin	CDS	24377	25309	+	LKPECM_00034	tnp	IS5 family ISKpn13 transposase
+Hflu_1793-2_ICEHin	CDS	25435	26553	-	LKPECM_00033	tnp	IS4 family IS10R transposase
+Hflu_1793-2_ICEHin	CDS	26751	26954	+	LKPECM_00031		hypothetical protein
+Hflu_1793-2_ICEHin	CDS	27045	27776	+	LKPECM_00030	traX	Conjugal transfer protein TraX
+Hflu_1793-2_ICEHin	CDS	27875	28504	+	LKPECM_00029	virB7	Type IV secretion system putative lipoprotein virB7
+Hflu_1793-2_ICEHin	CDS	28508	29248	+	LKPECM_00028		Conj_TIGR03759: integrating conjugative element protein
+Hflu_1793-2_ICEHin	CDS	29227	29985	+	LKPECM_00027		Transglycosylase SLT domain-containing protein
+Hflu_1793-2_ICEHin	CDS	30001	30507	+	LKPECM_00026		Integrating conjugative element protein
+Hflu_1793-2_ICEHin	CDS	30504	32753	+	LKPECM_00025	traD	type IV conjugative transfer system coupling protein TraD
+Hflu_1793-2_ICEHin	CDS	32737	33072	+	LKPECM_00024		Hemophilus-specific protein
+Hflu_1793-2_ICEHin	CDS	33072	33758	+	LKPECM_00023		Integrating conjugative element membrane protein, PFL_4697 family
+Hflu_1793-2_ICEHin	CDS	33768	34043	+	LKPECM_00022		hypothetical protein
+Hflu_1793-2_ICEHin	CDS	34049	34240	+	LKPECM_00021		hypothetical protein
+Hflu_1793-2_ICEHin	CDS	34282	34680	-	LKPECM_00020		hypothetical protein
+Hflu_1793-2_ICEHin	CDS	34791	35741	+	LKPECM_00019		Replication protein C
+Hflu_1793-2_ICEHin	CDS	36046	36861	+	LKPECM_00018	sul2	sulfonamide-resistant dihydropteroate synthase Sul2
+Hflu_1793-2_ICEHin	CDS	36922	37725	+	LKPECM_00017	aph(3'')-Ib	aminoglycoside O-phosphotransferase APH(3'')-Ib
+Hflu_1793-2_ICEHin	CDS	37725	38561	+	LKPECM_00016	aph(6)-Id	aminoglycoside O-phosphotransferase APH(6)-Id
+Hflu_1793-2_ICEHin	CDS	38727	38906	+	LKPECM_00015		hypothetical protein
+Hflu_1793-2_ICEHin	CDS	38951	39358	-	LKPECM_00014		C-type lysozyme inhibitor domain-containing protein
+Hflu_1793-2_ICEHin	CDS	39374	41374	-	LKPECM_00013		integrating conjugative element protein
+Hflu_1793-2_ICEHin	CDS	41389	42330	-	LKPECM_00012		Exported protein
+Hflu_1793-2_ICEHin	CDS	42327	42764	-	LKPECM_00011		Integrating conjugative element protein, PFL_4709 family
+Hflu_1793-2_ICEHin	CDS	43145	43501	+	LKPECM_00010		hypothetical protein
+Hflu_1793-2_ICEHin	CDS	43586	43819	+	LKPECM_00009		Hemophilus-specific protein
+Hflu_1793-2_ICEHin	CDS	43825	44070	+	LKPECM_00008		hypothetical protein
+Hflu_1793-2_ICEHin	CDS	44074	44232	+	LKPECM_00007		hypothetical protein
+Hflu_1793-2_ICEHin	CDS	44363	45316	+	LKPECM_00006		Antirestriction protein
+Hflu_1793-2_ICEHin	CDS	45641	46501	-	LKPECM_00005	blaTEM-1	broad-spectrum class A beta-lactamase TEM-1
+Hflu_1793-2_ICEHin	CDS	46712	47029	+	LKPECM_00004		Secreted protein
+Hflu_1793-2_ICEHin	CDS	47197	47358	+	LKPECM_00003		hypothetical protein
+Hflu_1793-2_ICEHin	CDS	47337	48017	+	LKPECM_00002		DNA-binding protein
+Hflu_1793-2_ICEHin	CDS	48320	49024	-	LKPECM_00001		Phosphoribosyltransferase
+Hflu_1793-2_ICEHin	CDS	49260	51167	+	LKPECM_02084	mobH	MobH family relaxase
+Hflu_1793-2_ICEHin	CDS	51771	52070	+	LKPECM_02083		hypothetical protein
+Hflu_1793-2_ICEHin	CDS	52065	52841	-	LKPECM_02082		HNH endonuclease
+Hflu_1793-2_ICEHin	tRNA	53091	53221	+	LKPECM_02081	trnL	tRNA-Leu(taa)

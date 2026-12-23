@@ -4,7 +4,7 @@
 1_D1_yadA_hflu_yada_taca_srmb_locus	annotation	CDS	1643	2698	.	+	0	ID=KOFPIN_01374;locus_tag=KOFPIN_01374;product=tRNA/rRNA methyltransferase
 1_D1_yadA_hflu_yada_taca_srmb_locus	annotation	CDS	2730	3428	.	-	0	ID=KOFPIN_01375;locus_tag=KOFPIN_01375;gene=trmN6;product=tRNA1(Val) (adenine(37)-N6)-methyltransferase
 1_D1_yadA_hflu_yada_taca_srmb_locus	annotation	CDS	3498	4817	.	+	0	ID=KOFPIN_01376;locus_tag=KOFPIN_01376;gene=srmB;product=ATP-dependent RNA helicase SrmB
-1_D1_yadA_hflu_yada_taca_srmb_locus	annotation	CDS	5001	5603	.	+	0	ID=KOFPIN_01377;locus_tag=KOFPIN_01377;product=Thiamine-phosphate pyrophosphorylase;gene=tabC2
+1_D1_yadA_hflu_yada_taca_srmb_locus	annotation	CDS	5001	5603	.	+	0	ID=KOFPIN_01377;locus_tag=KOFPIN_01377;product=Thiamine-phosphate pyrophosphorylase;gene=tapC2
 1_D1_yadA_hflu_yada_taca_srmb_locus	annotation	CDS	5750	6268	.	-	0	ID=KOFPIN_01378;locus_tag=KOFPIN_01378;product=Mycothiol acetyltransferase
 1_D1_yadA_hflu_yada_taca_srmb_locus	annotation	CDS	6258	6557	.	-	0	ID=KOFPIN_01379;locus_tag=KOFPIN_01379;gene=tacA;product=Orphan antixoxin protein TacA
 1_D1_yadA_hflu_yada_taca_srmb_locus	annotation	CDS	6699	8081	.	-	0	ID=KOFPIN_01380;locus_tag=KOFPIN_01380;gene=yegQ;product=tRNA 5-hydroxyuridine modification protein YegQ

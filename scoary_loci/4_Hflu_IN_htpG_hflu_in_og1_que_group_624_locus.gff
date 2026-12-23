@@ -1,0 +1,29 @@
+##gff-version 3
+##sequence-region 4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus 1 35001
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	372	1661	.	-	0	ID=FGGCOC_00007;locus_tag=FGGCOC_00007;gene=serS;product=serine--tRNA ligase
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	1828	2058	.	+	0	ID=FGGCOC_00008;locus_tag=FGGCOC_00008;gene=wzzB;product=LPS O-antigen chain length determinant protein
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	2012	2755	.	-	0	ID=FGGCOC_00009;locus_tag=FGGCOC_00009;gene=yjjP;product=Uncharacterized protein HI_0108
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	2883	4145	.	-	0	ID=FGGCOC_00010;locus_tag=FGGCOC_00010;gene=corB;product=UPF0053 protein HI_0107
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	4426	5814	.	+	0	ID=FGGCOC_00011;locus_tag=FGGCOC_00011;gene=ffh;product=signal recognition particle protein
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	6039	9062	.	-	0	ID=FGGCOC_00012;locus_tag=FGGCOC_00012;product=type I site-specific deoxyribonuclease
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	9163	10422	.	-	0	ID=FGGCOC_00013;locus_tag=FGGCOC_00013;product=restriction endonuclease subunit S
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	10474	11478	.	-	0	ID=FGGCOC_00014;locus_tag=FGGCOC_00014;product=Toxin-antitoxin system, toxin component, Fic
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	11471	13852	.	-	0	ID=FGGCOC_00015;locus_tag=FGGCOC_00015;gene=hsdM;product=site-specific DNA-methyltransferase
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	14028	14783	.	-	0	ID=FGGCOC_00016;locus_tag=FGGCOC_00016;gene=nIF3;product=Nif3-like dinuclear metal center hexameric
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	15092	16972	.	+	0	ID=FGGCOC_00017;locus_tag=FGGCOC_00017;gene=htpG;product=molecular chaperone HtpG
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	17051	17395	.	+	0	ID=FGGCOC_00018;locus_tag=FGGCOC_00018;gene=arsC;product=ArsC family reductase
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	17423	18556	.	+	0	ID=FGGCOC_00019;locus_tag=FGGCOC_00019;gene=dapE;product=succinyl-diaminopimelate desuccinylase
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	18558	19238	.	+	0	ID=FGGCOC_00020;locus_tag=FGGCOC_00020;gene=ldcB;product=Bifunctional aspartokinase I/homeserine
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	19273	20343	.	-	0	ID=FGGCOC_00021;locus_tag=FGGCOC_00021;gene=fbpC;product=Fe(3+) ABC transporter ATP-binding protein FbpC
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	20330	21850	.	-	0	ID=FGGCOC_00022;locus_tag=FGGCOC_00022;gene=fbpB2;product=iron ABC transporter permease
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	21968	22966	.	-	0	ID=FGGCOC_00023;locus_tag=FGGCOC_00023;gene=fbpA;product=Iron-utilization periplasmic protein
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	23118	23360	.	-	0	ID=FGGCOC_00024;locus_tag=FGGCOC_00024;product=hypothetical protein
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	23600	24355	.	+	0	ID=FGGCOC_00025;locus_tag=FGGCOC_00025;product=Uncharacterized protein HI_0095
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	24706	25026	.	+	0	ID=FGGCOC_00026;locus_tag=FGGCOC_00026;gene=gntP;product=GntP family permease
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	25238	26344	.	+	0	ID=FGGCOC_00027;locus_tag=FGGCOC_00027;product=Uncharacterized protein HI_0093
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	26466	27725	.	+	0	ID=FGGCOC_00028;locus_tag=FGGCOC_00028;gene=gntT;product=Uncharacterized transporter HI_0092
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	27734	28870	.	+	0	ID=FGGCOC_00029;locus_tag=FGGCOC_00029;gene=glxK;product=Glycerate kinase
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	28910	29623	.	-	0	ID=FGGCOC_00030;locus_tag=FGGCOC_00030;gene=yggS;product=Pyridoxal phosphate homeostasis protein
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	29947	32394	.	+	0	ID=FGGCOC_00031;locus_tag=FGGCOC_00031;gene=thrA;product=bifunctional aspartate kinase/homoserine
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	32407	33351	.	+	0	ID=FGGCOC_00032;locus_tag=FGGCOC_00032;gene=thrB;product=homoserine kinase
+4_Hflu_IN_htpG_hflu_in_og1_que_group_624_locus	annotation	CDS	33394	34668	.	+	0	ID=FGGCOC_00033;locus_tag=FGGCOC_00033;gene=thrC;product=threonine synthase

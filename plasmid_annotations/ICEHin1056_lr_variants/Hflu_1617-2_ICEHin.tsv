@@ -1,0 +1,77 @@
+Sequence_Id	Type	Start	Stop	Strand	Locus_Tag	Gene	Product
+Hflu_1617-2_ICEHin	tRNA	1	87	+	FHJCAA_00180	trnL	tRNA-Leu(taa)
+Hflu_1617-2_ICEHin	CDS	163	999	+	FHJCAA_00179		Atpase involved in chromosome partitioning
+Hflu_1617-2_ICEHin	CDS	1001	2356	+	FHJCAA_00178	dnaB	replicative DNA helicase
+Hflu_1617-2_ICEHin	CDS	2349	4049	+	FHJCAA_00177		ParB/Sulfiredoxin domain-containing protein
+Hflu_1617-2_ICEHin	CDS	4049	4600	+	FHJCAA_00176		DUF2857 domain-containing protein
+Hflu_1617-2_ICEHin	CDS	4750	5973	+	FHJCAA_00175		FIG141751 protein
+Hflu_1617-2_ICEHin	CDS	6238	6993	+	FHJCAA_00174		PFL_4669 family integrating conjugative element protein
+Hflu_1617-2_ICEHin	CDS	7008	7481	+	FHJCAA_00173		DUF3158 domain-containing protein
+Hflu_1617-2_ICEHin	CDS	7728	8150	+	FHJCAA_00172	ssb	Single-stranded DNA-binding protein
+Hflu_1617-2_ICEHin	CDS	8177	8695	+	FHJCAA_00171	virB7	Type IV secretion system putative lipoprotein virB7
+Hflu_1617-2_ICEHin	CDS	8911	9468	-	FHJCAA_00170		hypothetical protein
+Hflu_1617-2_ICEHin	CDS	9559	11604	+	FHJCAA_00169	topB	DNA topoisomerase
+Hflu_1617-2_ICEHin	CDS	12489	12917	+	FHJCAA_00168		STY4534 family ICE replication protein
+Hflu_1617-2_ICEHin	CDS	13032	13673	+	FHJCAA_00167		DUF3560 domain-containing protein
+Hflu_1617-2_ICEHin	CDS	13812	14282	+	FHJCAA_00166		DNA repair protein
+Hflu_1617-2_ICEHin	CDS	14375	14734	+	FHJCAA_00165		hypothetical protein
+Hflu_1617-2_ICEHin	CDS	14794	15912	+	FHJCAA_00163	tnp	IS4 family IS10R transposase
+Hflu_1617-2_ICEHin	CDS	16038	16970	-	FHJCAA_00162	tnp	IS5 family ISKpn13 transposase
+Hflu_1617-2_ICEHin	CDS	17644	18285	-	FHJCAA_00161	catA2	type A-2 chloramphenicol O-acetyltransferase CatII
+Hflu_1617-2_ICEHin	CDS	18448	19395	-	FHJCAA_00160	tnp	IS30 family ISAeca1 transposase
+Hflu_1617-2_ICEHin	CDS	19580	20512	+	FHJCAA_00159	tnp	IS5 family ISKpn13 transposase
+Hflu_1617-2_ICEHin	CDS	20896	21216	+	FHJCAA_00158	hmoA	Antibiotic biosynthesis monooxygenase
+Hflu_1617-2_ICEHin	CDS	21209	21595	+	FHJCAA_00157	aCTx2	ACT domain-containing protein
+Hflu_1617-2_ICEHin	CDS	21666	22289	+	FHJCAA_00156	arsR	Transcriptional regulator
+Hflu_1617-2_ICEHin	CDS	22267	22890	-	FHJCAA_00155	tetR(B)	tetracycline resistance transcriptional repressor TetR(B)
+Hflu_1617-2_ICEHin	CDS	22972	24177	+	FHJCAA_00154	tet(B)	tetracycline efflux MFS transporter Tet(B)
+Hflu_1617-2_ICEHin	CDS	24290	24883	-	FHJCAA_00153	tetC	tetracyline resistance-associated transcriptional repressor TetC
+Hflu_1617-2_ICEHin	CDS	24971	25387	+	FHJCAA_00152	tetD	Transposon Tn10 TetD protein
+Hflu_1617-2_ICEHin	CDS	25397	26605	-	FHJCAA_00151	tnp	IS4 family IS10R transposase
+Hflu_1617-2_ICEHin	CDS	26803	27006	+	FHJCAA_00149		hypothetical protein
+Hflu_1617-2_ICEHin	CDS	27097	27828	+	FHJCAA_00148	traX	Conjugal transfer protein TraX
+Hflu_1617-2_ICEHin	CDS	27927	28556	+	FHJCAA_00147	virB7	Type IV secretion system putative lipoprotein virB7
+Hflu_1617-2_ICEHin	CDS	28560	29300	+	FHJCAA_00146		Conj_TIGR03759: integrating conjugative element protein
+Hflu_1617-2_ICEHin	CDS	29279	30037	+	FHJCAA_00145		Transglycosylase SLT domain-containing protein
+Hflu_1617-2_ICEHin	CDS	30053	30559	+	FHJCAA_00144		Integrating conjugative element protein
+Hflu_1617-2_ICEHin	CDS	30556	32805	+	FHJCAA_00143	traD	type IV conjugative transfer system coupling protein TraD
+Hflu_1617-2_ICEHin	CDS	32789	33124	+	FHJCAA_00142		Hemophilus-specific protein
+Hflu_1617-2_ICEHin	CDS	33124	33810	+	FHJCAA_00141		Integrating conjugative element membrane protein, PFL_4697 family
+Hflu_1617-2_ICEHin	CDS	33971	34291	+	FHJCAA_00140		RAQPRD family integrative conjugative element protein
+Hflu_1617-2_ICEHin	CDS	34295	34540	+	FHJCAA_00139		DUF3262 domain-containing protein
+Hflu_1617-2_ICEHin	CDS	34560	34961	+	FHJCAA_00138		Integrating conjugative element membrane protein, PFL_4702 family
+Hflu_1617-2_ICEHin	CDS	34981	35352	+	FHJCAA_00137		Conjugative transfer region protein
+Hflu_1617-2_ICEHin	CDS	35364	36008	+	FHJCAA_00136		PFL_4703 family integrating conjugative element protein
+Hflu_1617-2_ICEHin	CDS	36008	36877	+	FHJCAA_00135		Integrating conjugative element protein, PFL_4704 family
+Hflu_1617-2_ICEHin	CDS	36888	38288	+	FHJCAA_00134		Conj_TIGR03752: integrating conjugative element protein
+Hflu_1617-2_ICEHin	CDS	38298	38705	+	FHJCAA_00133		Conjugative transfer region lipoprotein
+Hflu_1617-2_ICEHin	CDS	38721	41591	+	FHJCAA_00132		conjugative transfer ATPase
+Hflu_1617-2_ICEHin	CDS	41563	42006	+	FHJCAA_00131		DUF5655 domain-containing protein
+Hflu_1617-2_ICEHin	CDS	42016	42339	+	FHJCAA_00130		Hemophilus-specific protein
+Hflu_1617-2_ICEHin	CDS	42348	43841	+	FHJCAA_00129	traG	TraG N-terminal Proteobacteria domain-containing protein
+Hflu_1617-2_ICEHin	CDS	43897	44226	-	FHJCAA_00128		hypothetical protein
+Hflu_1617-2_ICEHin	CDS	44384	47518	-	FHJCAA_00127	tnp	Tn3-like element Tn3 family transposase
+Hflu_1617-2_ICEHin	CDS	47553	48110	+	FHJCAA_00126	tnp	Transposon Tn1331 resolvase
+Hflu_1617-2_ICEHin	CDS	48158	49018	+	FHJCAA_00125	blaTEM-1	broad-spectrum class A beta-lactamase TEM-1
+Hflu_1617-2_ICEHin	CDS	49242	49421	+	FHJCAA_00124		hypothetical protein
+Hflu_1617-2_ICEHin	CDS	49466	49873	-	FHJCAA_00123		C-type lysozyme inhibitor domain-containing protein
+Hflu_1617-2_ICEHin	CDS	49889	51889	-	FHJCAA_00122		integrating conjugative element protein
+Hflu_1617-2_ICEHin	CDS	51904	52845	-	FHJCAA_00121		Exported protein
+Hflu_1617-2_ICEHin	CDS	52842	53279	-	FHJCAA_00120		Integrating conjugative element protein, PFL_4709 family
+Hflu_1617-2_ICEHin	CDS	53660	54016	+	FHJCAA_00119		hypothetical protein
+Hflu_1617-2_ICEHin	CDS	54101	54334	+	FHJCAA_00118		Hemophilus-specific protein
+Hflu_1617-2_ICEHin	CDS	54337	54585	+	FHJCAA_00117		hypothetical protein
+Hflu_1617-2_ICEHin	CDS	54589	54747	+	FHJCAA_00116		hypothetical protein
+Hflu_1617-2_ICEHin	CDS	54878	55831	+	FHJCAA_00115		Antirestriction protein
+Hflu_1617-2_ICEHin	CDS	55935	56696	+	FHJCAA_00114		site-specific DNA-methyltransferase (adenine-specific)
+Hflu_1617-2_ICEHin	CDS	56773	57216	-	FHJCAA_00113		hypothetical protein
+Hflu_1617-2_ICEHin	CDS	57299	57889	-	FHJCAA_00112		E14 prophage site-specific DNA recombinase
+Hflu_1617-2_ICEHin	CDS	57904	58095	-	FHJCAA_00111		hypothetical protein
+Hflu_1617-2_ICEHin	CDS	58344	58631	+	FHJCAA_00110		Secreted protein
+Hflu_1617-2_ICEHin	CDS	58799	58960	+	FHJCAA_00109		hypothetical protein
+Hflu_1617-2_ICEHin	CDS	58939	59619	+	FHJCAA_00108		DNA-binding protein
+Hflu_1617-2_ICEHin	CDS	59909	60613	-	FHJCAA_00107		Phosphoribosyltransferase
+Hflu_1617-2_ICEHin	CDS	60850	62757	+	FHJCAA_00106	mobH	MobH family relaxase
+Hflu_1617-2_ICEHin	CDS	63361	63660	+	FHJCAA_00105		hypothetical protein
+Hflu_1617-2_ICEHin	CDS	63655	64431	-	FHJCAA_00104		HNH endonuclease
+Hflu_1617-2_ICEHin	tRNA	64681	64811	+	FHJCAA_00103	trnL	tRNA-Leu(taa)

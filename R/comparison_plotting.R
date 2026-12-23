@@ -64,8 +64,14 @@ compute_gc_content <- function(fasta_files, window = 500L, step = NULL) {
 #' @param clusters     optional gggenomes cluster-membership table with feat_id
 #'                      and cluster_id (one row per gene); not raw BLAST hits.
 #' @param min_identity lower bound for both fill colourbars. Colourbars start
-#'                      at the lowest observed match at or above this bound;
-#'                      lower identities are clamped (default 0.90).
+#'                      at the lowest observed match at or above this bound
+#'                      unless `fixed_identity_scale = TRUE`, in which case
+#'                      they always span `[min_identity, 1]` (default 0.90).
+#' @param fixed_identity_scale logical; if TRUE, lock both identity colourbars
+#'                      to `[min_identity, 1]` regardless of observed identity
+#'                      so multi-panel figures share an identical scale.
+#' @param show_legend  logical; if FALSE, hide per-panel legends (useful when
+#'                      combining panels with a shared legend).
 #' @param legend_y     vertical position of the legends within the panel (0 =
 #'                      bottom, 1 = top; default 0.03).
 #' @param scalebar_y   vertical position of the right-hand scale bar. NULL
@@ -102,6 +108,9 @@ compute_gc_content <- function(fasta_files, window = 500L, step = NULL) {
 plot_locus_comparison <- function(seqs, feats, links,
                                   flip_bins = character(0),
                                   min_identity = 0.90,
+                                  max_identity = 1,
+                                  fixed_identity_scale = FALSE,
+                                  show_legend = TRUE,
                                   legend_y = 0.03,
                                   scalebar_y = NULL,
                                   legend_space = NULL,
@@ -144,7 +153,11 @@ plot_locus_comparison <- function(seqs, feats, links,
     stopifnot(length(legend_space) == 1, is.finite(legend_space), legend_space > 0)
   }
   if (is.null(legend_space)) {
-    legend_space <- max(1.2, 0.3 * dplyr::n_distinct(seqs$bin_id))
+    legend_space <- if (isTRUE(show_legend)) {
+      max(1.2, 0.3 * dplyr::n_distinct(seqs$bin_id))
+    } else {
+      0.65
+    }
   }
   
   # Mappings change display only; genomic IDs remain intact for links/flip.
@@ -205,12 +218,14 @@ plot_locus_comparison <- function(seqs, feats, links,
   links <- links %>% mutate(identity = 1 - de)
   
   observed_identity <- links$identity[is.finite(links$identity)]
-  colour_min <- if (length(observed_identity)) {
+  colour_min <- if (isTRUE(fixed_identity_scale)) {
+    min_identity
+  } else if (length(observed_identity)) {
     min(min_identity, min(observed_identity))
   } else {
     min_identity
   }
-  if (colour_min >= 1) colour_min <- min_identity
+  if (colour_min >= max_identity) colour_min <- min_identity
   
   make_plot <- function(link_data) {
     q <- gggenomes::gggenomes(
@@ -318,8 +333,8 @@ plot_locus_comparison <- function(seqs, feats, links,
       name   = "Identity \u2013 same direction",
       low    = "#fee8e8",
       high   = "#b30000",
-      limits = c(colour_min, 1),
-      breaks = c(colour_min, (colour_min + 1) / 2, 1),
+      limits = c(colour_min, max_identity),
+      breaks = c(colour_min, (colour_min + max_identity) / 2, max_identity),
       oob    = scales::squish,
       labels = scales::label_percent(accuracy = 0.1),
       guide  = guide_colourbar(
@@ -338,8 +353,8 @@ plot_locus_comparison <- function(seqs, feats, links,
       name   = "Identity \u2013 opposite direction",
       low    = "#e3f2fd",
       high   = "#084594",
-      limits = c(colour_min, 1),
-      breaks = c(colour_min, (colour_min + 1) / 2, 1),
+      limits = c(colour_min, max_identity),
+      breaks = c(colour_min, (colour_min + max_identity) / 2, max_identity),
       oob    = scales::squish,
       labels = scales::label_percent(accuracy = 0.1),
       guide  = guide_colourbar(
@@ -374,13 +389,15 @@ plot_locus_comparison <- function(seqs, feats, links,
       )
     } else {
       y_mid <- top_seq$y + gc_nudge_y + gc_height / 2
+      x_left <- min(top_seq$x, top_seq$xend)
+      x_right <- max(top_seq$x, top_seq$xend)
       top_gc <- top_gc |>
         dplyr::filter(is.finite(.data$gc)) |>
         dplyr::mutate(
           x = if (identical(as.character(top_seq$strand), "-")) {
-            top_seq$x + (top_seq$length - .data$pos)
+            x_left + (top_seq$length - .data$pos)
           } else {
-            top_seq$x + .data$pos
+            x_left + .data$pos
           }
         ) |>
         dplyr::arrange(.data$x)
@@ -396,7 +413,7 @@ plot_locus_comparison <- function(seqs, feats, links,
       p <- p +
         ggplot2::annotate(
           "segment",
-          x = top_seq$x, xend = top_seq$xend,
+          x = x_left, xend = x_right,
           y = y_mid, yend = y_mid,
           colour = "grey60", linetype = "dashed", linewidth = 0.3
         ) +
@@ -414,7 +431,7 @@ plot_locus_comparison <- function(seqs, feats, links,
         ) +
         ggplot2::annotate(
           "text",
-          x = top_seq$x,
+          x = x_left,
           y = y_mid,
           label = sprintf("GC%% (mean %.0f%%) ", mean_gc * 100),
           hjust = 1,
@@ -435,14 +452,15 @@ plot_locus_comparison <- function(seqs, feats, links,
       encodeString(as.character(bin_id), quote = '"')
     )), parse = TRUE)
   }
-  p +
+  p_out <- p +
     ggplot2::expand_limits(y = c(min(gggenomes::pull_seqs(p)$y) - legend_space, top_y_expand)) +
     gggenomes::geom_scalebar(
       x = 0.90, y = scalebar_y, length = 0.10,
       label_position = "above", guide_x = "none"
     ) +
-    labs(x = NULL) +
-    theme(
+    labs(x = NULL)
+  if (isTRUE(show_legend)) {
+    p_out + theme(
       axis.title.x = element_blank(),
       legend.position = "inside",
       legend.position.inside = c(0.02, legend_y),
@@ -450,6 +468,121 @@ plot_locus_comparison <- function(seqs, feats, links,
       legend.box = "horizontal",
       legend.spacing.x = grid::unit(0.4, "cm")
     )
+  } else {
+    p_out + theme(
+      axis.title.x = element_blank(),
+      legend.position = "none"
+    )
+  }
+}
+
+#' Build a standalone common legend grob matching `plot_locus_comparison()`
+#'
+#' Produces a combined legend containing the same-direction and opposite-direction
+#' identity colourbars (locked to `[min_identity, 1]`) alongside a unified
+#' gene-function colour key for multi-panel locus comparison figures.
+#'
+#' @param gene_legend_labels Named character vector mapping hex fill colours to
+#'                           display labels (or NULL to omit the gene key).
+#' @param min_identity       Lower bound of both identity colourbars (default 0.90).
+#' @param gene_legend_title  Title for the gene colour key (default `"Gene function"`).
+#' @param gene_legend_nrow   Number of rows for the gene colour key (default 1).
+#' @param legend_box         Arrangement of legend components (`"horizontal"` or `"vertical"`).
+#' @param text_size          Legend text font size in pt (default 9).
+#' @param title_size         Legend title font size in pt (default 10).
+#' @return A grob suitable for `cowplot::plot_grid()`.
+build_comparison_legend <- function(gene_legend_labels = NULL,
+                                    min_identity = 0.90,
+                                    gene_legend_title = "Gene function",
+                                    gene_legend_nrow = 1L,
+                                    legend_box = "horizontal",
+                                    text_size = 9,
+                                    title_size = 10) {
+  df_id <- tibble::tibble(
+    x = c(1, 2),
+    y = c(1, 1),
+    id = c(min_identity, 1)
+  )
+  p_leg <- ggplot2::ggplot(df_id, ggplot2::aes(x = x, y = y)) +
+    ggplot2::geom_point(ggplot2::aes(fill = id), shape = 22, size = 4) +
+    ggplot2::scale_fill_gradient(
+      name   = "Identity \u2013 same direction",
+      low    = "#fee8e8",
+      high   = "#b30000",
+      limits = c(min_identity, 1),
+      breaks = c(min_identity, (min_identity + 1) / 2, 1),
+      oob    = scales::squish,
+      labels = scales::label_percent(accuracy = 0.1),
+      guide  = ggplot2::guide_colourbar(
+        order = 1, direction = "horizontal", title.position = "top",
+        barwidth = grid::unit(3.2, "cm"), barheight = grid::unit(0.38, "cm")
+      )
+    ) +
+    ggnewscale::new_scale_fill() +
+    ggplot2::geom_point(ggplot2::aes(fill = id), shape = 22, size = 4) +
+    ggplot2::scale_fill_gradient(
+      name   = "Identity \u2013 opposite direction",
+      low    = "#e3f2fd",
+      high   = "#084594",
+      limits = c(min_identity, 1),
+      breaks = c(min_identity, (min_identity + 1) / 2, 1),
+      oob    = scales::squish,
+      labels = scales::label_percent(accuracy = 0.1),
+      guide  = ggplot2::guide_colourbar(
+        order = 2, direction = "horizontal", title.position = "top",
+        barwidth = grid::unit(3.2, "cm"), barheight = grid::unit(0.38, "cm")
+      )
+    )
+
+  if (!is.null(gene_legend_labels) && length(gene_legend_labels) > 0L) {
+    legend_cols <- names(gene_legend_labels)
+    lbl_vals <- if (is.list(gene_legend_labels)) {
+      do.call(expression, unname(gene_legend_labels))
+    } else {
+      unname(gene_legend_labels)
+    }
+    df_gene <- tibble::tibble(
+      x = seq_along(legend_cols),
+      y = 1,
+      gene_fill = factor(legend_cols, levels = legend_cols)
+    )
+    all_vals <- stats::setNames(legend_cols, legend_cols)
+    p_leg <- p_leg +
+      ggnewscale::new_scale_fill() +
+      ggplot2::geom_point(
+        data = df_gene,
+        ggplot2::aes(x = x, y = y, fill = gene_fill),
+        shape = 22, size = 4, colour = "black"
+      ) +
+      ggplot2::scale_fill_manual(
+        name   = gene_legend_title,
+        values = all_vals,
+        breaks = legend_cols,
+        labels = lbl_vals,
+        limits = legend_cols,
+        drop   = FALSE,
+        guide  = ggplot2::guide_legend(
+          order = 3, direction = "horizontal", title.position = "top",
+          nrow = as.integer(gene_legend_nrow),
+          override.aes = list(shape = 22, size = 4.5, colour = "black", stroke = 0.5)
+        )
+      )
+  }
+
+  p_leg <- p_leg +
+    ggplot2::theme_void() +
+    ggplot2::theme(
+      legend.position = "bottom",
+      legend.box = legend_box,
+      legend.box.just = "left",
+      legend.spacing.x = grid::unit(0.6, "cm"),
+      legend.spacing.y = grid::unit(0.25, "cm"),
+      legend.title = ggplot2::element_text(size = title_size),
+      legend.text = ggplot2::element_text(size = text_size)
+    )
+
+  grob <- cowplot::get_plot_component(p_leg, "guide-box-bottom", return_all = TRUE)
+  if (inherits(grob, "grob")) grob else grob[[1L]]
 }
 
 #' Load and plot an AMR locus comparison from an AMR loci directory

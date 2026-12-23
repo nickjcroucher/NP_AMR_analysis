@@ -38,6 +38,7 @@ Rscript "${BIN}" \
   regdata="${ROOT}/Hflu/regdata.tsv" \
   ft="${ROOT}/Hflu/ft.fofn" \
   invdata="${ROOT}/Hflu/invdata.tsv" \
+  loci="${ROOT}/Hflu/loci.tsv" \
   busco="" \
   orient=none \
   seqsort=none \

@@ -1,0 +1,25 @@
+Sequence_Id	Type	Start	Stop	Strand	Locus_Tag	Gene	Product
+46472_2_115_SR38	CDS	1	1140	+	BHILKM_01425	pstS	phosphate ABC transporter substrate-binding protein PstS
+46472_2_115_SR38	CDS	1248	2210	+	BHILKM_01426	pstC	phosphate ABC transporter permease subunit PstC
+46472_2_115_SR38	CDS	2221	3093	+	BHILKM_01427	pstA	phosphate ABC transporter permease PstA
+46472_2_115_SR38	CDS	3162	4001	+	BHILKM_01428	pstB	phosphate ABC transporter ATP-binding protein PstB
+46472_2_115_SR38	CDS	4232	4924	+	BHILKM_01429	phoB	phosphate regulon transcriptional regulator PhoB
+46472_2_115_SR38	CDS	4921	5970	+	BHILKM_01430	phoR	phosphate regulon sensor histidine kinase PhoR
+46472_2_115_SR38	CDS	5983	7473	+	BHILKM_01431	gppA	Exopolyphosphatase
+46472_2_115_SR38	tRNA	7622	7697	+	BHILKM_01432	trnG	tRNA-Gly(gcc)
+46472_2_115_SR38	CDS	8326	9432	+	BHILKM_01433	afuA	ABC transporter substrate-binding protein
+46472_2_115_SR38	CDS	9502	9786	+	BHILKM_01434		hypothetical protein
+46472_2_115_SR38	CDS	9728	10798	-	BHILKM_01435	gltS	sodium/glutamate symporter
+46472_2_115_SR38	CDS	11242	11562	+	BHILKM_01436	hmoA	Antibiotic biosynthesis monooxygenase
+46472_2_115_SR38	CDS	11555	11941	+	BHILKM_01437	aCTx2	ACT domain-containing protein
+46472_2_115_SR38	CDS	12012	12635	+	BHILKM_01438	arsR	Transcriptional regulator
+46472_2_115_SR38	CDS	12613	13236	-	BHILKM_01439	tetR(B)	tetracycline resistance transcriptional repressor TetR(B)
+46472_2_115_SR38	CDS	13318	14523	+	BHILKM_01440	tet(B)	tetracycline efflux MFS transporter Tet(B)
+46472_2_115_SR38	CDS	14636	15229	-	BHILKM_01441	tetC	tetracyline resistance-associated transcriptional repressor TetC
+46472_2_115_SR38	CDS	15317	15733	+	BHILKM_01442	tetD	Transposon Tn10 TetD protein
+46472_2_115_SR38	CDS	15709	16341	+	BHILKM_01443		Metalloenzyme domain-containing protein
+46472_2_115_SR38	CDS	16338	17255	+	BHILKM_01444		Polyamine ABC transporter permease
+46472_2_115_SR38	CDS	17271	18116	+	BHILKM_01445	potC	ABC transporter permease
+46472_2_115_SR38	CDS	18113	19108	+	BHILKM_01446	potA	ABC transporter ATP-binding protein
+46472_2_115_SR38	CDS	19182	19883	+	BHILKM_01447	serB	Hydrolase
+46472_2_115_SR38	CDS	20450	21442	+	BHILKM_01448	ssuD	Luciferase oxidoreductase, group 1 family protein

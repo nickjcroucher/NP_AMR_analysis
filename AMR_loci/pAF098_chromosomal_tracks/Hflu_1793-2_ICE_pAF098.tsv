@@ -1,0 +1,22 @@
+seq_id	start	end	strand	feat_id	type	gene	product
+Hflu_1793-2_ICE_pAF098	1	93	-	LKPECM_00028	CDS		Conj_TIGR03759: integrating conjugative element protein
+Hflu_1793-2_ICE_pAF098	97	726	-	LKPECM_00029	CDS	virB7	Type IV secretion system putative lipoprotein virB7
+Hflu_1793-2_ICE_pAF098	825	1556	-	LKPECM_00030	CDS	traX	Conjugal transfer protein TraX
+Hflu_1793-2_ICE_pAF098	1647	1850	-	LKPECM_00031	CDS		hypothetical protein
+Hflu_1793-2_ICE_pAF098	2048	3166	+	LKPECM_00033	CDS	tnp	IS4 family IS10R transposase
+Hflu_1793-2_ICE_pAF098	3292	4224	-	LKPECM_00034	CDS	tnp	IS5 family ISKpn13 transposase
+Hflu_1793-2_ICE_pAF098	4898	5539	-	LKPECM_00035	CDS	catA2	type A-2 chloramphenicol O-acetyltransferase CatII
+Hflu_1793-2_ICE_pAF098	5702	6649	-	LKPECM_00036	CDS	tnp	IS30 family ISAeca1 transposase
+Hflu_1793-2_ICE_pAF098	6834	7766	+	LKPECM_00037	CDS	tnp	IS5 family ISKpn13 transposase
+Hflu_1793-2_ICE_pAF098	8150	8470	+	LKPECM_00038	CDS	hmoA	Antibiotic biosynthesis monooxygenase
+Hflu_1793-2_ICE_pAF098	8463	8849	+	LKPECM_00039	CDS	aCTx2	ACT domain-containing protein
+Hflu_1793-2_ICE_pAF098	8920	9543	+	LKPECM_00040	CDS	arsR	Transcriptional regulator
+Hflu_1793-2_ICE_pAF098	9521	10144	-	LKPECM_00041	CDS	tetR(B)	tetracycline resistance transcriptional repressor TetR(B)
+Hflu_1793-2_ICE_pAF098	10226	11431	+	LKPECM_00042	CDS	tet(B)	tetracycline efflux MFS transporter Tet(B)
+Hflu_1793-2_ICE_pAF098	11544	12212	-	LKPECM_00043	CDS	tetC	tetracyline resistance-associated transcriptional repressor TetC
+Hflu_1793-2_ICE_pAF098	12225	12641	+	LKPECM_00044	CDS	tetD	Transposon Tn10 TetD protein
+Hflu_1793-2_ICE_pAF098	12651	13859	-	LKPECM_00045	CDS	tnp	IS4 family IS10R transposase
+Hflu_1793-2_ICE_pAF098	13799	14278	-	LKPECM_00046	CDS		hypothetical protein
+Hflu_1793-2_ICE_pAF098	14371	14841	-	LKPECM_00048	CDS		DNA repair protein
+Hflu_1793-2_ICE_pAF098	14980	15621	-	LKPECM_00049	CDS		DUF3560 domain-containing protein
+Hflu_1793-2_ICE_pAF098	15736	16164	-	LKPECM_00050	CDS	STY4534	STY4534 family ICE replication protein

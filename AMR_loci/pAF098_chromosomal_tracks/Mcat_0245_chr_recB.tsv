@@ -1,0 +1,22 @@
+seq_id	start	end	strand	feat_id	type	gene	product
+Mcat_0245_chr_recB	1	736	+	PMFBMI_05035	CDS		Tail protein
+Mcat_0245_chr_recB	1092	3977	-	PMFBMI_05040	CDS	tnp	Tn3 family transposase
+Mcat_0245_chr_recB	4103	4717	+	PMFBMI_05045	CDS	spoIVCA	Site-specific DNA recombinase SpoIVCA/DNA invertase PinE
+Mcat_0245_chr_recB	4853	6061	+	PMFBMI_05055	CDS	tnp	IS4 family IS10R transposase
+Mcat_0245_chr_recB	6071	6196	-	PMFBMI_05060	CDS	lysR	DNA-binding transcriptional regulator, LysR family
+Mcat_0245_chr_recB	6427	7632	-	PMFBMI_05065	CDS	gltS	sodium/glutamate symporter
+Mcat_0245_chr_recB	8076	8396	+	PMFBMI_05070	CDS	hmoA	Heme-degrading monooxygenase HmoA and related ABM domain proteins
+Mcat_0245_chr_recB	8389	8775	+	PMFBMI_05075	CDS	aCTx2	ACT domain-containing protein
+Mcat_0245_chr_recB	8846	9469	+	PMFBMI_05080	CDS	arsR	DNA-binding transcriptional regulator, ArsR family
+Mcat_0245_chr_recB	9447	10070	-	PMFBMI_05085	CDS	tetR(B)	tetracycline resistance transcriptional repressor TetR(B)
+Mcat_0245_chr_recB	10152	11357	+	PMFBMI_05090	CDS	tet(B)	tetracycline efflux MFS transporter Tet(B)
+Mcat_0245_chr_recB	11470	12060	-	PMFBMI_05095	CDS	tetC	tetracyline resistance-associated transcriptional repressor TetC
+Mcat_0245_chr_recB	12148	13035	+	PMFBMI_05100	CDS	sul2	sulfonamide-resistant dihydropteroate synthase Sul2
+Mcat_0245_chr_recB	13204	14007	+	PMFBMI_05105	CDS	aph(3'')-Ib	aminoglycoside O-phosphotransferase APH(3'')-Ib
+Mcat_0245_chr_recB	14007	14843	+	PMFBMI_05110	CDS	aph(6)-Id	aminoglycoside O-phosphotransferase APH(6)-Id
+Mcat_0245_chr_recB	14885	15025	-	PMFBMI_05115	CDS		hypothetical protein
+Mcat_0245_chr_recB	15661	16761	-	PMFBMI_05120	CDS		Multidrug ABC transporter permease
+Mcat_0245_chr_recB	16761	17939	-	PMFBMI_05125	CDS		Multidrug ABC transporter permease
+Mcat_0245_chr_recB	17967	19130	-	PMFBMI_05130	CDS	emrA	Multidrug resistance efflux pump EmrA
+Mcat_0245_chr_recB	19177	20673	-	PMFBMI_05135	CDS	tolC	Outer membrane protein TolC
+Mcat_0245_chr_recB	20935	25107	-	PMFBMI_05140	CDS	hrpA	ATP-dependent RNA helicase HrpA

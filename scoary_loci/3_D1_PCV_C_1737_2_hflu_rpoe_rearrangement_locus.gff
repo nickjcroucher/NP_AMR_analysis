@@ -1,0 +1,159 @@
+##gff-version 3
+##sequence-region 3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus 1 147421
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	146640	147421	.	+	0	ID=HDODFG_01320;locus_tag=HDODFG_01320;gene=potA;product=spermidine/putrescine ABC transporter ATP-binding
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	145133	146371	.	-	0	ID=HDODFG_01321;locus_tag=HDODFG_01321;gene=pepT;product=peptidase T
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	144079	144561	.	+	0	ID=HDODFG_01322;locus_tag=HDODFG_01322;gene=dps;product=Uncharacterized protein HI_1349
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	142927	143805	.	-	0	ID=HDODFG_01323;locus_tag=HDODFG_01323;gene=cdd;product=cytidine deaminase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	141918	142883	.	+	0	ID=HDODFG_01324;locus_tag=HDODFG_01324;gene=cmoB;product=tRNA 5-methoxyuridine(34)/uridine 5-oxyacetic
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	140407	141921	.	+	0	ID=HDODFG_01325;locus_tag=HDODFG_01325;gene=putP;product=sodium/proline symporter PutP
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	138816	140291	.	-	0	ID=HDODFG_01326;locus_tag=HDODFG_01326;gene=rng;product=ribonuclease G
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	138492	138617	.	-	0	ID=HDODFG_01327;locus_tag=HDODFG_01327;gene=tapD_trunc2;product=Trimeric autotransporter adhesin YadA-like
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	136621	138294	.	-	0	ID=HDODFG_01328;locus_tag=HDODFG_01328;gene=glnS;product=glutamine--tRNA ligase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	136091	136543	.	-	0	ID=HDODFG_01329;locus_tag=HDODFG_01329;gene=ycgN;product=YcgN family cysteine cluster protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	135658	136020	.	-	0	ID=HDODFG_01330;locus_tag=HDODFG_01330;product=4-alpha-glucanotransferase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	133923	135695	.	-	0	ID=HDODFG_01331;locus_tag=HDODFG_01331;gene=malQ;product=4-alpha-glucanotransferase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	131718	133913	.	-	0	ID=HDODFG_01332;locus_tag=HDODFG_01332;gene=glgB;product=1,4-alpha-glucan branching protein GlgB
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	129594	131570	.	-	0	ID=HDODFG_01333;locus_tag=HDODFG_01333;gene=glgX;product=glycogen debranching protein GlgX
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	128270	129571	.	-	0	ID=HDODFG_01334;locus_tag=HDODFG_01334;gene=glgC;product=glucose-1-phosphate adenylyltransferase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	126732	128162	.	-	0	ID=HDODFG_01335;locus_tag=HDODFG_01335;gene=glgA;product=glycogen synthase GlgA
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	124020	126485	.	-	0	ID=HDODFG_01336;locus_tag=HDODFG_01336;gene=glgP;product=Glycogen phosphorylase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	122220	123758	.	-	0	ID=HDODFG_01337;locus_tag=HDODFG_01337;gene=pntA;product=Re/Si-specific NAD(P)(+) transhydrogenase subunit
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	120785	122209	.	-	0	ID=HDODFG_01338;locus_tag=HDODFG_01338;gene=pntB;product=Re/Si-specific NAD(P)(+) transhydrogenase subunit
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	119804	120721	.	+	0	ID=HDODFG_01339;locus_tag=HDODFG_01339;gene=lysR;product=Uncharacterized HTH-type transcriptional
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	117102	119708	.	-	0	ID=HDODFG_01340;locus_tag=HDODFG_01340;gene=topA;product=type I DNA topoisomerase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	116441	117025	.	+	0	ID=HDODFG_01341;locus_tag=HDODFG_01341;gene=azoR;product=FMN-dependent NADH:quinone oxidoreductase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	114226	116157	.	-	0	ID=HDODFG_01342;locus_tag=HDODFG_01342;gene=thrS;product=threonine--tRNA ligase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	111323	114103	.	+	0	ID=HDODFG_01343;locus_tag=HDODFG_01343;gene=pqqL;product=putative zinc protease PqqL
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	108769	111219	.	+	0	ID=HDODFG_01344;locus_tag=HDODFG_01344;gene=fepA;product=TonB-dependent receptor plug domain-containing
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	108397	108606	.	+	0	ID=HDODFG_01345;locus_tag=HDODFG_01345;gene=mopI;product=putative molybdenum-pterin-binding protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	107943	108278	.	+	0	ID=HDODFG_01346;locus_tag=HDODFG_01346;gene=tusE;product=Sulfurtransferase TusE-like protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	107000	107941	.	+	0	ID=HDODFG_01347;locus_tag=HDODFG_01347;gene=ttcA;product=tRNA 2-thiocytidine(32) synthetase TtcA
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	105516	106850	.	-	0	ID=HDODFG_01348;locus_tag=HDODFG_01348;gene=mukF;product=chromosome partition protein MukF
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	104738	105469	.	-	0	ID=HDODFG_01349;locus_tag=HDODFG_01349;gene=mukE;product=chromosome partition protein MukE
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	100206	104738	.	-	0	ID=HDODFG_01350;locus_tag=HDODFG_01350;gene=mukB;product=chromosome partition protein MukB
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	99222	100130	.	-	0	ID=HDODFG_01351;locus_tag=HDODFG_01351;product=Uncharacterized protein HI_1375
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	98343	99218	.	-	0	ID=HDODFG_01352;locus_tag=HDODFG_01352;product=Uncharacterized protein HI_1376
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	96909	98330	.	-	0	ID=HDODFG_01353;locus_tag=HDODFG_01353;gene=sbcB;product=exodeoxyribonuclease I
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	94974	96251	.	+	0	ID=HDODFG_01354;locus_tag=HDODFG_01354;gene=phoR;product=phosphate regulon sensor histidine kinase PhoR
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	94282	94977	.	+	0	ID=HDODFG_01355;locus_tag=HDODFG_01355;gene=phoB;product=phosphate regulon transcriptional regulator PhoB
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	93418	94185	.	+	0	ID=HDODFG_01356;locus_tag=HDODFG_01356;gene=pstB;product=phosphate ABC transporter ATP-binding protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	92560	93408	.	+	0	ID=HDODFG_01357;locus_tag=HDODFG_01357;gene=pstA;product=phosphate ABC transporter permease PstA
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	91611	92558	.	+	0	ID=HDODFG_01358;locus_tag=HDODFG_01358;gene=pstC;product=phosphate ABC transporter permease subunit PstC
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	90500	91519	.	+	0	ID=HDODFG_01359;locus_tag=HDODFG_01359;gene=pstS;product=phosphate ABC transporter substrate-binding
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	89509	89997	.	-	0	ID=HDODFG_01360;locus_tag=HDODFG_01360;gene=ftnA;product=non-heme ferritin
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	88996	89493	.	-	0	ID=HDODFG_01361;locus_tag=HDODFG_01361;gene=ftnA;product=non-heme ferritin
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	87971	88873	.	-	0	ID=HDODFG_01362;locus_tag=HDODFG_01362;product=Putative glycosyltransferase 1
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	86310	87866	.	-	0	ID=HDODFG_01363;locus_tag=HDODFG_01363;gene=trpE;product=anthranilate synthase component I
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	85717	86298	.	-	0	ID=HDODFG_01364;locus_tag=HDODFG_01364;gene=trpG;product=Anthranilate synthase component 2
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	85282	85668	.	-	0	ID=HDODFG_01365;locus_tag=HDODFG_01365;product=Uncharacterized protein HI_1388-1
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	84229	85230	.	-	0	ID=HDODFG_01366;locus_tag=HDODFG_01366;product=Anthranilate phosphoribosyltransferase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	82774	84204	.	-	0	ID=HDODFG_01367;locus_tag=HDODFG_01367;gene=trpF;product=bifunctional indole-3-glycerol-phosphate synthase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	82385	82642	.	-	0	ID=HDODFG_01368;locus_tag=HDODFG_01368;gene=hybG;product=hydrogenase maturation factor HybG
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	79470	82334	.	+	0	ID=HDODFG_01369;locus_tag=HDODFG_01369;gene=valS;product=valine--tRNA ligase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	79017	79418	.	+	0	ID=HDODFG_01370;locus_tag=HDODFG_01370;product=hypothetical protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	78659	78973	.	+	0	ID=HDODFG_01371;locus_tag=HDODFG_01371;gene=yqfB;product=N(4)-acetylcytidine aminohydrolase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	78063	78437	.	+	0	ID=HDODFG_01372;locus_tag=HDODFG_01372;product=Uncharacterized protein HI_1395
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	77880	78050	.	+	0	ID=HDODFG_01373;locus_tag=HDODFG_01373;product=Uncharacterized protein HI_1396
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	77361	77795	.	+	0	ID=HDODFG_01374;locus_tag=HDODFG_01374;gene=holC;product=DNA polymerase III subunit chi
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	77085	77258	.	+	0	ID=HDODFG_01375;locus_tag=HDODFG_01375;product=Aspartate-semialdehyde dehydrogenase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	75848	76705	.	-	0	ID=HDODFG_01376;locus_tag=HDODFG_01376;gene=rfaJ;product=Fumarate hydratase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	74231	75625	.	-	0	ID=HDODFG_01377;locus_tag=HDODFG_01377;gene=fumC;product=class II fumarate hydratase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	73495	74103	.	-	0	ID=HDODFG_01378;locus_tag=HDODFG_01378;product=Uncharacterized protein HI_1399
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	72572	73396	.	+	0	ID=HDODFG_01379;locus_tag=HDODFG_01379;gene=rnm;product=RNase RNM
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	71553	72572	.	+	0	ID=HDODFG_01380;locus_tag=HDODFG_01380;gene=pyrD;product=quinone-dependent dihydroorotate dehydrogenase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	70717	71322	.	+	0	ID=HDODFG_01381;locus_tag=HDODFG_01381;product=Fumarate/nitrate reduction transcriptional
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	70656	70766	.	+	0	ID=HDODFG_01382;locus_tag=HDODFG_01382;product=hypothetical protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	70526	70645	.	+	0	ID=HDODFG_01383;locus_tag=HDODFG_01383;product=DUF2612 domain-containing protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	70188	70529	.	+	0	ID=HDODFG_01384;locus_tag=HDODFG_01384;product=DUF2612 domain-containing protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	69792	70175	.	+	0	ID=HDODFG_01385;locus_tag=HDODFG_01385;product=DUF4355 domain-containing protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	68622	69518	.	+	0	ID=HDODFG_01386;locus_tag=HDODFG_01386;product=Minor capsid protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	68338	68550	.	+	0	ID=HDODFG_01387;locus_tag=HDODFG_01387;product=Minor capsid protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	66981	68309	.	+	0	ID=HDODFG_01388;locus_tag=HDODFG_01388;product=Uncharacterized protein HI_1409
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	65516	66979	.	+	0	ID=HDODFG_01389;locus_tag=HDODFG_01389;product=Terminase large subunit gp17-like C-terminal
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	65008	65577	.	+	0	ID=HDODFG_01390;locus_tag=HDODFG_01390;product=Terminase small subunit
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	64453	64788	.	+	0	ID=HDODFG_01391;locus_tag=HDODFG_01391;product=DUF2570 domain-containing protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	63858	63989	.	+	0	ID=HDODFG_01392;locus_tag=HDODFG_01392;gene=gH19;product=Glycosyl hydrolase family 19 domain-containing
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	63533	63889	.	+	0	ID=HDODFG_01393;locus_tag=HDODFG_01393;gene=chiW;product=phage holin, lambda family
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	63016	63351	.	+	0	ID=HDODFG_01394;locus_tag=HDODFG_01394;product=Periplasmic protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	62547	62915	.	+	0	ID=HDODFG_01395;locus_tag=HDODFG_01395;product=Antitermination protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	61997	62545	.	+	0	ID=HDODFG_01396;locus_tag=HDODFG_01396;gene=ninG;product=Recombination protein NinG
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	61905	61997	.	+	0	ID=HDODFG_01397;locus_tag=HDODFG_01397;product=hypothetical protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	61489	61908	.	+	0	ID=HDODFG_01398;locus_tag=HDODFG_01398;gene=ninB;product=Recombination protein NinB
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	61228	61452	.	+	0	ID=HDODFG_01399;locus_tag=HDODFG_01399;product=hypothetical protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	60596	61231	.	+	0	ID=HDODFG_01400;locus_tag=HDODFG_01400;product=Replication P
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	59853	60611	.	+	0	ID=HDODFG_01401;locus_tag=HDODFG_01401;product=Helix-turn-helix domain-containing protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	59191	59856	.	+	0	ID=HDODFG_01402;locus_tag=HDODFG_01402;gene=pRha;product=Antirepressor protein C-terminal
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	58846	59142	.	+	0	ID=HDODFG_01403;locus_tag=HDODFG_01403;product=Phage protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	58619	58825	.	+	0	ID=HDODFG_01404;locus_tag=HDODFG_01404;product=Transcriptional regulator, y4mF family
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	57832	58488	.	-	0	ID=HDODFG_01405;locus_tag=HDODFG_01405;gene=lexA;product=LexA repressor
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	57025	57732	.	-	0	ID=HDODFG_01406;locus_tag=HDODFG_01406;product=HipA-like kinase domain-containing protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	56213	57028	.	-	0	ID=HDODFG_01407;locus_tag=HDODFG_01407;product=DUF3037 domain-containing protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	55549	55722	.	+	0	ID=HDODFG_01408;locus_tag=HDODFG_01408;product=DUF1508 domain-containing protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	55365	55535	.	-	0	ID=HDODFG_01409;locus_tag=HDODFG_01409;product=hypothetical protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	54819	55028	.	-	0	ID=HDODFG_01410;locus_tag=HDODFG_01410;product=Phage protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	54146	54637	.	-	0	ID=HDODFG_01411;locus_tag=HDODFG_01411;product=Helicase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	54050	54142	.	-	0	ID=HDODFG_01412;locus_tag=HDODFG_01412;product=Transcriptional regulator
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	53461	53712	.	-	0	ID=HDODFG_01414;locus_tag=HDODFG_01414;product=Phage antirepressor Ant
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	52990	53157	.	-	0	ID=HDODFG_01415;locus_tag=HDODFG_01415;product=hypothetical protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	52432	52881	.	+	0	ID=HDODFG_01416;locus_tag=HDODFG_01416;product=Phage integrase family protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	51983	52075	.	+	0	ID=HDODFG_01418;locus_tag=HDODFG_01418;product=hypothetical protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	51116	51889	.	-	0	ID=HDODFG_01419;locus_tag=HDODFG_01419;gene=fnr;product=fumarate/nitrate reduction transcriptional
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	50065	50994	.	-	0	ID=HDODFG_01420;locus_tag=HDODFG_01420;gene=uspE;product=universal stress protein UspE
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	49031	49867	.	-	0	ID=HDODFG_01421;locus_tag=HDODFG_01421;product=Uncharacterized protein HI_1427
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	48309	48947	.	+	0	ID=HDODFG_01422;locus_tag=HDODFG_01422;gene=purN;product=phosphoribosylglycinamide formyltransferase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	47220	48254	.	+	0	ID=HDODFG_01423;locus_tag=HDODFG_01423;gene=purM;product=Phosphoribosylformylglycinamidine cyclo-ligase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	46282	47040	.	-	0	ID=HDODFG_01424;locus_tag=HDODFG_01424;gene=ydfG;product=putative NADP-dependent dehydrogenase HI_1430
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	45072	46265	.	-	0	ID=HDODFG_01425;locus_tag=HDODFG_01425;gene=trpB;product=tryptophan synthase subunit beta
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	44266	45072	.	-	0	ID=HDODFG_01426;locus_tag=HDODFG_01426;product=Tryptophan synthase alpha chain
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	43169	44122	.	+	0	ID=HDODFG_01427;locus_tag=HDODFG_01427;gene=usg;product=oxidoreductase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	42634	43110	.	-	0	ID=HDODFG_01428;locus_tag=HDODFG_01428;gene=ybaK;product=Cys-tRNA(Pro) deacylase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	42277	42495	.	+	0	ID=HDODFG_01429;locus_tag=HDODFG_01429;gene=cspD;product=cold shock domain-containing protein CspD
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	41970	42128	.	+	0	ID=HDODFG_01430;locus_tag=HDODFG_01430;gene=yoaH;product=YoaH family protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	41258	41977	.	+	0	ID=HDODFG_01431;locus_tag=HDODFG_01431;gene=truC;product=tRNA pseudouridine(65) synthase TruC
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	40944	41264	.	+	0	ID=HDODFG_01432;locus_tag=HDODFG_01432;gene=yqcC;product=Uncharacterized protein HI_1436
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	39472	40929	.	+	0	ID=HDODFG_01433;locus_tag=HDODFG_01433;product=tRNA sulfurtransferase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	39059	39313	.	-	0	ID=HDODFG_01434;locus_tag=HDODFG_01434;gene=xseB;product=exodeoxyribonuclease VII small subunit
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	38169	39059	.	-	0	ID=HDODFG_01435;locus_tag=HDODFG_01435;gene=ispA;product=(2E,6E)-farnesyl diphosphate synthase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	36250	38127	.	-	0	ID=HDODFG_01436;locus_tag=HDODFG_01436;gene=dxs;product=1-deoxy-D-xylulose-5-phosphate synthase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	35762	36214	.	+	0	ID=HDODFG_01437;locus_tag=HDODFG_01437;gene=sspB;product=ClpXP protease specificity-enhancing factor
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	35124	35762	.	+	0	ID=HDODFG_01438;locus_tag=HDODFG_01438;gene=sspA;product=Stringent starvation A-like protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	34551	34943	.	+	0	ID=HDODFG_01439;locus_tag=HDODFG_01439;gene=rpsI;product=30S ribosomal protein S9
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	34106	34534	.	+	0	ID=HDODFG_01440;locus_tag=HDODFG_01440;gene=rplM;product=50S ribosomal protein L13
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	32765	33643	.	-	0	ID=HDODFG_01441;locus_tag=HDODFG_01441;gene=metF;product=methylenetetrahydrofolate reductase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	32227	32676	.	+	0	ID=HDODFG_01442;locus_tag=HDODFG_01442;gene=bioD;product=dethiobiotin synthase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	31949	32260	.	+	0	ID=HDODFG_01443;locus_tag=HDODFG_01443;product=Dethiobiotin synthase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	31580	31846	.	+	0	ID=HDODFG_01444;locus_tag=HDODFG_01444;gene=ycgL;product=YcgL domain-containing protein NTHI1684
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	30863	31519	.	+	0	ID=HDODFG_01445;locus_tag=HDODFG_01445;gene=folE;product=GTP cyclohydrolase I FolE
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	29511	30725	.	-	0	ID=HDODFG_01446;locus_tag=HDODFG_01446;gene=moeA;product=molybdopterin molybdotransferase MoeA
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	28776	29507	.	-	0	ID=HDODFG_01447;locus_tag=HDODFG_01447;gene=moeB;product=molybdopterin-synthase adenylyltransferase MoeB
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	28386	28709	.	-	0	ID=HDODFG_01448;locus_tag=HDODFG_01448;gene=yciU;product=HI1450 family dsDNA-mimic protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	27801	28271	.	+	0	ID=HDODFG_01449;locus_tag=HDODFG_01449;gene=trxA;product=Uncharacterized protein HI_1453
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	27117	27758	.	+	0	ID=HDODFG_01450;locus_tag=HDODFG_01450;gene=ccdA;product=Putative cytochrome c-type biogenesis protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	26044	27105	.	+	0	ID=HDODFG_01451;locus_tag=HDODFG_01451;gene=msrB;product=bifunctional peptide-methionine (S)-S-oxide
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	25006	25869	.	-	0	ID=HDODFG_01452;locus_tag=HDODFG_01452;gene=eamA;product=EamA domain-containing protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	24738	24911	.	+	0	ID=HDODFG_01453;locus_tag=HDODFG_01453;product=RNA polymerase sigma factor
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	24460	24729	.	+	0	ID=HDODFG_01454;locus_tag=HDODFG_01454;product=sigma-70 family RNA polymerase sigma factor
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	24183	24500	.	+	0	ID=HDODFG_01455;locus_tag=HDODFG_01455;gene=rpoE;product=putative RNA polymerase sigma factor HI_1459
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	23714	24037	.	+	0	ID=HDODFG_01456;locus_tag=HDODFG_01456;gene=tapD_trunc1;product=Trimeric autotransporter adhesin YadA-like
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	21592	22956	.	-	0	ID=HDODFG_01457;locus_tag=HDODFG_01457;gene=tdeA;product=toxin/drug exporter TdeA
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	21083	21514	.	+	0	ID=HDODFG_01458;locus_tag=HDODFG_01458;product=Uncharacterized protein HI_1339/HI_1462-1
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	20375	20869	.	+	0	ID=HDODFG_01459;locus_tag=HDODFG_01459;gene=sixA;product=phosphohistidine phosphatase SixA
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	18978	20312	.	+	0	ID=HDODFG_01460;locus_tag=HDODFG_01460;gene=glmM;product=phosphoglucosamine mutase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	18103	18945	.	+	0	ID=HDODFG_01461;locus_tag=HDODFG_01461;gene=folP;product=dihydropteroate synthase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	16084	17991	.	+	0	ID=HDODFG_01462;locus_tag=HDODFG_01462;gene=ftsH;product=ATP-dependent zinc metalloprotease FtsH
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	15364	15993	.	+	0	ID=HDODFG_01463;locus_tag=HDODFG_01463;gene=rlmE;product=23S rRNA (uridine(2552)-2'-O)-methyltransferase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	14938	15237	.	-	0	ID=HDODFG_01464;locus_tag=HDODFG_01464;gene=yhbY;product=ribosome assembly RNA-binding protein YhbY
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	14423	14899	.	+	0	ID=HDODFG_01465;locus_tag=HDODFG_01465;gene=greA;product=transcription elongation factor GreA
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	12820	14259	.	-	0	ID=HDODFG_01467;locus_tag=HDODFG_01467;gene=dacB;product=serine-type D-Ala-D-Ala carboxypeptidase
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	11778	12047	.	+	0	ID=HDODFG_01468;locus_tag=HDODFG_01468;gene=rpsO;product=30S ribosomal protein S15
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	11502	11642	.	+	0	ID=HDODFG_01469;locus_tag=HDODFG_01469;product=hypothetical protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	10780	11505	.	+	0	ID=HDODFG_01470;locus_tag=HDODFG_01470;product=Uncharacterized protein HI_1326
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	10010	10543	.	+	0	ID=HDODFG_01471;locus_tag=HDODFG_01471;gene=fabA;product=bifunctional 3-hydroxydecanoyl-ACP
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	8065	9840	.	+	0	ID=HDODFG_01472;locus_tag=HDODFG_01472;gene=lonB;product=Putative Lon protease-like protein
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	7492	7938	.	-	0	ID=HDODFG_01473;locus_tag=HDODFG_01473;gene=matP;product=macrodomain Ter protein MatP
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	5501	7423	.	+	0	ID=HDODFG_01474;locus_tag=HDODFG_01474;gene=recD;product=exodeoxyribonuclease V subunit alpha
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	1893	5501	.	+	0	ID=HDODFG_01475;locus_tag=HDODFG_01475;gene=recB;product=exodeoxyribonuclease V subunit beta
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	1427	1780	.	+	0	ID=HDODFG_01476;locus_tag=HDODFG_01476;gene=rplT;product=50S ribosomal protein L20
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	1092	1361	.	+	0	ID=HDODFG_01477;locus_tag=HDODFG_01477;gene=rpmI;product=50S ribosomal protein L35
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	369	953	.	+	0	ID=HDODFG_01478;locus_tag=HDODFG_01478;gene=infC;product=translation initiation factor IF-3
+3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus	annotation	CDS	1	278	.	+	0	ID=HDODFG_01479;locus_tag=HDODFG_01479;gene=yeaD;product=Putative glucose-6-phosphate 1-epimerase

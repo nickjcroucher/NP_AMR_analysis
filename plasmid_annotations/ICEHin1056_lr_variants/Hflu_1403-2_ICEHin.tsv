@@ -1,0 +1,82 @@
+Sequence_Id	Type	Start	Stop	Strand	Locus_Tag	Gene	Product
+Hflu_1403-2_ICEHin	tRNA	1	87	+	CHBAEA_01292	trnL	tRNA-Leu(taa)
+Hflu_1403-2_ICEHin	CDS	163	999	+	CHBAEA_01291		Atpase involved in chromosome partitioning
+Hflu_1403-2_ICEHin	CDS	1001	2356	+	CHBAEA_01290	dnaB	replicative DNA helicase
+Hflu_1403-2_ICEHin	CDS	2349	4037	+	CHBAEA_01289		ParB/Sulfiredoxin domain-containing protein
+Hflu_1403-2_ICEHin	CDS	4037	4588	+	CHBAEA_01288		DUF2857 domain-containing protein
+Hflu_1403-2_ICEHin	CDS	4738	5961	+	CHBAEA_01287		FIG141751 protein
+Hflu_1403-2_ICEHin	CDS	6226	6981	+	CHBAEA_01286		PFL_4669 family integrating conjugative element protein
+Hflu_1403-2_ICEHin	CDS	6996	7469	+	CHBAEA_01285		DUF3158 domain-containing protein
+Hflu_1403-2_ICEHin	CDS	7715	8137	+	CHBAEA_01284	ssb	Single-stranded DNA-binding protein
+Hflu_1403-2_ICEHin	CDS	8164	8682	+	CHBAEA_01283	virB7	Type IV secretion system putative lipoprotein virB7
+Hflu_1403-2_ICEHin	CDS	8929	9351	+	CHBAEA_01282		Antirestriction protein
+Hflu_1403-2_ICEHin	CDS	9348	10028	-	CHBAEA_01281		hypothetical protein
+Hflu_1403-2_ICEHin	CDS	10152	10364	+	CHBAEA_01280		Putative filamentous phage CTX RstR-like repressor
+Hflu_1403-2_ICEHin	CDS	10339	10605	+	CHBAEA_01279		hypothetical protein
+Hflu_1403-2_ICEHin	CDS	10616	12661	+	CHBAEA_01278	topB	DNA topoisomerase
+Hflu_1403-2_ICEHin	CDS	13546	13974	+	CHBAEA_01277		STY4534 family ICE replication protein
+Hflu_1403-2_ICEHin	CDS	14089	14730	+	CHBAEA_01276		DUF3560 domain-containing protein
+Hflu_1403-2_ICEHin	CDS	14869	15339	+	CHBAEA_01275		DNA repair protein
+Hflu_1403-2_ICEHin	CDS	15432	15911	+	CHBAEA_01273		hypothetical protein
+Hflu_1403-2_ICEHin	CDS	16121	17059	+	CHBAEA_01272	tnp	IS4 family transposase
+Hflu_1403-2_ICEHin	CDS	17069	17485	-	CHBAEA_01271	tetD	Transposon Tn10 TetD protein
+Hflu_1403-2_ICEHin	CDS	17498	18166	+	CHBAEA_01270	tetC	tetracyline resistance-associated transcriptional repressor TetC
+Hflu_1403-2_ICEHin	CDS	18279	19484	-	CHBAEA_01269	tet(B)	tetracycline efflux MFS transporter Tet(B)
+Hflu_1403-2_ICEHin	CDS	19566	20189	+	CHBAEA_01268	tetR(B)	tetracycline resistance transcriptional repressor TetR(B)
+Hflu_1403-2_ICEHin	CDS	20167	20790	-	CHBAEA_01267	arsR	Transcriptional regulator
+Hflu_1403-2_ICEHin	CDS	20861	21247	-	CHBAEA_01266	aCTx2	ACT domain-containing protein
+Hflu_1403-2_ICEHin	CDS	21240	21560	-	CHBAEA_01265	hmoA	Antibiotic biosynthesis monooxygenase
+Hflu_1403-2_ICEHin	CDS	21944	22876	-	CHBAEA_01264	tnp	IS5 family ISKpn13 transposase
+Hflu_1403-2_ICEHin	CDS	23550	24191	-	CHBAEA_01263	catA2	type A-2 chloramphenicol O-acetyltransferase CatII
+Hflu_1403-2_ICEHin	CDS	25486	26418	+	CHBAEA_01262	tnp	IS5 family ISKpn13 transposase
+Hflu_1403-2_ICEHin	CDS	26544	27392	-	CHBAEA_01261	tnp	IS4 family transposase
+Hflu_1403-2_ICEHin	CDS	27860	28063	+	CHBAEA_01259		hypothetical protein
+Hflu_1403-2_ICEHin	CDS	28154	28885	+	CHBAEA_01258	traX	Conjugal transfer protein TraX
+Hflu_1403-2_ICEHin	CDS	28984	29613	+	CHBAEA_01257	virB7	Type IV secretion system putative lipoprotein virB7
+Hflu_1403-2_ICEHin	CDS	29617	30357	+	CHBAEA_01256		Conj_TIGR03759: integrating conjugative element protein
+Hflu_1403-2_ICEHin	CDS	30336	31094	+	CHBAEA_01255		Transglycosylase SLT domain-containing protein
+Hflu_1403-2_ICEHin	CDS	31110	31616	+	CHBAEA_01254		Integrating conjugative element protein
+Hflu_1403-2_ICEHin	CDS	31613	33862	+	CHBAEA_01253	traD	type IV conjugative transfer system coupling protein TraD
+Hflu_1403-2_ICEHin	CDS	33846	34181	+	CHBAEA_01252		Hemophilus-specific protein
+Hflu_1403-2_ICEHin	CDS	34181	34867	+	CHBAEA_01251		Integrating conjugative element membrane protein, PFL_4697 family
+Hflu_1403-2_ICEHin	CDS	35028	35348	+	CHBAEA_01250		RAQPRD family integrative conjugative element protein
+Hflu_1403-2_ICEHin	CDS	35352	35597	+	CHBAEA_01249		DUF3262 domain-containing protein
+Hflu_1403-2_ICEHin	CDS	35617	36018	+	CHBAEA_01248		Integrating conjugative element membrane protein, PFL_4702 family
+Hflu_1403-2_ICEHin	CDS	36038	36409	+	CHBAEA_01247		Conjugative transfer region protein
+Hflu_1403-2_ICEHin	CDS	36421	37065	+	CHBAEA_01246		PFL_4703 family integrating conjugative element protein
+Hflu_1403-2_ICEHin	CDS	37065	37934	+	CHBAEA_01245		Integrating conjugative element protein, PFL_4704 family
+Hflu_1403-2_ICEHin	CDS	37945	39345	+	CHBAEA_01244		Conj_TIGR03752: integrating conjugative element protein
+Hflu_1403-2_ICEHin	CDS	39355	39762	+	CHBAEA_01243		Conjugative transfer region lipoprotein
+Hflu_1403-2_ICEHin	CDS	39778	42648	+	CHBAEA_01242		conjugative transfer ATPase
+Hflu_1403-2_ICEHin	CDS	42620	43063	+	CHBAEA_01241		DUF5655 domain-containing protein
+Hflu_1403-2_ICEHin	CDS	43073	43396	+	CHBAEA_01240		Hemophilus-specific protein
+Hflu_1403-2_ICEHin	CDS	43405	44901	+	CHBAEA_01239	traG	TraG N-terminal Proteobacteria domain-containing protein
+Hflu_1403-2_ICEHin	CDS	44928	45284	-	CHBAEA_01238		hypothetical protein
+Hflu_1403-2_ICEHin	CDS	45460	48345	-	CHBAEA_01237	tnp	Tn3 family transposase
+Hflu_1403-2_ICEHin	CDS	48824	49528	-	CHBAEA_01236	tnp	IS6 family IS15DIV transposase
+Hflu_1403-2_ICEHin	CDS	49680	50495	+	CHBAEA_01235	aph(3')-Ia	aminoglycoside O-phosphotransferase APH(3')-Ia
+Hflu_1403-2_ICEHin	CDS	50652	51356	+	CHBAEA_01234	tnp	IS6 family IS15DIV transposase
+Hflu_1403-2_ICEHin	CDS	52013	52963	+	CHBAEA_01233		Replication protein C
+Hflu_1403-2_ICEHin	CDS	53271	54086	+	CHBAEA_01232	sul2	sulfonamide-resistant dihydropteroate synthase Sul2
+Hflu_1403-2_ICEHin	CDS	54147	54950	+	CHBAEA_01231	aph(3'')-Ib	aminoglycoside O-phosphotransferase APH(3'')-Ib
+Hflu_1403-2_ICEHin	CDS	54950	55786	+	CHBAEA_01230	aph(6)-Id	aminoglycoside O-phosphotransferase APH(6)-Id
+Hflu_1403-2_ICEHin	CDS	55952	56131	+	CHBAEA_01229		hypothetical protein
+Hflu_1403-2_ICEHin	CDS	56176	56583	-	CHBAEA_01228		C-type lysozyme inhibitor domain-containing protein
+Hflu_1403-2_ICEHin	CDS	56599	58599	-	CHBAEA_01227		integrating conjugative element protein
+Hflu_1403-2_ICEHin	CDS	58614	59555	-	CHBAEA_01226		Exported protein
+Hflu_1403-2_ICEHin	CDS	59552	59989	-	CHBAEA_01225		Integrating conjugative element protein, PFL_4709 family
+Hflu_1403-2_ICEHin	CDS	60370	60726	+	CHBAEA_01224		hypothetical protein
+Hflu_1403-2_ICEHin	CDS	60811	61044	+	CHBAEA_01223		Hemophilus-specific protein
+Hflu_1403-2_ICEHin	CDS	61047	61295	+	CHBAEA_01222		hypothetical protein
+Hflu_1403-2_ICEHin	CDS	61299	61457	+	CHBAEA_01221		hypothetical protein
+Hflu_1403-2_ICEHin	CDS	61586	62491	+	CHBAEA_01220		Antirestriction protein
+Hflu_1403-2_ICEHin	CDS	62586	63446	-	CHBAEA_01219	blaTEM-1	broad-spectrum class A beta-lactamase TEM-1
+Hflu_1403-2_ICEHin	CDS	63629	64186	-	CHBAEA_01218	tnp	Transposon Tn1331 resolvase
+Hflu_1403-2_ICEHin	CDS	64515	64802	+	CHBAEA_01217		Secreted protein
+Hflu_1403-2_ICEHin	CDS	64970	65131	+	CHBAEA_01216		hypothetical protein
+Hflu_1403-2_ICEHin	CDS	65110	65790	+	CHBAEA_01215		DNA-binding protein
+Hflu_1403-2_ICEHin	CDS	66067	66771	-	CHBAEA_01214		Phosphoribosyltransferase
+Hflu_1403-2_ICEHin	CDS	67007	68914	+	CHBAEA_01213	mobH	MobH family relaxase
+Hflu_1403-2_ICEHin	CDS	69518	69817	+	CHBAEA_01212		Site-specific recombinase
+Hflu_1403-2_ICEHin	CDS	69812	70588	-	CHBAEA_01211		HNH endonuclease
+Hflu_1403-2_ICEHin	tRNA	70839	70969	+	CHBAEA_01210	trnL	tRNA-Leu(taa)

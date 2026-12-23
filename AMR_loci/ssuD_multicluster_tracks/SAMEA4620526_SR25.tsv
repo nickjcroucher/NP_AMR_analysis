@@ -1,0 +1,25 @@
+Sequence_Id	Type	Start	Stop	Strand	Locus_Tag	Gene	Product
+SAMEA4620526_SR25	CDS	1	1140	+	OOCHFM_01705	pstS	phosphate ABC transporter substrate-binding protein PstS
+SAMEA4620526_SR25	CDS	1248	2210	+	OOCHFM_01706	pstC	phosphate ABC transporter permease subunit PstC
+SAMEA4620526_SR25	CDS	2221	3093	+	OOCHFM_01707	pstA	phosphate ABC transporter permease PstA
+SAMEA4620526_SR25	CDS	3162	4001	+	OOCHFM_01708	pstB	phosphate ABC transporter ATP-binding protein PstB
+SAMEA4620526_SR25	CDS	4232	4924	+	OOCHFM_01709	phoB	phosphate regulon transcriptional regulator PhoB
+SAMEA4620526_SR25	CDS	4921	5970	+	OOCHFM_01710	phoR	phosphate regulon sensor histidine kinase PhoR
+SAMEA4620526_SR25	CDS	5983	7473	+	OOCHFM_01711	gppA	Exopolyphosphatase
+SAMEA4620526_SR25	tRNA	7622	7697	+	OOCHFM_01712	trnG	tRNA-Gly(gcc)
+SAMEA4620526_SR25	CDS	8326	9432	+	OOCHFM_01713	afuA	ABC transporter substrate-binding protein
+SAMEA4620526_SR25	CDS	9502	9786	+	OOCHFM_01714		hypothetical protein
+SAMEA4620526_SR25	CDS	9728	10798	-	OOCHFM_01715	gltS	sodium/glutamate symporter
+SAMEA4620526_SR25	CDS	11242	11562	+	OOCHFM_01716	hmoA	Antibiotic biosynthesis monooxygenase
+SAMEA4620526_SR25	CDS	11555	11941	+	OOCHFM_01717	aCTx2	ACT domain-containing protein
+SAMEA4620526_SR25	CDS	12012	12635	+	OOCHFM_01718	arsR	Transcriptional regulator
+SAMEA4620526_SR25	CDS	12613	13236	-	OOCHFM_01719	tetR(B)	tetracycline resistance transcriptional repressor TetR(B)
+SAMEA4620526_SR25	CDS	13318	14523	+	OOCHFM_01720	tet(B)	tetracycline efflux MFS transporter Tet(B)
+SAMEA4620526_SR25	CDS	14636	15229	-	OOCHFM_01721	tetC	tetracyline resistance-associated transcriptional repressor TetC
+SAMEA4620526_SR25	CDS	15317	15733	+	OOCHFM_01722	tetD	Transposon Tn10 TetD protein
+SAMEA4620526_SR25	CDS	15709	16341	+	OOCHFM_01723		Metalloenzyme domain-containing protein
+SAMEA4620526_SR25	CDS	16338	17255	+	OOCHFM_01724		Polyamine ABC transporter permease
+SAMEA4620526_SR25	CDS	17271	18116	+	OOCHFM_01725	potC	ABC transporter permease
+SAMEA4620526_SR25	CDS	18113	19108	+	OOCHFM_01726	potA	ABC transporter ATP-binding protein
+SAMEA4620526_SR25	CDS	19182	19883	+	OOCHFM_01727	serB	Hydrolase
+SAMEA4620526_SR25	CDS	20450	21442	+	OOCHFM_01728	ssuD	Luciferase oxidoreductase, group 1 family protein

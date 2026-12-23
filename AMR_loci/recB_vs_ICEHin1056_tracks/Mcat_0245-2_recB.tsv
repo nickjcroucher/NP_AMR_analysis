@@ -1,0 +1,41 @@
+Sequence_Id	Type	Start	Stop	Strand	Locus_Tag	Gene	Product
+Mcat_0245-2_recB	CDS	1	3948	+	PMFBMI_04940	recB	3’-5’ helicase subunit RecB of the DNA repair enzyme RecBCD (exonuclease V)
+Mcat_0245-2_recB	CDS	3996	6053	+	PMFBMI_04945	recD	exodeoxyribonuclease V subunit alpha
+Mcat_0245-2_recB	CDS	6176	7198	+	PMFBMI_04950	dusB	tRNA dihydrouridine synthase DusB
+Mcat_0245-2_recB	CDS	7206	8759	-	PMFBMI_04955	xseA	exodeoxyribonuclease VII large subunit
+Mcat_0245-2_recB	CDS	8913	10049	-	PMFBMI_04960	ppk2	polyphosphate kinase 2
+Mcat_0245-2_recB	tRNA	10331	10417	+	PMFBMI_04965		tRNA-Leu(caa)
+Mcat_0245-2_recB	CDS	10484	10870	+	PMFBMI_04970		hypothetical protein
+Mcat_0245-2_recB	CDS	10933	11139	+	PMFBMI_04975		hypothetical protein
+Mcat_0245-2_recB	CDS	11168	12064	-	PMFBMI_04980		DUF4393 domain-containing protein
+Mcat_0245-2_recB	CDS	12116	12766	-	PMFBMI_04985		HTH cro/C1-type domain-containing protein
+Mcat_0245-2_recB	CDS	12955	13164	+	PMFBMI_04990		hypothetical protein
+Mcat_0245-2_recB	CDS	13279	13917	+	PMFBMI_04995		DUF4355 domain-containing protein
+Mcat_0245-2_recB	CDS	13920	14936	+	PMFBMI_05000		Coat protein
+Mcat_0245-2_recB	CDS	14947	15150	+	PMFBMI_05005		Transferrin-binding protein B C-lobe/N-lobe beta barrel domain-containing protein
+Mcat_0245-2_recB	CDS	15211	15570	+	PMFBMI_05010		Coat protein
+Mcat_0245-2_recB	CDS	15572	15937	+	PMFBMI_05015		glutamate 5-kinase
+Mcat_0245-2_recB	CDS	15927	16274	+	PMFBMI_05020		HK97 gp10 family phage protein
+Mcat_0245-2_recB	CDS	16271	16471	-	PMFBMI_05025	copG	Ribbon-helix-helix protein CopG domain-containing protein
+Mcat_0245-2_recB	CDS	16821	17324	+	PMFBMI_05030		DUF4065 domain-containing protein
+Mcat_0245-2_recB	CDS	17441	18235	+	PMFBMI_05035		Tail protein
+Mcat_0245-2_recB	CDS	18591	21476	-	PMFBMI_05040		Tn3 family transposase
+Mcat_0245-2_recB	CDS	21602	22216	+	PMFBMI_05045	spoIVCA	Site-specific DNA recombinase SpoIVCA/DNA invertase PinE
+Mcat_0245-2_recB	CDS	22352	23560	+	PMFBMI_05055	tnp	IS4 family IS10R transposase
+Mcat_0245-2_recB	CDS	23570	23695	-	PMFBMI_05060	lysR	DNA-binding transcriptional regulator, LysR family
+Mcat_0245-2_recB	CDS	23926	25131	-	PMFBMI_05065	gltS	sodium/glutamate symporter
+Mcat_0245-2_recB	CDS	25575	25895	+	PMFBMI_05070	hmoA	Heme-degrading monooxygenase HmoA and related ABM domain proteins
+Mcat_0245-2_recB	CDS	25888	26274	+	PMFBMI_05075		ACT domain-containing protein
+Mcat_0245-2_recB	CDS	26345	26968	+	PMFBMI_05080	arsR	DNA-binding transcriptional regulator, ArsR family
+Mcat_0245-2_recB	CDS	26946	27569	-	PMFBMI_05085	tetR(B)	tetracycline resistance transcriptional repressor TetR(B)
+Mcat_0245-2_recB	CDS	27651	28856	+	PMFBMI_05090	tet(B)	tetracycline efflux MFS transporter Tet(B)
+Mcat_0245-2_recB	CDS	28969	29559	-	PMFBMI_05095	tetC	tetracyline resistance-associated transcriptional repressor TetC
+Mcat_0245-2_recB	CDS	29647	30534	+	PMFBMI_05100	sul2	sulfonamide-resistant dihydropteroate synthase Sul2
+Mcat_0245-2_recB	CDS	30703	31506	+	PMFBMI_05105	aph(3'')-Ib	aminoglycoside O-phosphotransferase APH(3'')-Ib
+Mcat_0245-2_recB	CDS	31506	32342	+	PMFBMI_05110	aph(6)-Id	aminoglycoside O-phosphotransferase APH(6)-Id
+Mcat_0245-2_recB	CDS	32384	32524	-	PMFBMI_05115		hypothetical protein
+Mcat_0245-2_recB	CDS	33160	34260	-	PMFBMI_05120		Multidrug ABC transporter permease
+Mcat_0245-2_recB	CDS	34260	35438	-	PMFBMI_05125		Multidrug ABC transporter permease
+Mcat_0245-2_recB	CDS	35466	36629	-	PMFBMI_05130	emrA	Multidrug resistance efflux pump EmrA
+Mcat_0245-2_recB	CDS	36676	38172	-	PMFBMI_05135	tolC	Outer membrane protein TolC
+Mcat_0245-2_recB	CDS	38434	42606	-	PMFBMI_05140	hrpA	ATP-dependent RNA helicase HrpA

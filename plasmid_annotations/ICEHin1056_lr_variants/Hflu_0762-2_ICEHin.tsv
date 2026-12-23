@@ -1,0 +1,81 @@
+Sequence_Id	Type	Start	Stop	Strand	Locus_Tag	Gene	Product
+Hflu_0762-2_ICEHin	tRNA	1	87	+	OMLEIJ_01246	trnL	tRNA-Leu(taa)
+Hflu_0762-2_ICEHin	CDS	163	999	+	OMLEIJ_01247		Atpase involved in chromosome partitioning
+Hflu_0762-2_ICEHin	CDS	1001	2356	+	OMLEIJ_01248	dnaB	replicative DNA helicase
+Hflu_0762-2_ICEHin	CDS	2349	4049	+	OMLEIJ_01249		ParB/Sulfiredoxin domain-containing protein
+Hflu_0762-2_ICEHin	CDS	4049	4600	+	OMLEIJ_01250		DUF2857 domain-containing protein
+Hflu_0762-2_ICEHin	CDS	4750	5973	+	OMLEIJ_01251		FIG141751 protein
+Hflu_0762-2_ICEHin	CDS	6202	6957	+	OMLEIJ_01252		PFL_4669 family integrating conjugative element protein
+Hflu_0762-2_ICEHin	CDS	6972	7445	+	OMLEIJ_01253		DUF3158 domain-containing protein
+Hflu_0762-2_ICEHin	CDS	7691	8113	+	OMLEIJ_01254	ssb	Single-stranded DNA-binding protein
+Hflu_0762-2_ICEHin	CDS	8140	8658	+	OMLEIJ_01255	virB7	Type IV secretion system putative lipoprotein virB7
+Hflu_0762-2_ICEHin	CDS	8905	9327	+	OMLEIJ_01256		Antirestriction protein
+Hflu_0762-2_ICEHin	CDS	9324	10004	-	OMLEIJ_01257		hypothetical protein
+Hflu_0762-2_ICEHin	CDS	10128	10340	+	OMLEIJ_01258		Putative filamentous phage CTX RstR-like repressor
+Hflu_0762-2_ICEHin	CDS	10315	10581	+	OMLEIJ_01259		hypothetical protein
+Hflu_0762-2_ICEHin	CDS	10592	12637	+	OMLEIJ_01260	topB	DNA topoisomerase
+Hflu_0762-2_ICEHin	CDS	13523	13951	+	OMLEIJ_01261		STY4534 family ICE replication protein
+Hflu_0762-2_ICEHin	CDS	14066	14707	+	OMLEIJ_01262		DUF3560 domain-containing protein
+Hflu_0762-2_ICEHin	CDS	14846	15316	+	OMLEIJ_01263		DNA repair protein
+Hflu_0762-2_ICEHin	CDS	15409	15768	+	OMLEIJ_01264		hypothetical protein
+Hflu_0762-2_ICEHin	CDS	15828	17036	+	OMLEIJ_01266	tnp	IS4 family IS10R transposase
+Hflu_0762-2_ICEHin	CDS	17046	17171	-	OMLEIJ_01267	lysR	LysR family transcriptional regulator
+Hflu_0762-2_ICEHin	CDS	17402	18607	-	OMLEIJ_01268	gltS	sodium/glutamate symporter
+Hflu_0762-2_ICEHin	CDS	19051	19371	+	OMLEIJ_01269	hmoA	Antibiotic biosynthesis monooxygenase
+Hflu_0762-2_ICEHin	CDS	19364	19750	+	OMLEIJ_01270	aCTx2	ACT domain-containing protein
+Hflu_0762-2_ICEHin	CDS	19821	20444	+	OMLEIJ_01271	arsR	Transcriptional regulator
+Hflu_0762-2_ICEHin	CDS	20422	20637	-	OMLEIJ_01272	tetR(B)	Tetracycline repressor protein 1
+Hflu_0762-2_ICEHin	CDS	20664	21044	-	OMLEIJ_01273	tetR(B)	Tetracycline repressor protein 2
+Hflu_0762-2_ICEHin	CDS	21126	22331	+	OMLEIJ_01274	tet(B)	tetracycline efflux MFS transporter Tet(B)
+Hflu_0762-2_ICEHin	CDS	22444	23037	-	OMLEIJ_01275	tetC	tetracyline resistance-associated transcriptional repressor TetC
+Hflu_0762-2_ICEHin	CDS	23125	23541	+	OMLEIJ_01276	tetD	Transposon Tn10 TetD protein
+Hflu_0762-2_ICEHin	CDS	23551	24759	-	OMLEIJ_01277	tnp	IS4 family IS10R transposase
+Hflu_0762-2_ICEHin	CDS	24957	25160	+	OMLEIJ_01279		hypothetical protein
+Hflu_0762-2_ICEHin	CDS	25251	25982	+	OMLEIJ_01280	traX	Conjugal transfer protein TraX
+Hflu_0762-2_ICEHin	CDS	26081	26710	+	OMLEIJ_01281	virB7	Type IV secretion system putative lipoprotein virB7
+Hflu_0762-2_ICEHin	CDS	26714	27454	+	OMLEIJ_01282		Conj_TIGR03759: integrating conjugative element protein
+Hflu_0762-2_ICEHin	CDS	27433	28191	+	OMLEIJ_01283		Transglycosylase SLT domain-containing protein
+Hflu_0762-2_ICEHin	CDS	28207	28713	+	OMLEIJ_01284		Integrating conjugative element protein
+Hflu_0762-2_ICEHin	CDS	28710	30959	+	OMLEIJ_01285	traD	type IV conjugative transfer system coupling protein TraD
+Hflu_0762-2_ICEHin	CDS	30943	31278	+	OMLEIJ_01286		Hemophilus-specific protein
+Hflu_0762-2_ICEHin	CDS	31278	31964	+	OMLEIJ_01287		Integrating conjugative element membrane protein, PFL_4697 family
+Hflu_0762-2_ICEHin	CDS	32125	32445	+	OMLEIJ_01288		RAQPRD family integrative conjugative element protein
+Hflu_0762-2_ICEHin	CDS	32449	32694	+	OMLEIJ_01289		DUF3262 domain-containing protein
+Hflu_0762-2_ICEHin	CDS	32714	33115	+	OMLEIJ_01290		Integrating conjugative element membrane protein, PFL_4702 family
+Hflu_0762-2_ICEHin	CDS	33135	33506	+	OMLEIJ_01291		Conjugative transfer region protein
+Hflu_0762-2_ICEHin	CDS	33518	34162	+	OMLEIJ_01292		PFL_4703 family integrating conjugative element protein
+Hflu_0762-2_ICEHin	CDS	34162	35031	+	OMLEIJ_01293		Integrating conjugative element protein, PFL_4704 family
+Hflu_0762-2_ICEHin	CDS	35042	36442	+	OMLEIJ_01294		Conj_TIGR03752: integrating conjugative element protein
+Hflu_0762-2_ICEHin	CDS	36452	36859	+	OMLEIJ_01295		Conjugative transfer region lipoprotein
+Hflu_0762-2_ICEHin	CDS	36875	39745	+	OMLEIJ_01296		conjugative transfer ATPase
+Hflu_0762-2_ICEHin	CDS	39717	40160	+	OMLEIJ_01297		DUF5655 domain-containing protein
+Hflu_0762-2_ICEHin	CDS	40170	40493	+	OMLEIJ_01298		Hemophilus-specific protein
+Hflu_0762-2_ICEHin	CDS	40502	41995	+	OMLEIJ_01299	traG	TraG N-terminal Proteobacteria domain-containing protein
+Hflu_0762-2_ICEHin	CDS	42051	42380	-	OMLEIJ_01300		hypothetical protein
+Hflu_0762-2_ICEHin	CDS	42538	45672	-	OMLEIJ_01301	tnp	Tn3-like element Tn3 family transposase
+Hflu_0762-2_ICEHin	CDS	45707	46264	+	OMLEIJ_01302	tnp	Transposon Tn1331 resolvase
+Hflu_0762-2_ICEHin	CDS	46312	47172	+	OMLEIJ_01303	blaTEM-1	broad-spectrum class A beta-lactamase TEM-1
+Hflu_0762-2_ICEHin	CDS	47396	47575	+	OMLEIJ_01304		hypothetical protein
+Hflu_0762-2_ICEHin	CDS	47620	48027	-	OMLEIJ_01305		C-type lysozyme inhibitor domain-containing protein
+Hflu_0762-2_ICEHin	CDS	48043	50043	-	OMLEIJ_01306		integrating conjugative element protein
+Hflu_0762-2_ICEHin	CDS	50058	50999	-	OMLEIJ_01307		Exported protein
+Hflu_0762-2_ICEHin	CDS	50996	51433	-	OMLEIJ_01308		Integrating conjugative element protein, PFL_4709 family
+Hflu_0762-2_ICEHin	CDS	51814	52170	+	OMLEIJ_01309		hypothetical protein
+Hflu_0762-2_ICEHin	CDS	52255	52488	+	OMLEIJ_01310		Hemophilus-specific protein
+Hflu_0762-2_ICEHin	CDS	52491	52739	+	OMLEIJ_01311		hypothetical protein
+Hflu_0762-2_ICEHin	CDS	52743	52901	+	OMLEIJ_01312		hypothetical protein
+Hflu_0762-2_ICEHin	CDS	53034	53987	+	OMLEIJ_01313		Antirestriction protein
+Hflu_0762-2_ICEHin	CDS	54091	54852	+	OMLEIJ_01314		site-specific DNA-methyltransferase (adenine-specific)
+Hflu_0762-2_ICEHin	CDS	54888	55334	-	OMLEIJ_01315		hypothetical protein
+Hflu_0762-2_ICEHin	CDS	55408	55998	-	OMLEIJ_01316		E14 prophage site-specific DNA recombinase
+Hflu_0762-2_ICEHin	CDS	56380	56469	-	OMLEIJ_01317		hypothetical protein
+Hflu_0762-2_ICEHin	CDS	56642	56986	+	OMLEIJ_01318		Type II toxin-antitoxin system RelB/DinJ family antitoxin
+Hflu_0762-2_ICEHin	CDS	56934	57236	+	OMLEIJ_01319	yafQ	Type II toxin-antitoxin system YafQ family toxin
+Hflu_0762-2_ICEHin	CDS	57818	58105	+	OMLEIJ_01320		Secreted protein
+Hflu_0762-2_ICEHin	CDS	58273	58434	+	OMLEIJ_01321		hypothetical protein
+Hflu_0762-2_ICEHin	CDS	58413	59093	+	OMLEIJ_01322		DNA-binding protein
+Hflu_0762-2_ICEHin	CDS	59383	60087	-	OMLEIJ_01323		Phosphoribosyltransferase
+Hflu_0762-2_ICEHin	CDS	60324	62231	+	OMLEIJ_01324	mobH	MobH family relaxase
+Hflu_0762-2_ICEHin	CDS	62835	63134	+	OMLEIJ_01325		hypothetical protein
+Hflu_0762-2_ICEHin	CDS	63129	63905	-	OMLEIJ_01326		HNH endonuclease
+Hflu_0762-2_ICEHin	tRNA	64155	64285	+	OMLEIJ_01327	trnL	tRNA-Leu(taa)

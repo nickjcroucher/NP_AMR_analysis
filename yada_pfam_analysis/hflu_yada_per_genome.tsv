@@ -1,4 +1,4 @@
-genome_id	Population	Serotype	n_anchor_cds	n_intact_cds	n_anchor_only_cds	n_head_stalk_only_cds	n_any_pfam_cds	hia	hiaV1	hiaV2	hsfV1	hsfV2	hsfV3	tabB1	tabB_trunc1	tabB_trunc2	tabC1	tabC2	tabC3	tabC4	tabC5	tabD1	tabD_trunc1	tabD_trunc2	ehaG_yadA	DivII_nhhA	DivII_g2600	DivII_g2508	AT_g3767	AT_g3830
+genome_id	Population	Serotype	n_anchor_cds	n_intact_cds	n_anchor_only_cds	n_head_stalk_only_cds	n_any_pfam_cds	hia	hiaV1	hiaV2	hsfV1	hsfV2	hsfV3	tapB1	tapB_trunc1	tapB_trunc2	tapC1	tapC2	tapC3	tapC4	tapC5	tapD1	tapD_trunc1	tapD_trunc2	ehaG_yadA	DivII_nhhA	DivII_g2600	DivII_g2508	AT_g3767	AT_g3830
 36773_2#100	Division I	NTHi	2	1	1	0	2	2	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
 36773_2#101	Division I	NTHi	2	1	1	0	2	2	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
 36773_2#102	Division I	NTHi	2	1	1	0	2	2	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0

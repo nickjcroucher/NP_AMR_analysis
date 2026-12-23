@@ -1,0 +1,85 @@
+Sequence_Id	Type	Start	Stop	Strand	Locus_Tag	Gene	Product
+Hflu_1453-2_ICEHin	tRNA	1	87	+	HONOBL_00943	trnL	tRNA-Leu(taa)
+Hflu_1453-2_ICEHin	CDS	163	999	+	HONOBL_00942		Atpase involved in chromosome partitioning
+Hflu_1453-2_ICEHin	CDS	1001	2356	+	HONOBL_00941	dnaB	replicative DNA helicase
+Hflu_1453-2_ICEHin	CDS	2349	4049	+	HONOBL_00940		ParB/Sulfiredoxin domain-containing protein
+Hflu_1453-2_ICEHin	CDS	4049	4600	+	HONOBL_00939		DUF2857 domain-containing protein
+Hflu_1453-2_ICEHin	CDS	4750	5973	+	HONOBL_00938		FIG141751 protein
+Hflu_1453-2_ICEHin	CDS	6238	6993	+	HONOBL_00937		PFL_4669 family integrating conjugative element protein
+Hflu_1453-2_ICEHin	CDS	7008	7481	+	HONOBL_00936		DUF3158 domain-containing protein
+Hflu_1453-2_ICEHin	CDS	7727	8149	+	HONOBL_00935	ssb	Single-stranded DNA-binding protein
+Hflu_1453-2_ICEHin	CDS	8176	8694	+	HONOBL_00934	virB7	Type IV secretion system putative lipoprotein virB7
+Hflu_1453-2_ICEHin	CDS	8941	9363	+	HONOBL_00933		Antirestriction protein
+Hflu_1453-2_ICEHin	CDS	9360	10040	-	HONOBL_00932		hypothetical protein
+Hflu_1453-2_ICEHin	CDS	10164	10376	+	HONOBL_00931		Putative filamentous phage CTX RstR-like repressor
+Hflu_1453-2_ICEHin	CDS	10351	10617	+	HONOBL_00930		hypothetical protein
+Hflu_1453-2_ICEHin	CDS	10628	12673	+	HONOBL_00929	topB	DNA topoisomerase
+Hflu_1453-2_ICEHin	CDS	13558	13986	+	HONOBL_00928		STY4534 family ICE replication protein
+Hflu_1453-2_ICEHin	CDS	14101	14742	+	HONOBL_00927		DUF3560 domain-containing protein
+Hflu_1453-2_ICEHin	CDS	14881	15351	+	HONOBL_00926		DNA repair protein
+Hflu_1453-2_ICEHin	CDS	15444	15923	+	HONOBL_00924		hypothetical protein
+Hflu_1453-2_ICEHin	CDS	15863	17071	+	HONOBL_00923	tnp	IS4 family IS10R transposase
+Hflu_1453-2_ICEHin	CDS	17081	17497	-	HONOBL_00922	tetD	Transposon Tn10 TetD protein
+Hflu_1453-2_ICEHin	CDS	17585	18178	+	HONOBL_00921	tetC	tetracyline resistance-associated transcriptional repressor TetC
+Hflu_1453-2_ICEHin	CDS	18291	19496	-	HONOBL_00920	tet(B)	tetracycline efflux MFS transporter Tet(B)
+Hflu_1453-2_ICEHin	CDS	19578	20201	+	HONOBL_00919	tetR(B)	tetracycline resistance transcriptional repressor TetR(B)
+Hflu_1453-2_ICEHin	CDS	20179	20802	-	HONOBL_00918	arsR	Transcriptional regulator
+Hflu_1453-2_ICEHin	CDS	20873	21259	-	HONOBL_00917	aCTx2	ACT domain-containing protein
+Hflu_1453-2_ICEHin	CDS	21252	21572	-	HONOBL_00916	hmoA	Antibiotic biosynthesis monooxygenase
+Hflu_1453-2_ICEHin	CDS	21956	22888	-	HONOBL_00915	tnp	IS5 family ISKpn13 transposase
+Hflu_1453-2_ICEHin	CDS	24183	24824	+	HONOBL_00914	catA2	type A-2 chloramphenicol O-acetyltransferase CatII
+Hflu_1453-2_ICEHin	CDS	25498	26430	+	HONOBL_00913	tnp	IS5 family ISKpn13 transposase
+Hflu_1453-2_ICEHin	CDS	26556	27674	-	HONOBL_00912	tnp	IS4 family IS10R transposase
+Hflu_1453-2_ICEHin	CDS	27872	28075	+	HONOBL_00910		hypothetical protein
+Hflu_1453-2_ICEHin	CDS	28166	28897	+	HONOBL_00909	traX	Conjugal transfer protein TraX
+Hflu_1453-2_ICEHin	CDS	28996	29625	+	HONOBL_00908	virB7	Type IV secretion system putative lipoprotein virB7
+Hflu_1453-2_ICEHin	CDS	29629	30369	+	HONOBL_00907		Conj_TIGR03759: integrating conjugative element protein
+Hflu_1453-2_ICEHin	CDS	30348	31106	+	HONOBL_00906		Transglycosylase SLT domain-containing protein
+Hflu_1453-2_ICEHin	CDS	31122	31628	+	HONOBL_00905		Integrating conjugative element protein
+Hflu_1453-2_ICEHin	CDS	31625	33874	+	HONOBL_00904	traD	type IV conjugative transfer system coupling protein TraD
+Hflu_1453-2_ICEHin	CDS	33858	34193	+	HONOBL_00903		Hemophilus-specific protein
+Hflu_1453-2_ICEHin	CDS	34193	34879	+	HONOBL_00902		Integrating conjugative element membrane protein, PFL_4697 family
+Hflu_1453-2_ICEHin	CDS	35040	35360	+	HONOBL_00901		RAQPRD family integrative conjugative element protein
+Hflu_1453-2_ICEHin	CDS	35364	35609	+	HONOBL_00900		DUF3262 domain-containing protein
+Hflu_1453-2_ICEHin	CDS	35629	36030	+	HONOBL_00899		Integrating conjugative element membrane protein, PFL_4702 family
+Hflu_1453-2_ICEHin	CDS	36050	36421	+	HONOBL_00898		Conjugative transfer region protein
+Hflu_1453-2_ICEHin	CDS	36433	37077	+	HONOBL_00897		PFL_4703 family integrating conjugative element protein
+Hflu_1453-2_ICEHin	CDS	37077	37946	+	HONOBL_00896		Integrating conjugative element protein, PFL_4704 family
+Hflu_1453-2_ICEHin	CDS	37957	39357	+	HONOBL_00895		Conj_TIGR03752: integrating conjugative element protein
+Hflu_1453-2_ICEHin	CDS	39367	39774	+	HONOBL_00894		Conjugative transfer region lipoprotein
+Hflu_1453-2_ICEHin	CDS	39790	42660	+	HONOBL_00893		conjugative transfer ATPase
+Hflu_1453-2_ICEHin	CDS	42632	43075	+	HONOBL_00892		DUF5655 domain-containing protein
+Hflu_1453-2_ICEHin	CDS	43085	43408	+	HONOBL_00891		Hemophilus-specific protein
+Hflu_1453-2_ICEHin	CDS	43417	44913	+	HONOBL_00890	traG	TraG N-terminal Proteobacteria domain-containing protein
+Hflu_1453-2_ICEHin	CDS	44940	45296	-	HONOBL_00889		hypothetical protein
+Hflu_1453-2_ICEHin	CDS	45472	48357	-	HONOBL_00888	tnp	Tn3 family transposase
+Hflu_1453-2_ICEHin	CDS	48836	49540	-	HONOBL_00887	tnp	IS6 family IS15DIV transposase
+Hflu_1453-2_ICEHin	CDS	49692	50051	+	HONOBL_00886		phosphotransferase
+Hflu_1453-2_ICEHin	CDS	50428	51219	+	HONOBL_00885	dfrA4	trimethoprim-resistant dihydrofolate reductase DfrA4
+Hflu_1453-2_ICEHin	CDS	51277	51798	+	HONOBL_00884		hypothetical protein
+Hflu_1453-2_ICEHin	CDS	51859	52677	+	HONOBL_00883		hypothetical protein
+Hflu_1453-2_ICEHin	CDS	53278	53982	+	HONOBL_00882	tnp	IS6 family IS15DIV transposase
+Hflu_1453-2_ICEHin	CDS	54639	55709	+	HONOBL_00881		Replication protein C
+Hflu_1453-2_ICEHin	CDS	55897	56712	+	HONOBL_00880	sul2	sulfonamide-resistant dihydropteroate synthase Sul2
+Hflu_1453-2_ICEHin	CDS	56773	57576	+	HONOBL_00879	aph(3'')-Ib	aminoglycoside O-phosphotransferase APH(3'')-Ib
+Hflu_1453-2_ICEHin	CDS	57576	58412	+	HONOBL_00878	aph(6)-Id	aminoglycoside O-phosphotransferase APH(6)-Id
+Hflu_1453-2_ICEHin	CDS	58578	58757	+	HONOBL_00877		hypothetical protein
+Hflu_1453-2_ICEHin	CDS	58802	59209	-	HONOBL_00876		C-type lysozyme inhibitor domain-containing protein
+Hflu_1453-2_ICEHin	CDS	59225	61225	-	HONOBL_00875		integrating conjugative element protein
+Hflu_1453-2_ICEHin	CDS	61240	62181	-	HONOBL_00874		Exported protein
+Hflu_1453-2_ICEHin	CDS	62178	62615	-	HONOBL_00873		Integrating conjugative element protein, PFL_4709 family
+Hflu_1453-2_ICEHin	CDS	62996	63352	+	HONOBL_00872		hypothetical protein
+Hflu_1453-2_ICEHin	CDS	63437	63670	+	HONOBL_00871		Hemophilus-specific protein
+Hflu_1453-2_ICEHin	CDS	63673	63921	+	HONOBL_00870		hypothetical protein
+Hflu_1453-2_ICEHin	CDS	63925	64083	+	HONOBL_00869		hypothetical protein
+Hflu_1453-2_ICEHin	CDS	64212	65117	+	HONOBL_00868		Antirestriction protein
+Hflu_1453-2_ICEHin	CDS	65212	66072	-	HONOBL_00867	blaTEM-1	broad-spectrum class A beta-lactamase TEM-1
+Hflu_1453-2_ICEHin	CDS	66255	66812	-	HONOBL_00866	tnp	Transposon Tn1331 resolvase
+Hflu_1453-2_ICEHin	CDS	67141	67428	+	HONOBL_00865		Secreted protein
+Hflu_1453-2_ICEHin	CDS	67596	67757	+	HONOBL_00864		hypothetical protein
+Hflu_1453-2_ICEHin	CDS	67736	68416	+	HONOBL_00863		DNA-binding protein
+Hflu_1453-2_ICEHin	CDS	68719	69423	-	HONOBL_00862		Phosphoribosyltransferase
+Hflu_1453-2_ICEHin	CDS	69660	71567	+	HONOBL_00861	mobH	MobH family relaxase
+Hflu_1453-2_ICEHin	CDS	72171	72470	+	HONOBL_00860		hypothetical protein
+Hflu_1453-2_ICEHin	CDS	72465	73241	-	HONOBL_00859		HNH endonuclease
+Hflu_1453-2_ICEHin	tRNA	73491	73621	+	HONOBL_00858	trnL	tRNA-Leu(taa)

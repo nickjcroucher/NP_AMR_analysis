@@ -1,0 +1,52 @@
+Sequence_Id	Type	Start	Stop	Strand	Locus_Tag	Gene	Product
+Hflu_1453-2_ICE_48kb	CDS	559	987	+	HONOBL_00928		STY4534 family ICE replication protein
+Hflu_1453-2_ICE_48kb	CDS	1102	1743	+	HONOBL_00927		DUF3560 domain-containing protein
+Hflu_1453-2_ICE_48kb	CDS	1882	2352	+	HONOBL_00926		DNA repair protein
+Hflu_1453-2_ICE_48kb	CDS	2445	2924	+	HONOBL_00924		hypothetical protein
+Hflu_1453-2_ICE_48kb	CDS	2864	4072	+	HONOBL_00923	tnp	IS4 family IS10R transposase
+Hflu_1453-2_ICE_48kb	CDS	4082	4498	-	HONOBL_00922	tetD	Transposon Tn10 TetD protein
+Hflu_1453-2_ICE_48kb	CDS	4586	5179	+	HONOBL_00921	tetC	tetracyline resistance-associated transcriptional repressor TetC
+Hflu_1453-2_ICE_48kb	CDS	5292	6497	-	HONOBL_00920	tet(B)	tetracycline efflux MFS transporter Tet(B)
+Hflu_1453-2_ICE_48kb	CDS	6579	7202	+	HONOBL_00919	tetR(B)	tetracycline resistance transcriptional repressor TetR(B)
+Hflu_1453-2_ICE_48kb	CDS	7180	7803	-	HONOBL_00918	arsR	Transcriptional regulator
+Hflu_1453-2_ICE_48kb	CDS	7874	8260	-	HONOBL_00917	aCTx2	ACT domain-containing protein
+Hflu_1453-2_ICE_48kb	CDS	8253	8573	-	HONOBL_00916	hmoA	Antibiotic biosynthesis monooxygenase
+Hflu_1453-2_ICE_48kb	CDS	8957	9889	-	HONOBL_00915	tnp	IS5 family ISKpn13 transposase
+Hflu_1453-2_ICE_48kb	CDS	11184	11825	+	HONOBL_00914	catA2	type A-2 chloramphenicol O-acetyltransferase CatII
+Hflu_1453-2_ICE_48kb	CDS	12499	13431	+	HONOBL_00913	tnp	IS5 family ISKpn13 transposase
+Hflu_1453-2_ICE_48kb	CDS	13557	14675	-	HONOBL_00912	tnp	IS4 family IS10R transposase
+Hflu_1453-2_ICE_48kb	CDS	14873	15076	+	HONOBL_00910		hypothetical protein
+Hflu_1453-2_ICE_48kb	CDS	15167	15898	+	HONOBL_00909	traX	Conjugal transfer protein TraX
+Hflu_1453-2_ICE_48kb	CDS	15997	16626	+	HONOBL_00908	virB7	Type IV secretion system putative lipoprotein virB7
+Hflu_1453-2_ICE_48kb	CDS	16630	17370	+	HONOBL_00907		Conj_TIGR03759: integrating conjugative element protein
+Hflu_1453-2_ICE_48kb	CDS	17349	18107	+	HONOBL_00906		Transglycosylase SLT domain-containing protein
+Hflu_1453-2_ICE_48kb	CDS	18123	18629	+	HONOBL_00905		Integrating conjugative element protein
+Hflu_1453-2_ICE_48kb	CDS	18626	20875	+	HONOBL_00904	traD	type IV conjugative transfer system coupling protein TraD
+Hflu_1453-2_ICE_48kb	CDS	20859	21194	+	HONOBL_00903		Hemophilus-specific protein
+Hflu_1453-2_ICE_48kb	CDS	21194	21880	+	HONOBL_00902		Integrating conjugative element membrane protein, PFL_4697 family
+Hflu_1453-2_ICE_48kb	CDS	22041	22361	+	HONOBL_00901		RAQPRD family integrative conjugative element protein
+Hflu_1453-2_ICE_48kb	CDS	22365	22610	+	HONOBL_00900		DUF3262 domain-containing protein
+Hflu_1453-2_ICE_48kb	CDS	22630	23031	+	HONOBL_00899		Integrating conjugative element membrane protein, PFL_4702 family
+Hflu_1453-2_ICE_48kb	CDS	23051	23422	+	HONOBL_00898		Conjugative transfer region protein
+Hflu_1453-2_ICE_48kb	CDS	23434	24078	+	HONOBL_00897		PFL_4703 family integrating conjugative element protein
+Hflu_1453-2_ICE_48kb	CDS	24078	24947	+	HONOBL_00896		Integrating conjugative element protein, PFL_4704 family
+Hflu_1453-2_ICE_48kb	CDS	24958	26358	+	HONOBL_00895		Conj_TIGR03752: integrating conjugative element protein
+Hflu_1453-2_ICE_48kb	CDS	26368	26775	+	HONOBL_00894		Conjugative transfer region lipoprotein
+Hflu_1453-2_ICE_48kb	CDS	26791	29661	+	HONOBL_00893		conjugative transfer ATPase
+Hflu_1453-2_ICE_48kb	CDS	29633	30076	+	HONOBL_00892		DUF5655 domain-containing protein
+Hflu_1453-2_ICE_48kb	CDS	30086	30409	+	HONOBL_00891		Hemophilus-specific protein
+Hflu_1453-2_ICE_48kb	CDS	30418	31914	+	HONOBL_00890	traG	TraG N-terminal Proteobacteria domain-containing protein
+Hflu_1453-2_ICE_48kb	CDS	31941	32297	-	HONOBL_00889		hypothetical protein
+Hflu_1453-2_ICE_48kb	CDS	32473	35358	-	HONOBL_00888	tnp	Tn3 family transposase
+Hflu_1453-2_ICE_48kb	CDS	35837	36541	-	HONOBL_00887	tnp	IS6 family IS15DIV transposase
+Hflu_1453-2_ICE_48kb	CDS	36693	37052	+	HONOBL_00886		phosphotransferase
+Hflu_1453-2_ICE_48kb	CDS	37429	38220	+	HONOBL_00885	dfrA4	trimethoprim-resistant dihydrofolate reductase DfrA4
+Hflu_1453-2_ICE_48kb	CDS	38278	38799	+	HONOBL_00884		hypothetical protein
+Hflu_1453-2_ICE_48kb	CDS	38860	39678	+	HONOBL_00883		hypothetical protein
+Hflu_1453-2_ICE_48kb	CDS	40279	40983	+	HONOBL_00882	tnp	IS6 family IS15DIV transposase
+Hflu_1453-2_ICE_48kb	CDS	41640	42710	+	HONOBL_00881		Replication protein C
+Hflu_1453-2_ICE_48kb	CDS	42898	43713	+	HONOBL_00880	sul2	sulfonamide-resistant dihydropteroate synthase Sul2
+Hflu_1453-2_ICE_48kb	CDS	43774	44577	+	HONOBL_00879	aph(3'')-Ib	aminoglycoside O-phosphotransferase APH(3'')-Ib
+Hflu_1453-2_ICE_48kb	CDS	44577	45413	+	HONOBL_00878	aph(6)-Id	aminoglycoside O-phosphotransferase APH(6)-Id
+Hflu_1453-2_ICE_48kb	CDS	45579	45758	+	HONOBL_00877		hypothetical protein
+Hflu_1453-2_ICE_48kb	CDS	45803	46210	-	HONOBL_00876		C-type lysozyme inhibitor domain-containing protein

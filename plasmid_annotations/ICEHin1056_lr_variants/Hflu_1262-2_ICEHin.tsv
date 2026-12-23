@@ -1,0 +1,73 @@
+Sequence_Id	Type	Start	Stop	Strand	Locus_Tag	Gene	Product
+Hflu_1262-2_ICEHin	tRNA	1	87	+	HCPMNG_00378	trnL	tRNA-Leu(taa)
+Hflu_1262-2_ICEHin	CDS	163	999	+	HCPMNG_00377		Atpase involved in chromosome partitioning
+Hflu_1262-2_ICEHin	CDS	1001	2356	+	HCPMNG_00376	dnaB	replicative DNA helicase
+Hflu_1262-2_ICEHin	CDS	2349	4049	+	HCPMNG_00375		ParB/Sulfiredoxin domain-containing protein
+Hflu_1262-2_ICEHin	CDS	4049	4600	+	HCPMNG_00374		DUF2857 domain-containing protein
+Hflu_1262-2_ICEHin	CDS	4750	5973	+	HCPMNG_00373		STY4528 family pathogenicity island replication protein
+Hflu_1262-2_ICEHin	CDS	6239	6994	+	HCPMNG_00372		PFL_4669 family integrating conjugative element protein
+Hflu_1262-2_ICEHin	CDS	7009	7482	+	HCPMNG_00371		DUF3158 domain-containing protein
+Hflu_1262-2_ICEHin	CDS	7728	8150	+	HCPMNG_00370	ssb	Single-stranded DNA-binding protein
+Hflu_1262-2_ICEHin	CDS	8177	8695	+	HCPMNG_00369	virB7	Type IV secretion system putative lipoprotein virB7
+Hflu_1262-2_ICEHin	CDS	8911	9468	-	HCPMNG_00368		hypothetical protein
+Hflu_1262-2_ICEHin	CDS	9559	11604	+	HCPMNG_00367	topB	DNA topoisomerase
+Hflu_1262-2_ICEHin	CDS	12489	12917	+	HCPMNG_00366		STY4534 family ICE replication protein
+Hflu_1262-2_ICEHin	CDS	13032	13673	+	HCPMNG_00365		DUF3560 domain-containing protein
+Hflu_1262-2_ICEHin	CDS	13708	14115	+	HCPMNG_00364		Phage protein
+Hflu_1262-2_ICEHin	CDS	14216	14686	+	HCPMNG_00363		DNA repair protein
+Hflu_1262-2_ICEHin	CDS	14779	15375	+	HCPMNG_00362		hypothetical protein
+Hflu_1262-2_ICEHin	CDS	15466	16197	+	HCPMNG_00361	traX	Conjugal transfer protein TraX
+Hflu_1262-2_ICEHin	CDS	16296	16925	+	HCPMNG_00360	virB7	Type IV secretion system putative lipoprotein virB7
+Hflu_1262-2_ICEHin	CDS	16929	17669	+	HCPMNG_00359		Conj_TIGR03759: integrating conjugative element protein
+Hflu_1262-2_ICEHin	CDS	17648	18406	+	HCPMNG_00358		Transglycosylase SLT domain-containing protein
+Hflu_1262-2_ICEHin	CDS	18422	18928	+	HCPMNG_00357		Integrating conjugative element protein
+Hflu_1262-2_ICEHin	CDS	18925	21174	+	HCPMNG_00356	traD	type IV conjugative transfer system coupling protein TraD
+Hflu_1262-2_ICEHin	CDS	21158	21493	+	HCPMNG_00355		Hemophilus-specific protein
+Hflu_1262-2_ICEHin	CDS	21493	22179	+	HCPMNG_00354		Integrating conjugative element membrane protein, PFL_4697 family
+Hflu_1262-2_ICEHin	CDS	22340	22660	+	HCPMNG_00353		RAQPRD family integrative conjugative element protein
+Hflu_1262-2_ICEHin	CDS	22664	22909	+	HCPMNG_00352		DUF3262 domain-containing protein
+Hflu_1262-2_ICEHin	CDS	22929	23330	+	HCPMNG_00351		Integrating conjugative element membrane protein, PFL_4702 family
+Hflu_1262-2_ICEHin	CDS	23350	23721	+	HCPMNG_00350		Conjugative transfer region protein
+Hflu_1262-2_ICEHin	CDS	23733	24377	+	HCPMNG_00349		PFL_4703 family integrating conjugative element protein
+Hflu_1262-2_ICEHin	CDS	24377	25246	+	HCPMNG_00348		Integrating conjugative element protein, PFL_4704 family
+Hflu_1262-2_ICEHin	CDS	25257	26657	+	HCPMNG_00347		Conj_TIGR03752: integrating conjugative element protein
+Hflu_1262-2_ICEHin	CDS	26667	27074	+	HCPMNG_00346		Conjugative transfer region lipoprotein
+Hflu_1262-2_ICEHin	CDS	27090	29960	+	HCPMNG_00345		conjugative transfer ATPase
+Hflu_1262-2_ICEHin	CDS	29932	30375	+	HCPMNG_00344		DUF5655 domain-containing protein
+Hflu_1262-2_ICEHin	CDS	30385	30708	+	HCPMNG_00343		Hemophilus-specific protein
+Hflu_1262-2_ICEHin	CDS	30717	32210	+	HCPMNG_00342	traG	TraG N-terminal Proteobacteria domain-containing protein
+Hflu_1262-2_ICEHin	CDS	32266	32595	-	HCPMNG_00341		hypothetical protein
+Hflu_1262-2_ICEHin	CDS	32753	35887	-	HCPMNG_00340	tnp	Tn3-like element Tn3 family transposase
+Hflu_1262-2_ICEHin	CDS	35922	36479	+	HCPMNG_00339	tnp	Transposon Tn1331 resolvase
+Hflu_1262-2_ICEHin	CDS	36527	37387	+	HCPMNG_00338	blaTEM-1	broad-spectrum class A beta-lactamase TEM-1
+Hflu_1262-2_ICEHin	CDS	37611	37790	+	HCPMNG_00337		hypothetical protein
+Hflu_1262-2_ICEHin	CDS	37835	38242	-	HCPMNG_00336		C-type lysozyme inhibitor domain-containing protein
+Hflu_1262-2_ICEHin	CDS	38258	40258	-	HCPMNG_00335		integrating conjugative element protein
+Hflu_1262-2_ICEHin	CDS	40273	41214	-	HCPMNG_00334		Exported protein
+Hflu_1262-2_ICEHin	CDS	41211	41648	-	HCPMNG_00333		Integrating conjugative element protein, PFL_4709 family
+Hflu_1262-2_ICEHin	CDS	42029	42385	+	HCPMNG_00332		hypothetical protein
+Hflu_1262-2_ICEHin	CDS	42470	42703	+	HCPMNG_00331		Hemophilus-specific protein
+Hflu_1262-2_ICEHin	CDS	42706	42954	+	HCPMNG_00330		hypothetical protein
+Hflu_1262-2_ICEHin	CDS	42958	43116	+	HCPMNG_00329		hypothetical protein
+Hflu_1262-2_ICEHin	CDS	43247	44200	+	HCPMNG_00328		Antirestriction protein
+Hflu_1262-2_ICEHin	CDS	44304	45065	+	HCPMNG_00327		site-specific DNA-methyltransferase (adenine-specific)
+Hflu_1262-2_ICEHin	CDS	45146	46609	-	HCPMNG_00326	msr(D)	ABC-F type ribosomal protection protein Msr(D)
+Hflu_1262-2_ICEHin	CDS	46729	47946	-	HCPMNG_00325	mef(A)	macrolide efflux MFS transporter Mef(A)
+Hflu_1262-2_ICEHin	CDS	48332	48502	-	HCPMNG_00323		DNA recombinase
+Hflu_1262-2_ICEHin	CDS	49275	49628	-	HCPMNG_00322	hipB	HTH cro/C1-type domain-containing protein
+Hflu_1262-2_ICEHin	CDS	50132	50554	+	HCPMNG_00321	rpoE	RNA polymerase sigma factor 70 region 4 type 2 domain-containing protein
+Hflu_1262-2_ICEHin	CDS	50551	50781	+	HCPMNG_00320		Helix-turn-helix conjugative transposon-like domain-containing protein
+Hflu_1262-2_ICEHin	CDS	51242	51445	+	HCPMNG_00319	tnp	Excisionase from transposon Tn1545
+Hflu_1262-2_ICEHin	CDS	51527	52744	+	HCPMNG_00318	tnp	Transposase from transposon Tn916
+Hflu_1262-2_ICEHin	CDS	53007	53489	-	HCPMNG_00317		hypothetical protein
+Hflu_1262-2_ICEHin	CDS	53569	54159	-	HCPMNG_00316		E14 prophage site-specific DNA recombinase
+Hflu_1262-2_ICEHin	CDS	54174	54365	-	HCPMNG_00315		hypothetical protein
+Hflu_1262-2_ICEHin	CDS	54395	54601	-	HCPMNG_00314		hypothetical protein
+Hflu_1262-2_ICEHin	CDS	54627	54833	-	HCPMNG_00313		hypothetical protein
+Hflu_1262-2_ICEHin	CDS	55080	55367	+	HCPMNG_00312		Secreted protein
+Hflu_1262-2_ICEHin	CDS	55534	55695	+	HCPMNG_00311		hypothetical protein
+Hflu_1262-2_ICEHin	CDS	55674	56354	+	HCPMNG_00310	arsR	ArsR family transcriptional regulator
+Hflu_1262-2_ICEHin	CDS	56631	57335	-	HCPMNG_00309		Phosphoribosyltransferase
+Hflu_1262-2_ICEHin	CDS	57572	59464	+	HCPMNG_00308	mobH	MobH family relaxase
+Hflu_1262-2_ICEHin	CDS	59457	60368	+	HCPMNG_00307		Site-specific recombinase
+Hflu_1262-2_ICEHin	tRNA	60535	60624	+	HCPMNG_00306	trnL	tRNA-Leu(taa)

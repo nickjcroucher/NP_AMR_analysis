@@ -1,0 +1,11 @@
+seq_id	start	end	strand	feat_id	type	gene	product
+Hflu_36812_pAF098_3	350	1555	-	IPFPOL_010	CDS	gltS	sodium/glutamate symporter
+Hflu_36812_pAF098_3	1941	4946	-	IPFPOL_009	CDS	tnpA	Tn3 family transposase
+Hflu_36812_pAF098_3	5109	5666	+	IPFPOL_008	CDS	tnpR	Transposon Tn1331 resolvase
+Hflu_36812_pAF098_3	5707	6567	+	IPFPOL_007	CDS	blaTEM-2	broad-spectrum class A beta-lactamase TEM-2
+Hflu_36812_pAF098_3	6811	7131	+	IPFPOL_006	CDS	hmoA	Antibiotic biosynthesis monooxygenase
+Hflu_36812_pAF098_3	7124	7510	+	IPFPOL_005	CDS	aCTx2	ACT domain-containing protein
+Hflu_36812_pAF098_3	7581	8204	+	IPFPOL_004	CDS	arsR	Transcriptional regulator
+Hflu_36812_pAF098_3	8182	8805	-	IPFPOL_003	CDS	tetR(B)	tetracycline resistance transcriptional repressor TetR(B)
+Hflu_36812_pAF098_3	8887	10092	+	IPFPOL_002	CDS	tet(B)	tetracycline efflux MFS transporter Tet(B)
+Hflu_36812_pAF098_3	10205	10798	-	IPFPOL_001	CDS	tetC	tetracyline resistance-associated transcriptional repressor TetC

@@ -1,0 +1,25 @@
+Sequence_Id	Type	Start	Stop	Strand	Locus_Tag	Gene	Product
+PCV-C-0760-2_SR16	CDS	1	1140	+	MEGIMD_04365	pstS	phosphate ABC transporter substrate-binding protein PstS
+PCV-C-0760-2_SR16	CDS	1248	2210	+	MEGIMD_04370	pstC	phosphate ABC transporter permease subunit PstC
+PCV-C-0760-2_SR16	CDS	2221	3093	+	MEGIMD_04375	pstA	phosphate ABC transporter permease PstA
+PCV-C-0760-2_SR16	CDS	3162	4001	+	MEGIMD_04380	pstB	phosphate ABC transporter ATP-binding protein PstB
+PCV-C-0760-2_SR16	CDS	4232	4924	+	MEGIMD_04385	phoB	phosphate regulon transcriptional regulator PhoB
+PCV-C-0760-2_SR16	CDS	4921	5970	+	MEGIMD_04390	phoR	phosphate regulon sensor histidine kinase PhoR
+PCV-C-0760-2_SR16	CDS	5983	7473	+	MEGIMD_04395	ppx	Exopolyphosphatase/pppGpp-phosphohydrolase
+PCV-C-0760-2_SR16	tRNA	7622	7697	+	MEGIMD_04400		tRNA-Gly(gcc)
+PCV-C-0760-2_SR16	CDS	8326	9432	+	MEGIMD_04405	afuA	ABC-type Fe3+ transport system, periplasmic component
+PCV-C-0760-2_SR16	CDS	9502	9786	+	MEGIMD_04410		Type I phosphodiesterase/nucleotide pyrophosphatase
+PCV-C-0760-2_SR16	CDS	9728	10798	-	MEGIMD_04415	gltS	sodium/glutamate symporter
+PCV-C-0760-2_SR16	CDS	11242	11562	+	MEGIMD_04420	hmoA	Heme-degrading monooxygenase HmoA and related ABM domain proteins
+PCV-C-0760-2_SR16	CDS	11555	11941	+	MEGIMD_04425		ACT domain-containing protein
+PCV-C-0760-2_SR16	CDS	12012	12635	+	MEGIMD_04430	arsR	DNA-binding transcriptional regulator, ArsR family
+PCV-C-0760-2_SR16	CDS	12613	13236	-	MEGIMD_04435	tetR(B)	tetracycline resistance transcriptional repressor TetR(B)
+PCV-C-0760-2_SR16	CDS	13318	14523	+	MEGIMD_04440	tet(B)	tetracycline efflux MFS transporter Tet(B)
+PCV-C-0760-2_SR16	CDS	14636	15229	-	MEGIMD_04445	tetC	tetracyline resistance-associated transcriptional repressor TetC
+PCV-C-0760-2_SR16	CDS	15317	15733	+	MEGIMD_04450	tetD	Transposon Tn10 TetD protein
+PCV-C-0760-2_SR16	CDS	15709	16341	+	MEGIMD_04455		Nucleotide pyrophosphatase
+PCV-C-0760-2_SR16	CDS	16338	17255	+	MEGIMD_04460		ABC-type uncharacterized transport system, permease component
+PCV-C-0760-2_SR16	CDS	17271	18116	+	MEGIMD_04465	potC	ABC-type spermidine/putrescine transport system, permease component II
+PCV-C-0760-2_SR16	CDS	18113	19108	+	MEGIMD_04470	ccmA	ABC-type Fe3+/spermidine/putrescine transport systems, ATPase component
+PCV-C-0760-2_SR16	CDS	19182	19883	+	MEGIMD_04475	serB	Phosphoserine phosphatase
+PCV-C-0760-2_SR16	CDS	20450	21442	+	MEGIMD_04480	ssuD	Flavin-dependent oxidoreductase, luciferase family (includes alkanesulfonate monooxygenase SsuD and methylene tetrahydromethanopterin reductase)
