@@ -70,7 +70,7 @@ dir.create("Papers/Mcat_Hflu_paper/Figures", recursive = TRUE, showWarnings = FA
 source("./R/comparison_plotting.R")
 
 # Plotting aesthetics
-theme_set(theme_bw() + theme(strip.background = element_blank()))
+theme_set(theme_bw() + theme(strip.background = element_blank(), plot.title = element_blank(), plot.subtitle = element_blank()))
 
 # Palettes and scales
 # Reusable palette
@@ -1350,7 +1350,9 @@ plot_amr_gene_distribution <- function(amr_distribution_df,
 plot_pangenome_curve <- function(gene_preabsence_df,
                                  n_samples = 100,
                                  seed = 42,
-                                 species_label = NULL) {
+                                 species_label = NULL,
+                                 ribbon_fill = "steelblue",
+                                 line_colour = "steelblue") {
   present_df <- gene_preabsence_df |>
     dplyr::filter(!is.na(CDS), CDS != "") |>
     dplyr::distinct(Gene, npg_run_id)
@@ -1422,9 +1424,9 @@ plot_pangenome_curve <- function(gene_preabsence_df,
   )
 
   p <- ggplot(curve_df, aes(x = n_genomes)) +
-    geom_ribbon(aes(ymin = min_genes, ymax = max_genes), fill = "steelblue", alpha = 0.25) +
-    geom_line(aes(y = mean_genes, colour = "Observed mean"), linewidth = 0.8) +
-    geom_line(aes(y = fit_genes, colour = "Power-law fit"), linewidth = 0.8, linetype = "dashed") +
+    geom_ribbon(aes(ymin = min_genes, ymax = max_genes), fill = ribbon_fill, alpha = 0.40) +
+    geom_line(aes(y = mean_genes, linetype = "Observed mean"), colour = line_colour, linewidth = 0.95) +
+    geom_line(aes(y = fit_genes, linetype = "Power-law fit"), colour = "grey20", linewidth = 0.75) +
     annotate(
       "text",
       x = Inf,
@@ -1435,30 +1437,17 @@ plot_pangenome_curve <- function(gene_preabsence_df,
       vjust = -0.6,
       size = 3.6
     ) +
-    scale_colour_manual(
-      values = c("Observed mean" = "steelblue", "Power-law fit" = "firebrick"),
+    scale_linetype_manual(
+      values = c("Observed mean" = "solid", "Power-law fit" = "dashed"),
       breaks = c("Observed mean", "Power-law fit"),
       name = NULL
     ) +
-    guides(colour = guide_legend(override.aes = list(linetype = c("solid", "dashed")))) +
+    guides(linetype = guide_legend(override.aes = list(colour = c("grey30", "grey20"), linewidth = c(0.95, 0.75)))) +
     labs(
       x = "Number of genomes",
       y = "Total gene clusters"
     ) +
     theme(legend.position = "bottom")
-
-  if (!is.null(species_label) && nzchar(species_label)) {
-    p <- p + annotate(
-      "text",
-      x = -Inf,
-      y = Inf,
-      label = sprintf("italic('%s')", species_label),
-      parse = TRUE,
-      hjust = -0.06,
-      vjust = 1.5,
-      size = 4.0
-    )
-  }
   p
 }
 
@@ -1699,7 +1688,7 @@ plot_fastgear_mosaicism <- function(presence_path,
     ) +
     ggplot2::labs(title = bquote(italic(.(species_label)) ~ "core phylogeny")) +
     ggplot2::theme(
-      plot.title  = ggplot2::element_text(size = 10.5, face = "bold", hjust = 0.5, margin = ggplot2::margin(b = 4)),
+      plot.title  = ggplot2::element_blank(),
       plot.margin = ggplot2::margin(5.5, 2, 5.5, 5.5)
     )
 
@@ -1918,8 +1907,8 @@ plot_fastgear_mosaicism <- function(presence_path,
     ) +
     ggplot2::theme_classic(base_size = 9.5) +
     ggplot2::theme(
-      plot.title      = ggplot2::element_text(size = 10.5, face = "bold", hjust = 0),
-      plot.subtitle   = ggplot2::element_text(size = 8.5, colour = "grey30", margin = ggplot2::margin(b = 4)),
+      plot.title      = ggplot2::element_blank(),
+      plot.subtitle   = ggplot2::element_blank(),
       axis.text.y     = ggplot2::element_blank(),
       axis.ticks.y    = ggplot2::element_blank(),
       axis.line.y     = ggplot2::element_blank(),
@@ -2778,7 +2767,7 @@ species_proportion_threshold <- 0.66
       fill = Expected_species)
   ) +
   geom_violin(colour = "grey25", alpha = 0.9, linewidth = 0.45) +
-  geom_hline(yintercept = species_proportion_threshold, linetype = "dashed", color = "red") +
+  geom_hline(yintercept = species_proportion_threshold, linetype = "dashed", color = "black") +
   scale_fill_manual(
     values = species_palette,
     labels = format_harmonised_taxon_labels,
@@ -2807,7 +2796,7 @@ genus_proportion_threshold <- 0.95
       fill = Expected_species)
   ) +
   geom_violin(colour = "grey25", alpha = 0.9, linewidth = 0.45) +
-  geom_hline(yintercept = genus_proportion_threshold, linetype = "dashed", color = "red") +
+  geom_hline(yintercept = genus_proportion_threshold, linetype = "dashed", color = "black") +
   scale_fill_manual(
     values = species_palette,
     labels = format_harmonised_taxon_labels,
@@ -2818,14 +2807,12 @@ genus_proportion_threshold <- 0.95
 
 ```
 
-```{r Composite assembly QC and Bracken plot, fig.width=8.2, fig.height=15.0}
+```{r Composite assembly QC and Bracken plot, fig.width=11.5, fig.height=8.6}
 
 (assembly_qc_bracken_composite_plot <-
-  (assembly_qc_plot /
-   (assembly_qc_zoomed_plot + guides(colour = "none")) /
-   bracken_species_prop_plot /
-   bracken_genus_prop_plot) +
-  patchwork::plot_layout(ncol = 1, guides = "collect") +
+  ((assembly_qc_plot | (assembly_qc_zoomed_plot + guides(colour = "none"))) /
+   (bracken_species_prop_plot | bracken_genus_prop_plot)) +
+  patchwork::plot_layout(guides = "collect") +
   patchwork::plot_annotation(
     tag_levels = "A",
     theme = theme(
@@ -3024,24 +3011,19 @@ year_seq <- seq(min(qc_pass_year_cohort_df$Year), max(qc_pass_year_cohort_df$Yea
   ) +
   ggplot2::scale_fill_manual(values = cohort_palette, name = "Cohort", drop = FALSE) +
   ggplot2::labs(
-    title    = "QC-passed short-read single-colony isolates by species, collection year, and cohort",
-    subtitle = bquote(
-      italic("Haemophilus influenzae") ~ .(sprintf("(n = %s) and", scales::comma(nrow(Hflu_filter)))) ~
-        italic("Moraxella catarrhalis") ~ .(sprintf("(n = %s)", scales::comma(nrow(Mcat_filter))))
-    ),
     x = "Collection year",
     y = "Number of isolates"
   ) +
   ggplot2::theme_bw(base_size = 11) +
   ggplot2::theme(
-    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background = ggplot2::element_blank(),
     strip.text       = ggplot2::element_text(face = "bold.italic", size = 11),
     panel.grid.minor = ggplot2::element_blank(),
     panel.grid.major.x = ggplot2::element_blank(),
     legend.position  = "bottom",
     legend.title     = ggplot2::element_text(face = "bold", size = 10),
-    plot.title       = ggplot2::element_text(face = "bold", size = 12),
-    plot.subtitle    = ggplot2::element_text(size = 10, colour = "grey30")
+    plot.title       = ggplot2::element_blank(),
+    plot.subtitle    = ggplot2::element_blank()
   ))
 
 ```
@@ -3201,7 +3183,7 @@ poppunk_visualise --ref-db Mcat_seroResistant_db --model-dir Mcat_seroResistant_
 
 The output is available to view on [microreact](https://microreact.org/project/cYSZ1g2Scstfbg1hVpoe7r-seroresistant-moraxella-poppunk) using the [file](./PopPUNK_analysis/Mcat_seroResistant_viz.microreact).
 
-```{r Plot Moraxella PopPUNK derivation summary, message=FALSE, warning=FALSE, fig.width=8.0, fig.height=24.0}
+```{r Plot Moraxella PopPUNK derivation summary, message=FALSE, warning=FALSE, fig.width=11.5, fig.height=13.5}
 
 load_poppunk_panel <- function(path) {
   im <- magick::image_read(path)
@@ -3228,7 +3210,7 @@ mcat_poppunk_panels <- list(
 
 (mcat_poppunk_derivation_summary_plot <- cowplot::plot_grid(
   plotlist = mcat_poppunk_panels,
-  ncol = 1,
+  ncol = 2,
   labels = c("A", "B", "C", "D", "E", "F"),
   label_size = 16,
   label_fontface = "bold",
@@ -4576,7 +4558,7 @@ unsampled_rows <- tidyr::expand_grid(
   ggplot2::theme_bw(base_size = 10) +
   ggplot2::theme(
     strip.text       = ggplot2::element_text(face = "italic", size = 11.5),
-    strip.background = ggplot2::element_rect(fill = "grey94", color = "grey40"),
+    strip.background = ggplot2::element_blank(),
     panel.background = ggplot2::element_rect(fill = "white"),
     axis.text.x      = ggplot2::element_text(angle = 45, hjust = 1, vjust = 1, size = 8.4),
     axis.text.y      = ggplot2::element_text(size = 9.5),
@@ -4664,22 +4646,20 @@ amr_genes_bar_df <- sp_cohort_denoms_amr %>%
   ) +
   ggplot2::scale_fill_manual(values = cohort_palette, name = "Cohort", drop = FALSE) +
   ggplot2::labs(
-    title    = "Prevalence of AMRFinder resistance genes across cohorts",
-    subtitle = "Shared gene axis across both species; within-cohort proportions on a square-root scale with 95% Wilson score binomial confidence intervals (Drakenstein sampled for M. catarrhalis only)",
     x        = "AMRFinder resistance gene",
     y        = "Within-cohort prevalence (%, sqrt scale)"
   ) +
   ggplot2::theme_bw(base_size = 10.5) +
   ggplot2::theme(
-    strip.background   = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
-    strip.text.y       = ggplot2::element_text(size = 9.6, angle = 0),
+    strip.background   = ggplot2::element_blank(),
+    strip.text.y       = ggplot2::element_text(size = 9.6, angle = -90),
     axis.text.x        = ggplot2::element_text(angle = 38, hjust = 1, vjust = 1, size = 9.2),
     panel.grid.minor   = ggplot2::element_blank(),
     panel.grid.major.x = ggplot2::element_blank(),
     panel.spacing.y    = grid::unit(0.75, "lines"),
     legend.position    = "bottom",
-    plot.title         = ggplot2::element_text(face = "bold", size = 12.0),
-    plot.subtitle      = ggplot2::element_text(size = 8.8, colour = "grey30")
+    plot.title         = ggplot2::element_blank(),
+    plot.subtitle      = ggplot2::element_blank()
   ))
 
 ```
@@ -4737,7 +4717,7 @@ make_chrom_mut_row <- function(sp_name, sp_title_expr, show_legend = FALSE) {
     ) +
     ggplot2::theme_bw(base_size = 10.5) +
     ggplot2::theme(
-      strip.background   = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+      strip.background   = ggplot2::element_blank(),
       strip.text         = ggplot2::element_text(size = 10.0),
       axis.text.x        = ggplot2::element_text(angle = 35, hjust = 1, vjust = 1, size = 9.0),
       axis.title.y       = ggplot2::element_text(size = 9.8),
@@ -4988,8 +4968,8 @@ p_bro_tree <- p_bro_tree_base +
     subtitle = sprintf("50 nt immediately upstream of ATG; tips coloured by lineage; midpoint-rooted between blaBRO-1 and blaBRO-2 clades; %d truncated omitted; scale = 0.01 subs/site", length(trunc_tips))
   ) +
   ggplot2::theme(
-    plot.title    = ggplot2::element_text(size = 10.5, face = "bold", hjust = 0, margin = ggplot2::margin(b = 2)),
-    plot.subtitle = ggplot2::element_text(size = 8.4, colour = "grey30", hjust = 0, margin = ggplot2::margin(b = 6)),
+    plot.title    = ggplot2::element_blank(),
+    plot.subtitle = ggplot2::element_blank(),
     legend.title  = ggplot2::element_text(face = "bold", size = 8.8),
     legend.text   = ggplot2::element_text(size = 8.2),
     plot.margin   = ggplot2::margin(5.5, 2, 5.5, 5.5)
@@ -5088,15 +5068,12 @@ bro_bar_df <- bro_bar_df %>%
   ) +
   ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0, 0.16)), labels = scales::comma) +
   ggplot2::labs(
-    title    = bquote(italic("M. catarrhalis") ~ italic("blaBRO") ~ "allele and 21-bp promoter deletion distribution across countries"),
-    subtitle = sprintf("Concordance of AMRFinder blaBRO-1/2 calls and 21-bp deletion in the 50-nt proximal promoter (cols %d-%d, n = %s genomes); free y-axes",
-                       min(bro_del_cols), max(bro_del_cols), scales::comma(nrow(mcat_bro_annot_df))),
     x        = NULL,
     y        = "Number of genomes"
   ) +
   ggplot2::theme_bw(base_size = 9.4) +
   ggplot2::theme(
-    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background = ggplot2::element_blank(),
     strip.text       = ggplot2::element_text(face = "bold", size = 8.4),
     axis.text.x      = ggplot2::element_text(angle = 35, hjust = 1, size = 8.4),
     panel.grid.major.x = ggplot2::element_blank(),
@@ -5168,7 +5145,7 @@ Hflu_strains_freq <- Hflu_strains %>%
   geom_bar(stat = "identity", 
            position = "stack") + 
   theme_minimal() + 
-  labs(title = "H. influenzae strain frequencies\nby cohort", 
+  labs( 
        x = "Cluster", 
        y = "Frequency", 
        fill = "Cohort"))
@@ -5308,7 +5285,8 @@ if (identical(Sys.getenv("CI"), "true")) {
 hflu_pangenome_curve_plot <- plot_pangenome_curve(
   Hinflu_gene_preabsence,
   n_samples = 100,
-  species_label = "Haemophilus influenzae"
+  ribbon_fill = unname(species_palette[["Haemophilus influenzae"]]),
+  line_colour = "#D67BAEFF"
 )
 
 ```
@@ -5391,7 +5369,8 @@ if (identical(Sys.getenv("CI"), "true")) {
 mcat_pangenome_curve_plot <- plot_pangenome_curve(
   Mcat_gene_preabsence,
   n_samples = 100,
-  species_label = "Moraxella catarrhalis"
+  ribbon_fill = unname(species_palette[["Moraxella catarrhalis"]]),
+  line_colour = "#7B8CE0FF"
 )
 
 pangenome_y_max <- max(
@@ -5496,7 +5475,7 @@ hflu_geno_coh_df <- Hflu_microreact_df %>%
   dplyr::left_join(hflu_div_map, by = c("id_clean" = "id")) %>%
   dplyr::filter(!is.na(Cohort), !is.na(Genotype)) %>%
   dplyr::transmute(
-    Panel    = "H. influenzae lineages",
+    Panel    = "H. influenzae clades",
     Cohort   = as.character(Cohort),
     Genotype = as.character(Genotype)
   )
@@ -5512,7 +5491,7 @@ hflu_sero_coh_df <- Hflu_microreact_df %>%
 mcat_geno_coh_df <- Mcat_microreact_df %>%
   dplyr::filter(!is.na(Cohort), !is.na(Classification)) %>%
   dplyr::transmute(
-    Panel    = "M. catarrhalis lineages",
+    Panel    = "M. catarrhalis clades",
     Cohort   = as.character(Cohort),
     Genotype = dplyr::if_else(grepl("^Atypical", Classification), "Atypical", as.character(Classification))
   )
@@ -5542,11 +5521,11 @@ sero_all <- c(
   setdiff(sort(unique(hflu_sero_coh_df$Genotype)), sero_levels)
 )
 
-panel_levels <- c("H. influenzae lineages", "H. influenzae serotypes", "M. catarrhalis lineages")
+panel_levels <- c("H. influenzae clades", "H. influenzae serotypes", "M. catarrhalis clades")
 panel_labels <- c(
-  "H. influenzae lineages"  = "bolditalic('H. influenzae')~bold('lineages')",
+  "H. influenzae clades"    = "bolditalic('H. influenzae')~bold('clades')",
   "H. influenzae serotypes" = "bolditalic('H. influenzae')~bold('serotypes')",
-  "M. catarrhalis lineages" = "bolditalic('M. catarrhalis')~bold('lineages')"
+  "M. catarrhalis clades"   = "bolditalic('M. catarrhalis')~bold('clades')"
 )
 
 lineage_freq_by_cohort_df <- dplyr::bind_rows(
@@ -5616,21 +5595,19 @@ lineage_freq_by_cohort_df <- dplyr::bind_rows(
   ) +
   ggplot2::scale_fill_manual(values = cohort_palette, name = "Cohort", drop = FALSE) +
   ggplot2::labs(
-    title    = "Frequency of major phylogenetic lineages and H. influenzae serotypes across cohorts",
-    subtitle = "Within-cohort proportions with 95% Wilson binomial confidence intervals (Drakenstein sampled for M. catarrhalis only)",
-    x        = "Lineage / Serotype",
+    x        = "Clade / Serotype",
     y        = "Within-cohort frequency (%, square-root scale)"
   ) +
   ggplot2::theme_bw(base_size = 10.5) +
   ggplot2::theme(
-    strip.background   = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background   = ggplot2::element_blank(),
     strip.text         = ggplot2::element_text(size = 10.5),
     axis.text.x        = ggplot2::element_text(angle = 35, hjust = 1, vjust = 1, size = 9),
     panel.grid.minor   = ggplot2::element_blank(),
     panel.grid.major.x = ggplot2::element_blank(),
     panel.spacing.x    = grid::unit(0.8, "lines"),
     legend.position    = "bottom",
-    plot.title         = ggplot2::element_text(face = "bold", size = 11.5)
+    plot.title         = ggplot2::element_blank()
   ))
 
 knitr::kable(
@@ -5865,16 +5842,12 @@ plot_scoary_volcano <- function(df, species_filter, title_text, n_label_enr = 5L
       Facet_label = factor(Facet_label, levels = sub_specs$Facet_label),
       is_yada     = !is.na(yada_name),
       Category    = dplyr::case_when(
-        is_diag_enr                              ~ "Diagnostic enriched (>=80% / <=20%)",
-        is_diag_dep                              ~ "Diagnostic depleted (<=20% / >=80%)",
         Bonferroni_p <= 0.05 & log2_or_ha > 0    ~ "Enriched (Bonf. <= 0.05)",
         Bonferroni_p <= 0.05 & log2_or_ha < 0    ~ "Depleted (Bonf. <= 0.05)",
         TRUE                                     ~ "Not Bonferroni significant"
       ),
       Category = factor(Category, levels = c(
-        "Diagnostic enriched (>=80% / <=20%)",
         "Enriched (Bonf. <= 0.05)",
-        "Diagnostic depleted (<=20% / >=80%)",
         "Depleted (Bonf. <= 0.05)",
         "Not Bonferroni significant"
       )),
@@ -5927,39 +5900,31 @@ plot_scoary_volcano <- function(df, species_filter, title_text, n_label_enr = 5L
   )
 
   cat_cols <- c(
-    "Diagnostic enriched (>=80% / <=20%)" = "#B91C1C",
-    "Enriched (Bonf. <= 0.05)"            = "#F87171",
-    "Diagnostic depleted (<=20% / >=80%)" = "#1D4ED8",
-    "Depleted (Bonf. <= 0.05)"            = "#60A5FA",
+    "Enriched (Bonf. <= 0.05)"            = "#DC2626",
+    "Depleted (Bonf. <= 0.05)"            = "#2563EB",
     "Not Bonferroni significant"          = "#CBD5E1"
   )
   cat_sizes <- c(
-    "Diagnostic enriched (>=80% / <=20%)" = 2.1,
-    "Enriched (Bonf. <= 0.05)"            = 1.25,
-    "Diagnostic depleted (<=20% / >=80%)" = 2.1,
-    "Depleted (Bonf. <= 0.05)"            = 1.25,
+    "Enriched (Bonf. <= 0.05)"            = 1.6,
+    "Depleted (Bonf. <= 0.05)"            = 1.6,
     "Not Bonferroni significant"          = 0.95
   )
   cat_alphas <- c(
-    "Diagnostic enriched (>=80% / <=20%)" = 0.92,
-    "Enriched (Bonf. <= 0.05)"            = 0.55,
-    "Diagnostic depleted (<=20% / >=80%)" = 0.92,
-    "Depleted (Bonf. <= 0.05)"            = 0.55,
+    "Enriched (Bonf. <= 0.05)"            = 0.78,
+    "Depleted (Bonf. <= 0.05)"            = 0.78,
     "Not Bonferroni significant"          = 0.40
   )
 
-  # Draw non-significant background first, then significant, then diagnostic, then black-ringed YadA hits on top
+  # Draw non-significant background first, then significant, then black-ringed YadA hits on top
   vdf_bg       <- vdf %>% dplyr::filter(Category == "Not Bonferroni significant")
   vdf_sig      <- vdf %>% dplyr::filter(Category %in% c("Enriched (Bonf. <= 0.05)", "Depleted (Bonf. <= 0.05)"))
-  vdf_diag     <- vdf %>% dplyr::filter(Category %in% c("Diagnostic enriched (>=80% / <=20%)", "Diagnostic depleted (<=20% / >=80%)"))
   vdf_yada_sig <- vdf %>% dplyr::filter(Bonferroni_p <= 0.05, is_yada)
 
   ggplot2::ggplot(vdf, ggplot2::aes(x = log2_or_ha, y = neglog10_p)) +
     ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey55", linewidth = 0.4) +
     ggplot2::geom_hline(yintercept = bonf_y, linetype = "dashed", colour = "#475569", linewidth = 0.45) +
-    ggplot2::geom_point(data = vdf_bg,   ggplot2::aes(colour = Category, size = Category, alpha = Category)) +
-    ggplot2::geom_point(data = vdf_sig,  ggplot2::aes(colour = Category, size = Category, alpha = Category)) +
-    ggplot2::geom_point(data = vdf_diag, ggplot2::aes(colour = Category, size = Category, alpha = Category)) +
+    ggplot2::geom_point(data = vdf_bg,  ggplot2::aes(colour = Category, size = Category, alpha = Category)) +
+    ggplot2::geom_point(data = vdf_sig, ggplot2::aes(colour = Category, size = Category, alpha = Category)) +
     ggplot2::geom_point(
       data        = vdf_yada_sig,
       ggplot2::aes(fill = Category),
@@ -5997,20 +5962,15 @@ plot_scoary_volcano <- function(df, species_filter, title_text, n_label_enr = 5L
     ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(0.14, 0.14))) +
     ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0.03, 0.16))) +
     ggplot2::labs(
-      title    = title_text,
-      subtitle = sprintf(
-        "Haldane-Anscombe log2(OR) vs. exact -log10(Fisher p); dashed line = Bonferroni alpha = 0.05 (p = %.2e across %s genes). Bold labels + outlined points = all significant Pfam YadA hits; plain labels = top other genes.",
-        0.05 / bonf_m, scales::comma(bonf_m)
-      ),
       x        = expression(log[2]("Odds ratio (Haldane-Anscombe continuity-corrected)")),
       y        = expression(-log[10]("exact Fisher " * italic(p) * "-value"))
     ) +
     ggplot2::guides(colour = ggplot2::guide_legend(nrow = 1, override.aes = list(size = 3, alpha = 0.95))) +
     ggplot2::theme_bw(base_size = 10) +
     ggplot2::theme(
-      plot.title       = ggplot2::element_text(face = "bold", size = 11.5),
-      plot.subtitle    = ggplot2::element_text(size = 8.4, colour = "grey30", margin = ggplot2::margin(b = 6)),
-      strip.background = ggplot2::element_rect(fill = "#F1F5F9", colour = "#CBD5E1"),
+      plot.title       = ggplot2::element_blank(),
+      plot.subtitle    = ggplot2::element_blank(),
+      strip.background = ggplot2::element_blank(),
       strip.text       = ggplot2::element_text(face = "bold", size = 9.3, colour = "#0F172A"),
       panel.grid.minor = ggplot2::element_blank(),
       legend.position  = "bottom",
@@ -6078,8 +6038,7 @@ mcat_sr_ss_tnpA_locus_plot <- plot_amr_locus_comparison(
     "46321_2_205_gene_01612" = "italic(lolD)"
   ),
   gene_colours = list(
-    "46321_2_205_gene_01607" = "#B91C1C",
-    "46321_2_205_gene_01608" = "#2563EB"
+    "46321_2_205_gene_01607" = "#B91C1C"
   ),
   min_identity = 0.90,
   fixed_identity_scale = TRUE,
@@ -6152,11 +6111,7 @@ mcat_sr_ss_group_471_locus_plot <- plot_amr_locus_comparison(
     "46321_1_243_gene_00683" = "group_471"
   ),
   gene_colours = list(
-    "46321_1_243_gene_00683" = "#B91C1C",
-    "46321_1_243_gene_00681" = "#2563EB",
-    "46321_1_243_gene_00680" = "#2563EB",
-    "46321_1_243_gene_00682" = "#2563EB",
-    "46321_2_205_gene_00006" = "#2563EB"
+    "46321_1_243_gene_00683" = "#B91C1C"
   ),
   min_identity = 0.90,
   fixed_identity_scale = TRUE,
@@ -6188,8 +6143,7 @@ mcat_sr_ss_yjiH_locus_plot <- plot_amr_locus_comparison(
     "46321_1_243_gene_01024" = "italic(yjiH)"
   ),
   gene_colours = list(
-    "46321_1_243_gene_01024" = "#B91C1C",
-    "46321_1_243_gene_01022" = "#2563EB"
+    "46321_1_243_gene_01024" = "#B91C1C"
   ),
   min_identity = 0.90,
   fixed_identity_scale = TRUE,
@@ -6227,7 +6181,6 @@ mcat_sr_ss_panels <- cowplot::plot_grid(
 mcat_sr_ss_legend <- build_comparison_legend(
   gene_legend_labels = c(
     "#B91C1C" = "Scoary target",
-    "#2563EB" = "Co-localised cargo",
     "white"   = "Other CDS"
   ),
   min_identity = 0.90,
@@ -6285,7 +6238,7 @@ mcat_sr_ss_legend <- build_comparison_legend(
   scalebar_y = 0.14,
   legend_space = 1.45,
   sync = TRUE
-) + ggplot2::ggtitle("M. catarrhalis Seroresistant vs. Outgroup: wzb locus"))
+))
 
 # 6. yiiM locus (yiiM cleanly deleted in Outgroup between moaB and moaA inside the moa/mod/nar cluster)
 (mcat_sr_og_yiiM_locus_plot <- plot_amr_locus_comparison(
@@ -6320,7 +6273,7 @@ mcat_sr_ss_legend <- build_comparison_legend(
   scalebar_y = 0.14,
   legend_space = 1.45,
   sync = TRUE
-) + ggplot2::ggtitle("M. catarrhalis Seroresistant vs. Outgroup: yiiM locus"))
+))
 
 # 7. argC locus (Outgroup-specific argC present between hemE and degS; absent in SR)
 (mcat_sr_og_argC_locus_plot <- plot_amr_locus_comparison(
@@ -6356,7 +6309,7 @@ mcat_sr_ss_legend <- build_comparison_legend(
   scalebar_y = 0.14,
   legend_space = 1.45,
   sync = TRUE
-) + ggplot2::ggtitle("M. catarrhalis Seroresistant vs. Outgroup: argC locus"))
+))
 
 ```
 
@@ -6394,25 +6347,6 @@ inv_ss_phage <- sprintf("46321_1_243_gene_%05d", 470:504)
 inv_at_t3ss  <- sprintf("46472_2_146_gene_%05d", 1283:1289)
 
 inv_gene_colours <- c(
-  setNames(rep(inv_col_core, 16), c(
-    "46472_2_146_gene_01297", "46472_2_146_gene_01296", "46472_2_146_gene_01295", "46472_2_146_gene_01290",
-    "46472_2_60_gene_01622",  "46472_2_60_gene_01623",  "46472_2_60_gene_01624",  "46472_2_60_gene_01629",
-    "HFPLOI_00383",           "HFPLOI_00382",           "HFPLOI_00381",           "HFPLOI_00376",
-    "46321_1_243_gene_00516", "46321_1_243_gene_00515", "46321_1_243_gene_00514", "46321_1_243_gene_00509"
-  )),
-  setNames(rep(inv_col_tolpal, 16), c(
-    "46472_2_146_gene_01294", "46472_2_146_gene_01293", "46472_2_146_gene_01292", "46472_2_146_gene_01291",
-    "46472_2_60_gene_01625",  "46472_2_60_gene_01626",  "46472_2_60_gene_01627",  "46472_2_60_gene_01628",
-    "HFPLOI_00380",           "HFPLOI_00379",           "HFPLOI_00378",           "HFPLOI_00377",
-    "46321_1_243_gene_00513", "46321_1_243_gene_00512", "46321_1_243_gene_00511", "46321_1_243_gene_00510"
-  )),
-  setNames(rep(inv_col_efflux, 16), c(
-    "46472_2_146_gene_01282", "46472_2_146_gene_01281", "46472_2_146_gene_01280", "46472_2_146_gene_01279",
-    "46472_2_60_gene_01630",  "46472_2_60_gene_01631",  "46472_2_60_gene_01632",  "46472_2_60_gene_01633",
-    "HFPLOI_00375",           "HFPLOI_00374",           "HFPLOI_00373",           "HFPLOI_00372",
-    "46321_1_243_gene_00508", "46321_1_243_gene_00507", "46321_1_243_gene_00506", "46321_1_243_gene_00505"
-  )),
-  setNames(rep(inv_col_at_ins, length(inv_at_t3ss)), inv_at_t3ss),
   setNames(rep(inv_col_phage,  length(inv_at_phage)), inv_at_phage),
   setNames(rep(inv_col_phage,  length(inv_sr_phage)), inv_sr_phage),
   setNames(rep(inv_col_phage,  length(inv_ss_phage)), inv_ss_phage)
@@ -6422,10 +6356,10 @@ mcat_trmL_xseA_inversion_plot <- plot_amr_locus_comparison(
   locus = "mcat_trmL_xseA_inversion",
   amr_dir = "./scoary_loci/",
   sequence_names = list(
-    "1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus" = "atop(bold('PCV-C-1072-2'), '(Atypical 1, ancestral)')",
-    "2_SR_46472_2_60_mcat_trmL_xseA_inversion_locus"  = "atop(bold('PCV-C-0760-2'), '(SR, ancestral)')",
-    "3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus" = "atop(bold('MCAT3238UHS'), '(SS, inverted, no phage)')",
-    "4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus" = "atop(bold('PCV-C-0867-3'), '(SS, inverted, +phage)')"
+    "1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus" = "atop(bold('PCV-C-1072-2'), '(Atypical 1)')",
+    "2_SR_46472_2_60_mcat_trmL_xseA_inversion_locus"  = "atop(bold('PCV-C-0760-2'), '(Seroresistant)')",
+    "3_SS_47195_1_135_mcat_trmL_xseA_inversion_locus" = "atop(bold('MCAT3238UHS'), '(Serosensitive, no phage)')",
+    "4_SS_46321_1_243_mcat_trmL_xseA_inversion_locus" = "atop(bold('PCV-C-0867-3'), '(Serosensitive, +phage)')"
   ),
   gene_annotations = list(
     "46472_2_146_gene_01303" = "italic(rhlB)",
@@ -6451,8 +6385,8 @@ mcat_trmL_xseA_inversion_plot <- plot_amr_locus_comparison(
   ),
   gene_colours = as.list(inv_gene_colours),
   gene_legend_labels = setNames(
-    c("Tol-Pal / TonB", "TolC / EmrA / ABC", "Core (hinT-hrpA)", "Atypical sctC", "Phage-like / IS"),
-    c(inv_col_tolpal, inv_col_efflux, inv_col_core, inv_col_at_ins, inv_col_phage)
+    c("Prophage / IS", "Other CDS"),
+    c(inv_col_phage, "white")
   ),
   min_identity = 0.88,
   fasta_files = "./scoary_loci/1_AT_46472_2_146_mcat_trmL_xseA_inversion_locus.fa",
@@ -6532,7 +6466,7 @@ rocfd_gene_colours <- list(
   scalebar_y = 0.22,
   legend_space = 1.65,
   sync = FALSE
-) + ggplot2::ggtitle("M. catarrhalis Atypical vs. Seroresistant: 2.2 kb rocF-rocD2 inverted translocation (~105 kb shift)"))
+))
 
 ```
 
@@ -6613,35 +6547,12 @@ Extending the comparison across both boundaries of the *queC*–*queD*–*queE* 
     "FGGCOC_00020" = "#2563EB",
     "FGGCOC_00021" = "#2563EB",
     "FGGCOC_00022" = "#2563EB",
-    "FGGCOC_00023" = "#2563EB",
-    # Reciprocal nIF3-ffh-serS partner (Tracks 1 & 4)
-    "PJOADJ_00500" = "#0D9488",
-    "PJOADJ_00501" = "#0D9488",
-    "PJOADJ_00502" = "#0D9488",
-    "PJOADJ_00503" = "#0D9488",
-    "PJOADJ_00504" = "#0D9488",
-    "PJOADJ_00505" = "#0D9488",
-    "PJOADJ_00506" = "#0D9488",
-    "PJOADJ_00507" = "#0D9488",
-    "FGGCOC_00007" = "#0D9488",
-    "FGGCOC_00008" = "#0D9488",
-    "FGGCOC_00009" = "#0D9488",
-    "FGGCOC_00010" = "#0D9488",
-    "FGGCOC_00011" = "#0D9488",
-    "FGGCOC_00016" = "#0D9488",
-    # Mobile / R-M / TA (relE TA in Track 3; Type I R-M + Fic in Track 4)
-    "PJOADJ_01370" = "#D97706",
-    "PJOADJ_01371" = "#D97706",
-    "FGGCOC_00012" = "#D97706",
-    "FGGCOC_00013" = "#D97706",
-    "FGGCOC_00014" = "#D97706",
-    "FGGCOC_00015" = "#D97706"
+    "FGGCOC_00023" = "#2563EB"
   ),
   gene_legend_labels = c(
     "#B91C1C" = "Scoary target (queC-E / group_624)",
     "#2563EB" = "Translocated htpG-fbpCBA",
-    "#0D9488" = "Reciprocal nIF3-ffh-serS",
-    "#D97706" = "Mobile / R-M / TA"
+    "white"   = "Other CDS"
   ),
   min_identity = 0.90,
   fixed_identity_scale = TRUE,
@@ -6688,7 +6599,7 @@ Extending the comparison across both boundaries of the *queC*–*queD*–*queE* 
   scalebar_y = 0.14,
   legend_space = 1.45,
   sync = TRUE
-) + ggplot2::ggtitle("H. influenzae Division I vs. Atypical: group_3767 (YadA-like) locus"))
+))
 
 # 11. ompU1 locus (entire ompU1/Slam-tbpB-tbpA transferrin-iron acquisition operon deleted in Atypical between rpmH and dnaA)
 (hflu_in_og2_ompU1_locus_plot <- plot_amr_locus_comparison(
@@ -6722,7 +6633,7 @@ Extending the comparison across both boundaries of the *queC*–*queD*–*queE* 
   scalebar_y = 0.14,
   legend_space = 1.45,
   sync = TRUE
-) + ggplot2::ggtitle("H. influenzae Division I vs. Atypical: ompU1 (Slam-tbpBA) locus"))
+))
 
 ```
 
@@ -6782,9 +6693,21 @@ mcat_inv_panel <- mcat_trmL_xseA_inversion_plot +
 
 ```
 
-```{r Display Hflu ChromSyn whole-chromosome synteny plot, message=FALSE, warning=FALSE, out.width="100%", fig.align="center"}
+```{r Display Hflu ChromSyn whole-chromosome synteny plot, message=FALSE, warning=FALSE, fig.width=15.0, fig.height=11.6}
 
-knitr::include_graphics("./chromsyn_analysis/Hflu/Hflu_ONT_chromsyn.png")
+hflu_cs_im <- magick::image_read("./chromsyn_analysis/Hflu/Hflu_ONT_chromsyn.png")
+hflu_cs_info <- magick::image_info(hflu_cs_im)
+# Crop top title/subtitle above the ChromSyn outer frame while preserving full plot and legend
+hflu_cs_crop_y <- min(176L, as.integer(round(hflu_cs_info$height * 0.041)))
+hflu_cs_clean <- magick::image_crop(
+  hflu_cs_im,
+  sprintf("%dx%d+0+%d", hflu_cs_info$width, hflu_cs_info$height - hflu_cs_crop_y, hflu_cs_crop_y)
+)
+
+hflu_chromsyn_clean_plot <- cowplot::ggdraw() +
+  cowplot::draw_image(hflu_cs_clean, x = 0, y = 0, width = 1, height = 1)
+
+print(hflu_chromsyn_clean_plot)
 
 ```
 
@@ -7028,9 +6951,9 @@ p_hflu_yada_tree <- p_hflu_tree_base +
   ggplot2::scale_colour_manual(values = hflu_pop_pal, name = "Population") +
   ggplot2::scale_y_continuous(limits = c(0.5, n_hflu_tips + 0.5), expand = c(0, 0)) +
   ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(0.02, 0.05))) +
-  ggplot2::labs(title = expression(bolditalic("H. influenzae") ~ bold("core phylogeny (n = 4,219)"))) +
+
   ggplot2::theme(
-    plot.title = ggplot2::element_text(size = 10.0, hjust = 0.5, margin = ggplot2::margin(b = 4)),
+    plot.title = ggplot2::element_blank(),
     legend.position = "none",
     plot.margin = ggplot2::margin(6, 1, 18, 6)
   )
@@ -7332,9 +7255,9 @@ p_mcat_yada_tree <- p_mcat_tree_base +
   ggplot2::scale_colour_manual(values = mcat_lin_pal, name = "Lineage") +
   ggplot2::scale_y_continuous(limits = c(0.5, n_mcat_tips + 0.5), expand = c(0, 0)) +
   ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(0.02, 0.05))) +
-  ggplot2::labs(title = expression(bolditalic("M. catarrhalis") ~ bold("core phylogeny (n = 2,462)"))) +
+
   ggplot2::theme(
-    plot.title = ggplot2::element_text(size = 10.0, hjust = 0.5, margin = ggplot2::margin(b = 4)),
+    plot.title = ggplot2::element_blank(),
     legend.position = "none",
     plot.margin = ggplot2::margin(6, 1, 18, 6)
   )
@@ -7560,9 +7483,7 @@ mcat_yada_mid_locus_plot <- plot_amr_locus_comparison(
   gene_colours = list(
     "46321_2_99_gene_01610"  = "#059669",
     "46321_2_205_gene_01587" = "#059669",
-    "46321_1_243_gene_00823" = "#059669",
-    "46321_2_99_gene_01613"  = "#D97706",
-    "46321_2_205_gene_01590" = "#D97706"
+    "46321_1_243_gene_00823" = "#059669"
   ),
   min_identity = 0.90,
   fixed_identity_scale = TRUE,
@@ -7607,7 +7528,7 @@ mcat_yada_uspa2_locus_plot <- plot_amr_locus_comparison(
     "MOGICM_01008"           = "#DC2626",
     "CGEEJL_01070"           = "#DC2626",
     "46472_2_146_gene_00685" = "#DC2626",
-    "PBNNMH_01737"           = "#7C3AED"
+    "PBNNMH_01737"           = "#DC2626"
   ),
   min_identity = 0.90,
   fixed_identity_scale = TRUE,
@@ -7651,11 +7572,11 @@ mcat_yada_uspa1_locus_plot <- plot_amr_locus_comparison(
   gene_colours = list(
     "46321_2_205_gene_00381" = "#2563EB",
     "46321_1_243_gene_00284" = "#2563EB",
-    "KEOGIO_00187"           = "#0284C7",
-    "FMLJBO_00187"           = "#0284C7",
-    "PBNNMH_00817"           = "#0284C7",
+    "KEOGIO_00187"           = "#2563EB",
+    "FMLJBO_00187"           = "#2563EB",
+    "PBNNMH_00817"           = "#2563EB",
     "CGEEJL_00187"           = "#2563EB",
-    "MOGICM_00188"           = "#0284C7"
+    "MOGICM_00188"           = "#2563EB"
   ),
   min_identity = 0.90,
   fixed_identity_scale = TRUE,
@@ -7682,16 +7603,13 @@ mcat_yada_panels <- cowplot::plot_grid(
 
 mcat_yada_legend <- build_comparison_legend(
   gene_legend_labels = list(
-    "#2563EB" = quote(italic("uspA1") ~ "allele (annotated)"),
-    "#0284C7" = quote(italic("uspA1V") ~ "allele (*Pfam-discovered)"),
-    "#DC2626" = quote(italic("uspA2") * "/" * italic("uspA2V") * "/" * italic("uspA2a1–a3") ~ "allele"),
-    "#7C3AED" = quote(italic("uspA2H") ~ "hybrid allele"),
-    "#059669" = quote(italic("mid1") * "/" * italic("mid2") ~ "allele"),
-    "#D97706" = quote("SR-specific flanking CDS"),
+    "#2563EB" = quote(italic("uspA1") * "/" * italic("uspA1V")),
+    "#DC2626" = quote(italic("uspA2") * "/" * italic("uspA2H")),
+    "#059669" = quote(italic("mid1") * "/" * italic("mid2")),
     "white"   = quote("Other CDS")
   ),
   min_identity = 0.90,
-  gene_legend_nrow = 3L,
+  gene_legend_nrow = 2L,
   legend_box = "horizontal",
   text_size = 9.2,
   title_size = 10.2
@@ -7766,7 +7684,7 @@ hflu_yada_taca_srmb_locus_plot <- plot_amr_locus_comparison(
     "2_D2_g2245_hflu_yada_taca_srmb_locus" = "atop(bold('PCV-C-0439-2'), '(Div II, ' * italic('tapC1') * ', 377 aa)')",
     "3_D2_g2244_hflu_yada_taca_srmb_locus" = "atop(bold('HINTVAC9414317'), '(Div II, ' * italic('tapC3') * ', 323 aa)')",
     "4_D1_g2744_hflu_yada_taca_srmb_locus" = "atop(bold('HINTVAC9417265'), '(Div I, ' * italic('tapC4') * ', 536 aa)')",
-    "5_D1_g2243_hflu_yada_taca_srmb_locus" = "atop(bold('HINTVAC9417787'), '(Div I, ' * italic('tapC5') * '*, 343 aa)')",
+    "5_D1_g2243_hflu_yada_taca_srmb_locus" = "atop(bold('HINTVAC9417787'), '(Div I, 343 aa)')",
     "6_D1_Empty_hflu_yada_taca_srmb_locus" = "atop(bold('PCV-C-0029-2'), '(Div I, empty site)')"
   ),
   gene_annotations = list(
@@ -7780,16 +7698,14 @@ hflu_yada_taca_srmb_locus_plot <- plot_amr_locus_comparison(
     "DMFGDL_01238" = "italic(tapC1)",
     "KABNFO_01372" = "italic(tapC3)",
     "IPNLIP_01226" = "IS1595",
-    "IPNLIP_01227" = "italic(tapC4)",
-    "OPILPO_00694" = "italic(tapC5)"
+    "IPNLIP_01227" = "italic(tapC4)"
   ),
   gene_colours = list(
     "KOFPIN_01377" = "#0D9488",
     "DMFGDL_01238" = "#0D9488",
     "KABNFO_01372" = "#0D9488",
     "IPNLIP_01227" = "#0D9488",
-    "OPILPO_00694" = "#0284C7",
-    "IPNLIP_01226" = "#EC4899"
+    "OPILPO_00694" = "#0D9488"
   ),
   min_identity = 0.90,
   fixed_identity_scale = TRUE,
@@ -7889,12 +7805,12 @@ hflu_yada_rpoe_rng_locus_plot <- plot_amr_locus_comparison(
 )
 
 hflu_yada_panels <- cowplot::plot_grid(
-  fmt_clean_panel(hflu_yada_rpoe_rng_locus_plot),
+  fmt_clean_panel(hflu_yada_hia_hsf_locus_plot),
   fmt_clean_panel(hflu_yada_artm_lomr_locus_plot),
   fmt_clean_panel(hflu_yada_taca_srmb_locus_plot),
-  fmt_clean_panel(hflu_yada_hia_hsf_locus_plot),
+  fmt_clean_panel(hflu_yada_rpoe_rng_locus_plot),
   ncol = 1,
-  rel_heights = c(0.82, 0.68, 1.08, 1.24),
+  rel_heights = c(1.24, 0.68, 1.08, 0.82),
   labels = c("A", "B", "C", "D"),
   label_size = 16,
   label_fontface = "bold",
@@ -7907,14 +7823,12 @@ hflu_yada_legend <- build_comparison_legend(
     "#475569" = quote("Truncated Div I remnant (" * italic("tapB/D_trunc") * ")"),
     "#D97706" = quote("Full-length Div II TAA (" * italic("tapB1") * ", " * italic("tapD1") * ")"),
     "#B91C1C" = quote("Full-length Atypical TAA (" * italic("tapD1") * ")"),
-    "#0D9488" = quote("Full-length TAA (" * italic("hia") * ", " * italic("hiaV1–V2") * ", " * italic("tapC1–C4") * ")"),
-    "#0284C7" = quote("Pfam-discovered TAA (" * italic("tapC5") * "*)"),
+    "#0D9488" = quote("Full-length TAA (" * italic("hia") * ", " * italic("hiaV1–V2") * ", " * italic("tapC") * ")"),
     "#7C3AED" = quote("Giant encapsulated / Atypical TAA (" * italic("hsfV1–V3") * ")"),
-    "#EC4899" = quote(italic("IS1595") ~ "transposase"),
     "white"   = quote("Other CDS")
   ),
   min_identity = 0.90,
-  gene_legend_nrow = 4L,
+  gene_legend_nrow = 3L,
   legend_box = "horizontal",
   text_size = 9.0,
   title_size = 10.0
@@ -7987,12 +7901,8 @@ for (sp in rpoe_gff_specs) {
       product = ifelse(grepl("product=", attr), sub(".*product=([^;]+).*", "\\1", attr), ""),
       mid     = (start + end) / 2,
       col     = dplyr::case_when(
-        id %in% sp$tabd_ids                                                          ~ rpoe_col_tabd,
-        grepl("phage|capsid|terminase|integrase|tail ", product, ignore.case = TRUE) ~ rpoe_col_phage,
-        mid >= sp$b1_rng[1] & mid <= sp$b1_rng[2]                                    ~ rpoe_col_b1,
-        mid >= sp$b2_rng[1] & mid <= sp$b2_rng[2]                                    ~ rpoe_col_b2,
-        mid >= sp$x_rng[1]  & mid <= sp$x_rng[2]                                     ~ rpoe_col_x,
-        TRUE                                                                         ~ rpoe_col_flank
+        id %in% sp$tabd_ids ~ rpoe_col_tabd,
+        TRUE                ~ "white"
       )
     )
   rpoe_gene_colours <- c(rpoe_gene_colours, stats::setNames(gdf$col, gdf$id))
@@ -8002,10 +7912,10 @@ for (sp in rpoe_gff_specs) {
   locus = "hflu_rpoe_rearrangement",
   amr_dir = "./scoary_loci/",
   sequence_names = list(
-    "1_AT_36984_2_14_hflu_rpoe_rearrangement_locus"   = "atop(bold('HINTVAC9416990'), '(Atypical, ancestral)')",
-    "2_D2_36774_1_70_hflu_rpoe_rearrangement_locus"   = "atop(bold('HINTVAC9414317'), '(Division II, ancestral)')",
-    "3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus" = "atop(bold('PCV-C-1737-2'), '(Division I, rearranged)')",
-    "4_AT_48373_1_293_hflu_rpoe_rearrangement_locus"  = "atop(bold('HINF4139UHS'), '(Atypical, rearranged)')"
+    "1_AT_36984_2_14_hflu_rpoe_rearrangement_locus"   = "atop(bold('HINTVAC9416990'), '(Atypical)')",
+    "2_D2_36774_1_70_hflu_rpoe_rearrangement_locus"   = "atop(bold('HINTVAC9414317'), '(Division II)')",
+    "3_D1_PCV_C_1737_2_hflu_rpoe_rearrangement_locus" = "atop(bold('PCV-C-1737-2'), '(Division I)')",
+    "4_AT_48373_1_293_hflu_rpoe_rearrangement_locus"  = "atop(bold('HINF4139UHS'), '(Atypical)')"
   ),
   gene_annotations = list(
     # Track 1 (Ancestral landmarks across recB-recD | X | tapD_dup | B1 | B2 | tapD1 | rng-putP)
@@ -8024,23 +7934,14 @@ for (sp in rpoe_gff_specs) {
     "KABNFO_00869" = "bolditalic('tapD1 (320 aa)')",
     # Track 3 (Rearranged Division I differences not on Track 1)
     "HDODFG_01456" = "bolditalic('tapD_trunc1')",
-    "HDODFG_01429" = "italic(cspD)",
-    "HDODFG_01359" = "italic(pstS)",
     "HDODFG_01327" = "bolditalic('tapD_trunc2')",
     # Track 4 (Rearranged Atypical intact TAA at glnS-rng)
     "JDEAMH_00971" = "bolditalic('tapD (525 aa)')"
   ),
   gene_colours = as.list(rpoe_gene_colours),
   gene_legend_labels = stats::setNames(
-    c(
-      "Flanks (recB-D / rng-cdd)",
-      "Block X (ybaK-glnS)",
-      "Block B1 (tdeA-folP-matP)",
-      "Block B2 (cspD-dxs-rpoE)",
-      "tapD YadA/TAA",
-      "Prophage (Div. I)"
-    ),
-    c(rpoe_col_flank, rpoe_col_x, rpoe_col_b1, rpoe_col_b2, rpoe_col_tabd, rpoe_col_phage)
+    c("tapD", "Other CDS"),
+    c(rpoe_col_tabd, "white")
   ),
   min_identity = 0.80,
   fasta_files = "./scoary_loci/1_AT_36984_2_14_hflu_rpoe_rearrangement_locus.fa",
@@ -8048,7 +7949,7 @@ for (sp in rpoe_gff_specs) {
   scalebar_y = 0.25,
   legend_space = 1.75,
   sync = FALSE
-) + ggplot2::ggtitle(expression(bolditalic("H. influenzae") ~ bold("full ") * bolditalic("recD") * bold("–") * bolditalic("rng") ~ bold("rearrangement (~130–147 kb): inverted translocation of ") * bolditalic("tdeA") * bold("–") * bolditalic("folP") * bold("–") * bolditalic("rpoE") ~ bold("and ") * bolditalic("tapD1") ~ bold("cleavage"))))
+))
 
 ```
 
@@ -8707,8 +8608,8 @@ all_polys <- bio_tsne_df %>% dplyr::filter(!is.na(poly_id))
   ) +
   ggplot2::theme_bw(base_size = 10.5) +
   ggplot2::theme(
-    plot.title       = ggplot2::element_text(face = "bold", size = 12),
-    plot.subtitle    = ggplot2::element_text(size = 8.9, colour = "grey30"),
+    plot.title       = ggplot2::element_blank(),
+    plot.subtitle    = ggplot2::element_blank(),
     panel.grid.minor = ggplot2::element_blank(),
     legend.position  = "right",
     legend.title     = ggplot2::element_text(face = "bold", size = 9.0),
@@ -8832,7 +8733,7 @@ p_hflu_plas_tree_leg <- p_hflu_plas_base +
   ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(0.02, 0.05))) +
   ggplot2::labs(title = expression(bolditalic("H. influenzae") ~ bold("core phylogeny (n = 4,219)"))) +
   ggplot2::theme(
-    plot.title   = ggplot2::element_text(size = 11.0, hjust = 0.5, margin = ggplot2::margin(b = 6)),
+    plot.title   = ggplot2::element_blank(),
     legend.title = ggplot2::element_text(face = "bold", size = 8.6),
     legend.text  = ggplot2::element_text(size = 8.2),
     plot.margin  = ggplot2::margin(10, 1, 4, 5)
@@ -8971,7 +8872,7 @@ p_mcat_plas_tree_leg <- p_mcat_plas_base +
   ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(0.02, 0.05))) +
   ggplot2::labs(title = expression(bolditalic("M. catarrhalis") ~ bold("core phylogeny (n = 2,462)"))) +
   ggplot2::theme(
-    plot.title   = ggplot2::element_text(size = 11.0, hjust = 0.5, margin = ggplot2::margin(b = 6)),
+    plot.title   = ggplot2::element_blank(),
     legend.title = ggplot2::element_text(face = "bold", size = 8.6),
     legend.text  = ggplot2::element_text(size = 8.2),
     plot.margin  = ggplot2::margin(10, 1, 4, 5)
@@ -9210,15 +9111,15 @@ plasmid_freq_by_cohort_df <- plasmid_cohort_denoms %>%
   ) +
   ggplot2::theme_bw(base_size = 10.5) +
   ggplot2::theme(
-    strip.background   = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background   = ggplot2::element_blank(),
     strip.text         = ggplot2::element_text(size = 10.5),
     axis.text.x        = ggplot2::element_text(angle = 30, hjust = 1, vjust = 1, size = 9.2),
     panel.grid.minor   = ggplot2::element_blank(),
     panel.grid.major.x = ggplot2::element_blank(),
     panel.spacing.x    = grid::unit(0.8, "lines"),
     legend.position    = "bottom",
-    plot.title         = ggplot2::element_text(face = "bold", size = 11.5),
-    plot.subtitle      = ggplot2::element_text(size = 8.8, colour = "grey30")
+    plot.title         = ggplot2::element_blank(),
+    plot.subtitle      = ggplot2::element_blank()
   ))
 
 ```
@@ -9246,7 +9147,7 @@ plasmid_counts <- plasmid_reclustering_df %>%
     strip.text = element_text(size = 11, face = "bold"),
     panel.grid = element_blank(),
     panel.border = element_rect(color = "black", fill = NA))+ 
-  labs(title = "Plasmids Distribution Across Cohorts", x = "Cohort", y = "Plasmid", fill = "percent of plasmids"))
+  labs(x = "Cohort", y = "Plasmid", fill = "percent of plasmids") + theme(strip.background = ggplot2::element_blank()))
                           
 ```
 
@@ -10126,7 +10027,7 @@ This 5-feature contig is a closely related variant/fragment of `pAB946`, encodin
 In contrast to the cryptic `pAB946` variants above (which hit the `rep_cluster_1046` cryptic backbones `pA1209` / `NC_019185` [n = 11, 10/11 `blaTEM`-negative] and `pPN223` / `NC_019181` [n = 4]), the `blaTEM`-bearing `pAB946` plasmids (secondary cluster `AK929`, `rep_cluster_1046` + `MOBV`) match well-characterised ~5.0–5.5 kb *Haemophilus* $\beta$-lactamase plasmids directly:
 
 - **`pJ612`** (`JQ783056.1` / `NC_019186`, 5,048 bp; n = 62, sizes 4,992–5,048 bp, Mash distance 0.0004–0.0009; Maela 57, Siem Reap 4, Hampshire late 1; 60/62 isolates `blaTEM`-positive).
-- ***H. parainfluenzae* strain 72322 `blaTEM` plasmid** (`KC292503.1`, 5,458 bp; n = 7, sizes 5,457–5,511 bp, Mash distance 0.0008–0.0010; Siem Reap 6, Maela 1; 7/7 `blaTEM`-positive), represented here by `46321_2#221` (`pAB946_27`, 5,457 bp).
+- ***H. parainfluenzae* strain 72322 `blaTEM` plasmid** (`KC292503.1`, 5,458 bp; n = 7, sizes 5,457–5,511 bp, Mash distance 0.0008–0.0010; Siem Reap 6, Maela 1; 7/7 `blaTEM`-positive), represented here by `PCV-C-0937-2` (`pAB946_27`, 5,457 bp).
 
 This 6-feature plasmid links a `Replicase A` (`repA`) and `mobV`/`pre` relaxase to a `Tn3`-derived `blaTEM-1`–`tnpR`–truncated `tnpA` cassette, sharing **99.91% (5,453/5,458 bp)** identity with `KC292503` and **99.7–99.95%** identity with `pJ612` across the flanking `repA`–`blaTEM` and `mobV`/`pre` regions (with `pJ612` carrying a ~410 bp deletion across the `tnpR`/truncated `tnpA` junction).
 
@@ -10134,7 +10035,7 @@ This 6-feature plasmid links a `Replicase A` (`repA`) and `mobV`/`pre` relaxase 
 (pAB946_27_plot <- plot_plasmid_function("46321_2_221_plasmid_AB946.tsv", title_str = "pAB946_27"))
 ```
 
-Rotating `46321_2#221` (`pAB946_27`, offset 5,303 bp), `KC292503.1` (reverse-complement, offset 4,311 bp), and `pJ612` (`JQ783056.1`, offset 129 bp) to start 154 bp upstream of `repA` aligns all three plasmids colinearly:
+Rotating `PCV-C-0937-2` (`pAB946_27`, offset 5,303 bp), `KC292503.1` (reverse-complement, offset 4,311 bp), and `pJ612` (`JQ783056.1`, offset 129 bp) to start 154 bp upstream of `repA` aligns all three plasmids colinearly:
 
 ```{bash, eval=FALSE}
 
@@ -10146,7 +10047,7 @@ minimap2 -X -N 50 -p 0.1 -g 200 -c -o ./AMR_loci/pAB946_vs_pJ612_KC292503_comp.p
 
 ```
 
-```{r Plot pAB946 vs pJ612 and KC292503 comparison, fig.width=10.5, fig.height=4.8}
+```{r Plot pAB946 vs pJ612 and KC292503 comparison, fig.width=13.0, fig.height=4.8}
 
 ab946_27_seqs <- gggenomes::read_seqs(
   "./plasmid_annotations/46321_2_221_plasmid_AB946_rot.fa",
@@ -10266,7 +10167,7 @@ MOB-suite typing identifies `pAB621` directly as the small mobilizable *bla*<sub
 #plot_plasmid_function("36985_2_126_plasmid_AB621.tsv", title_str = "pAB621")
 ```
 
-Rotating the representative `pAB621` assembly (`36812_1#239`, offset 1,405 bp) to match `pB1000` (`NC_014813.1`) coordinate 1 unwraps `blaROB-1` and confirms **100.00% (4,613/4,613 bp)** nucleotide identity across the entire plasmid:
+Rotating the representative `pAB621` assembly (`HINTVAC9414679`, offset 1,405 bp) to match `pB1000` (`NC_014813.1`) coordinate 1 unwraps `blaROB-1` and confirms **100.00% (4,613/4,613 bp)** nucleotide identity across the entire plasmid:
 
 ```{bash, eval=FALSE}
 
@@ -10277,7 +10178,7 @@ minimap2 -X -N 50 -p 0.1 -c -o ./AMR_loci/pB1000_vs_pAB621_comp.paf ./AMR_loci/p
 
 ```
 
-```{r Plot pB1000 vs pAB621 comparison, fig.width=10, fig.height=4.2}
+```{r Plot pB1000 vs pAB621 comparison, fig.width=13.0, fig.height=4.5}
 
 pb1000_seqs <- gggenomes::read_seqs(
   "./plasmid_annotations/pB1000_NC_014813_rot.fa",
@@ -10386,7 +10287,7 @@ minimap2 -X -N 50 -p 0.1 -c -o ./AMR_loci/pEMCJH03_vs_pAE169_comp.paf ./AMR_loci
 
 ```
 
-```{r Plot pEMCJH03 vs pAE169 comparison, fig.width=10, fig.height=4.2}
+```{r Plot pEMCJH03 vs pAE169 comparison, fig.width=13.0, fig.height=4.5}
 
 ae169_rot_seqs <- gggenomes::read_seqs(
   "./plasmid_annotations/36773_2_35_plasmid_AE169_rot.fa",
@@ -10543,7 +10444,7 @@ This ~35.4 kb circular representative (51 features) is the largest member of the
 
 ##### Comparative alignment of `pAC497` plasmids and summary composite (`pAB947`, `pAE025`, and `pAC497`)
 
-To compare the three `pAC497` family representatives colinearly from the conserved `replication initiation protein` start, the circular `35.4 kb` `pAC497_21` sequence (`36773_2#239`) was reverse-complemented and rotated by `837 bp` (`rot_strand = "-"`, `rot_off = 837L`) to match the orientation and origin of `pAC497_18` (`46358_2#52`, `34.1 kb`) and `pAC497_2` (`36774_1#56`, `32.4 kb`):
+To compare the three `pAC497` family representatives colinearly from the conserved `replication initiation protein` start, the circular `35.4 kb` `pAC497_21` sequence (`HINTVAC9413446`) was reverse-complemented and rotated by `837 bp` (`rot_strand = "-"`, `rot_off = 837L`) to match the orientation and origin of `pAC497_18` (`PCV-C-1344-2`, `34.1 kb`) and `pAC497_2` (`HINTVAC9414520`, `32.4 kb`):
 
 ```{bash Build pAC497 plasmid comparison, eval=FALSE}
 
@@ -10558,7 +10459,7 @@ minimap2 -X -N 50 -p 0.1 -c --eqx -o ./AMR_loci/pAC497_comp.paf ./AMR_loci/pAC49
 
 ```{r Plot pAC497 comparison and cryptic conjugative plasmid composite, message=FALSE, warning=FALSE, fig.width=13.5, fig.height=10.8}
 
-# Panel A: pAB947_24 annotation (46321_2#70, 4.1 kb)
+# Panel A: pAB947_24 annotation (PCV-C-0682-2, 4.1 kb)
 pAB947_panel_labels <- list(
   PJJNIL_01 = "italic(mobA)*'/'*italic(mobL)",
   PJJNIL_02 = "italic(mob)",
@@ -10575,7 +10476,7 @@ pAB947_panel_plot <- plot_plasmid_function(
   y_limits = c(0.55, 1.80)
 )
 
-# Panel B: pAE025 annotation (48373_1#159, 35.4 kb)
+# Panel B: pAE025 annotation (HINF13266SOL, 35.4 kb)
 pAE025_panel_labels <- list(
   OKHLME_002 = "italic(virB11)",
   OKHLME_003 = "italic(traK)",
@@ -10869,11 +10770,9 @@ ag261_vs_ac497_names <- list(
     parse = TRUE, angle = 45, hjust = 1, vjust = 1,
     check_overlap = TRUE, show.legend = FALSE, inherit.aes = FALSE
   ) +
-  ggplot2::labs(
-    subtitle = "CDS-level amino-acid homology (blastp, E <= 1e-3, >= 80 aa; zero nucleotide homology by minimap2/blastn)"
-  ) +
+
   ggplot2::theme(
-    plot.subtitle = ggplot2::element_text(size = 9.5, colour = "#334155", margin = ggplot2::margin(b = 4))
+    plot.subtitle = ggplot2::element_blank()
   ))
 
 ```
@@ -10896,7 +10795,7 @@ minimap2 -X -N 50 -p 0.1 -c ssuD_sequences.fna ssuD_sequences.fna > ssuD_locus_c
 
 ```
 
-```{r Plot ssuD locus comparison}
+```{r Plot ssuD locus comparison, fig.width=13.0, fig.height=4.6}
 
 ssuD_locus_labels <- list()
 ssuD_locus_labels[["MEGIMD_04450"]] = "italic(tetD)"
@@ -10934,7 +10833,7 @@ minimap2 -X -N 50 -p 0.1 -c ./AMR_loci/ssuD_36774_1_266_sequences.fna ./AMR_loci
 
 ```
 
-```{r Plot ssuD locus vs 36774_1_266_plasmid_AF100 comparison}
+```{r Plot ssuD locus vs 36774_1_266_plasmid_AF100 comparison, fig.width=13.0, fig.height=4.6}
 
 af100_266_start <- 14910L
 af100_266_end <- 35350L
@@ -11022,7 +10921,7 @@ python3 ./AMR_loci/build_ssuD_multicluster_comparison.py
 
 ```
 
-```{r Plot ssuD multicluster comparison, message=FALSE, warning=FALSE}
+```{r Plot ssuD multicluster comparison, message=FALSE, warning=FALSE, fig.width=13.5, fig.height=7.5}
 
 ssud_mc_ids <- c(
   "PCV-C-0760-2_SR16",
@@ -11148,7 +11047,7 @@ minimap2 -X -N 50 -p 0.1 -c recB_sequences.fna recB_sequences.fna > recB_locus_c
 
 ```
 
-```{r Plot recB locus comparison, message=FALSE, warning=FALSE}
+```{r Plot recB locus comparison, message=FALSE, warning=FALSE, fig.width=13.5, fig.height=4.2}
 
 recB_gff_files <- sort(list.files(
   "./AMR_loci/",
@@ -11528,7 +11427,7 @@ pAF100_labels <- pAF100_tsv |>
 
 ```
 
-To compare the closed long-read `pAF100` plasmid (`PCV-C-0707-2_pAF100`) with the unloaded ICE integration `pAF100_5` (`36982_2#124`), `PCV-C-0707-2_pAF100` is rotated to start at nucleotide `68,001` (between `JEOCPL_10275` and `trnL`) so all shared ICE blocks align colinearly:
+To compare the closed long-read `pAF100` plasmid (`PCV-C-0707-2_pAF100`) with the unloaded ICE integration `pAF100_5` (`HINTVAC9416024`), `PCV-C-0707-2_pAF100` is rotated to start at nucleotide `68,001` (between `JEOCPL_10275` and `trnL`) so all shared ICE blocks align colinearly:
 
 ```{bash, eval=FALSE}
 
@@ -11539,7 +11438,7 @@ minimap2 -X -N 50 -p 0.1 -c ./AMR_loci/pAF100_vs_pAF100_5_sequences.fna ./AMR_lo
 
 ```
 
-```{r Plot long-read pAF100 vs pAF100_5 comparison}
+```{r Plot long-read pAF100 vs pAF100_5 comparison, fig.width=13.0, fig.height=4.8}
 
 paf100_rot_origin <- 68001L
 paf100_len <- 74669L
@@ -12728,7 +12627,7 @@ panel_A <- ggplot2::ggplot(
     legend.position = "right",
     legend.title    = ggplot2::element_text(face = "bold", size = 9),
     legend.text     = ggplot2::element_text(size = 8.5),
-    plot.title      = ggplot2::element_text(face = "bold", size = 10.5, color = "#0f172a"),
+    plot.title      = ggplot2::element_blank(),
     plot.margin     = ggplot2::margin(t = 6, r = 8, b = 6, l = 8)
   ) +
   ggplot2::labs(
@@ -13009,10 +12908,10 @@ axis.title.x     = if (show_x) ggplot2::element_text(face = "bold", size = 10, m
 axis.text.y      = ggplot2::element_text(face = "bold", color = "black", size = 8.4),
 axis.text.x      = if (show_x) ggplot2::element_text(color = "black", size = 9) else ggplot2::element_blank(),
 axis.ticks.x     = if (show_x) ggplot2::element_line() else ggplot2::element_blank(),
-strip.background = if (show_strip) ggplot2::element_rect(fill = "#e2e8f0", color = "#cbd5e1", linewidth = 0.5) else ggplot2::element_blank(),
+strip.background = ggplot2::element_blank(),
 strip.text.x     = if (show_strip) ggplot2::element_text(face = "bold.italic", color = "black", size = 10.5, margin = ggplot2::margin(t = 5, b = 5)) else ggplot2::element_blank(),
 panel.spacing.x  = ggplot2::unit(1.1, "lines"),
-plot.title       = ggplot2::element_text(face = "bold", size = 10.2, color = "#0f172a", margin = ggplot2::margin(b = 3)),
+plot.title       = ggplot2::element_blank(),
 legend.position  = "bottom",
 legend.title     = ggplot2::element_text(face = "bold", size = 9),
 legend.text      = ggplot2::element_text(size = 8.5)
@@ -13129,9 +13028,9 @@ links_bro <- read_paf(file.path(bro_dir, "locus_3samples.paf")) %>%
   dplyr::filter((end - start) >= 500, (end2 - start2) >= 500)
 
 sequence_names_bro <- list(
-  "46321_1#20_BRO1"        = "bold('46321_1#20') ~ ' ' ~ italic('(blaBRO-1)')",
-  "46321_2#9_BRO2"         = "bold('46321_2#9') ~ ' ' ~ italic('(blaBRO-2)')",
-  "GCA_000740455.1_BROneg" = "bold('GCA_000740455.1') ~ ' ' ~ italic('(blaBRO-neg)')"
+  "46321_1#20_BRO1"        = "atop(bold('PCV-C-0522-2'), '(' * italic(bla)[BRO-1] * ')')",
+  "46321_2#9_BRO2"         = "atop(bold('PCV-C-0652-3'), '(' * italic(bla)[BRO-2] * ')')",
+  "GCA_000740455.1_BROneg" = "atop(bold('GCA_000740455.1'), '(' * italic(bla)[BRO] * '-negative)')"
 )
 
 gene_annotations_bro <- list(
@@ -13175,9 +13074,9 @@ plot_blaBRO_act <- plot_locus_comparison(
     size     = 3.2,
     nudge_y  = 0.16
   ) +
-  ggplot2::ggtitle(expression(bolditalic("M. catarrhalis") ~ bold("chromosomal ") * bolditalic("blaBRO-1 / blaBRO-2") ~ bold("insertion within the conserved ") * bolditalic("gatCAB") ~ bold("operon"))) +
+
   ggplot2::theme(
-    plot.title  = ggplot2::element_text(size = 11.5, hjust = 0, margin = ggplot2::margin(b = 18)),
+    plot.title  = ggplot2::element_blank(),
     plot.margin = ggplot2::margin(t = 18, r = 20, b = 15, l = 85, unit = "pt")
   )
 
@@ -13344,19 +13243,12 @@ eval_long <- cluster_eval_tbl %>%
   ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0.08, 0.22))) +
   ggplot2::scale_colour_manual(values = c("FALSE" = "#475569", "TRUE" = "#B91C1C"), guide = "none") +
   ggplot2::labs(
-    title    = "Hellinger k-means cluster validity on 35 prevalent-taxon proportions",
-    subtitle = sprintf(
-      "k = 6 achieves a local silhouette peak (%.3f), %.1f%% variance explained, peak subsample stability (ARI = %.3f), and isolates M. catarrhalis + H. influenzae co-colonisation",
-      cluster_eval_tbl$Silhouette[cluster_eval_tbl$k == 6],
-      100 * cluster_eval_tbl$R2[cluster_eval_tbl$k == 6],
-      cluster_eval_tbl$Mean_ARI[cluster_eval_tbl$k == 6]
-    ),
     x        = "Number of clusters (k)",
     y        = NULL
   ) +
   ggplot2::theme_bw(base_size = 10) +
   ggplot2::theme(
-    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background = ggplot2::element_blank(),
     strip.text       = ggplot2::element_text(face = "bold", size = 9.5),
     panel.grid.minor = ggplot2::element_blank()
   ))
@@ -13475,7 +13367,7 @@ species_colors <- species_palette_extended
   ) +
   theme_classic(base_size = 11) +
   theme(
-    plot.title       = element_text(size = 12, face = "bold", hjust = 0, margin = margin(b = 8)),
+    plot.title       = ggplot2::element_blank(),
     axis.title.x     = element_text(face = "bold", size = 10.5, margin = margin(t = 6)),
     axis.title.y     = element_text(face = "bold", size = 10.5, margin = margin(r = 6)),
     axis.text.x      = element_text(color = "black", size = 9.5, face = "bold"),
@@ -13545,9 +13437,10 @@ prop_cluster <- as.data.frame(harm_sample_props) %>%
   labs(x = "Relative abundance", y = "Samples") +
   theme_bw(base_size = 10) +
   theme(
-    axis.text.y  = element_blank(),
-    axis.ticks.y = element_blank(),
-    strip.text.y = element_text(angle = 0, face = "bold")
+    axis.text.y      = element_blank(),
+    axis.ticks.y     = element_blank(),
+    strip.background = element_blank(),
+    strip.text.y     = element_text(angle = 0, face = "bold")
   ))
 ```
 
@@ -13576,9 +13469,10 @@ prop_cluster_ordered <- prop_cluster %>%
   labs(x = "Relative abundance", y = "Samples (ordered within cluster)") +
   theme_bw(base_size = 10) +
   theme(
-    axis.text.y  = element_blank(),
-    axis.ticks.y = element_blank(),
-    strip.text.y = element_text(angle = 0, face = "bold")
+    axis.text.y      = element_blank(),
+    axis.ticks.y     = element_blank(),
+    strip.background = element_blank(),
+    strip.text.y     = element_text(angle = 0, face = "bold")
   ))
 
 ```
@@ -13667,7 +13561,7 @@ cluster_colors_matched <- cluster_palette
   ) +
   theme_classic(base_size = 11) +
   theme(
-    plot.title       = element_text(size = 12, face = "bold", hjust = 0, margin = margin(b = 8)),
+    plot.title       = ggplot2::element_blank(),
     axis.title.x     = element_text(face = "bold", size = 10.5, margin = margin(t = 6)),
     axis.title.y     = element_text(face = "bold", size = 10.5, margin = margin(r = 6)),
     axis.text        = element_text(color = "black", size = 9.5),
@@ -13828,8 +13722,8 @@ plot_heatmap <- function(df, title, subtitle = NULL, text_size = 3, axis_size = 
     theme_classic(base_size = 11) +
     theme(
       plot.title.position = "plot",
-      plot.title      = element_text(size = 12, face = "bold", hjust = 0),
-      plot.subtitle   = element_text(size = 8.5, color = "#334155", margin = margin(b = 6)),
+      plot.title      = ggplot2::element_blank(),
+      plot.subtitle   = ggplot2::element_blank(),
       axis.title      = element_blank(),
       axis.text.x     = element_text(angle = 90, hjust = 1, vjust = 0.5, color = "black", size = axis_size),
       axis.text.y     = element_text(color = "black", size = axis_size),
@@ -13936,7 +13830,7 @@ p_main <- plot_heatmap(
   subtitle = sprintf("* FDR < %.2f and |rho_p| >= %.2f; box = H. influenzae vs M. catarrhalis. Same taxa and order in all panels.",
                      fdr_cutoff, min_abs_rho),
   text_size = 3, axis_size = 8, highlight = highlight_pair, facet = TRUE
-) + theme(strip.background = element_rect(fill = "#e2e8f0", color = "#cbd5e1"),
+) + theme(strip.background = ggplot2::element_blank(),
           strip.text = element_text(face = "bold", size = 10, hjust = 0))
 print(p_main)
 
@@ -13956,7 +13850,7 @@ p_supp <- plot_heatmap(
   supp_country_df,
   title = "Taxon abundance correlation by country, all retained taxa", subtitle = NULL,
   text_size = 2.8, axis_size = 6, highlight = highlight_pair, facet = TRUE
-) + theme(strip.background = element_rect(fill = "#e2e8f0", color = "#cbd5e1"),
+) + theme(strip.background = ggplot2::element_blank(),
           strip.text = element_text(face = "bold", size = 10))
 
 # =====================================================================
@@ -14268,7 +14162,7 @@ pD_cor <- ggplot(main_df_clean, aes(x = Var1, y = Var2, fill = Correlation)) +
     axis.text.y       = element_text(color = "black", size = 9.5),
     axis.line         = element_blank(),
     axis.ticks        = element_line(color = "black", linewidth = 0.45),
-    strip.background  = element_rect(fill = "#e2e8f0", color = "#cbd5e1", linewidth = 0.5),
+    strip.background  = ggplot2::element_blank(),
     strip.text        = element_text(face = "bold", size = 10.5, color = "black",
                                      margin = margin(t = 4, b = 4)),
     panel.spacing.x   = unit(1, "lines"),
@@ -14815,7 +14709,7 @@ plot_manhattan_panel <- function(df, targets, col_map, bonf_line, ymax, title_ex
       y     = expression(bold(-log[10](italic(p))))
     ) +
     theme_classic(base_size = 11) +
-    theme(plot.title = element_text(size = 10.2, face = "bold", hjust = 0, margin = margin(b = 2)),
+    theme(plot.title = ggplot2::element_blank(),
           axis.title.x = element_text(face = "bold", size = 11.0, margin = margin(t = 2)),
           axis.title.y = element_text(face = "bold", size = 11.0, margin = margin(r = 2)),
           axis.text = element_text(color = "black", size = 10.5),
@@ -15006,7 +14900,7 @@ plot_manhattan_panel <- function(df, targets, col_map, bonf_line, ymax, title_ex
     ) +
     theme_classic(base_size = 11) +
     theme(
-      plot.title       = element_text(size = 9.5, face = "bold", hjust = 0, margin = margin(b = 2)),
+      plot.title       = ggplot2::element_blank(),
       axis.title.x     = element_text(face = "bold", size = 11.0, margin = margin(t = 2)),
       axis.title.y     = element_text(face = "bold", size = 11.0, margin = margin(r = 2)),
       axis.text        = element_text(color = "black", size = 10.5),
@@ -15056,15 +14950,15 @@ y_max_all <- max(
 # Left Column (A, B, C): Metagenomic Co-Colonisation Mapped to Long-Read 46321_1#345
 pA_lr_pool <- plot_manhattan_panel(
   lr_pool_cov, lr_targets, lr_cols, thr[["Meta_Mcat_Pooled"]], y_max_all,
-  make_panel_title("Long-read (46321_1#345)", "Meta_Mcat_Pooled", ": Pooled (158 vs. 499")
+  make_panel_title("Long-read (PCV-C-1212-2)", "Meta_Mcat_Pooled", ": Pooled (158 vs. 499")
 )
 pB_lr_cam <- plot_manhattan_panel(
   lr_cam_cov, lr_targets, lr_cols, thr[["Meta_Mcat_Cambodia"]], y_max_all,
-  make_panel_title("Long-read (46321_1#345)", "Meta_Mcat_Cambodia", ": Cambodia (121 vs. 258")
+  make_panel_title("Long-read (PCV-C-1212-2)", "Meta_Mcat_Cambodia", ": Cambodia (121 vs. 258")
 )
 pC_lr_tha <- plot_manhattan_panel(
   lr_tha_cov, lr_targets, lr_cols, thr[["Meta_Mcat_Thailand"]], y_max_all,
-  make_panel_title("Long-read (46321_1#345)", "Meta_Mcat_Thailand", ": Thailand (37 vs. 241"),
+  make_panel_title("Long-read (PCV-C-1212-2)", "Meta_Mcat_Thailand", ": Thailand (37 vs. 241"),
   show_x = TRUE, show_legend = TRUE, legend_rows = 2
 )
 
@@ -15158,7 +15052,7 @@ plot_single_gene <- function(df, xmax, show_legend = FALSE) {
     ) +
     theme_classic(base_size = 11) +
     theme(
-      plot.title      = element_text(face = "bold.italic", size = 10.5, hjust = 0),
+      plot.title      = ggplot2::element_blank(),
       axis.title      = element_text(face = "bold", size = 10.5),
       axis.text       = element_text(color = "black", size = 9.5),
       legend.position = if (show_legend) "bottom" else "none",
@@ -15308,7 +15202,7 @@ plot_manhattan_panel <- function(df, targets, col_map, bonf_line, ymax, title_ex
     ) +
     theme_classic(base_size = 11) +
     theme(
-      plot.title       = element_text(size = 10.2, face = "bold", hjust = 0, margin = margin(b = 2)),
+      plot.title       = ggplot2::element_blank(),
       axis.title.x     = element_text(face = "bold", size = 11.0, margin = margin(t = 2)),
       axis.title.y     = element_text(face = "bold", size = 11.0, margin = margin(r = 2)),
       axis.text        = element_text(color = "black", size = 10.5),
@@ -15583,14 +15477,12 @@ p_cmp <- ggplot2::ggplot(
     name = NULL
   ) +
   ggplot2::labs(
-    title    = "Genome-wide significant Cluster 2 vs. Cluster 4 unitigs compared against SR vs. SS GWAS log odds",
-    subtitle = "Matched unitigs (exact + reverse complement) are predominantly SS-skewed (SR vs. SS < 0); 100% of dual GW-significant unitigs are SS-associated",
     x        = "Cluster 2 vs. Cluster 4 approx. log odds (+ = Cluster 4 co-colonised; beta / [p(1-p)])",
     y        = "SR vs. SS approx. log odds (+ = SR, - = SS; beta / [p(1-p)])"
   ) +
   ggplot2::theme_bw(base_size = 9.5) +
   ggplot2::theme(
-    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background = ggplot2::element_blank(),
     strip.text       = ggplot2::element_text(face = "bold", size = 9.5),
     legend.position  = "bottom",
     panel.grid.minor = ggplot2::element_blank()
@@ -15696,7 +15588,7 @@ plot_qq_row <- function(df_row, ncol_grid, show_x = FALSE) {
     ) +
     theme_classic(base_size = 10) +
     theme(
-      strip.background = element_rect(fill = "#e2e8f0", color = "#cbd5e1", linewidth = 0.4),
+      strip.background = ggplot2::element_blank(),
       strip.text       = element_text(size = 8.4, color = "black"),
       axis.title       = element_text(face = "bold", size = 9.8),
       axis.text        = element_text(color = "black", size = 9.2),
@@ -15821,7 +15713,7 @@ plot_manhattan_panel <- function(df, targets, col_map, bonf_line, ymax, title_ex
     ) +
     theme_classic(base_size = 11) +
     theme(
-      plot.title      = element_text(size = 9.8, face = "bold", hjust = 0, margin = margin(b = 2)),
+      plot.title      = ggplot2::element_blank(),
       axis.title.x    = element_text(face = "bold", size = 11.0, margin = margin(t = 2)),
       axis.title.y    = element_text(face = "bold", size = 11.0, margin = margin(r = 2)),
       axis.text       = element_text(color = "black", size = 10.5),
@@ -15916,7 +15808,7 @@ pS3_A_bal_forest <- ggplot(forest_bal_df, aes(x = Beta, y = Gene, color = Cohort
   labs(x = expression(bold("Seroresistant enrichment (" * beta * " ± 95% CI)")), y = NULL) +
   theme_classic(base_size = 11) +
   theme(
-    strip.background = element_rect(fill = "#e2e8f0", color = "#cbd5e1", linewidth = 0.4),
+    strip.background = ggplot2::element_blank(),
     strip.text       = element_text(face = "bold", size = 10.0, color = "black"),
     axis.title.x     = element_text(face = "bold", size = 10.5, margin = margin(t = 4)),
     axis.text.y      = element_text(face = "bold.italic", color = "black", size = 10.0),
@@ -15989,7 +15881,7 @@ pS3_C_hinf_forest <- ggplot(forest_hinf_df, aes(x = Beta, y = Gene_Label, color 
   labs(x = expression(bold("Co-colonisation enrichment (" * beta * " ± 95% CI)")), y = NULL) +
   theme_classic(base_size = 11) +
   theme(
-    strip.background = element_rect(fill = "#e2e8f0", color = "#cbd5e1", linewidth = 0.4),
+    strip.background = ggplot2::element_blank(),
 strip.text       = element_text(face = "bold.italic", size = 10.0, color = "black"),
 axis.title.x     = element_text(face = "bold", size = 10.5, margin = margin(t = 4)),
 axis.text.y      = element_text(face = "bold.italic", color = "black", size = 10.0),
@@ -16161,7 +16053,7 @@ if (file.exists(rtab_harm_path) && file.exists(annot_harm_path)) {
     ggplot2::ylim(NA, length(tree_mcat[["tip.label"]]) + 360) +
     ggplot2::ggtitle(expression(bolditalic("Moraxella catarrhalis") ~ bold("Collapsed GWAS-Associated Loci (-log10P >= 20) across Isolates (n = 2,462)"))) +
     ggplot2::theme(
-      plot.title      = ggplot2::element_text(size = 12, hjust = 0.5, margin = ggplot2::margin(b = 6)),
+      plot.title      = ggplot2::element_blank(),
       legend.position = "right",
       legend.title    = ggplot2::element_text(face = "bold", size = 9.5),
       legend.text     = ggplot2::element_text(size = 9.0),
@@ -16363,7 +16255,7 @@ fig_mcat_loci_country <- gheatmap(
   ylim(NA, length(tree_544[["tip.label"]]) + 215) +
   ggtitle(expression(bolditalic("Moraxella catarrhalis") ~ bold("GWAS Loci Ordered by SR-Only, SS-Only, and Shared (n = 544)"))) +
   theme(
-    plot.title      = element_text(size = 12, hjust = 0.5, margin = margin(b = 6)),
+    plot.title      = ggplot2::element_blank(),
     legend.position = "right",
     legend.title    = element_text(face = "bold", size = 9.5),
     legend.text     = element_text(size = 9.0),
@@ -16423,11 +16315,6 @@ p_yada <- ggplot2::ggplot(yada_counts, ggplot2::aes(x = n_unitigs, y = gene_name
     name = NULL
   ) +
   ggplot2::labs(
-    title    = "Significant pooled M. catarrhalis unitigs mapped to trimeric autotransporter genes",
-    subtitle = sprintf(
-      "%d of %d significant unitigs map to at least one gene; each unitig is counted once per gene name",
-      sum(yada_per_unitig$n_genes > 0), nrow(yada_per_unitig)
-    ),
     x = "Number of unique unitigs",
     y = NULL
   ) +
@@ -16595,7 +16482,7 @@ build_croucher_panel <- function(cluster_name, title_expr, n_top = 8) {
     coord_cartesian(clip = "off") +
     labs(title = title_expr, x = NULL, y = NULL) +
     theme_void(base_size = 10) +
-    theme(plot.title = element_text(size = 11.5, hjust = 0, margin = margin(b = 8)),
+    theme(plot.title = ggplot2::element_blank(),
           plot.margin = margin(t = 6, r = 20, b = 0, l = 2))
 
   if (nrow(selected) > 0) {
@@ -16724,7 +16611,7 @@ p5A <- ggplot(forest_5A_df, aes(x = Beta, y = Gene, color = Cohort, shape = Coho
   ) +
 
   theme_classic(base_size = 11) +
-  theme(strip.background = element_rect(fill = "#e2e8f0", color = "#cbd5e1", linewidth = 0.4),
+  theme(strip.background = ggplot2::element_blank(),
         strip.text = element_text(face = "bold", size = 10.2, color = "black"),
         axis.title.x = element_text(face = "bold", size = 10.5, margin = margin(t = 3)),
         axis.text.y = element_text(face = "bold.italic", color = "black", size = 10.0),
@@ -16733,7 +16620,7 @@ p5A <- ggplot(forest_5A_df, aes(x = Beta, y = Gene, color = Cohort, shape = Coho
         legend.text = element_text(size = 9.2, face = "bold"),
         legend.key.size = unit(0.28, "cm"),
         legend.margin = margin(t = -3, b = 0),
-        plot.title = element_text(size = 10.5, face = "bold", hjust = 0, margin = margin(b = 4)),
+        plot.title = ggplot2::element_blank(),
         plot.margin = margin(t = 14, r = 8, b = 4, l = 6))
 
 # ==============================================================================
@@ -16764,7 +16651,7 @@ p5B <- ggplot(forest_5B_df, aes(x = Beta, y = Gene, color = Cohort, shape = Coho
   ) +
 
   theme_classic(base_size = 11) +
-  theme(strip.background = element_rect(fill = "#e2e8f0", color = "#cbd5e1", linewidth = 0.4),
+  theme(strip.background = ggplot2::element_blank(),
         strip.text = element_text(face = "bold", size = 10.2, color = "black"),
         axis.title.x = element_text(face = "bold", size = 10.5, margin = margin(t = 3)),
         axis.text.y = element_text(face = "bold.italic", color = "black", size = 10.0),
@@ -16773,7 +16660,7 @@ p5B <- ggplot(forest_5B_df, aes(x = Beta, y = Gene, color = Cohort, shape = Coho
         legend.text = element_text(size = 9.2, face = "bold"),
         legend.key.size = unit(0.28, "cm"),
         legend.margin = margin(t = -3, b = 0),
-        plot.title = element_text(size = 10.5, face = "bold", hjust = 0, margin = margin(b = 4)),
+        plot.title = ggplot2::element_blank(),
         plot.margin = margin(t = 14, r = 8, b = 4, l = 6))
 
 # ==============================================================================
@@ -16808,7 +16695,7 @@ p5C <- ggplot(forest_5C_df, aes(x = Beta, y = Gene_Label, color = Cohort, shape 
   ) +
   theme_classic(base_size = 11) +
   theme(
-    strip.background = element_rect(fill = "#e2e8f0", color = "#cbd5e1", linewidth = 0.4),
+    strip.background = ggplot2::element_blank(),
     strip.text       = element_text(face = "bold.italic", size = 10.5, color = "black"),
     axis.title.x     = element_text(face = "bold", size = 10.5, margin = margin(t = 3)),
     axis.text.y      = element_text(face = "bold.italic", color = "black", size = 10.0),
@@ -16817,7 +16704,7 @@ p5C <- ggplot(forest_5C_df, aes(x = Beta, y = Gene_Label, color = Cohort, shape 
     legend.text      = element_text(size = 9.2, face = "bold"),
     legend.key.size  = unit(0.28, "cm"),
     legend.margin    = margin(t = -3, b = 0),
-    plot.title       = element_text(size = 10.5, face = "bold", hjust = 0, margin = margin(b = 4)),
+    plot.title       = ggplot2::element_blank(),
     plot.margin      = margin(t = 14, r = 8, b = 4, l = 6)
   )
 
@@ -17083,7 +16970,7 @@ scale_x_continuous(limits = c(0, obj[["genome_len"]]), expand = expansion(mult =
 scale_y_continuous(limits = c(-0.08, 1.05), expand = c(0, 0)) +
 labs(title = title_expr) +
 theme_void(base_size = 10) +
-theme(plot.title = element_text(size = 11.5, face = "bold", hjust = 0, margin = margin(t = 4, b = 10)), plot.margin = margin(t = 6, r = 12, b = 2, l = 2))
+theme(plot.title = ggplot2::element_blank(), plot.margin = margin(t = 6, r = 12, b = 2, l = 2))
 options("aplot_guides" = "keep")
 dens_leg <- cowplot::get_legend(p_dens)
 combined_croucher <- p_mat %>% aplot::insert_left(p_tree_clean, width = 0.31) %>%
@@ -17298,7 +17185,7 @@ legend_height = 0.01, meta_label_size = 3, tree_axis_expand = 0.05 * max(ape::no
 heatmap_y_nudge = 0, heatmap_x_nudge = 0, legend_direction = "horizontal"
 ) + ggplot2::theme(plot.margin = ggplot2::margin(t = 2, r = 28, b = 4, l = 4))
 title_plot <- ggplot2::ggplot() + ggplot2::labs(title = title_expr) + ggplot2::theme_void() +
-ggplot2::theme(plot.title = ggplot2::element_text(size = 11.5, face = "bold", hjust = 0, margin = ggplot2::margin(t = 4, b = 22)),
+ggplot2::theme(plot.title = ggplot2::element_blank(),
 plot.margin = ggplot2::margin(l = 6, r = 28))
 cowplot::plot_grid(title_plot, p, ncol = 1, rel_heights = c(0.12, 1))
 }
@@ -17699,8 +17586,8 @@ pC_meth_heatmap <- ggplot(heatmap_df, aes(x = Species_Factor, y = Motif, fill = 
     axis.text.y        = element_text(color = "black", size = 8.2, face = "bold", family = "mono"),
     axis.line          = element_blank(),
     axis.ticks         = element_line(color = "black", linewidth = 0.4),
-    strip.background   = element_rect(fill = "#E2E8F0", color = "#CBD5E1", linewidth = 0.4),
-    strip.text.y       = element_text(face = "bold", size = 9.0, color = "black", angle = 0),
+    strip.background   = ggplot2::element_blank(),
+    strip.text.y       = element_text(face = "bold", size = 9.0, color = "black", angle = -90),
     panel.spacing.y    = unit(0.45, "lines"),
     legend.position    = "bottom",
     legend.box         = "vertical",
@@ -17792,7 +17679,7 @@ plot_hinf <- plot_locus_comparison(
 ) +
   ggplot2::ggtitle(expression(bolditalic("H. influenzae") ~ bold("orphan ") * bolditalic("dam") ~ bold("locus"))) +
   ggplot2::theme(
-    plot.title  = ggplot2::element_text(size = 11.5, hjust = 0, margin = ggplot2::margin(b = 18)),
+    plot.title  = ggplot2::element_blank(),
     plot.margin = ggplot2::margin(t = 18, r = 15, b = 15, l = 45, unit = "pt")
   )
 
@@ -17951,7 +17838,7 @@ plot_dpni_vs_dpnii <- plot_locus_comparison(
 ) +
   ggplot2::ggtitle(expression(bolditalic("M. catarrhalis") ~ bold("mutually exclusive DpnI vs. DpnII allelic replacement at the ") * bolditalic("acuC") ~ bold("locus"))) +
   ggplot2::theme(
-    plot.title  = ggplot2::element_text(size = 11.5, hjust = 0, margin = ggplot2::margin(b = 18)),
+    plot.title  = ggplot2::element_blank(),
     plot.margin = ggplot2::margin(t = 18, r = 20, b = 15, l = 75, unit = "pt")
   )
 
@@ -18698,13 +18585,12 @@ p_age_bars <- ggplot2::ggplot(age_abx_bars, ggplot2::aes(x = age_band, y = prop,
   ggplot2::scale_fill_manual(values = abx_cluster_palette, name = "Microbiota cluster") +
   ggplot2::scale_y_continuous(labels = scales::percent_format(accuracy = 1), limits = c(0, 1.11), expand = c(0, 0)) +
   ggplot2::labs(
-    title = sprintf("A. Cluster proportions by infant age band and recent antibiotic exposure (Maela, n = %d; age Fisher p = %.1e)", nrow(abx_age_df), age_cluster_fisher_p),
     x     = "Infant age band",
     y     = "Proportion of samples"
   ) +
   ggplot2::theme_bw(base_size = 9.5) +
   ggplot2::theme(
-    strip.background   = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background   = ggplot2::element_blank(),
     strip.text         = ggplot2::element_text(face = "bold", size = 9),
     panel.grid.major.x = ggplot2::element_blank(),
     legend.position    = "bottom",
@@ -18750,13 +18636,12 @@ p_age_curves <- ggplot2::ggplot(
   ggplot2::scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
   ggplot2::scale_x_continuous(breaks = seq(0, 24, by = 6)) +
   ggplot2::labs(
-    title = "B. Age-stratified cluster probability trajectories (glmmTMB natural spline + single recent amoxicillin course)",
     x     = "Infant age (months)",
     y     = "Predicted probability"
   ) +
   ggplot2::theme_bw(base_size = 9.5) +
   ggplot2::theme(
-    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background = ggplot2::element_blank(),
     strip.text       = ggplot2::element_text(face = "bold", size = 8.5),
     legend.position  = "bottom",
     panel.grid.minor = ggplot2::element_blank()
@@ -18766,6 +18651,8 @@ p_age_curves <- ggplot2::ggplot(
   p_age_bars,
   p_age_curves,
   ncol = 1,
+  labels = c("A", "B"),
+  label_size = 13,
   rel_heights = c(1.05, 1.0)
 ))
 
@@ -18836,14 +18723,12 @@ cluster_or_plot_df <- dplyr::bind_rows(
     name   = NULL
   ) +
   ggplot2::labs(
-    title    = "Single recent course (1-28 d) vs. cumulative antibiotic effects on Hellinger microbiota clusters (Maela, Thailand)",
-    subtitle = "glmmTMB mixed-effects ORs adjusted for the shared natural cubic age spline (knots 7, 14 mo) and infant (1 | codenum);\nCluster 5 (Other staphylococci / diverse) trends upward with cumulative prior amoxicillin (OR = 1.27/course) vs. flat future control (OR = 1.05)",
     x        = "Mixed-effects odds ratio (log10 scale, 95% CI)",
     y        = NULL
   ) +
   ggplot2::theme_bw(base_size = 9.5) +
   ggplot2::theme(
-    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background = ggplot2::element_blank(),
     strip.text       = ggplot2::element_text(face = "bold", size = 9.5),
     legend.position  = "bottom",
     panel.grid.minor = ggplot2::element_blank()
@@ -18859,8 +18744,8 @@ cluster_or_plot_df <- dplyr::bind_rows(
 diag_theme <- ggplot2::theme(
   axis.title.y  = ggplot2::element_text(size = 7.4),
   axis.title.x  = ggplot2::element_text(size = 8.0),
-  plot.title    = ggplot2::element_text(size = 9.5, face = "bold"),
-  plot.subtitle = ggplot2::element_text(size = 8.0, margin = ggplot2::margin(b = 6))
+  plot.title    = ggplot2::element_blank(),
+  plot.subtitle = ggplot2::element_blank()
 )
 
 compute_marginal_calibration <- function(fit, y, label, n_bins = 10L) {
@@ -18944,7 +18829,7 @@ cluster_cal_annot <- cluster_cal_df %>%
   ) +
   ggplot2::theme_bw(base_size = 9.2) +
   ggplot2::theme(
-    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background = ggplot2::element_blank(),
     strip.text       = ggplot2::element_text(face = "bold", size = 9),
     legend.position  = "bottom",
     panel.grid.minor = ggplot2::element_blank()
@@ -19087,13 +18972,12 @@ p_zib_age <- ggplot2::ggplot(
   ggplot2::scale_y_continuous(labels = scales::label_percent()) +
   ggplot2::scale_x_continuous(breaks = seq(0, 24, by = 6)) +
   ggplot2::labs(
-    title = "A. Unfiltered zero-inflated Beta relative frequency trajectories across all eight harmonised taxa",
     x     = "Infant age (months)",
     y     = "Predicted relative frequency"
   ) +
   ggplot2::theme_bw(base_size = 9) +
   ggplot2::theme(
-    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background = ggplot2::element_blank(),
     strip.text       = ggplot2::element_text(face = "bold", size = 8.4),
     legend.position  = "bottom",
     panel.grid.minor = ggplot2::element_blank()
@@ -19132,14 +19016,12 @@ p_zib_forest <- ggplot2::ggplot(
     name   = NULL
   ) +
   ggplot2::labs(
-    title    = "B. Unfiltered zero-inflated Beta mixed-effects taxon shifts adjusted for shared age spline and infant (1 | codenum)",
-    subtitle = "S. pneumoniae drops sharply 1-28 d post-amoxicillin (OR = 0.65) and per prior course (OR = 0.93);\nH. influenzae, S. aureus, Other Moraxella, Other staphylococci, Enterobacterales, and Other streptococci remain spared",
     x        = "Zero-inflated Beta odds ratio (log10 scale, 95% CI)",
     y        = NULL
   ) +
   ggplot2::theme_bw(base_size = 9) +
   ggplot2::theme(
-    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background = ggplot2::element_blank(),
     strip.text       = ggplot2::element_text(face = "bold", size = 9),
     axis.text.y      = ggplot2::element_text(size = 8.5),
     legend.position  = "bottom",
@@ -19150,6 +19032,8 @@ p_zib_forest <- ggplot2::ggplot(
   p_zib_age,
   p_zib_forest,
   ncol = 1,
+  labels = c("A", "B"),
+  label_size = 13,
   rel_heights = c(1.12, 1.18)
 ))
 
@@ -19386,14 +19270,12 @@ p_bla_or <- ggplot2::ggplot(
   ggplot2::scale_colour_manual(values = c("After / prior exposure" = "#D95F02", "Before / future (neg. control)" = "#386CB0"), name = NULL) +
   ggplot2::scale_shape_manual(values  = c("After / prior exposure" = 16, "Before / future (neg. control)" = 17), name = NULL) +
   ggplot2::labs(
-    title    = sprintf("A. H. influenzae beta-lactamase & PBP3 carriage after vs. before treatment (Maela infants, n = %s)", scales::comma(nrow(hflu_bla_df))),
-    subtitle = sprintf("Harmonised 1-28 d cutoff and cumulative courses; glmmTMB ORs adjusted for single-isolate H. influenzae age spline (knots = %.2f, %.2f mo) and infant (1 | codenum)", hflu_age_knots[1], hflu_age_knots[2]),
     x        = "Mixed-effects odds ratio (log10 scale, 95% CI)",
     y        = NULL
   ) +
   ggplot2::theme_bw(base_size = 9.0) +
   ggplot2::theme(
-    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background = ggplot2::element_blank(),
     strip.text       = ggplot2::element_text(face = "bold", size = 8.6),
     legend.position  = "bottom",
     panel.grid.minor = ggplot2::element_blank()
@@ -19473,14 +19355,12 @@ p_bla_spline <- ggplot2::ggplot(
     name = "Model specification"
   ) +
   ggplot2::labs(
-    title    = "B. Consistency of H. influenzae beta-lactamase & PBP3 age splines across exposure models",
-    subtitle = sprintf("Population-level predicted probability (re.form = NA, exposure = 0); single-isolate H. influenzae tertile knots at %.2f and %.2f mo (dotted lines); grey ribbon = 95%% CI of m_base", hflu_age_knots[1], hflu_age_knots[2]),
     x        = "Infant age (months)",
     y        = "Predicted carriage probability"
   ) +
   ggplot2::theme_bw(base_size = 9.0) +
   ggplot2::theme(
-    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background = ggplot2::element_blank(),
     strip.text       = ggplot2::element_text(face = "bold", size = 8.6),
     legend.position  = "bottom",
     panel.grid.minor = ggplot2::element_blank()
@@ -19491,6 +19371,8 @@ p_bla_spline <- ggplot2::ggplot(
   p_bla_or,
   p_bla_spline,
   ncol = 1,
+  labels = c("A", "B"),
+  label_size = 13,
   rel_heights = c(0.95, 1.05)
 ))
 
@@ -19587,14 +19469,12 @@ abx_diag_bla_cal_plot <- ggplot2::ggplot(bla_cal_df, ggplot2::aes(x = mean_p, y 
   ggplot2::scale_x_continuous(labels = scales::percent_format(accuracy = 1)) +
   ggplot2::scale_colour_manual(values = c("TRUE" = "#386CB0", "FALSE" = "#E15759"), name = "Within +/-2 SE") +
   ggplot2::labs(
-    title    = "Exact marginalised calibration for H. influenzae beta-lactam resistance glmmTMB fits (before & after amoxicillin)",
-    subtitle = sprintf("Single-isolate H. influenzae age spline (knots = %.2f, %.2f mo); conditional binned_residuals on blaTEM puts %.1f%% inside bounds (%.1f%% simulated);\nintegrating out infant RE u_i removes BLUP shrinkage across all 8 models", hflu_age_knots[1], hflu_age_knots[2], bla_cond_obs_pct, bla_cond_sim_pct),
     x        = "Marginalised predicted probability E_u[logit^-1(eta + u)]",
     y        = "Observed - predicted"
   ) +
   ggplot2::theme_bw(base_size = 9.0) +
   ggplot2::theme(
-    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background = ggplot2::element_blank(),
     strip.text       = ggplot2::element_text(face = "bold", size = 8.6),
     legend.position  = "bottom",
     panel.grid.minor = ggplot2::element_blank()
@@ -19771,14 +19651,12 @@ p_harm_matched <- ggplot2::ggplot(
   ggplot2::scale_x_continuous(breaks = seq(0, 24, by = 6)) +
   ggplot2::scale_y_continuous(breaks = c(0, 0.5, 1), limits = c(-0.04, 1.14)) +
   ggplot2::labs(
-    title    = "A. Harmonised developmental age trajectories across model classes (normalised 0-1; shared knots at 7 and 14 mo)",
-    subtitle = panel_a_subtitle,
     x        = "Infant age (months)",
     y        = "Normalised trajectory (0 = min, 1 = peak)"
   ) +
   ggplot2::theme_bw(base_size = 9) +
   ggplot2::theme(
-    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background = ggplot2::element_blank(),
     strip.text       = ggplot2::element_text(face = "bold", size = 8.2),
     legend.position  = "bottom",
     panel.grid.minor = ggplot2::element_blank()
@@ -19821,7 +19699,6 @@ p_harm_overlay <- ggplot2::ggplot(
   ggplot2::scale_linetype_manual(values = overlay_linetypes, name = NULL) +
   ggplot2::scale_x_continuous(breaks = seq(0, 24, by = 6)) +
   ggplot2::labs(
-    title = "B. Overlaid harmonised 8-taxon (ZIB) & exposure trajectories",
     x     = "Infant age (months)",
     y     = "Normalised trajectory (0-1)"
   ) +
@@ -19869,7 +19746,6 @@ p_harm_cor <- ggplot2::ggplot(cor_df, ggplot2::aes(x = Var1, y = Var2, fill = r)
     midpoint = 0, limits = c(-1, 1), name = "Age-trend r"
   ) +
   ggplot2::labs(
-    title = "C. Pairwise correlation of 0-24 mo age trends",
     x = NULL, y = NULL
   ) +
   ggplot2::theme_bw(base_size = 8.4) +
@@ -19882,8 +19758,10 @@ p_harm_cor <- ggplot2::ggplot(cor_df, ggplot2::aes(x = Var1, y = Var2, fill = r)
 
 (abx_harmonised_age_plot <- cowplot::plot_grid(
   p_harm_matched,
-  cowplot::plot_grid(p_harm_overlay, p_harm_cor, ncol = 2, rel_widths = c(0.98, 1.24)),
+  cowplot::plot_grid(p_harm_overlay, p_harm_cor, ncol = 2, labels = c("B", "C"), label_size = 13, rel_widths = c(0.98, 1.24)),
   ncol = 1,
+  labels = c("A", ""),
+  label_size = 13,
   rel_heights = c(0.84, 1.28)
 ))
 
@@ -19968,13 +19846,12 @@ p_tx_dist <- ggplot2::ggplot(cohort_tx_df, ggplot2::aes(x = Total_Courses, y = g
   ggplot2::scale_x_continuous(breaks = seq(0, 16, by = 4)) +
   ggplot2::scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
   ggplot2::labs(
-    title = "A. Total cumulative treatment episodes per infant across studied Maela cohorts",
     x     = "Total recorded treatment courses per infant",
     y     = "Proportion of infants"
   ) +
   ggplot2::theme_bw(base_size = 9.2) +
   ggplot2::theme(
-    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background = ggplot2::element_blank(),
     strip.text       = ggplot2::element_text(face = "bold", size = 8.6),
     panel.grid.minor = ggplot2::element_blank()
   )
@@ -19999,13 +19876,12 @@ p_tx_age <- ggplot2::ggplot(age_cum_df, ggplot2::aes(x = age_months, y = Prior_C
   ggplot2::scale_x_continuous(breaks = seq(0, 24, by = 6)) +
   ggplot2::coord_cartesian(ylim = c(0, 10)) +
   ggplot2::labs(
-    title = "B. Cumulative prior treatment courses accumulated by infant age across sequenced cohorts",
     x     = "Infant age at swab collection (months)",
     y     = "Cumulative prior courses"
   ) +
   ggplot2::theme_bw(base_size = 9.2) +
   ggplot2::theme(
-    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background = ggplot2::element_blank(),
     strip.text       = ggplot2::element_text(face = "bold", size = 8.8),
     legend.position  = "bottom",
     panel.grid.minor = ggplot2::element_blank()
@@ -20015,6 +19891,8 @@ p_tx_age <- ggplot2::ggplot(age_cum_df, ggplot2::aes(x = age_months, y = Prior_C
   p_tx_dist,
   p_tx_age,
   ncol = 1,
+  labels = c("A", "B"),
+  label_size = 13,
   rel_heights = c(1.15, 0.95)
 ))
 
@@ -20142,14 +20020,12 @@ p_bro_or <- ggplot2::ggplot(
   ggplot2::scale_colour_manual(values = c("After / prior exposure" = "#D95F02", "Before / future (neg. control)" = "#386CB0"), name = NULL) +
   ggplot2::scale_shape_manual(values  = c("After / prior exposure" = 16, "Before / future (neg. control)" = 17), name = NULL) +
   ggplot2::labs(
-    title    = sprintf("A. M. catarrhalis blaBRO-1 vs. blaBRO-2 enrichment after treatment (Maela, n = %d swabs)", nrow(mcat_bro12_df)),
-    subtitle = sprintf("Age-adjusted logistic GLM* (single-isolate M. catarrhalis age spline knots = %.2f, %.2f mo); OR > 1 indicates enrichment of higher-expression blaBRO-1", mcat_age_knots[1], mcat_age_knots[2]),
     x        = "Age-adjusted odds ratio (log10 scale, 95% CI)",
     y        = NULL
   ) +
   ggplot2::theme_bw(base_size = 9.2) +
   ggplot2::theme(
-    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background = ggplot2::element_blank(),
     strip.text       = ggplot2::element_text(face = "bold", size = 9.0),
     legend.position  = "bottom",
     panel.grid.minor = ggplot2::element_blank()
@@ -20197,8 +20073,6 @@ p_bro_bins <- ggplot2::ggplot(bro_bins_df, ggplot2::aes(x = prior_amox_bin, y = 
   ggplot2::geom_text(ggplot2::aes(y = lo - 0.045, label = lbl), size = 2.8, colour = "grey25") +
   ggplot2::scale_y_continuous(labels = scales::percent_format(accuracy = 1), limits = c(0.50, 1.05)) +
   ggplot2::labs(
-    title    = "B. Observed blaBRO-1 share across cumulative prior amoxicillin courses",
-    subtitle = "Points show observed blaBRO-1 proportion with 95% Wilson CIs and counts (k/n) in Maela infant M. catarrhalis swabs",
     x        = "Cumulative prior amoxicillin courses at swab collection",
     y        = "Share carrying blaBRO-1"
   ) +
@@ -20209,6 +20083,8 @@ p_bro_bins <- ggplot2::ggplot(bro_bins_df, ggplot2::aes(x = prior_amox_bin, y = 
   p_bro_or,
   p_bro_bins,
   ncol = 1,
+  labels = c("A", "B"),
+  label_size = 13,
   rel_heights = c(1.05, 0.90)
 ))
 
@@ -20390,14 +20266,12 @@ tmpsmx_plot_df <- hflu_tmpsmx_glmm_tbl %>%
   ggplot2::scale_colour_manual(values = c("After / prior exposure" = "#D95F02", "Before / future (neg. control)" = "#386CB0"), name = NULL) +
   ggplot2::scale_shape_manual(values  = c("After / prior exposure" = 16, "Before / future (neg. control)" = 17), name = NULL) +
   ggplot2::labs(
-    title    = sprintf("H. influenzae TMP-SMX resistance determinants under amoxicillin / any antibiotic (Maela infants, n = %s)", scales::comma(nrow(hflu_tmpsmx_df))),
-    subtitle = "Only 4 cotrimoxazole courses recorded (vs. 2,019 amoxicillin); acute 1-28 d post-amoxicillin ORs are null across all TMP-SMX mechanisms",
     x        = "Mixed-effects odds ratio (log10 scale, 95% CI)",
     y        = NULL
   ) +
   ggplot2::theme_bw(base_size = 9.0) +
   ggplot2::theme(
-    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background = ggplot2::element_blank(),
     strip.text       = ggplot2::element_text(face = "bold", size = 8.6),
     legend.position  = "bottom",
     panel.grid.minor = ggplot2::element_blank()
@@ -20422,7 +20296,7 @@ This section collects the multi-panel composite figures generated across the ana
 - **C**: Proportion of Bracken reads matching the expected species (`0.66` dashed threshold) for single-isolate datasets.
 - **D**: Proportion of Bracken reads matching the expected genus (`0.95` dashed threshold) for single-isolate datasets.
 
-```{r supp_fig_assembly_qc_bracken_composite, message=FALSE, warning=FALSE, fig.width=8.2, fig.height=15.0}
+```{r supp_fig_assembly_qc_bracken_composite, message=FALSE, warning=FALSE, fig.width=11.5, fig.height=8.6}
 print(assembly_qc_bracken_composite_plot)
 ```
 
@@ -20433,7 +20307,7 @@ print(assembly_qc_bracken_composite_plot)
 - **C–D**: Initial HDBSCAN fit (**C**) and refined strain boundary (**D**) for serosensitive *M. catarrhalis*.
 - **E–F**: Initial HDBSCAN fit (**E**) and refined strain boundary (**F**) for seroresistant *M. catarrhalis*.
 
-```{r supp_fig_mcat_poppunk_derivation, message=FALSE, warning=FALSE, fig.width=8.0, fig.height=24.0}
+```{r supp_fig_mcat_poppunk_derivation, message=FALSE, warning=FALSE, fig.width=11.5, fig.height=13.5}
 print(mcat_poppunk_derivation_summary_plot)
 ```
 
@@ -20557,9 +20431,9 @@ p_abx_hflu_reorient <- ggplot2::ggplot(
   ) +
   ggplot2::theme_bw(base_size = 9.2) +
   ggplot2::theme(
-    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background = ggplot2::element_blank(),
     strip.text.x     = ggplot2::element_text(face = "bold", size = 9.2),
-    strip.text.y     = ggplot2::element_text(face = "bold", size = 8.4, angle = 0, hjust = 0),
+    strip.text.y     = ggplot2::element_text(face = "bold", size = 8.0, angle = -90, hjust = 0.5),
     legend.position  = "none",
     panel.grid.minor = ggplot2::element_blank(),
     plot.margin      = ggplot2::margin(t = 8, r = 10, b = 8, l = 10)
@@ -20593,9 +20467,9 @@ p_abx_mcat_reorient <- ggplot2::ggplot(
   ) +
   ggplot2::theme_bw(base_size = 9.2) +
   ggplot2::theme(
-    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background = ggplot2::element_blank(),
     strip.text.x     = ggplot2::element_text(face = "bold", size = 9.2),
-    strip.text.y     = ggplot2::element_text(face = "bold", size = 8.4, angle = 0, hjust = 0),
+    strip.text.y     = ggplot2::element_text(face = "bold", size = 8.0, angle = -90, hjust = 0.5),
     legend.position  = "none",
     panel.grid.minor = ggplot2::element_blank(),
     plot.margin      = ggplot2::margin(t = 8, r = 10, b = 6, l = 10)
@@ -20877,8 +20751,8 @@ p_f3_C_genes <- ggplot2::ggplot(
   ggplot2::labs(x = NULL, y = "Prevalence (%, sqrt)") +
   ggplot2::theme_bw(base_size = 7.2) +
   ggplot2::theme(
-    strip.background   = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
-    strip.text.y       = ggplot2::element_text(size = 6.6, angle = 0),
+    strip.background   = ggplot2::element_blank(),
+    strip.text.y       = ggplot2::element_text(size = 6.8, angle = -90),
     axis.text.x        = ggplot2::element_text(angle = 38, hjust = 1, vjust = 1, size = 6.2),
     axis.text.y        = ggplot2::element_text(size = 6.0),
     axis.title.y       = ggplot2::element_text(size = 6.8),
@@ -20921,7 +20795,7 @@ make_f3_chrom_row <- function(sp_name, sp_title_expr, show_ylab = TRUE) {
     ) +
     ggplot2::theme_bw(base_size = 7.2) +
     ggplot2::theme(
-      strip.background   = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+      strip.background   = ggplot2::element_blank(),
       strip.text.x       = ggplot2::element_text(size = 6.5, margin = ggplot2::margin(t = 2, b = 2)),
       axis.text.x        = ggplot2::element_text(angle = 36, hjust = 1, vjust = 1, size = 6.0),
       axis.text.y        = ggplot2::element_text(size = 6.0),
@@ -21027,9 +20901,9 @@ p_f3_D_hflu <- ggplot2::ggplot(
   ) +
   ggplot2::theme_bw(base_size = 7.2) +
   ggplot2::theme(
-    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background = ggplot2::element_blank(),
     strip.text.x     = ggplot2::element_text(face = "bold", size = 7.0, margin = ggplot2::margin(t = 2.5, b = 2.5)),
-    strip.text.y     = ggplot2::element_text(face = "bold", size = 6.2, angle = 0, hjust = 0),
+    strip.text.y     = ggplot2::element_text(face = "bold", size = 6.0, angle = -90, hjust = 0.5),
     axis.text        = ggplot2::element_text(size = 6.2),
     axis.text.y      = ggplot2::element_text(lineheight = 0.88),
     axis.title.x     = ggplot2::element_text(size = 6.9, margin = ggplot2::margin(t = 3)),
@@ -21071,9 +20945,9 @@ p_f3_D_mcat <- ggplot2::ggplot(
   ) +
   ggplot2::theme_bw(base_size = 7.2) +
   ggplot2::theme(
-    strip.background = ggplot2::element_rect(fill = "grey94", colour = "grey75"),
+    strip.background = ggplot2::element_blank(),
     strip.text.x     = ggplot2::element_text(face = "bold", size = 7.0, margin = ggplot2::margin(t = 2.5, b = 2.5)),
-    strip.text.y     = ggplot2::element_text(face = "bold", size = 6.2, angle = 0, hjust = 0),
+    strip.text.y     = ggplot2::element_text(face = "bold", size = 6.0, angle = -90, hjust = 0.5),
     axis.text        = ggplot2::element_text(size = 6.2),
     axis.text.y      = ggplot2::element_text(lineheight = 0.88),
     axis.title.x     = ggplot2::element_text(size = 6.9, margin = ggplot2::margin(t = 3)),
