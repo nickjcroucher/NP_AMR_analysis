@@ -6637,7 +6637,7 @@ Extending the comparison across both boundaries of the *queC*–*queD*–*queE* 
 
 ```
 
-**Interpretation of population-associated pangenome loci**: In *H. influenzae*, **Division I** (`n = 3,962`, encompassing most NTHi and serotypes a–d) is sharply distinguished from **Division II** and **Atypical** lineages by fixation of queuosine biosynthesis (`queE`, `queC~~~queD`), FAD-binding D-lactate dehydrogenase (`group_729`), hybrid peroxiredoxin (`pGdx`), `zevB`, `resIII~~~rmsR`, $\alpha$-2,3-sialyltransferase (`group_738`), and the histidine biosynthesis operon (`hisA–I`, `85.2%` vs. `0.4%`). **Division II** (`n = 253`, matching classical Division II / De Chiara Clade I and housing all serotype e and f lineages with capsule-linked `sodC`, `group_2922`, alongside 179 NTHi isolates; 96.9% ANI to Division II reference `KR494`) carries a fixed iron ABC transporter substrate-binding protein (`group_624`, `100.0%` vs. `0.0%`), `YadA`-like trimeric autotransporter adhesins (`nhhA`, `group_722`), `dinB`, glutathione S-transferase (`group_2372`), divergent alleles of `zevB` (`group_1260`) and ornithine carbamoyltransferase (`group_1149`), and a fimbrial cluster (`lpfC`/`group_1727`). The rare basal **Atypical** lineage (`n = 4`; all predicted Biotype III [`tnaA`−, `ureC`+, `speF`−], 100% PubMLST rMLST *H. influenzae*, 95.8% ANI to Division II `KR494` and 94.9% to Division I `Rd KW20`, distinct from *H. quentini* biotype IV and *H. haemolyticus* at 91.7% ANI, with 3/4 isolates showing the `fucK`−/`hxuABC`−/`sodC`+ profile) carries a unique `YadA`-like/putative `hep`/`Hag` adhesin (`group_3767`, `4/4` vs. `0/4,215`) alongside a cohesive `3/4`-shared fatty-acid/polyketide-like biosynthesis locus (`group_3638`–`group_3651`) and lacks core transferrin-iron (`ompU1`/`tbpBA`), phosphate transport/regulon (`pstACS`/`phoBR`), and vitamin B6 (`pdxST`) loci in `3/4` isolates. Within **Division I**, comparing the **encapsulated clade** (`n = 228`: `192` serotype b [including `44` inactivated], `15` serotype a [`3` inactivated], `4` serotype c, `3` serotype d, `3` serotype f, and `11` capsule-loss NT) against the **rest of Division I** (`n = 3,734`: `3,733` NTHi + `1` serotype b) identifies `1,423` Bonferroni-significant associations (`48` diagnostic enriched `>=80%/<=20%`, `6` diagnostic depleted `<=20%/>=80%`): beyond the capsule biosynthesis/export operon (`bexB`–`D`, `hcsA`/`B`, flanking `IS3`/`IS1016` transposases at `95.2%` vs. `0.03%`, and serotype b `bcs1`–`4` at `84.2–90.8%`), the encapsulated clade is strongly enriched for surface lipoprotein assembly modifier `Slam1` (`group_730`, `94.7%` vs. `0.03%`), a divergent `tbpB` allele (`group_73`, `84.2%` vs. `1.8%`), bifunctional glutathione synthetase `gshB` (`86.8%` vs. `3.3%`), a clade-specific Type I RM specificity subunit (`group_1644`, `67.1%` vs. `0.1%`), and the Hib-associated haemocin bacteriocin operon (`hmcD`, `group_2735`, `group_1560`, `group_1167`, `group_1262`, `67.5%` vs. `0.0–1.0%`), while showing sharp depletion of hexuronate/Entner–Doudoroff catabolism (`uxuB`/`group_1837`, `uxuA`, `eda`, `kdgK`/`pfkB`: `13.2%` vs. `83.2–99.8%`), LOS glycosyltransferase `lgtA~~~wcaA` (`12.7%` vs. `95.9%`), and the `mltF`/`HI_0233`/`yjdM` locus (`32.5%` vs. `98.7–100.0%`). In *M. catarrhalis*, `Mcat_seroresistant` (`n = 2,091`) is defined by fixed polyamine (`potC`/`group_1915`/`1888`/`1861`) and phosphate (`pstSCAB`) ABC transporter operons, `dLH`, `phoX`, and SR-specific alleles of `TatC` (`group_1762`), sulfurtransferase (`group_1567`), and `group_239`; `Mcat_serosensitive` (`n = 361`) completely lacks `pstSCAB` and the `potC` operon while carrying fixed `GmrSD` (`group_1863`/`1862`), `Rpn` (`group_1721`), `Fic` (`group_471`), `yjiH`, Type I secretion (`hlyD`/`group_414`), and filamentous hemagglutinin (`group_541`); and `Mcat_outgroup` (`n = 10`, `Atypical 1 + 2`) uniquely encodes `argC`, `argJ`, `group_1811` (isochorismatase), and `group_777` (replacing `argD`) while lacking `yiiM`, `argD`, `wzb`, `czcD`, and `opgE`.
+**Interpretation of population-associated pangenome loci**: In *H. influenzae*, **Division I** (`n = 3,962`, encompassing most NTHi and serotypes a–d) is sharply distinguished from **Division II** and **Atypical** lineages by fixation of queuosine biosynthesis (`queE`, `queC~~~queD`), FAD-binding D-lactate dehydrogenase (`group_729`), hybrid peroxiredoxin (`pGdx`), `zevB`, `resIII~~~rmsR`, $\alpha$-2,3-sialyltransferase (`group_738`), and the histidine biosynthesis operon (`hisA–I`, `85.2%` vs. `0.4%`). **Division II** (`n = 253`, matching classical Division II / De Chiara Clade I and housing all serotype e and f lineages with capsule-linked `sodC`, `group_2922`, alongside 179 NTHi isolates; 96.9% ANI to Division II reference `KR494`) carries a fixed iron ABC transporter substrate-binding protein (`group_624`, `100.0%` vs. `0.0%`), `YadA`-like trimeric autotransporter proteins (`nhhA`, `group_722`), `dinB`, glutathione S-transferase (`group_2372`), divergent alleles of `zevB` (`group_1260`) and ornithine carbamoyltransferase (`group_1149`), and a fimbrial cluster (`lpfC`/`group_1727`). The rare basal **Atypical** lineage (`n = 4`; all predicted Biotype III [`tnaA`−, `ureC`+, `speF`−], 100% PubMLST rMLST *H. influenzae*, 95.8% ANI to Division II `KR494` and 94.9% to Division I `Rd KW20`, distinct from *H. quentini* biotype IV and *H. haemolyticus* at 91.7% ANI, with 3/4 isolates showing the `fucK`−/`hxuABC`−/`sodC`+ profile) carries a unique `YadA`-like/putative `hep`/`Hag` adhesin (`group_3767`, `4/4` vs. `0/4,215`) alongside a cohesive `3/4`-shared fatty-acid/polyketide-like biosynthesis locus (`group_3638`–`group_3651`) and lacks core transferrin-iron (`ompU1`/`tbpBA`), phosphate transport/regulon (`pstACS`/`phoBR`), and vitamin B6 (`pdxST`) loci in `3/4` isolates. Within **Division I**, comparing the **encapsulated clade** (`n = 228`: `192` serotype b [including `44` inactivated], `15` serotype a [`3` inactivated], `4` serotype c, `3` serotype d, `3` serotype f, and `11` capsule-loss NT) against the **rest of Division I** (`n = 3,734`: `3,733` NTHi + `1` serotype b) identifies `1,423` Bonferroni-significant associations (`48` diagnostic enriched `>=80%/<=20%`, `6` diagnostic depleted `<=20%/>=80%`): beyond the capsule biosynthesis/export operon (`bexB`–`D`, `hcsA`/`B`, flanking `IS3`/`IS1016` transposases at `95.2%` vs. `0.03%`, and serotype b `bcs1`–`4` at `84.2–90.8%`), the encapsulated clade is strongly enriched for surface lipoprotein assembly modifier `Slam1` (`group_730`, `94.7%` vs. `0.03%`), a divergent `tbpB` allele (`group_73`, `84.2%` vs. `1.8%`), bifunctional glutathione synthetase `gshB` (`86.8%` vs. `3.3%`), a clade-specific Type I RM specificity subunit (`group_1644`, `67.1%` vs. `0.1%`), and the Hib-associated haemocin bacteriocin operon (`hmcD`, `group_2735`, `group_1560`, `group_1167`, `group_1262`, `67.5%` vs. `0.0–1.0%`), while showing sharp depletion of hexuronate/Entner–Doudoroff catabolism (`uxuB`/`group_1837`, `uxuA`, `eda`, `kdgK`/`pfkB`: `13.2%` vs. `83.2–99.8%`), LOS glycosyltransferase `lgtA~~~wcaA` (`12.7%` vs. `95.9%`), and the `mltF`/`HI_0233`/`yjdM` locus (`32.5%` vs. `98.7–100.0%`). In *M. catarrhalis*, `Mcat_seroresistant` (`n = 2,091`) is defined by fixed polyamine (`potC`/`group_1915`/`1888`/`1861`) and phosphate (`pstSCAB`) ABC transporter operons, `dLH`, `phoX`, and SR-specific alleles of `TatC` (`group_1762`), sulfurtransferase (`group_1567`), and `group_239`; `Mcat_serosensitive` (`n = 361`) completely lacks `pstSCAB` and the `potC` operon while carrying fixed `GmrSD` (`group_1863`/`1862`), `Rpn` (`group_1721`), `Fic` (`group_471`), `yjiH`, Type I secretion (`hlyD`/`group_414`), and filamentous hemagglutinin (`group_541`); and `Mcat_outgroup` (`n = 10`, `Atypical 1 + 2`) uniquely encodes `argC`, `argJ`, `group_1811` (isochorismatase), and `group_777` (replacing `argD`) while lacking `yiiM`, `argD`, `wzb`, `czcD`, and `opgE`.
 
 ### Whole-chromosome synteny of complete long-read *M. catarrhalis* and *H. influenzae* genomes (ChromSyn)
 
@@ -6711,14 +6711,14 @@ print(hflu_chromsyn_clean_plot)
 
 ```
 
-### Distribution of YadA-like trimeric autotransporter adhesins across *H. influenzae* and *M. catarrhalis*
+### Distribution of YadA-like trimeric autotransporter proteins across *H. influenzae* and *M. catarrhalis*
 
-Several of the strongest population-differentiating hits in the Scoary analyses above (e.g., *H. influenzae* Division II `nhhA`/`group_722` and Atypical `group_3767`) encode YadA-like trimeric autotransporter adhesins (TAAs). To obtain an unbiased, domain-level census across both species—avoiding both annotation omissions (unannotated `hypothetical protein` TAAs) and fragmentation double-counting across repetitive stalks—all translated CDSs from the Panaroo `gene_data.csv` archives (*H. influenzae*: 7,532,773 CDSs / 224,959 unique proteins across *n* = 4,219 genomes; *M. catarrhalis*: 4,374,084 CDSs / 174,755 unique proteins across *n* = 2,462 genomes) were scanned with `hmmsearch` (`--cut_ga`) against the three canonical Pfam YadA domains: **`PF03895.23`** (`YadA_anchor`, 60 aa C-terminal β-barrel translocator, 1 copy per TAA locus; run with `--nobias --cut_ga` so compositionally biased coiled-coil stalks do not suppress true anchor hits, notably in *M. catarrhalis* `UspA1` and `group_900`), **`PF05658.21`** (`YadA_head`, 27 aa repeat), and **`PF05662.21`** (`YadA_stalk`, 43 aa coiled-coil stalk). Pre-computed per-genome and cluster-level summaries from this scan are stored in `./yada_pfam_analysis/`.
+Several of the strongest population-differentiating hits in the Scoary analyses above (e.g., *H. influenzae* Division II `nhhA`/`group_722` and Atypical `group_3767`) encode YadA-like trimeric autotransporter proteins (TAPs). To obtain an unbiased, domain-level census across both species—avoiding both annotation omissions (unannotated `hypothetical protein` TAPs) and fragmentation double-counting across repetitive stalks—all translated CDSs from the Panaroo `gene_data.csv` archives (*H. influenzae*: 7,532,773 CDSs / 224,959 unique proteins across *n* = 4,219 genomes; *M. catarrhalis*: 4,374,084 CDSs / 174,755 unique proteins across *n* = 2,462 genomes) were scanned with `hmmsearch` (`--cut_ga`) against the three canonical Pfam YadA domains: **`PF03895.23`** (`YadA_anchor`, 60 aa C-terminal β-barrel translocator, 1 copy per TAP locus; run with `--nobias --cut_ga` so compositionally biased coiled-coil stalks do not suppress true anchor hits, notably in *M. catarrhalis* `UspA1` and `group_900`), **`PF05658.21`** (`YadA_head`, 27 aa repeat), and **`PF05662.21`** (`YadA_stalk`, 43 aa coiled-coil stalk). Pre-computed per-genome and cluster-level summaries from this scan are stored in `./yada_pfam_analysis/`.
 
 Key contrasts between the two species:
 
-- ***Haemophilus influenzae* (10,956 Pfam-positive CDSs; 712 unique YadA-domain proteins; 47 Panaroo clusters, 40 with `PF03895`)**: Exhibits marked **copy-number expansion in Division II and Atypical lineages** alongside **widespread C-terminal truncation in Division I**. Over half (**57.4%**, 6,293/10,956) of Pfam-positive CDSs are short `Anchor`-only remnants (median length 129 aa, IQR 103–158 aa), led by Division I-enriched `group_2662` (72.9% of Division I, median 111 aa), `group_713` (23.9%, 41 aa), and `group_727` (14.7%, 123 aa). Consequently, **34.0% (1,347/3,962)** of Division I genomes lack any intact (`Anchor + Head/Stalk`) TAA (median 1 intact, median 2 `PF03895` anchors), whereas **100%** of Division II (median 5 anchors / 4 intact, plus median 3 `Head`/`Stalk`-only fragments) and Atypical (median 13 anchors / 11 intact, including Pfam-recovered unannotated TAAs `group_314`, `xadA`, and `group_2343`) genomes encode large multi-locus TAA repertoires. Within intact loci, **`Hia`** (`yadA~~~hia`, `group_1090`; 99.7–100% NTHi) and giant **`Hsf`** (`group_1088` [2,798 aa], `yadA~~~hsf` [2,689 aa], `group_1089` [2,401 aa, Division II types e/f]; 98–100% encapsulated) strictly track capsule status.
-- ***Moraxella catarrhalis* (7,292 Pfam-positive CDSs; 3,588 unique YadA-domain proteins; 20 Panaroo clusters, 19 with `PF03895`)**: Maintains a **universal, full-length 3-locus TAA complement** (**99.8%** of Pfam hits carry `PF03895`, median 3 anchors/genome across all populations, zero TAA-free genomes) with **~5× greater protein sequence diversity** than *H. influenzae* despite fewer genomes. Both `PF03895` bit scores and protein lengths cleanly resolve the three orthologous TAA families across the Seroresistant (SR) vs. Serosensitive (SS) / Outgroup sequence split:
+- ***Haemophilus influenzae* (10,956 Pfam-positive CDSs; 712 unique YadA-domain proteins; 47 Panaroo clusters, 40 with `PF03895`)**: Exhibits marked **copy-number expansion in Division II and Atypical lineages** alongside **widespread C-terminal truncation in Division I**. Over half (**57.4%**, 6,293/10,956) of Pfam-positive CDSs are short `Anchor`-only remnants (median length 129 aa, IQR 103–158 aa), led by Division I-enriched `group_2662` (72.9% of Division I, median 111 aa), `group_713` (23.9%, 41 aa), and `group_727` (14.7%, 123 aa). Consequently, **34.0% (1,347/3,962)** of Division I genomes lack any intact (`Anchor + Head/Stalk`) TAP (median 1 intact, median 2 `PF03895` anchors), whereas **100%** of Division II (median 5 anchors / 4 intact, plus median 3 `Head`/`Stalk`-only fragments) and Atypical (median 13 anchors / 11 intact, including Pfam-recovered unannotated TAPs `group_314`, `xadA`, and `group_2343`) genomes encode large multi-locus TAP repertoires. Within intact loci, **`Hia`** (`yadA~~~hia`, `group_1090`; 99.7–100% NTHi) and giant **`Hsf`** (`group_1088` [2,798 aa], `yadA~~~hsf` [2,689 aa], `group_1089` [2,401 aa, Division II types e/f]; 98–100% encapsulated) strictly track capsule status.
+- ***Moraxella catarrhalis* (7,292 Pfam-positive CDSs; 3,588 unique YadA-domain proteins; 20 Panaroo clusters, 19 with `PF03895`)**: Maintains a **universal, full-length 3-locus TAP complement** (**99.8%** of Pfam hits carry `PF03895`, median 3 anchors/genome across all populations, zero TAP-free genomes) with **~5× greater protein sequence diversity** than *H. influenzae* despite fewer genomes. Both `PF03895` bit scores and protein lengths cleanly resolve the three orthologous TAP families across the Seroresistant (SR) vs. Serosensitive (SS) / Outgroup sequence split:
   1. **Giant `mid` family** (~2,000–2,300 aa, 100% `Anchor+Stalk+Head`, `PF03895` score ≈ 53.5): two 99% mutually exclusive alleles in SR (`mid2` [`group_887`] 52.5% vs. `mid1` [`group_1145`] 47.3%), with `mid1` fixed (100%) in SS and Outgroup.
   2. **`uspA2` family** (~590–760 aa, `PF03895` score ≈ 50.0): `uspA2` (`uspA2~~~yadA`, 99.8% SR) replaced in SS/Outgroup by `uspA2V` (`group_1017`, 66.2% SS, 50% OG; Hill *et al.*, 2012), `uspA2a1` (`yadA`, 21.3% SS, 20% OG), `uspA2a2` (`group_2487`, 4.4% SS), and `uspA2a3` (`group_2454`, 30% OG), plus hybrid `uspA2H` (`group_2383` and `uspA1V1`–`uspA2` chimeras; Lafontaine *et al.*, 2000).
   3. **`uspA1` family** (~640–1,570 aa, `PF03895` score ≈ 25.0): `uspA1` (`uspA1~~~yadA~~~hia`, 99.6% SR) replaced in SS/Outgroup by `uspA1V1` (`group_900`, 59.3% SS, 80% OG), `uspA1V5` (`group_2501`, 1.9% SS, 20% OG), and four Pfam-discovered `hypothetical protein` SS variants (`uspA1V2` [`group_2258`], `uspA1V3` [`group_2334`], `uspA1V4` [`group_2424`], `uspA1V6` [`group_2498`]).
@@ -6736,7 +6736,7 @@ python3 yada_pfam_analysis/summarize_yada_pfam.py
 # 3. Extract all Pfam-validated YadA DNA sequences and deduplicated non-redundant FASTAs
 python3 yada_pfam_analysis/extract_yada_dna_nr.py
 
-# 4. Apply canonical YadA/TAA allele nomenclature across tables, FASTAs, Microreact, and locus GFFs
+# 4. Apply canonical YadA/TAP allele nomenclature across tables, FASTAs, Microreact, and locus GFFs
 python3 yada_pfam_analysis/apply_yada_nomenclature.py
 
 ```
@@ -6802,7 +6802,7 @@ knitr::kable(
       `Med AA` = Median_AA, `PF03895` = PF03895_Score,
       `Basis / Reference` = Basis_and_Reference
     ),
-  caption = "Standardized nomenclature mapping for YadA-like trimeric autotransporter adhesin (TAA) loci and alleles across M. catarrhalis and H. influenzae, matched by exact Panaroo cluster ID to Scoary population enrichments (note: Pfam+ counts reflect CDSs passing hmmsearch --cut_ga, whereas Scoary percentages reflect total Panaroo cluster presence/absence)."
+  caption = "Standardized nomenclature mapping for YadA-like trimeric autotransporter protein (TAP) loci and alleles across M. catarrhalis and H. influenzae, matched by exact Panaroo cluster ID to Scoary population enrichments (note: Pfam+ counts reflect CDSs passing hmmsearch --cut_ga, whereas Scoary percentages reflect total Panaroo cluster presence/absence)."
 )
 
 yada_pop_tbl <- yada_pop_df %>%
@@ -6841,7 +6841,7 @@ yada_hflu_top_tbl <- yada_hflu_cl_df %>%
 
 knitr::kable(
   yada_hflu_top_tbl,
-  caption = "Major Pfam-confirmed YadA/TAA Panaroo clusters in H. influenzae (n = 4,219; * indicates clusters annotated as hypothetical/non-YadA and newly recovered by Pfam HMM search)."
+  caption = "Major Pfam-confirmed YadA/TAP Panaroo clusters in H. influenzae (n = 4,219; * indicates clusters annotated as hypothetical/non-YadA and newly recovered by Pfam HMM search)."
 )
 
 yada_mcat_top_tbl <- yada_mcat_cl_df %>%
@@ -6870,7 +6870,7 @@ yada_mcat_top_tbl <- yada_mcat_cl_df %>%
 
 knitr::kable(
   yada_mcat_top_tbl,
-  caption = "Pfam-confirmed YadA/TAA Panaroo clusters in M. catarrhalis (n = 2,462) grouped by orthologous locus (PF03895 bit score and length; * indicates hypothetical protein clusters newly recovered by Pfam HMM search)."
+  caption = "Pfam-confirmed YadA/TAP Panaroo clusters in M. catarrhalis (n = 2,462) grouped by orthologous locus (PF03895 bit score and length; * indicates hypothetical protein clusters newly recovered by Pfam HMM search)."
 )
 
 ```
@@ -6958,7 +6958,7 @@ p_hflu_yada_tree <- p_hflu_tree_base +
     plot.margin = ggplot2::margin(6, 1, 18, 6)
   )
 
-# 2. Metadata & Pfam burden strips (Population, Capsule, PF03895 anchors, Intact TAAs)
+# 2. Metadata & Pfam burden strips (Population, Capsule, PF03895 anchors, Intact TAPs)
 hflu_meta_strip <- ggplot2::ggplot(hflu_tip_df, ggplot2::aes(y = y)) +
   ggplot2::geom_tile(ggplot2::aes(x = 1, fill = Population), width = 0.92, height = 2.0) +
   ggplot2::scale_fill_manual(values = hflu_pop_pal, name = "Population") +
@@ -6981,7 +6981,7 @@ hflu_meta_strip <- ggplot2::ggplot(hflu_tip_df, ggplot2::aes(y = y)) +
   ) +
   ggplot2::scale_x_continuous(
     breaks = c(1, 2, 3.15, 4.15),
-    labels = c("Pop.", "Capsule", "PF03895\nanchors", "Intact\nTAAs"),
+    labels = c("Pop.", "Capsule", "PF03895\nanchors", "Intact\nTAPs"),
     position = "top",
     expand = c(0.04, 0.04)
   ) +
@@ -7262,7 +7262,7 @@ p_mcat_yada_tree <- p_mcat_tree_base +
     plot.margin = ggplot2::margin(6, 1, 18, 6)
   )
 
-# 2. Metadata & Pfam burden strips (Lineage, PF03895 anchors, Intact TAAs)
+# 2. Metadata & Pfam burden strips (Lineage, PF03895 anchors, Intact TAPs)
 mcat_meta_strip <- ggplot2::ggplot(mcat_tip_df, ggplot2::aes(y = y)) +
   ggplot2::geom_tile(ggplot2::aes(x = 1, fill = Lineage), width = 0.92, height = 1.8) +
   ggplot2::scale_fill_manual(values = mcat_lin_pal, name = "Lineage") +
@@ -7275,7 +7275,7 @@ mcat_meta_strip <- ggplot2::ggplot(mcat_tip_df, ggplot2::aes(y = y)) +
   ) +
   ggplot2::scale_x_continuous(
     breaks = c(1, 2.15, 3.15),
-    labels = c("Lineage", "PF03895\nanchors", "Intact\nTAAs"),
+    labels = c("Lineage", "PF03895\nanchors", "Intact\nTAPs"),
     position = "top",
     expand = c(0.05, 0.05)
   ) +
@@ -7292,7 +7292,7 @@ mcat_meta_strip <- ggplot2::ggplot(mcat_tip_df, ggplot2::aes(y = y)) +
     plot.margin = ggplot2::margin(6, 2, 18, 1)
   )
 
-# 3. Pfam YadA cluster presence/absence heatmap grouped by the 3 orthologous TAA loci
+# 3. Pfam YadA cluster presence/absence heatmap grouped by the 3 orthologous TAP loci
 mcat_cl_meta <- tibble::tribble(
   ~Cluster,   ~Label,      ~Family,
   "mid1",     "mid1",      "mid (~2,000-2,300 aa; score ~53.5)",
@@ -7439,14 +7439,14 @@ mcat_yada_leg1 <- cowplot::plot_grid(leg_mcat_lin, leg_mcat_cnt, nrow = 1, rel_w
 
 #### Multi-way locus comparisons of YadA-family adhesin alleles across *M. catarrhalis* and *H. influenzae*
 
-To resolve the chromosomal insertion context and structural divergence across every major allelic variant at each YadA/TAA locus, we extracted ±5–6 kb flanking regions using complete ONT long-read assemblies wherever available and intact-flank short-read assemblies for the remaining alleles, pre-oriented all tracks collinearly to the top reference sequence, and aligned adjacent track pairs with `minimap2 -x asm20 -N 50 -p 0.1 -c` (splitting CIGAR indels ≥ 150 bp; files in `./yada_pfam_analysis/loci/`). All conserved flanking genes are annotated on the top track, with only the divergent target alleles (and lineage-specific flanking insertions/rearrangements) labelled on subsequent tracks.
+To resolve the chromosomal insertion context and structural divergence across every major allelic variant at each YadA/TAP locus, we extracted ±5–6 kb flanking regions using complete ONT long-read assemblies wherever available and intact-flank short-read assemblies for the remaining alleles, pre-oriented all tracks collinearly to the top reference sequence, and aligned adjacent track pairs with `minimap2 -x asm20 -N 50 -p 0.1 -c` (splitting CIGAR indels ≥ 150 bp; files in `./yada_pfam_analysis/loci/`). All conserved flanking genes are annotated on the top track, with only the divergent target alleles (and lineage-specific flanking insertions/rearrangements) labelled on subsequent tracks.
 
 - ***Moraxella catarrhalis* (3 fixed chromosomal loci, 16 tracks)**: Every major `uspA2` (`uspA2`, `uspA2V`, `uspA2a1–a3`, `uspA2H` at `tsaD`–`metR`), `uspA1` (`uspA1`, `uspA1V1–V6` at `yjjP`–`leuA`), and `mid` (`mid1`, `mid2` at `purH`–`fis`) allele occupies the exact same orthologous chromosomal locus with conserved C-terminal `PF03895` β-barrel anchors and hypervariable/length-polymorphic N-terminal heads and coiled-coil stalks. In Serosensitive isolates, `uspA1V1` (`SAMEA4621689`) also occurs at the `uspA2` locus (`tsaD`–`metR`) as a classic **`uspA2H` chimera** fusing an `uspA1V1` N-terminus to an `uspA2`-class C-terminal `PF03895` anchor (~49 bits), while long-read resolution reveals massive stalk expansion of `mid1` in SS (`5,122 aa`) alongside deletion of an SR-specific `941 aa` flanking CDS.
 - ***Haemophilus influenzae* (4 multi-allele chromosomal loci, 20 tracks)**:
   1. **Locus 1 (`rnb`–`pxpB`; `hia`/`hsf`)**: Houses the empty NTHi site, all three NTHi `hia` alleles (`hia`, `hiaV1`, `hiaV2`; 660–1,112 aa), and all three giant `hsf` alleles (`hsfV1` [type b, 2,707 aa], `hsfV2` [Division II type f, 2,402 aa], and `hsfV3` [Atypical, 4,002 aa]).
   2. **Locus 2 (`artM`–`lomR`; `tapB`)**: Division I short anchor remnants (`tapB_trunc1` [104 aa], `tapB_trunc2` [94 aa]) are truncated C-terminal remnants of intact Division II `tapB1` (651 aa) sitting within the `ligA`–`artPIQM`–`metK` block.
   3. **Locus 3 (`srmB`–`tacA`; `tapC`)**: All five full-length HadA-like alleles (`tapC1`–`tapC5`, sharing a conserved N-terminal Sec signal peptide and C-terminal `PF03895` anchor, with `tapC4` adjacent to an `IS1595` transposase) replace one another at the same `srmB`–`tacA` insertion site (compared against the empty site).
-  4. **Locus 4 (`rpoE`/`rng`; `tapD`)**: Reveals a chromosomal rearrangement splitting the intact ancestral `rpoE`–`tapD1`–`rng` TAA locus (conserved in Division II and Atypical) into two separate Division I anchor remnants: `tapD_trunc2` (42 aa, attached to `rng`–`putP` and rejoined to `malQ`–`glnS`) and `tapD_trunc1` (124 aa, attached to `trxA`–`rpoE` and rejoined to `tdeA`–`glmM`).
+  4. **Locus 4 (`rpoE`/`rng`; `tapD`)**: Reveals a chromosomal rearrangement splitting the intact ancestral `rpoE`–`tapD1`–`rng` TAP locus (conserved in Division II and Atypical) into two separate Division I anchor remnants: `tapD_trunc2` (42 aa, attached to `rng`–`putP` and rejoined to `malQ`–`glnS`) and `tapD_trunc1` (124 aa, attached to `trxA`–`rpoE` and rejoined to `tdeA`–`glmM`).
 
 ```{bash Extract and align multi-way YadA-family loci, eval=FALSE}
 
@@ -7675,7 +7675,7 @@ hflu_yada_hia_hsf_locus_plot <- plot_amr_locus_comparison(
   sync = FALSE
 )
 
-# 5. Hflu Locus 3: tapC (srmB-tacA, 6 tracks; IS1595 coloured #EC4899 to keep #D97706 exclusive to Div II TAA)
+# 5. Hflu Locus 3: tapC (srmB-tacA, 6 tracks; IS1595 coloured #EC4899 to keep #D97706 exclusive to Div II TAP)
 hflu_yada_taca_srmb_locus_plot <- plot_amr_locus_comparison(
   locus = "hflu_yada_taca_srmb",
   amr_dir = "./yada_pfam_analysis/loci/",
@@ -7821,10 +7821,10 @@ hflu_yada_panels <- cowplot::plot_grid(
 hflu_yada_legend <- build_comparison_legend(
   gene_legend_labels = list(
     "#475569" = quote("Truncated Div I remnant (" * italic("tapB/D_trunc") * ")"),
-    "#D97706" = quote("Full-length Div II TAA (" * italic("tapB1") * ", " * italic("tapD1") * ")"),
-    "#B91C1C" = quote("Full-length Atypical TAA (" * italic("tapD1") * ")"),
-    "#0D9488" = quote("Full-length TAA (" * italic("hia") * ", " * italic("hiaV1–V2") * ", " * italic("tapC") * ")"),
-    "#7C3AED" = quote("Giant encapsulated / Atypical TAA (" * italic("hsfV1–V3") * ")"),
+    "#D97706" = quote("Full-length Div II TAP (" * italic("tapB1") * ", " * italic("tapD1") * ")"),
+    "#B91C1C" = quote("Full-length Atypical TAP (" * italic("tapD1") * ")"),
+    "#0D9488" = quote("Full-length TAP (" * italic("hia") * ", " * italic("hiaV1–V2") * ", " * italic("tapC") * ")"),
+    "#7C3AED" = quote("Giant encapsulated / Atypical TAP (" * italic("hsfV1–V3") * ")"),
     "white"   = quote("Other CDS")
   ),
   min_identity = 0.90,
@@ -7847,7 +7847,7 @@ hflu_yada_legend <- build_comparison_legend(
 
 Zooming out across the full `~130–147 kb` chromosomal region from `recB`–`recD` through `rng`–`putP`–`cdd` resolves the exact structural rearrangement splitting Locus 4 (`rpoE`–`tapD1`–`rng`) between Division II (`3/3` genomes checked, plus Atypical `HINTVAC9416990`) and Division I (`22/22` complete ONT chromosomes, plus Atypical `HINF4139UHS`):
 
-- **Ancestral architecture (Atypical `HINTVAC9416990` & Division II `HINTVAC9414317`)**: `recD(+)` is directly adjacent to block **`X`** (`ybaK`–`trpB`–`uspE` ... `malQ`–`glnS`, `~77 kb`), followed by block **`B1`** (`tdeA`–`glmM`–`folP`–...–`matP`, `~19.0 kb`), block **`B2`** (`cspD`–`dxs`–...–`msrB`–`rpoE`, `~18.4 kb`), intact **`tapD1`** (`group_722`), and `rng`–`putP`–`cdd`. Remarkably, Atypical `HINTVAC9416990` carries a **second intact ~573 aa direct-repeat TAA** (`OLFKCL_00118`) at the `glnS`–`tdeA` boundary flanking the exact `~38 kb` `B1 + B2` segment.
+- **Ancestral architecture (Atypical `HINTVAC9416990` & Division II `HINTVAC9414317`)**: `recD(+)` is directly adjacent to block **`X`** (`ybaK`–`trpB`–`uspE` ... `malQ`–`glnS`, `~77 kb`), followed by block **`B1`** (`tdeA`–`glmM`–`folP`–...–`matP`, `~19.0 kb`), block **`B2`** (`cspD`–`dxs`–...–`msrB`–`rpoE`, `~18.4 kb`), intact **`tapD1`** (`group_722`), and `rng`–`putP`–`cdd`. Remarkably, Atypical `HINTVAC9416990` carries a **second intact ~573 aa direct-repeat TAP** (`OLFKCL_00118`) at the `glnS`–`tdeA` boundary flanking the exact `~38 kb` `B1 + B2` segment.
 - **Rearranged architecture (Division I `PCV-C-1737-2` [ONT] & Atypical `HINF4139UHS`)**: the entire `~38 kb` `B1 + B2` segment (carrying `folP` and `matP`) is **inverted, circularly permuted at the `matP`–`cspD` junction, and translocated ~77–114 kb upstream into `recD`–`ybaK`** (equivalently two overlapping `~95 kb` chromosomal inversions: `recD/ybaK`–`matP/cspD`, then `tdeA/glnS`–`tapD1/rng`), placing `-B1` (`matP`–`folP`–`tdeA`) and `-B2` (`rpoE`–`dxs`–`cspD`) across `tapD_trunc1` (`tdeA`–`tapD_trunc1`–`rpoE`) while fusing `glnS` directly to `rng` across `tapD_trunc2` (`glnS`–`tapD_trunc2`–`rng`), alongside an internal inversion of the `fnr`–`pstSCAB`–`sbcB` region within `X`.
 
 ```{bash Extract and align full H. influenzae recD-rng chromosomal rearrangement, eval=FALSE}
@@ -7935,7 +7935,7 @@ for (sp in rpoe_gff_specs) {
     # Track 3 (Rearranged Division I differences not on Track 1)
     "HDODFG_01456" = "bolditalic('tapD_trunc1')",
     "HDODFG_01327" = "bolditalic('tapD_trunc2')",
-    # Track 4 (Rearranged Atypical intact TAA at glnS-rng)
+    # Track 4 (Rearranged Atypical intact TAP at glnS-rng)
     "JDEAMH_00971" = "bolditalic('tapD (525 aa)')"
   ),
   gene_colours = as.list(rpoe_gene_colours),
@@ -11817,12 +11817,12 @@ yada_call_allele <- function(df, cols, labels = cols) {
   })
 }
 
-# Append H. influenzae phylogenetic Division and standardized Pfam YadA/TAA annotations
+# Append H. influenzae phylogenetic Division and standardized Pfam YadA/TAP annotations
 hflu_yada_mr_cols <- c(
   "Division",
-  "YadA_PF03895_anchors", "YadA_intact_TAAs", "YadA_anchor_only", "YadA_head_stalk_only",
+  "YadA_PF03895_anchors", "YadA_intact_TAPs", "YadA_anchor_only", "YadA_head_stalk_only",
   "YadA_Locus1_Hia_Hsf", "YadA_Locus2_tapB", "YadA_Locus3_tapC", "YadA_Locus4_tapD",
-  "YadA_Hia", "YadA_Hsf", "YadA_DivII_TAA", "YadA_Atypical_group_3767"
+  "YadA_Hia", "YadA_Hsf", "YadA_DivII_TAP", "YadA_Atypical_group_3767"
 )
 
 hflu_yada_raw <- readr::read_tsv(
@@ -11834,7 +11834,7 @@ hflu_yada_mr_df <- tibble::tibble(
   id                       = hflu_yada_raw$genome_id,
   Division                 = as.character(hflu_yada_raw$Population),
   YadA_PF03895_anchors     = as.integer(hflu_yada_raw$n_anchor_cds),
-  YadA_intact_TAAs         = as.integer(hflu_yada_raw$n_intact_cds),
+  YadA_intact_TAPs         = as.integer(hflu_yada_raw$n_intact_cds),
   YadA_anchor_only         = as.integer(hflu_yada_raw$n_anchor_only_cds),
   YadA_head_stalk_only     = as.integer(hflu_yada_raw$n_head_stalk_only_cds),
   YadA_Locus1_Hia_Hsf      = yada_call_allele(hflu_yada_raw, c("hia", "hiaV1", "hiaV2", "hsfV1", "hsfV2", "hsfV3")),
@@ -11843,7 +11843,7 @@ hflu_yada_mr_df <- tibble::tibble(
   YadA_Locus4_tapD         = yada_call_allele(hflu_yada_raw, c("tapD1", "tapD_trunc1", "tapD_trunc2")),
   YadA_Hia                 = dplyr::if_else(hflu_yada_raw$hia > 0L | hflu_yada_raw$hiaV1 > 0L | hflu_yada_raw$hiaV2 > 0L, "Present", "Absent"),
   YadA_Hsf                 = dplyr::if_else(hflu_yada_raw$hsfV1 > 0L | hflu_yada_raw$hsfV2 > 0L | hflu_yada_raw$hsfV3 > 0L, "Present", "Absent"),
-  YadA_DivII_TAA           = dplyr::if_else(hflu_yada_raw$DivII_nhhA > 0L | hflu_yada_raw$DivII_g2600 > 0L | hflu_yada_raw$DivII_g2508 > 0L | hflu_yada_raw$tapB1 > 0L | hflu_yada_raw$tapD1 > 0L, "Present", "Absent"),
+  YadA_DivII_TAP           = dplyr::if_else(hflu_yada_raw$DivII_nhhA > 0L | hflu_yada_raw$DivII_g2600 > 0L | hflu_yada_raw$DivII_g2508 > 0L | hflu_yada_raw$tapB1 > 0L | hflu_yada_raw$tapD1 > 0L, "Present", "Absent"),
   YadA_Atypical_group_3767 = dplyr::if_else(hflu_yada_raw$AT_g3767 > 0L, "Present", "Absent")
 )
 
@@ -11851,9 +11851,9 @@ Hflu_microreact_df <- Hflu_microreact_df %>%
   dplyr::select(-dplyr::any_of(hflu_yada_mr_cols)) %>%
   dplyr::left_join(hflu_yada_mr_df, by = "id")
 
-# Append M. catarrhalis Pfam YadA/TAA counts and standardized orthologous locus alleles
+# Append M. catarrhalis Pfam YadA/TAP counts and standardized orthologous locus alleles
 mcat_yada_mr_cols <- c(
-  "YadA_PF03895_anchors", "YadA_intact_TAAs",
+  "YadA_PF03895_anchors", "YadA_intact_TAPs",
   "YadA_Hag_MID", "YadA_mid", "YadA_UspA2", "YadA_UspA1"
 )
 
@@ -11865,7 +11865,7 @@ mcat_yada_raw <- readr::read_tsv(
 mcat_yada_mr_df <- tibble::tibble(
   id                   = mcat_yada_raw$genome_id,
   YadA_PF03895_anchors = as.integer(mcat_yada_raw$n_anchor_cds),
-  YadA_intact_TAAs     = as.integer(mcat_yada_raw$n_intact_cds),
+  YadA_intact_TAPs     = as.integer(mcat_yada_raw$n_intact_cds),
   YadA_mid             = yada_call_allele(mcat_yada_raw, c("mid1", "mid2")),
   YadA_UspA2           = yada_call_allele(mcat_yada_raw, c("uspA2", "uspA2V", "uspA2H", "uspA2a1", "uspA2a2", "uspA2a3")),
   YadA_UspA1           = yada_call_allele(mcat_yada_raw, c("uspA1", "uspA1V1", "uspA1V2", "uspA1V3", "uspA1V4", "uspA1V5", "uspA1V6"))
@@ -20728,16 +20728,16 @@ p_f3_A_core <- ggplot2::ggplot(
 # Panel B: Circular plasmid map of pAF100 (ICEHin1056)
 # ==============================================================================
 f3_pAF100_func_palette <- c(
-  "AMR"            = "blue",
-  "Mobility/conj." = "pink",
-  "Transposon"     = "hotpink",
-  "Other/hyp."     = "grey80"
+  "Antibiotic resistance" = "blue",
+  "Mobility/conj."        = "pink",
+  "Transposon"            = "hotpink",
+  "Other/hyp."            = "grey80"
 )
 
 f3_pAF100_tsv <- pAF100_tsv %>%
   dplyr::mutate(
     gene_cat = dplyr::case_when(
-      Gene %in% names(pAF100_palette)[pAF100_palette == "blue"]    ~ "AMR",
+      Gene %in% names(pAF100_palette)[pAF100_palette == "blue"]    ~ "Antibiotic resistance",
       Gene %in% names(pAF100_palette)[pAF100_palette == "pink"]    ~ "Mobility/conj.",
       Gene %in% names(pAF100_palette)[pAF100_palette == "hotpink"] ~ "Transposon",
       TRUE ~ "Other/hyp."
