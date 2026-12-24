@@ -20634,16 +20634,16 @@ p_f3_A_core <- ggplot2::ggplot(
 # Panel B: Circular plasmid map of pAF100 (ICEHin1056)
 # ==============================================================================
 f3_pAF100_func_palette <- c(
-  "AMR"            = "blue",
-  "Mobility/conj." = "pink",
-  "Transposon"     = "hotpink",
-  "Other/hyp."     = "grey80"
+  "Antibiotic resistance" = "blue",
+  "Mobility/conj."        = "pink",
+  "Transposon"            = "hotpink",
+  "Other/hyp."            = "grey80"
 )
 
 f3_pAF100_tsv <- pAF100_tsv %>%
   dplyr::mutate(
     gene_cat = dplyr::case_when(
-      Gene %in% names(pAF100_palette)[pAF100_palette == "blue"]    ~ "AMR",
+      Gene %in% names(pAF100_palette)[pAF100_palette == "blue"]    ~ "Antibiotic resistance",
       Gene %in% names(pAF100_palette)[pAF100_palette == "pink"]    ~ "Mobility/conj.",
       Gene %in% names(pAF100_palette)[pAF100_palette == "hotpink"] ~ "Transposon",
       TRUE ~ "Other/hyp."
